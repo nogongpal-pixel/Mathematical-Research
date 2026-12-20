@@ -1,0 +1,398 @@
+% Model ID: GPT-6 (exact ID unavailable).
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,amsmath,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.68in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Prime-power truncations of three Guillera series},
+ pdfkeywords={supercongruences, finite sums, multiple harmonic sums, Lean}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\raggedbottom
+\begin{document}
+\title[Prime-power truncations]{Prime-power truncations of three Guillera series}
+\date{}
+\thanks{Focused reading edition of Theorem~4.1 in
+\href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/finite-congruences/paper/main.pdf}{\emph{Cyclotomic congruences, prime-power truncations and colored harmonic sums}}.
+The numbering follows the longer manuscript.}
+\begin{abstract}
+We treat problem~(4) in section~10 of Jha's preprint and extend the
+prime-level formulas for series VII, VIII and IX to every prime power
+$p^r$ with $p>5$. After division by $p^{2r}$ the sums are constant
+modulo $p^4$ as $r$ varies.
+\end{abstract}
+\maketitle
+
+\setcounter{section}{3}
+\section{The three congruences}
+Put $b_k=\binom{2k}{k}$ and $a_k=b_k/4^k$. For $N\ge1$ define
+\begin{align*}
+ S_7(N)&=\sum_{k=0}^{N-1}(20k^2+8k+1)\frac{b_k^5}{(-4096)^k},\\
+ S_8(N)&=\sum_{k=0}^{N-1}(820k^2+180k+13)\frac{b_k^5}{(-2^{20})^k},\\
+ S_9(N)&=\sum_{k=0}^{N-1}(120k^2+34k+3)\frac{b_k^4 b_{2k}}{2^{16k}}.
+\end{align*}
+The subscripts refer to series VII, VIII and IX in \cite{Jha}.
+Problem~(4) of \cite[\S10]{Jha} asks about the pattern for VII.
+The same reduction in the exponent of $p$ applies to all three series.
+
+\begin{theorem}\label{tw:theorem}
+For every prime $p>5$ and integer $r\ge1$, with $B_j$ denoting the
+Bernoulli numbers, one has
+\begin{equation}\label{tw:main}
+ \frac{1}{p^{2r}}\begin{pmatrix}S_7(p^r)\\ S_8(p^r)\\ S_9(p^r)\end{pmatrix}
+ \equiv \begin{pmatrix}1\\13\\3\end{pmatrix}
+ +\frac76 p^3 B_{p-3}\begin{pmatrix}-1\\-1\\3\end{pmatrix}
+ \pmod{p^4}.
+\end{equation}
+\end{theorem}
+
+The cases $r=1$ are \cite[Theorems 4.1, 6.2 and 6.1]{Jha}, respectively.
+We prove the step from $r-1$ to $r$ independently of these initial values.
+For $N=p^r$, $r\ge2$, and $N'=N/p$, it takes the form
+\begin{equation}\label{tw:step}
+ \frac{S_i(N)}{N^2}\equiv\frac{S_i(N')}{(N')^2}\pmod{p^4}
+ \qquad(i=7,8,9).
+\end{equation}
+The key point is that summing over the first $(p+1)/2$ indices of each block
+of length $p$ produces precisely the factor needed to compensate for
+the change of scale.
+
+\subsection{Three finite rows}
+Write $h=1/2$ and use the rising factorial $(h)_j$, extended by
+$(h)_{-j}=(-1)^j/(h)_j$ for $j\ge0$. For $-n\le t\le n$ set
+\begin{align*}
+ L_n(t)&=\frac{(-1)^{n+t}a_n^3(h)_{n+t-1}(h)_{n-t}}
+             {4^n(n-t)!^2(h)_t^2},
+ & V_n(t)&=16n^3 L_n(t),\\
+ K_n(t)&=\frac{a_n^3(h)_{2n+t-1}}{2^{6n}(n-t)!^2(h)_t^3},
+ & X_n(t)&=256n^3 K_n(t).
+\end{align*}
+
+\begin{lemma}\label{tw:rows}
+For every positive integer $N$,
+\[
+ S_7(N)=\sum_{t=1}^N V_N(t),\qquad
+ S_9(N)=\sum_{t=1}^N X_N(t),\qquad
+ S_8(N)=4\sum_{t=1-N}^N X_N(t).
+\]
+\end{lemma}
+\begin{proof}
+We spell out the row identities of \cite[\S\S4.1, 6.1 and Proposition 6.3]{Jha}
+to keep track of the truncation endpoints. Define
+\begin{align*}
+ P_n(t)&=20n^2-12nt+8n-2t+1,
+ & F_n(t)&=P_n(t)(n+t-h)L_n(t),\\
+ Q_n(t)&=120n^2-84nt+34n-10t+3,
+ & G_n(t)&=Q_n(t)(2n+t-h)K_n(t).
+\end{align*}
+Extend all six functions $L_n,K_n,V_n,X_n,F_n,G_n$ by zero for $t>n$.
+For $1-n\le t$ the WZ relations are
+\begin{align}
+ F_n(t-1)-F_n(t)&=V_{n+1}(t)-V_n(t),\label{tw:wz7}\\
+ G_n(t-1)-G_n(t)&=X_{n+1}(t)-X_n(t).\label{tw:wz9}
+\end{align}
+Indeed, when $t\le n$, divide by $L_n(t)$ or $K_n(t)$ and multiply
+by $d^2$, where $d=n-t+1$. With $u=n+t-h$ and $v=2n+t-h$,
+the resulting polynomial identities are
+\begin{align*}
+ -P_n(t-1)(n-t+h)(t-h)^2-P_n(t)u d^2
+   &=-4(n+h)^3u(n-t+h)-16n^3d^2,\\
+ Q_n(t-1)(t-h)^3-Q_n(t)v d^2
+   &=4(n+h)^3v(v+1)-256n^3d^2.
+\end{align*}
+Both follow by expansion. At $t=n+1$ the relations reduce to
+$F_n(n)=V_{n+1}(n+1)$ and $G_n(n)=X_{n+1}(n+1)$, using
+$P_n(n)=4(n+h)(2n+h)$ and $Q_n(n)=4(3n+h)(3n+h+1)$.
+For larger $t$ all terms vanish.
+
+Now $F_n(0)$ and $G_n(0)$ are the respective summands of $S_7$ and $S_9$.
+Sum \eqref{tw:wz7} and \eqref{tw:wz9} over $0\le n<N$, $1\le t\le N$
+to obtain the first two assertions.
+For the third, put $Y_n=\sum_{t=1-n}^0 X_n(t)$, with $Y_0=0$.
+Summing \eqref{tw:wz9} over $1-n\le t\le0$ gives
+\[
+ Y_{n+1}-Y_n=X_{n+1}(-n)+G_n(-n)-G_n(0).
+\]
+Since $(2n)!=4^n n!(h)_n$, the two diagonal terms satisfy
+\begin{align*}
+ X_{n+1}(-n)+G_n(-n)
+ &=\frac{(-1)^n a_n^5}{2^{10n}}
+       \big((n+h)^2+204n^2+44n+3\big)\\
+ &=\frac14(820n^2+180n+13)\frac{b_n^5}{(-2^{20})^n}.
+\end{align*}
+Thus $S_8(N)=4(S_9(N)+Y_N)$, as required.
+\end{proof}
+
+\subsection{Centering the rows}
+For odd $N=2M+1$ consider the following three choices of $R_N(s)$,
+each on $-M\le s\le M$. Write
+\[
+ C_N=\frac{R_N(0)}{N^2},\qquad A_N(s)=\frac{R_N(s)}{R_N(0)},\qquad
+ E_b=\prod_{i=1}^{N-1}\left(1+\frac{bN}{i}\right),\quad
+ D_\pm=\prod_{i=1}^M\left(1\pm\frac{N}{i}\right).
+\]
+The constants and parameters for the three choices are
+\begin{equation}\label{tw:centres}
+\begin{array}{c|cc|c|l}
+ R_N(s)&\alpha&\beta&(e_1,e_2,e_3)&C_N\\ \hline
+ V_N(M+1+s)&3&1&(-1,1,1)&2^{8-8N}E_1^3 E_{1/2}D_-\\
+ X_N(M+1+s)&5&1&(1,1,1)&3\cdot 2^{10-10N}E_1^3 E_{1/2}E_{3/2}\\
+ X_N(-M+s)&3&3&(-1,-1,-1)&2^{14-16N}E_1^3 E_{1/2}D_-^3/D_+^2
+\end{array}
+\end{equation}
+To verify the last column, substitute
+\begin{align*}
+ a_N&=2\cdot4^{-N}E_1, &
+ (h)_M&=\frac{(N-1)!}{4^M M!}=\frac{(-1)^M M!}{4^M}D_-,\\
+ (N+M)!&=N!M!D_+, &
+ (bN)_N&=bN(N-1)!E_b .
+\end{align*}
+Here $(h)_{M+j}=(h)_M(N/2)_j$, and for the second row
+$(N/2)_{2N}=(N/2)_N(3N/2)_N$.
+Taking consecutive quotients gives, for $-M\le s<M$,
+\begin{equation}\label{tw:ratio}
+ \frac{A_N(s+1)}{A_N(s)}
+ =\frac{(s+\alpha N/2)(s+1/2-\beta N/2)^2}
+ {\prod_{\ell=1}^{3}(s+1+e_\ell N/2)}.
+\end{equation}
+
+\subsection{Valuations}
+From now on, take $N=p^r$ with $p>5$ prime. Put $m=(p-1)/2$.
+For $1\le s\le M$, multiplying \eqref{tw:ratio} in both directions
+from $A_N(0)=1$ yields
+\begin{align}
+ A_N(s)&=\frac{\alpha N}{2s}a_s^2 U_N(s),&
+ A_N(-s)&=-\frac{e_1e_2e_3 N^3}{8s^3 a_s^2}W_N(s),\label{tw:factor}
+\end{align}
+where
+\begin{align*}
+ U_N(s)&=\prod_{i=1}^{s-1}\left(1+\frac{\alpha N}{2i}\right)
+   \prod_{i=1}^s\frac{(1-\beta N/(2i-1))^2}
+     {\prod_{\ell=1}^3(1+e_\ell N/(2i))},\\
+ W_N(s)&=\frac{\prod_{i=1}^{s-1}\prod_{\ell=1}^3(1-e_\ell N/(2i))}
+   {\prod_{i=1}^s(1-\alpha N/(2i))(1+\beta N/(2i-1))^2}.
+\end{align*}
+Each product belongs to $1+p\mathbb Z_p$ because all the positive
+integer denominators $2i$ and $2i-1$ are less than $N$.
+Likewise all three constants $C_N$ are units by \eqref{tw:centres}.
+
+Let $u=v_p(s)$ and $d=v_p(a_s)$. By Legendre's formula, $d$ counts
+the integers $\ell\ge1$ for which the least residue of $s$ modulo
+$p^\ell$ exceeds $(p^\ell-1)/2$. Only $u<\ell<r$ can contribute.
+Thus $d\le r-1-u$ and
+\begin{equation}\label{tw:val}
+ v_p(A_N(s))=r-u+2d,\qquad
+ v_p(A_N(-s))=3(r-u)-2d\ge r-u+2.
+\end{equation}
+In particular $v_p(A_N(s))\ge1$ and $v_p(A_N(-s))\ge3$. For $r\ge2$, the negative
+indices $-s$ with $p\nmid s$ vanish modulo $p^4$. So do the positive
+indices $s$ whose least residue modulo $p$ exceeds $m$, since then
+$u=0$ and $d\ge1$.
+
+\subsection{Change of scale}
+Take $r\ge2$ and put $M'=(N'-1)/2$, so that $M=pM'+m$.
+Set
+\[
+ q=\frac{2^{p-1}-1}{p},\qquad c=4^{p-1},\qquad
+ b=\frac{\log_p c}{p}\in\mathbb Z_p.
+\]
+Write $H_j^{(d)}=\sum_{i=1}^j i^{-d}$ and $H_j=H_j^{(1)}$.
+Since $c=(1+pq)^2$, Lehmer's congruence \cite[\S2, (K2)]{Jha}
+and the sum of inverse squares in the prime field give
+\begin{equation}\label{tw:harm}
+ H_m\equiv-2q+pq^2\equiv-b\pmod{p^2},\qquad
+ H_m^{(2)}\equiv0\pmod p .
+\end{equation}
+For the second relation, pair $i$ and $p-i$ in the full sum.
+
+\begin{lemma}\label{tw:scale}
+In each of the three rows,
+\begin{equation}\label{tw:cscale}
+ C_N/C_{N'}\equiv c^{-\alpha N'}\pmod{p^4}.
+\end{equation}
+For $1\le j\le M'$ the ratios at multiples of $p$ satisfy
+\begin{equation}\label{tw:ascale}
+ \frac{A_N(pj)}{A_{N'}(j)}\equiv c^{-2j}\pmod{p^3},
+ \qquad \frac{A_N(-pj)}{A_{N'}(-j)}\equiv1\pmod p .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For every integer $a\ge0$,
+\begin{equation}\label{tw:blocks}
+ \sum_{i=1}^{p-1}\frac1{ap+i}\equiv0\pmod{p^2},\qquad
+ \sum_{i=1}^{p-1}\frac1{(ap+i)^2}\equiv0\pmod p .
+\end{equation}
+Indeed $1/i+1/(p-i)\equiv-p/i^2\pmod{p^2}$, so the first congruence
+for $a=0$ follows from \eqref{tw:harm}. The general case follows by
+expanding $1/(ap+i)\equiv1/i-ap/i^2\pmod{p^2}$.
+Also, among any $p$ consecutive indices $i$, the values $2i-1$
+run through all residues modulo $p$, so the sum of their reciprocals
+after omitting the multiple of $p$ vanishes modulo $p$.
+
+In $E_\lambda$ and $D_\pm$ at level $N$, the factors with $p\mid i$
+give exactly the product at level $N'$. For the remaining factors,
+quadratic terms in $N$ vanish modulo $p^4$. Complete blocks give
+zero linear contribution by \eqref{tw:blocks}. In $D_\pm$ the last
+$m$ indices have reciprocal sum congruent to $H_m$ modulo $p^2$,
+since $pM'$ is divisible by $p$ and $H_m^{(2)}\equiv0\pmod p$.
+Consequently, indicating the level in parentheses,
+\begin{align*}
+ \frac{E_\lambda(N)}{E_\lambda(N')}&\equiv1\pmod{p^4}
+       &&(\lambda=1,1/2,3/2),\\
+ \frac{D_\pm(N)}{D_\pm(N')}&\equiv1\pm NH_m
+      \equiv \exp_p(\mp Nb)=c^{\mp N'}\pmod{p^4}.
+\end{align*}
+The powers of $2$ in \eqref{tw:centres} contribute respectively
+$c^{-4N'}$, $c^{-5N'}$ and $c^{-8N'}$. The factors $D_\pm$
+contribute $c^{N'}$, $1$ and $c^{5N'}$ modulo $p^4$, giving
+\eqref{tw:cscale}.
+
+Next, by separating the multiples of $p$ in the central binomial coefficient,
+\[
+ \frac{a_{pj}}{a_j}
+ = c^{-j}\prod_{\substack{1\le i\le pj\\p\nmid i}}
+       \left(1+\frac{pj}{i}\right)\equiv c^{-j}\pmod{p^3}.
+\]
+The linear term vanishes by \eqref{tw:blocks}. The quadratic term
+vanishes because twice the second elementary symmetric sum of the
+reciprocals is the square of their sum minus the sum of their squares.
+For the products in \eqref{tw:factor} the divisible denominators are
+$2i=2pk$ and $2i-1=p(2k-1)$. Removing the corresponding factors gives
+\[
+ U_N(pj)/U_{N'}(j)\equiv1\pmod{p^3},\qquad
+ W_N(pj)/W_{N'}(j)\equiv1\pmod p .
+\]
+Indeed the linear coefficient of $N$ from the residual factors of $U_N$
+vanishes modulo $p$ by the complete blocks above. The product ending
+at $pj-1$ omits only the multiple $pj$ from its last block.
+Substitution into \eqref{tw:factor} proves \eqref{tw:ascale}.
+\end{proof}
+
+\subsection{Two finite harmonic sums}
+For $1\le i\le m$ write $D_i^*=H_{2i}-H_i$.
+
+\begin{lemma}\label{tw:sums}
+With $b$ as in \eqref{tw:harm},
+\begin{align}
+ L&=\sum_{i=1}^m\frac{a_i^2}{i}\equiv 2b\pmod{p^2},\label{tw:sum0}\\
+ J&=\sum_{i=1}^m\frac{a_i^2}{i}\left(4D_i^*-\frac1i\right)
+     \equiv 2b^2\pmod p.\label{tw:sum1}
+\end{align}
+\end{lemma}
+\begin{proof}
+The rational function $\prod_{j=1}^m(j-z)/(j+z)$ has residue $-i\kappa_i$
+at $z=-i$, where
+\[
+ \kappa_i=(-1)^i\binom mi\binom{m+i}i
+     =a_i^2\prod_{j=1}^i\left(1-\frac{p^2}{(2j-1)^2}\right).
+\]
+Its polynomial part is constant. Differentiating the partial fraction
+expansion at $z=0$ gives $\sum_{i=1}^m \kappa_i/i=-2H_m$.
+Since $\kappa_i\equiv a_i^2\pmod{p^2}$, \eqref{tw:harm} proves
+\eqref{tw:sum0}.
+
+For the second sum, the principal part of
+$(m!)^2/\prod_{j=0}^m(z-j)^2$ at $z=i$ is
+\[
+ \binom mi^2
+ \left(\frac1{(z-i)^2}+\frac{2(H_{m-i}-H_i)}{z-i}\right)
+ \qquad(0\le i\le m).
+\]
+At zero the function equals $z^{-2}\prod_{j=1}^m(1-z/j)^{-2}$.
+Comparison of constant terms therefore gives
+\[
+ 2H_m^2+H_m^{(2)}
+   =\sum_{i=1}^m\binom mi^2
+     \left(\frac1{i^2}-\frac{2(H_{m-i}-H_i)}i\right).
+\]
+Since $m\equiv-1/2\pmod p$, one has $\binom mi^2\equiv a_i^2$ and
+\[
+ H_{m-i}-H_m=-\sum_{j=0}^{i-1}\frac1{m-j}
+   \equiv 2\sum_{j=1}^i\frac1{2j-1}=2H_{2i}-H_i\pmod p.
+\]
+It follows that $J\equiv-2H_m^2-H_m^{(2)}-2H_m L\equiv2b^2\pmod p$.
+\end{proof}
+
+\subsection{Summing the surviving blocks}
+\begin{proof}[Proof of Theorem~\ref{tw:theorem}]
+Fix one of the three rows. For $0\le j\le M'$ put $x=pj$ and
+$y=x+\alpha N/2$. For $1\le i\le m$, \eqref{tw:ratio} gives
+\begin{equation}\label{tw:blockprod}
+ \frac{A_N(x+i)}{A_N(x)}
+ =\frac{ya_i^2}{i}
+  \prod_{u=1}^{i-1}\left(1+\frac yu\right)
+  \prod_{u=1}^i
+   \frac{(1+(2x-\beta N)/(2u-1))^2}
+        {\prod_{\ell=1}^3(1+(x+e_\ell N/2)/u)}.
+\end{equation}
+The denominators $u$ and $2u-1$ are units and $p^2\mid N$.
+Thus the two products in \eqref{tw:blockprod} together reduce modulo $p^2$ to
+\[
+ 1+x\left(H_{i-1}+4\sum_{u=1}^i\frac1{2u-1}-3H_i\right)
+ =1+x(4D_i^*-1/i).
+\]
+By Lemma~\ref{tw:sums} and $p\mid x$ this yields
+\begin{equation}\label{tw:blocksum}
+ \sum_{i=0}^m\frac{A_N(pj+i)}{A_N(pj)}
+ \equiv 1+2by+2b^2xy
+ \equiv c^{2j+\alpha N'}\pmod{p^3}.
+\end{equation}
+Indeed, $c^{2j+\alpha N'}=\exp_p(2by)$, $y\in p\mathbb Z_p$ and
+$y-x\in p^2\mathbb Z_p$. Terms of degree at least three in this
+exponential belong to $p^3\mathbb Z_p$ by Legendre's formula.
+For $j=0$ both congruences hold modulo $p^4$, since $y\in p^2\mathbb Z_p$
+then multiplies the error modulo $p^2$ in \eqref{tw:blockprod} and
+\eqref{tw:sum0}.
+
+For $j>0$, $v_p(A_N(pj))\ge1$ by \eqref{tw:val}.
+Thus in all cases \eqref{tw:cscale}, \eqref{tw:ascale} and
+\eqref{tw:blocksum} give
+\[
+ C_N\sum_{i=0}^m A_N(pj+i)
+ \equiv C_{N'} A_{N'}(j)\pmod{p^4}.
+\]
+The three powers of $c$ cancel since $-\alpha N'-2j+2j+\alpha N'=0$.
+For $1\le j\le M'$ the negative indices give
+\[
+ C_N A_N(-pj)\equiv C_{N'} A_{N'}(-j)\pmod{p^4}
+\]
+by \eqref{tw:ascale} and $v_p(A_{N'}(-j))\ge3$.
+As $M=pM'+m$, these blocks and negative multiples of $p$ cover every
+index except those already shown to vanish modulo $p^4$.
+Summing gives
+\[
+ \frac1{N^2}\sum_{s=-M}^M R_N(s)
+ \equiv \frac1{(N')^2}\sum_{s=-M'}^{M'}R_{N'}(s)\pmod{p^4}.
+\]
+Applying Lemma~\ref{tw:rows} to the three rows proves \eqref{tw:step}.
+Iteration down to $r=1$ and the three initial congruences cited above
+prove \eqref{tw:main}.
+\end{proof}
+
+\section*{Scope of the formal verification}
+In \texttt{Four.Tower}, the theorem \texttt{finite\_rows} proves
+Lemma~\ref{tw:rows} with the given factorials. The transfer in
+\texttt{factorial\_towers} uses initial congruences, identifications
+of the residues of the rows, scale and valuation estimates, short
+product formulas and two harmonic congruences as hypotheses. The
+parameter for the Bernoulli residue is supplied by the initial values.
+The verification uses Lean 4.24.0 and Mathlib v4.24.0.
+
+\paragraph{Use of artificial intelligence.}
+The author requested this investigation. OpenAI's Codex generated
+the mathematical arguments, manuscript, Lean sources and verification
+scripts. This draft makes no claim of independent human verification
+or priority.
+
+\begin{thebibliography}{9}
+\bibitem{Jha}
+S.~K. Jha, \emph{$p$-adic analogues of Ramanujan-type $1/\pi^k$ series
+from Au's Wilf--Zeilberger seeds: proofs, reductions, and a conjecture},
+Zenodo preprint, 2026,
+\href{https://doi.org/10.5281/zenodo.24769400}{doi:10.5281/zenodo.24769400}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,23 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Build completed successfully (1775 jobs).
+Jha.conjecture_9_5 (p : ℕ) (prime : Nat.Prime p) (hp : 5 < p) :
+  have s :=
+    ∑ i ∈ Finset.range ((p - 1) / 2),
+      have t := i + 1;
+      (-1) ^ t * (566 * ↑t ^ 2 - 445 * ↑t + 89) * ↑((3 * t).choose t) /
+        (↑t ^ 4 * (2 * ↑t - 1) * (3 * ↑t - 1) * ↑((2 * t).choose t) ^ 3);
+  ↑p ∣ s.num ∧ ¬p ∣ s.den
+'Jha.conjecture_9_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jha.C.wz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jha.C.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jha.C.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jha.C.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jha.C.rational_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying Jha.conjecture_9_5
+Axiom: propext
+Axiom: Quot.sound
+Axiom: Classical.choice
+Transitive closure: 14662 declarations
+Rechecked 250 nonempty modules
+Rechecked 500 nonempty modules
+PASS: Jha.conjecture_9_5 and its dependencies replayed at trust level zero.

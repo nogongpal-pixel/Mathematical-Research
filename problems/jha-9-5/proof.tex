@@ -1,0 +1,315 @@
+% Model ID: GPT-6 (exact ID unavailable)
+% Self-contained pdfLaTeX source. The bibliography is included.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[letterpaper,hmargin=1.29in,vmargin=1.16in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Jha's Conjecture 9.5 and a congruence for Zhao's series},
+ pdfkeywords={supercongruences, Wilf--Zeilberger pairs, Lean}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Fp}{\mathbb F_p}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb C}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\coeff}{[x^5]}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Zp}{\mathcal P_{\mathrm Z}}
+\raggedbottom
+\begin{document}
+
+\title[Jha's Conjecture 9.5]{Jha's Conjecture 9.5 and a congruence for Zhao's series}
+\date{}
+\thanks{Focused reading edition of Theorem~1.2 in
+\href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/paper/jha-equation-9.pdf}{\emph{Jha's series for $\pi^4$ and its companion congruence}}.
+Section and theorem numbers follow the longer manuscript.}
+\subjclass[2020]{Primary 11A07, Secondary 33C20, 68V15}
+\keywords{Binomial sums, WZ pairs, supercongruences, Lean}
+\begin{abstract}
+We prove Jha's Conjecture~9.5 for every prime $p>5$ by summing
+a differentiated Wilf--Zeilberger identity over a rectangle and
+a triangle. A reflection cancels the two outer boundary terms.
+We formalize the finite congruence in Lean~4. Jha's reduction then
+yields a congruence modulo $p^9$ for a truncation of Zhao's series.
+\end{abstract}
+\maketitle
+
+\section{The half-length sum}
+
+We consider question~(1) of \cite[\S10]{Jha}. The terms are those
+of the binomial series in \cite[\S9.5, (9)]{Jha}. Write
+\[
+ Q(t)=566t^2-445t+89,\qquad
+ B_t=(-1)^t\frac{\binom{3t}{t}}{\binom{2t}{t}^{3}},\qquad
+ T_t=\frac{B_t Q(t)}{t^4(2t-1)(3t-1)} \quad (t\ge1).
+\]
+Congruences of rational numbers are taken in $\mathbb Z_{(p)}$.
+We first cancel common factors over $\mathbb Q$.
+
+\setcounter{theorem}{1}
+\begin{theorem}[Jha's Conjecture~9.5]\label{congr}
+For every prime $p>5$, put $m=(p-1)/2$. Then $T_t\in\mathbb Z_{(p)}$
+for $1\le t\le m$ and
+\begin{equation}\label{C}
+ \sum_{t=1}^{m}T_t\equiv0\pmod p. \tag{C}
+\end{equation}
+\end{theorem}
+
+We first establish a rational identity and its two initial boundary
+values. Section~\ref{sec:finite} uses the linear terms of the same
+rational functions in the dual numbers of $\Fp$.
+
+\section{A rational Wilf--Zeilberger pair}\label{sec:wz}
+
+Write $(w)_r=\prod_{j=0}^{r-1}(w+j)$, with $(w)_0=1$.
+For $n\ge0$ set
+\begin{equation}\label{kernel}
+ U_n(w)=\frac{(-1)^n}{\binom{2n}{n}^5}
+       \frac{(w-2n)_{5n+1}}{(w)_{n+1}^{5}},
+ \qquad D_n=(4n+2)^5.
+\end{equation}
+Define
+\begin{align*}
+ P(t,z)={}&(205t^2-160t+32)z^2(z+4t)\\
+           &+t^2(1145t^2-895t+179)z+t^3Q(t),\\
+ F_n(w)={}&(2w+n)U_n(w),\\
+ G_n(w)={}&-\frac{(w-2n-1)P(n+1,w-1)}{D_n}\,U_n(w).
+\end{align*}
+These functions are holomorphic for $\re w>0$.
+
+For context, in Jha's $F_{14}$ take the arguments $n+\tfrac12$
+and $w-\tfrac12$, with sign $(-1)^n$. The gamma recurrence gives
+$F_n(w)$ above. Jha's relation (6) connects this pair to the Cullen
+direction in Au's construction
+\cite[Example~I]{Au}, \cite[Examples XIII and XIV]{AuQ}.
+For the unshifted Cullen certificate see also
+\cite[(15.20) and the ancillary files]{Patel}.
+We verify the rational identity needed here directly.
+
+\begin{lemma}\label{pair}
+For $n\ge0$ and $\re w>0$,
+\begin{equation}\label{wz}
+ G_n(w+1)-G_n(w)=F_{n+1}(w)-F_n(w).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $L_n(w)=(w-2n-2)(w-2n-1)(w+3n+1)_3$.
+Cancelling factors in \eqref{kernel} gives
+\begin{align}
+ U_{n+1}(w)&=-\frac{(n+1)^5 L_n(w)}{D_n(w+n+1)^5}\,U_n(w),\label{rec}\\
+ (w-2n)(w+n+1)^5U_n(w+1)&=(w+3n+1)w^5 U_n(w).\label{shift}
+\end{align}
+Let $p=P(n+1,w)$ and $q=P(n+1,w-1)$. Substitution in
+\eqref{wz} reduces it to the polynomial identity
+\begin{equation}\label{cert}
+\begin{aligned}
+ &(w+3n+1)w^5 p-(w+n+1)^5(w-2n-1)q\\
+ &\quad=(2w+n+1)(n+1)^5L_n(w)+D_n(2w+n)(w+n+1)^5 .
+\end{aligned}
+\end{equation}
+Expansion verifies the identity. Multiplying
+\eqref{cert} by $-U_n(w)/(D_n(w+n+1)^5)$ and using
+\eqref{shift} proves \eqref{wz} even at the zeros of $U_n$.
+\end{proof}
+
+\begin{lemma}\label{edges}
+The two initial boundaries are
+\[
+ F_0'(w)=-\frac{6}{w^4},\qquad G_n'(1)=\frac{T_{n+1}}6 .
+\]
+\end{lemma}
+\begin{proof}
+Since $U_0(w)=w^{-4}$, we have $F_0(w)=2w^{-3}$.
+The product $(w-2n-1)(w-2n)_{5n+1}$ has a simple zero at $w=1$.
+The remaining factors at that point multiply to $(2n)!(3n+1)!$,
+including when $n=0$. Hence
+\[
+ \left.\frac{\dd}{\dd w}\big((w-2n-1)U_n(w)\big)\right|_{w=1}
+ =\frac{(-1)^n(n!)^5(3n+1)!}{(n+1)^5((2n)!)^4}.
+\]
+Multiplying by $-(n+1)^3Q(n+1)/D_n$ and using
+$B_t=(-1)^t(3t)!(t!)^5/((2t)!)^4$ gives the second assertion.
+\end{proof}
+
+\setcounter{section}{3}
+\section{The finite congruence}\label{sec:finite}
+
+Fix a prime $p>5$ and set $m=(p-1)/2$. We shall sum the differentiated
+pair over two finite regions. The reflection below identifies the right
+edge of one region with the sloping edge of the other.
+
+\subsection{Reduction modulo a prime}
+The factor $3t-1$ can equal $p$. Expanding the binomial coefficients
+and cancelling this factor over $\mathbb Q$ gives
+\begin{equation}\label{cancelT}
+ T_t=\frac{(-1)^t Q(t)\,3t(3t-2)!(t!)^5}
+ {t^4(2t-1)((2t)!)^4}.
+\end{equation}
+For $1\le t\le m$ the denominator in \eqref{cancelT} is prime to $p$,
+proving the integrality claim in Theorem~\ref{congr}.
+
+Work in the ring $A=\Fp[\varepsilon]/(\varepsilon^2)$. A rational
+function $R$ with coefficients in $\mathbb Z_{(p)}$ and unit denominator
+at $k$ satisfies
+\[
+ R(k+\varepsilon)=R(k)+R'(k)\varepsilon\quad\text{in }A.
+\]
+This follows from $(a+b\varepsilon)^{-1}=a^{-1}-ba^{-2}\varepsilon$
+for $a\ne0$. Define
+\[
+ f_n(k)=[\varepsilon]F_n(k+\varepsilon),\qquad
+ g_n(k)=[\varepsilon]G_n(k+\varepsilon).
+\]
+We use $f_n(k)$ for $0\le n\le m$, $1\le k\le m$ and $g_n(k)$ for
+$0\le n<m$, $1\le k\le m+1$. All denominators are units on these
+respective ranges. Indeed $2n<p$ and $k+n\le 2m=p-1$, and for $g_n$
+also $2n+1<p$.
+
+Taking the linear coefficient in \eqref{wz} and using Lemma~\ref{edges}
+with \eqref{cancelT} gives, in $\Fp$,
+\begin{align}
+ g_n(k+1)-g_n(k)&=f_{n+1}(k)-f_n(k)
+        &&(0\le n<m,\ 1\le k\le m),\label{gwz}\\
+ 6g_n(1)&=T_{n+1} &&(0\le n<m).\label{gb}
+\end{align}
+
+\begin{lemma}\label{reflect}
+For $0\le n<m$,
+\begin{equation}\label{reflectg}
+ g_n(m+1)+g_n(m-n)=f_n(m-n).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Reversing the products in \eqref{kernel} gives $U_n(-n-w)=U_n(w)$.
+The signs from the numerator and denominator agree, since their
+degrees differ by four. Put $L(w)=-(w-2n-1)P(n+1,w-1)$ for this fixed
+$n$. Expanding the polynomial $P$ gives
+\[
+ L(w)-L(-n-w)=(2w+n)(4n+2)^5.
+\]
+Multiplication by $U_n(w)/D_n$ proves the rational identity
+\[
+ G_n(w)-G_n(-n-w)=F_n(w).
+\]
+Set $w=m-n+\varepsilon$. Then $-n-w=-m-\varepsilon=m+1-\varepsilon$
+in $A$. Reading the coefficient of $\varepsilon$ gives \eqref{reflectg}.
+\end{proof}
+
+\begin{lemma}\label{hor}
+In $\Fp$ one has
+\[
+ \sum_{k=1}^{m}f_0(k)=0,\qquad f_m(k)=0\quad(1\le k\le m).
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{edges}, $f_0(k)=-6k^{-4}$. Doubling the half sum of
+$k^{-4}$ gives the sum over $\Fp^\times$, which vanishes since
+$p-1\nmid 4$. For the last row the product $(w-2m)_{5m+1}$ contains
+the two factors $w-k$ and $w+p-k$. Their indices, starting from zero,
+are $2m-k$ and $2m-k+p$, both in $[0,5m]$. At $w=k+\varepsilon$
+their product is $\varepsilon^2=0$ in $A$. This proves the second claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{congr}]
+Let $R_n(a)=\sum_{k=1}^{a}f_n(k)$ for $0\le a\le m$ and set
+\[
+ s_n=R_n(m)+R_n(m-n)\qquad (0\le n\le m).
+\]
+For $0\le n<m$, summing \eqref{gwz} to $a=m$ and to $a=m-n-1$ gives
+\begin{align*}
+ R_{n+1}(m)-R_n(m)&=g_n(m+1)-g_n(1),\\
+ R_{n+1}(m-n-1)-R_n(m-n)&=g_n(m-n)-g_n(1)-f_n(m-n).
+\end{align*}
+The final term in the second line accounts for the shortening of the
+row by one. Adding and applying \eqref{reflectg} yields
+$s_{n+1}-s_n=-2g_n(1)$. Lemma~\ref{hor} gives $s_0=s_m=0$.
+By \eqref{gb} we obtain in $\Fp$
+\[
+ \sum_{t=1}^{m}T_t=6\sum_{n=0}^{m-1}g_n(1)=3(s_0-s_m)=0.
+ \qedhere
+\]
+\end{proof}
+
+\subsection{A consequence for Zhao's series}
+Following \cite[\S9]{Jha}, write
+\begin{align*}
+ S_{\mathrm{XIV}}(p)
+ &=\sum_{n=0}^{p-1}
+ \frac{(\frac12)_n^5(\frac14)_n(\frac34)_n(\frac13)_n(\frac23)_n}{(n!)^9}
+ \left(-\frac{27}{256}\right)^n W(n),\\
+ W(n)&=4528n^4+3180n^3+972n^2+147n+9.
+\end{align*}
+\begin{corollary}\label{zhaocor}
+For every prime $p>5$ one has
+$S_{\mathrm{XIV}}(p)\equiv9p^4\pmod{p^9}$.
+\end{corollary}
+\begin{proof}
+Jha \cite[Theorem~9.1(3)]{Jha} proves that this congruence is equivalent
+to \eqref{C}. Apply Theorem~\ref{congr}.
+\end{proof}
+
+\section*{Scope of the formal verification}
+
+The \href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/main/problems/jha-9-5}{problem guide}
+links to the Lean sources and verification record. The development
+uses Lean and Mathlib version 4.24.0.
+The theorem \texttt{Jha.conjecture\_9\_5} forms the sum in \eqref{C}
+over $\mathbb Q$ using the original binomial expression and proves
+that $p$ divides its reduced numerator and does not divide its reduced
+denominator. The proof establishes \eqref{cancelT} in $\mathbb Q$,
+verifies the product recurrences and the WZ certificate in the dual
+numbers of $\Fp$, and combines the two finite sums as in
+Section~\ref{sec:finite}. The only hypotheses are that $p$ is prime
+and $p>5$.
+
+The file \texttt{Audit.lean} restates the conclusion using standard
+definitions. The recorded run of \texttt{Replay.lean} starts from
+an empty environment at trust level zero and rechecks the proof
+and its transitive dependencies with Lean's kernel. The run covered
+14\,662 declarations. The only axioms reported were
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+The reduction from Zhao's congruence to~\eqref{C}
+in Corollary~\ref{zhaocor} uses \cite[Theorem~9.1(3)]{Jha}
+and remains outside the formalization.
+
+\paragraph{Use of artificial intelligence.}
+The author requested the investigation and its formal verification.
+OpenAI's Codex developed the mathematical arguments, wrote the Lean
+formalization and verification scripts, and drafted this manuscript.
+
+\begin{thebibliography}{9}
+
+\bibitem{Au}
+K.~C. Au,
+\emph{Wilf--Zeilberger seeds and non-trivial hypergeometric identities},
+J. Symbolic Comput. \textbf{130} (2025), article 102421.
+\href{https://arxiv.org/abs/2312.14051v4}{arXiv:2312.14051v4}.
+
+\bibitem{AuQ}
+K.~C. Au,
+\emph{$q$-analogues of Wilf--Zeilberger seeds and Ramanujan
+$1/\pi^k$-formulas}, preprint (2026).
+\href{https://arxiv.org/abs/2403.04555v4}{arXiv:2403.04555v4}.
+
+\bibitem{Jha}
+S.~K. Jha,
+\emph{$p$-adic analogues of Ramanujan-type $1/\pi^k$ series from
+Au's Wilf--Zeilberger seeds: proofs, reductions, and a conjecture},
+Zenodo preprint, 3 December 2026.
+\href{https://doi.org/10.5281/zenodo.24769400}{doi:10.5281/zenodo.24769400}.
+
+\bibitem{Patel}
+S.~N. Patel,
+\emph{Derivative sums of balanced gamma quotients and multiple zeta
+values: five conjectures of Zhi-Wei Sun}, preprint (2026).
+\href{https://arxiv.org/abs/2607.27229v2}{arXiv:2607.27229v2}.
+
+\end{thebibliography}
+\end{document}

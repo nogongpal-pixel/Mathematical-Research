@@ -1,0 +1,264 @@
+% Model ID: GPT-6 (exact ID unavailable).
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,amsmath,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.68in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Fourth powers in the Guo-Schlosser congruences},
+ pdfkeywords={supercongruences, finite sums, multiple harmonic sums, Lean}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\raggedbottom
+\begin{document}
+\title[Fourth powers in cyclotomic congruences]{Fourth powers in the Guo--Schlosser congruences}
+\date{}
+\thanks{Focused reading edition of Theorem~3.1 in
+\href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/finite-congruences/paper/main.pdf}{\emph{Cyclotomic congruences, prime-power truncations and colored harmonic sums}}.
+The numbering follows the longer manuscript.}
+\begin{abstract}
+We establish fourth-order vanishing at primitive roots for two
+truncations of a family of basic hypergeometric sums. Two terminating
+specializations eliminate the quadratic term of a local expansion,
+and reflection cancels the cubic term.
+\end{abstract}
+\maketitle
+
+\setcounter{section}{2}
+\section{The primitive-root modulus}
+Guo and Schlosser formulate two distinct divisibility questions in
+\cite[Conjectures 1--3]{GS}. The fourth powers in the second cases of
+Conjectures 1 and 2 concern primitive roots of unity. The modulus
+$[n]\Phi_n(q)^3$ in Conjecture 3 also imposes conditions at nonprimitive
+roots when $n$ is composite. Here we consider the fourth power at
+primitive roots only.
+
+Let $\Phi_n(q)$ denote the $n$th cyclotomic polynomial. We interpret
+congruence to zero for a rational function of $q$ as divisibility
+of its reduced numerator in $\mathbb Q[q]$.
+
+Let $d,r$ be relatively prime odd integers with $d\ge5$ and $r\le d-4$.
+Take an integer $n\ge(d-r)/2$ with $d\mid 2n+r$, and put
+\begin{equation}\label{gs:data}
+ L=\frac{2n+r}{d},\quad M=n-L,\quad D=\frac{d-r-2}{2},
+ \qquad Q=q^d,\quad A=q^r.
+\end{equation}
+Thus $L$ is positive and odd, $\gcd(d,n)=1$ and
+$M=D+(d-2)(L-1)/2$, so $1\le M<n$.
+In this section write $[a]=(1-q^a)/(1-q)$ and
+$(z)_k=(z;Q)_k=\prod_{j=0}^{k-1}(1-zQ^j)$. Define
+\[
+ W_k(q)=[2dk+r]Q^{Dk}\left(\frac{(A)_k}{(Q)_k}\right)^d,
+ \qquad S_B(q)=\sum_{k=0}^{B} W_k(q).
+\]
+
+\begin{theorem}\label{gs:positive}
+Under the hypotheses of \eqref{gs:data}, for $B=M$ and $B=n-1$,
+\begin{equation}\label{gs:four}
+ S_B(q)\equiv0\pmod{\Phi_n(q)^4}.
+\end{equation}
+\end{theorem}
+
+This raises the exponent in \cite[Theorem 1.1]{GSfollow} from three to
+four for $d\ge5$. The choices $r=1$ and $r=-1$ with $B=n-1$ give
+the second cases of \cite[Conjectures 1 and 2]{GS}. For prime $n$
+one also has $[n]=\Phi_n(q)$, so \eqref{gs:four} gives the full modulus
+of \cite[Conjecture 3]{GS} in this case.
+Our use of two terminating specializations followed by a reflection
+is motivated by the argument described by Jha \cite{JhaGS} for the
+ordinary supercongruence with $d=7$ and $r=1$.
+
+\subsection{Two terminating specializations}
+For $u\in\{0,1\}$ let $\Lambda_u$ be the multiset consisting of
+$0,-(d-2),1,1+u,1-u$ and $d-5$ additional copies of $1$.
+All products and sums over this multiset count multiplicities.
+
+\begin{lemma}\label{gs:terminate}
+For each choice of $u$ one has the rational identity
+\begin{equation}\label{gs:two}
+ \sum_{k=0}^M [2dk+r]Q^{Dk}
+ \prod_{\lambda\in\Lambda_u}
+   \frac{(Aq^{n\lambda})_k}{(Qq^{-n\lambda})_k}=0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We give an interpolation proof of the terminating form of Gasper's
+summation used in \cite[(2.5)]{GS}. First take $Q,A$ and parameters
+$e_1,\ldots,e_s$ to be indeterminates. For $0\le k\le M$ put
+\[
+ z_k=Q^{-k}+AQ^k,\qquad
+ \Delta_k=\prod_{\substack{0\le j\le M\\j\ne k}}(z_k-z_j).
+\]
+Factoring $z_k-z_j=Q^{-k}(1-Q^{k-j})(1-AQ^{k+j})$ gives
+\begin{equation}\label{gs:delta}
+ \frac{\Delta_0}{\Delta_k}=
+ \frac{1-AQ^{2k}}{1-A}
+ \frac{(A)_k(Q^{-M})_k}{(Q)_k(AQ^{M+1})_k}\,Q^{Mk}.
+\end{equation}
+For a parameter $e$ and an integer $h\ge0$ let $b_j=eQ^{-h+j}$ and
+\[
+ R_{e,h}(z)=\prod_{j=0}^{h-1}
+  \frac{z-b_j-A/b_j}{z_0-b_j-A/b_j}.
+\]
+Since $z_k-b_j-A/b_j=Q^{-k}(1-b_jQ^k)(1-AQ^k/b_j)$, cancellation
+of shifted factors gives
+\begin{equation}\label{gs:pair}
+ R_{e,h}(z_k)=Q^{-hk}\frac{(e)_k(AQ^{h+1}/e)_k}
+                              {(AQ/e)_k(eQ^{-h})_k}.
+\end{equation}
+If $\nu=\sum_{i=1}^s h_i<M$, the polynomial
+$R=\prod_{i=1}^s R_{e_i,h_i}$ has degree less than $M$.
+Comparing coefficients of $z^M$ in its Lagrange interpolation formula
+at the $M+1$ nodes yields $\sum_{k=0}^M (\Delta_0/\Delta_k)R(z_k)=0$.
+
+Return to \eqref{gs:data} and take $s=(d-1)/2$.
+For $1\le i<s$ set $h_i=L-1$, $u_1=u$ and $u_i=0$ for $i>1$.
+Choose
+\[
+ (e_i,AQ^{h_i+1}/e_i)
+   =(Aq^{n(1+u_i)},Aq^{n(1-u_i)}).
+\]
+These pairs have the required product because $Q^L=Aq^{2n}$.
+For the last pair choose
+\[
+ h_s=(L-1)/2,\qquad (e_s,AQ^{h_s+1}/e_s)=(q^{(d+r)/2},Aq^n).
+\]
+Here $e_s^2=AQ$, so $(e_s)_k$ cancels $(AQ/e_s)_k$.
+Each remaining numerator parameter $Aq^{n\lambda}$ in
+\eqref{gs:pair} has denominator parameter $Qq^{-n\lambda}$.
+The two parameters in the numerator of \eqref{gs:delta} are
+$A$ and $Q^{-M}=Aq^{-(d-2)n}$, giving the remaining two shifts.
+Moreover, $\nu=(d-2)(L-1)/2$ and $M-\nu=D\ge1$.
+
+These substitutions are made after expressing the summands by
+\eqref{gs:delta} and \eqref{gs:pair}. None of the surviving
+denominator factors $1-q^{dj-n\lambda}$, $1\le j\le M$, vanishes
+identically, since $n\nmid dj$. The cancelled parameter also causes
+no singularity as $d\nmid r$. Multiplication by $(1-A)/(1-q)$
+now gives \eqref{gs:two}.
+\end{proof}
+
+\subsection{Expansion and reflection}
+\begin{proof}[Proof of Theorem~\ref{gs:positive}]
+Fix a primitive $n$th root of unity $\zeta$ and set
+$q=\zeta\exp(x/n)$, so $q^n=\exp(x)$.
+At $x=0$, $Q$ has order $n$ and $A=Q^{-M}$.
+For $0\le j<k\le M$, both $1-AQ^j$ and $1-Q^{j+1}$ are then
+nonzero. Thus the shifted factorials in \eqref{gs:two} can be
+expanded relative to the unshifted ones near $x=0$.
+Leave the factor $[2dk+r]$ outside this calculation, since it may vanish.
+
+For $\ell\ge1$ put
+\begin{align*}
+ f_\ell(z)&=(z\partial_z)^\ell\log(1-z),&
+ P_\ell(u)&=\sum_{\lambda\in\Lambda_u}\lambda^\ell,\\
+ B_\ell(k)&=\sum_{j=0}^{k-1}
+     \big(f_\ell(AQ^j)-(-1)^\ell f_\ell(Q^{j+1})\big).
+\end{align*}
+For each $z$ near a fixed value different from $1$, the logarithm
+of $(1-ze^t)/(1-z)$ with value zero at $t=0$ has Taylor coefficients
+$f_\ell(z)/\ell!$. Use $t=\lambda x$ in each numerator and
+$t=-\lambda x$ in its denominator. The logarithm of the product of ratios
+relative to the unshifted product therefore has expansion
+$\sum_{\ell=1}^3 P_\ell(u)B_\ell(k)x^\ell/\ell!+O(x^4)$.
+As $P_1(u)=0$, exponentiating and using \eqref{gs:two} gives
+\begin{equation}\label{gs:taylor}
+ 0=S_M(q)+\frac{x^2}{2} P_2(u)C_2(x)
+             +\frac{x^3}{6} P_3(u)C_3(x)+O(x^4),
+ \qquad C_\ell(x)=\sum_{k=0}^M W_k(q)B_\ell(k).
+\end{equation}
+Here $W_k$, $A$, $Q$ and $B_\ell(k)$ retain their dependence on $x$.
+
+We claim that $C_3(0)=0$. In the rest of this paragraph evaluate all
+terms at $q=\zeta$. Since
+$f_3(z)=-z(1+z)/(1-z)^3$ satisfies $f_3(1/z)=-f_3(z)$, one has
+\[
+ B_3(k)=H_k+H_{M-k}-H_M,\qquad H_j=\sum_{t=1}^j f_3(Q^t).
+\]
+This expression is invariant under $k\mapsto M-k$.
+The weights change sign under the same reflection. Indeed, in
+\[
+ \frac{(Q^{-M})_k}{(Q)_k}
+  =(-1)^k Q^{-Mk+k(k-1)/2}
+       \frac{(Q)_M}{(Q)_k(Q)_{M-k}},
+\]
+replacing $k$ by $M-k$ multiplies the right side by
+$(-1)^M Q^{(M+1)(2k-M)/2}$. Also
+$[2d(M-k)+r]=-Q^{M-2k}[2dk+r]$.
+Including $Q^{Dk}$ and using $r+dM=(d-2)n$ yields
+\[
+ W_{M-k}(\zeta)=
+ (-1)^{M+1}\zeta^{-d(d-2)n(M-2k)/2}W_k(\zeta)
+ =-W_k(\zeta).
+\]
+For even $M$ the power of $\zeta$ is $1$. For odd $M$, the identity
+$n=M+L$ makes $n$ even, and $\zeta^{n/2}=-1$ gives the sign because
+$d(d-2)(M-2k)$ is odd. Hence $C_3(0)=0$.
+
+It follows that the cubic term in \eqref{gs:taylor} is $O(x^4)$.
+Subtract the two instances of \eqref{gs:taylor}. As
+$P_2(1)-P_2(0)=2$, this gives $x^2 C_2(x)=O(x^4)$ and hence
+$S_M(q)=O(x^4)$. For $M<k<n$ the numerator contains
+$(1-AQ^M)^d=(1-q^{(d-2)n})^d$ and the denominator is nonzero at
+$\zeta$. Thus $S_{n-1}(q)=O(x^4)$ as well.
+Since $q-\zeta$ has a simple zero in $x$ and $\zeta$ was arbitrary,
+both reduced numerators are divisible by $\Phi_n(q)^4$.
+\end{proof}
+
+\newpage
+\paragraph{Prime specialization.}
+For $n=p$ prime, the specialization $q\to1$ of \eqref{gs:four} gives
+\[
+ \sum_{k=0}^B (2dk+r)
+       \left(\prod_{j=0}^{k-1}\frac{r+dj}{d(j+1)}\right)^d
+       \equiv0\pmod{p^4}.
+\]
+Indeed, first replace each ratio of factors by $[r+dj]/[d(j+1)]$.
+A common denominator, including a power of $q$ for any negative
+exponents, then takes a value prime to $p$ at $q=1$.
+The cleared numerator is divisible by the monic polynomial
+$\Phi_p(q)^4$ over $\mathbb Z$, and $\Phi_p(1)=p$.
+For $d=7$, $r=1$ and $B=p-1$ this recovers the congruence of
+\cite{JhaGS} for $p\equiv3\pmod7$.
+
+\section*{Scope of the formal verification}
+The formalization is partial. In \texttt{Four.Expansion},
+\texttt{both\_of\_field} establishes the vanishing of both sums
+in a ring with $x^4=0$ under explicit local and field hypotheses.
+For Theorem~\ref{gs:positive}, the formal proofs include the
+interpolation argument, two shifted summations, cubic expansions
+and the cancellation by reflection. The field and local ring in
+these lemmas are abstract. Instantiation at a primitive root and
+the passage to polynomial divisibility remain in the written proof.
+The verification uses Lean 4.24.0 and Mathlib v4.24.0.
+
+\paragraph{Use of artificial intelligence.}
+The author requested this investigation. OpenAI's Codex generated
+the mathematical arguments, manuscript, Lean sources and verification
+scripts. This draft makes no claim of independent human verification
+or priority.
+
+\begin{thebibliography}{9}
+\bibitem{GS}
+V.~J.~W. Guo and M.~J. Schlosser,
+\emph{Some $q$-supercongruences modulo the square and cube of a
+cyclotomic polynomial}, Rev. R. Acad. Cienc. Exactas F\'is. Nat.
+Ser. A Mat. RACSAM \textbf{115} (2021), article 132.
+\href{https://doi.org/10.1007/s13398-021-01070-y}{doi:10.1007/s13398-021-01070-y}.
+Numbering follows
+\href{https://arxiv.org/abs/2101.09753v1}{arXiv:2101.09753v1}.
+\bibitem{GSfollow}
+V.~J.~W. Guo and M.~J. Schlosser,
+\emph{A family of $q$-supercongruences modulo the cube of a cyclotomic
+polynomial}, Bull. Aust. Math. Soc.,
+\href{https://doi.org/10.1017/S0004972721000630}{doi:10.1017/S0004972721000630}.
+\bibitem{JhaGS}
+S.~K. Jha,
+\emph{A fourth-power supercongruence arising from a conjecture of
+Guo and Schlosser}, Zenodo, abstract,
+\href{https://doi.org/10.5281/zenodo.22761347}{doi:10.5281/zenodo.22761347}.
+\end{thebibliography}
+\end{document}

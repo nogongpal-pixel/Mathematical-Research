@@ -1,0 +1,168 @@
+% Model ID: GPT-6 (exact ID unavailable).
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,amsmath,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.72in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A cyclotomic square for Ni's truncated Appell sum},
+ pdfkeywords={supercongruences, finite sums, multiple harmonic sums, Lean}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\raggedbottom
+\begin{document}
+\title[Ni's truncated Appell sum]{A cyclotomic square for Ni's truncated Appell sum}
+\date{}
+\thanks{Focused reading edition of Theorem~2.1 in
+\href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/finite-congruences/paper/main.pdf}{\emph{Cyclotomic congruences, prime-power truncations and colored harmonic sums}}.
+The numbering follows the longer manuscript.}
+\begin{abstract}
+We prove Ni's Conjecture~3.1 by reducing a double sum to a terminating
+Watson sum with a two-step recurrence. The same recurrence determines
+the value modulo the square of the cyclotomic polynomial in the other
+odd residue class.
+\end{abstract}
+\maketitle
+
+\setcounter{section}{1}
+\section{The double sum}
+Write $(a;Q)_j=\prod_{i=0}^{j-1}(1-aQ^i)$ and abbreviate
+$(a)_j=(a;Q)_j$ and $(a,b)_j=(a)_j(b)_j$ when the base is clear.
+Let $\Phi_n$ denote the $n$th cyclotomic polynomial.
+Ni \cite[Theorem 1.2]{Ni} evaluates the following double sum modulo
+$\Phi_n(q)$ and asks for a second factor when $n\equiv3\pmod4$.
+
+\begin{theorem}\label{ni:main}
+Let $n=2m+1\ge3$ and $Q=q^2$. In $\mathbb Q[q]/(\Phi_n(q)^2)$,
+\begin{equation}\label{ni:double}
+ \sum_{i,j=0}^m
+ \frac{(q)_{i+j}(q)_i(q,-q)_jQ^{i+j}}{(Q)_i^2(Q)_j^2(-Q)_j}
+ =
+ \begin{cases}
+ 0 & \text{if $m$ is odd},\\[3pt]
+ q^{m(m+2)}
+ \displaystyle\left(\frac{(Q;Q^2)_{m/2}}{(Q^2;Q^2)_{m/2}}\right)^2
+ & \text{if $m$ is even}.
+ \end{cases}
+\end{equation}
+\end{theorem}
+
+The first case proves \cite[Conjecture 3.1]{Ni}. In the second case the
+exponent differs from $3(n-1)/4$ by $mn/2$, a multiple of $n$.
+We give finite difference proofs of the required specializations of
+the $q$-Chu--Vandermonde and $q$-Watson formulas
+\cite[(1.17), (1.20)]{Ni}.
+
+\subsection{Reducing the inner sum}
+All denominators in \eqref{ni:double} are units in the indicated ring.
+Indeed, at a primitive $n$th root, $Q$ has odd order $n$, so
+$1\pm Q^i$ are nonzero for $1\le i\le m$. Also $q$ is a unit.
+Set $x=Q^{-m}$ and $y=Q^{m+1}$. Since $(1-qQ^m)^2=0$ we have
+\begin{equation}\label{ni:shift}
+ x+y=2q,\qquad xy=Q,\qquad (q)_k^2=(x,y)_k.
+\end{equation}
+The last identity follows by comparing factors.
+
+For $0\le i,j\le m$ set
+\[
+ T_{ij}=\frac{(q)_{i+j}(q)_i}{(Q)_i^2},
+ \qquad L_j=\sum_{i=0}^m T_{ij}Q^i.
+\]
+Define $C_{0j}=0$ and
+$C_{i+1,j}=(q)_{i+1+j}(q)_{i+1}/(Q)_i^2$.
+Then $C_{ij}=(1-Q^i)^2 T_{ij}$ for $i\le m$, and
+$C_{m+1,j}=0$ since both numerator products contain $1-qQ^m$.
+For $j<m$ direct expansion gives
+\[
+ (1-Q^{j+1})T_{i,j+1}Q^i-(1-qQ^j)^2T_{ij}Q^i
+ =qQ^j(C_{i+1,j}-C_{ij}).
+\]
+Summing over $i$ and iterating in $j$ gives
+$L_j=L_0(q)_j^2/(Q)_j$. Thus \eqref{ni:shift} and
+$(q,-q)_j=(Q;Q^2)_j$ factor the left side of \eqref{ni:double} as
+$L_0 W_m$, where
+\begin{equation}\label{ni:wat}
+ W_m=\sum_{k=0}^m w_m(k),\qquad
+ w_m(k)=\frac{(x,y)_k(Q;Q^2)_k}{(Q)_k^3(-Q)_k}Q^k .
+\end{equation}
+In recurrences indexed by $m$ we keep $Q$ fixed and vary $x,y$
+according to their definitions. Only the initial reduction uses the
+square-zero condition.
+
+\subsection{The initial row}
+By \eqref{ni:shift}, $L_0=F_m=\sum_{k=0}^m f_m(k)$, where
+$f_m(k)=(x,y)_kQ^k/(Q)_k^2$. Assume $m\ge1$ and put
+$M=Q^m$, $z=Q^k$ and $U_k=(x,M)_k/(Q)_k^2$ for $0\le k\le m$.
+Put $V_k=U_k(1-z)^2$ and $V_{m+1}=0$. Then
+\[
+ M(V_{k+1}-V_k)
+ =U_k\big((M-z)(1-Mz)-M(1-z)^2\big)=-(1-M)^2U_kz .
+\]
+This holds also at $k=m$ because $M-z=0$ there. The sum of $U_kz$
+vanishes. Shifting one factor gives
+\[
+ (1-M) f_m(k)=U_k(1-Mz)z,\qquad
+ (1-M) f_{m-1}(k)=U_k(z-M)z ,
+\]
+where $f_{m-1}(m)=0$. Consequently
+$F_m+MF_{m-1}=(1+M)\sum_{k=0}^m U_kQ^k=0$.
+As $F_0=1$, this proves $L_0=(-1)^m Q^{m(m+1)/2}$.
+
+\subsection{A two-step recurrence}
+For $m\ge2$ put $L=Q^{m-1}$, $M=QL$, $K=(1-L)(1-M)$ and define
+\[
+ H_k=\frac{(x,L)_k(Q;Q^2)_k}{(Q)_k^3(-Q)_k},\qquad
+ D_k=H_k(1-z)^2(1-z^2),\qquad z=Q^k .
+\]
+Set $D_{m+1}=0$. Then $D_{k+1}=H_k(1-xz)(1-Lz)(1-Qz^2)$
+for $0\le k\le m$, including the last index because $xM=1$.
+The two shifts of the factorials give
+\begin{align*}
+ K w_m(k)&=H_k z(1-Lz)(1-Mz),\\
+ K Q w_{m-2}(k)&=H_k z(M-z)(M-Qz).
+\end{align*}
+The second line extends $w_{m-2}$ by zero at $m-1,m$. Using
+$M=QL$, expand the polynomial identity
+\begin{align*}
+ &z\big((1-M)^2(1-Lz)(1-Mz)-(1-L)^2(M-z)(M-Qz)\big)\\
+ &\qquad=(ML-1)\big((M-z)(1-Lz)(1-Qz^2)-M(1-z)^2(1-z^2)\big).
+\end{align*}
+Multiplication by $H_k$ now yields
+\[
+ K\big((1-M)^2 w_m(k)-Q(1-L)^2 w_{m-2}(k)\big)
+ =M(ML-1)(D_{k+1}-D_k).
+\]
+Summing and cancelling the unit $K$ gives
+$(1-Q^m)^2 W_m=Q(1-Q^{m-1})^2W_{m-2}$.
+The initial values are $W_0=1$ and $W_1=1-1=0$. Thus $W_m=0$
+for odd $m$ and
+$W_{2k}=Q^k((Q;Q^2)_k/(Q^2;Q^2)_k)^2$.
+Multiplication by $L_0$ proves Theorem~\ref{ni:main}.
+
+For odd $m$, multiplication of the original sum by
+$(Q)_m^4(-Q)_m$ gives an integer polynomial divisible by $\Phi_n^2$
+in $\mathbb Z[q]$, since $\Phi_n^2$ is monic.
+
+\section*{Scope of the formal verification}
+In \texttt{Four.Ni}, the theorems \texttt{ni\_conjecture} and
+\texttt{ni\_even} prove the two branches of Theorem~\ref{ni:main}
+in the quotient ring. The theorem \texttt{ni\_3\_1} also gives the
+odd-$m$ divisibility in $\mathbb Z[q]$.
+The verification uses Lean 4.24.0 and Mathlib v4.24.0.
+
+\paragraph{Use of artificial intelligence.}
+The author requested this investigation. OpenAI's Codex generated
+the mathematical arguments, manuscript, Lean sources and verification
+scripts. This draft makes no claim of independent human verification
+or priority.
+
+\begin{thebibliography}{9}
+\bibitem{Ni}
+H.-X. Ni, \emph{Supercongruences arising from truncated Appell series},
+preprint, 2026,
+\href{https://arxiv.org/abs/2607.04583v2}{arXiv:2607.04583v2}.
+\end{thebibliography}
+\end{document}

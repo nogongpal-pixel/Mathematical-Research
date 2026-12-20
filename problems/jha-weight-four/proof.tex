@@ -1,0 +1,338 @@
+% Model ID: GPT-6 (exact ID unavailable).
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,amsmath,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.68in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Three weight-four relations at level four},
+ pdfkeywords={supercongruences, finite sums, multiple harmonic sums, Lean}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\raggedbottom
+\begin{document}
+\title[Three weight-four relations]{Three weight-four relations at level four}
+\date{}
+\thanks{Focused reading edition of Theorem~6.1 in
+\href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/finite-congruences/paper/main.pdf}{\emph{Cyclotomic congruences, prime-power truncations and colored harmonic sums}}.
+The numbering follows the longer manuscript.}
+\begin{abstract}
+We derive one relation for double harmonic sums and two for
+triple harmonic sums in residue classes modulo four. We compute
+the change of rank in a specified system and provide integer
+certificates for all three identities.
+\end{abstract}
+\maketitle
+
+\setcounter{section}{5}
+\section{The relations and their derivation}
+Jha \cite[\S8.3 and \S10, problem~(3)]{Jha} reports a gap of one
+relation for double sums of weight four and two for triple sums.
+He gives the ranks but does not print the three weight-four relations.
+We give explicit relations and specify the space in which we check
+their independence.
+
+\subsection{Statement and residue convention}
+Fix a prime $p>5$. In this section put $\rho(j)=-pj\pmod 4$ and
+take all sums in $\mathbb F_p$. For positive weights $s_i$ define
+\[
+ H_{s_1\ldots s_d}(a_1,\ldots,a_d)
+ =\sum_{\substack{0<j_1<\cdots<j_d<p\\ \rho(j_i)=a_i\ (1\le i\le d)}}
+ \frac{1}{j_1^{s_1}\cdots j_d^{s_d}} .
+\]
+The weight is $\sum s_i$ and the depth is $d$. Thus
+$H_s(a)=Z_s(-pa)$ and $H_{st}(a,b)=T_{st}(-pa,-pb)$ in the notation
+of \cite[\S8.3]{Jha}. The labels agree with the original residues
+for $p\equiv3\pmod4$ and are negated for $p\equiv1\pmod4$.
+This choice makes $\rho(p)=3$ in both cases. Write
+\[
+ B=H_2(1),\qquad D=H_4(1),\qquad
+ \Omega=H_{13}(0,0),\qquad \Psi=H_{112}(0,0,0).
+\]
+
+\begin{theorem}\label{w4:theorem}
+For every prime $p>5$ the following identities hold in $\mathbb F_p$.
+\begin{align}
+ 4H_{13}(2,0)&=2\Omega-D,\label{w4:double}\\
+ 36H_{112}(1,2,1)&=-4\Psi-2\Omega+2D-B^2,\label{w4:triple1}\\
+ 72H_{112}(1,2,3)&=40\Psi+32\Omega+D+10B^2.\label{w4:triple2}
+\end{align}
+\end{theorem}
+
+Our proof first produces a family of polynomial identities. A finite
+calculation with integer matrices then extracts
+\eqref{w4:double}--\eqref{w4:triple2}. We describe the rows and give
+a reproducible check of the elimination, including the primes that
+can divide the minors used in the proof.
+
+\subsection{A change of variable}
+Work in $R=\mathbb F_p[I]/(I^2+1)$, using $1,I$ as a basis even
+when the polynomial splits. Let $\zeta=I^{-p}$. Thus
+$\zeta^j=I^{\rho(j)}$ and $\zeta^p=-I$.
+For $a\in\{1,-1,\zeta,-\zeta\}$ and a polynomial $h$ of degree
+less than $p$, let $\mathcal I_a h$ be the unique polynomial of
+degree less than $p$ with constant term zero and derivative congruent
+to $h(x)/(a-x)$ modulo $x^{p-1}$. In fact
+\begin{equation}\label{w4:primitive}
+ (\mathcal I_a h)'(x)=\frac{h(x)-(x/a)^{p-1}h(a)}{a-x}.
+\end{equation}
+The numerator vanishes at $a$, and the quotient has degree at most
+$p-2$. The primitive is unique since $1,\ldots,p-1$ are units.
+Let $K h$ be the primitive of $h(x)/x$ with zero constant term when
+$h(0)=0$. Put $L=\mathcal I_1$, $M=\mathcal I_{-1}$, $J=L-M$.
+Products of operators denote composition, with the rightmost acting
+first. Write $\mathbf 1$ for the constant polynomial $1$.
+
+For $c\in\{1,\zeta\}$ set
+\[
+ P_c=\mathcal I_c\mathbf 1,\quad F_c=LP_c,\quad
+ G_c=JF_c,\quad Y_c=KG_c,\quad
+ b_c=F_c(1)+F_c(-1).
+\]
+Define $\Phi_1=J$ and
+$\Phi_\zeta=(1-I)\mathcal I_{-\zeta}+I L-M$.
+The next lemma supplies the extra relations.
+
+\begin{lemma}\label{w4:transform}
+Let $t(x)=(1-x)/(1+x)$. For $c,z\in\{1,\zeta\}$,
+\begin{equation}\label{w4:operator}
+\begin{aligned}
+ (1+z)^pY_c(t(z))={}&Y_c(1)+z^pY_c(-1)-G_c(1)(J\mathbf 1)(z)\\
+ &-b_c(JL\mathbf 1)(z)+P_c(1)(JKJ\mathbf 1)(z)\\
+ &-\bigl(JK(K+M)\Phi_c\mathbf 1\bigr)(z).
+\end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $\deg h<p$ put $h^*(x)=(1+x)^p h(t(x))$.
+This polynomial has degree at most $p$, with $h^*(0)=h(1)$ and
+$[x^p]h^*=h(-1)$. Write $\omega_a=1/(a-x)$, $\omega_0=1/x$,
+$\eta_a=t'/(a-t)$ and $\eta_0=t'/t$, with the index $0$ reserved
+for the logarithmic derivative. By \eqref{w4:primitive},
+\[
+ ((\mathcal I_a h)^*)'
+ \equiv\eta_a h^*-a^{-p}h(a)(\eta_a+\eta_0)\pmod{x^{p-1}} .
+\]
+Indeed $(1+x)^p\equiv1$ and $t^{p-1}\equiv1/t\pmod{x^p}$,
+and $\eta_a$ has at worst a simple pole at zero. Also
+$((K h)^*)'=\eta_0 h^*$. Direct calculation gives
+\begin{align*}
+ \eta_0&=-\omega_1+\omega_{-1},&
+ \eta_1&=-\omega_0-\omega_{-1},\\
+ \eta_{-1}&=-\omega_{-1},&
+ \eta_\zeta&=\omega_{-\zeta}-\omega_{-1}.
+\end{align*}
+Successive integration gives the following congruences modulo $x^p$,
+where all operators act on representatives of degree less than $p$.
+\begin{align*}
+ P_c^*&\equiv P_c(1)+\Phi_c\mathbf 1,\\
+ F_c^*&\equiv F_c(1)-(K+M)\Phi_c\mathbf 1+P_c(1)J\mathbf 1,\\
+ G_c^*&\equiv G_c(1)-K(F_c^*-F_c(1))+b_c L\mathbf 1,\\
+ Y_c^*&\equiv Y_c(1)-J G_c^*.
+\end{align*}
+The terms to which $K$ applies have zero constant term. Substitution
+and restoration of the term $x^pY_c(-1)$ give the exact identity.
+Both $1+1$ and $1+\zeta$ are units in $R$, so both evaluations are valid.
+\end{proof}
+
+\subsection{Expansion in colored sums}
+The coefficients of an operator product can be read directly.
+In applying $\mathcal I_a$, a monomial $x^m$ contributes
+$a^{m-n}x^n/n$ for every $m<n<p$. Applying $K$ divides a nonconstant
+monomial by its exponent. Thus a product with successive blocks
+$K^{s_i-1}\mathcal I_{\zeta^{e_i}}$, indexed from the inside out,
+applied to $\mathbf 1$ and evaluated at $\zeta^v$, equals
+\begin{equation}\label{w4:word}
+ \sum_{a_1,\ldots,a_d\bmod4}
+ I^{v a_d+\sum_i e_i(a_{i-1}-a_i)}
+ H_{s_1\ldots s_d}(a_1,\ldots,a_d),\qquad a_0=0 .
+\end{equation}
+Use linearity for $J$ and $\Phi_c$. We take both components in the
+basis $1,I$ in \eqref{w4:operator} for the three pairs
+$(c,z)=(1,\zeta),(\zeta,1),(\zeta,\zeta)$.
+Here $t(1)=0$, $t(\zeta)=-\zeta$ and $Y_c(0)=0$.
+
+Put $q_p(2)=(2^{p-1}-1)/p$, $A=q_p(2)/4$ and $C=(H_3(3)-H_3(1))/2$.
+The depth-one values, in order of labels $0,1,2,3$, are
+\begin{equation}\label{w4:single}
+\begin{aligned}
+ H_1&=A(-3,1,-1,3),& H_2&=B(-1,1,1,-1),\\
+ H_3&=C(-9,7,-7,9),& H_4&=D(-1,1,1,-1).
+\end{aligned}
+\end{equation}
+Indeed reflection $j\mapsto p-j$ changes a label $a$ to $3-a$,
+and each complete sum vanishes since $p-1>4$.
+Doubling the even indices and taking least positive residues gives
+$H_s(0)+H_s(2)=2^s(H_s(0)+H_s(1))$.
+Finally $\sum_{j=1}^{p-1}(-1)^j/j=-2q_p(2)$ by the expansion of $2^p$
+modulo $p^2$. These equations imply \eqref{w4:single} without division
+by $7$. For the product in \eqref{w4:operator} we also use
+\begin{equation}\label{w4:b}
+ b_1=16A^2,\qquad b_\zeta=12A^2+2(1+I)B .
+\end{equation}
+We verify these two weight-two evaluations in the elimination below.
+
+\subsection{Elementary relations}
+We detail the other inputs to the calculation. Use all residue labels
+in $\mathbb Z/4\mathbb Z$ unless a smaller range is indicated.
+For each double or triple sum we include its reversal, which reverses
+the labels and weights, replaces each label $a$ by $3-a$, and gives
+the sign $(-1)^w$ in total weight $w$. For products we use
+\begin{align*}
+ H_f(a)H_g(b)={}& H_{fg}(a,b)+H_{gf}(b,a)+[a=b]H_{f+g}(a),\\
+ H_f(a)H_{gh}(b,c)={}& H_{fgh}(a,b,c)+H_{gfh}(b,a,c)+H_{ghf}(b,c,a)\\
+ &+[a=b]H_{(f+g)h}(a,c)+[a=c]H_{g(h+f)}(b,c).
+\end{align*}
+Here juxtaposed subscripts list the weights. These identities
+partition the indices according to their order and possible equalities.
+For $a,b\in\{0,1\}$ we also include
+\begin{equation}\label{w4:doubling}
+\begin{aligned}
+ \sum_{i\equiv a,\ j\equiv b\ (2)} H_{fg}(i,j)
+ =2^{f+g}\big(& H_{fg}(2a,2b)+H_{fg}(2a+1,2b+1)\\
+             &+H_f(2a)H_g(2b+1)\big).
+\end{aligned}
+\end{equation}
+On doubling each index and reducing modulo $p$, the order is
+preserved within each half of $(0,p)$. An index from the upper half
+gains $1$ in its doubled label because $\rho(p)=3$. In the case of
+different halves the two new indices run independently.
+
+The remaining elementary rows come from partial fractions. For positive
+integers $f,g$ use
+\begin{equation}\label{w4:pf}
+ \frac{1}{j^f k^g}=
+ \sum_{i=1}^{f}\frac{\binom{f+g-i-1}{g-1}}{j^i(j+k)^{f+g-i}}
+ +\sum_{i=1}^{g}\frac{\binom{f+g-i-1}{f-1}}{k^i(j+k)^{f+g-i}} .
+\end{equation}
+This follows by iteration of $1/(jk)=(1/j+1/k)/(j+k)$.
+Sum over positive $j,k$ with $j+k<p$ and labels $a,b$.
+On the left, replacing $k$ by $p-k$ gives $(-1)^gH_{fg}(a,3-b)$.
+On the right use the ordered indices $j,j+k$ or $k,j+k$.
+
+For triples sum $1/(j^f\ell^g k^h)$ over $j+k<p$, $0<\ell<k$,
+with positive indices of labels $a,b,c$, respectively. Replacing $j$
+by $p-j$ gives $(-1)^fH_{ghf}(b,c,3-a)$. Alternatively apply
+\eqref{w4:pf} to $j,k$ first. Terms retaining $k$ give the ordered
+indices $\ell,k,j+k$. For terms retaining $j$ apply \eqref{w4:pf}
+to $j,\ell$ and use $j,j+\ell,j+k$ or $\ell,j+\ell,j+k$.
+All changes of variables are bijective onto the indicated ordered
+ranges with the induced labels.
+
+\subsection{Exact elimination}
+\begin{proof}[Proof of Theorem~\ref{w4:theorem}]
+First use the elementary double relations in weight two with
+\eqref{w4:single}. The $16$ double sums are determined in terms
+of $A^2,B$. The checker finds a minor of absolute value $180$ and
+reduces both components of \eqref{w4:b}, expanded by \eqref{w4:word},
+to zero.
+
+For weight four use the following formal columns. Each family runs
+over all positive compositions of the indicated weight and all labels.
+\[
+\begin{array}{lr}
+ \text{Weight-four triples and doubles} & 192+48\\
+ A\text{ times weight-three triples and doubles} & 64+32\\
+ A^2\text{ or }B\text{ times weight-two doubles} & 16+16\\
+ A^4,\ A^2B,\ B^2,\ AC,\ D &5
+\end{array}
+\]
+Use the elementary rows in each family with the same multipliers.
+Insert \eqref{w4:single} for the single sums. This gives $1132$
+integer rows in $373$ columns. Adjoin the six components of
+\eqref{w4:operator}, using \eqref{w4:b} and \eqref{w4:word}.
+
+The calculation in \texttt{check/weight4/check.py} gives the table
+below. The projection retains only the $240$ columns of weight-four
+sums. Within this projection the triple columns are eliminated first.
+The last column counts independent rows left in the double columns
+after the triple columns have been eliminated.
+\[
+\begin{array}{lrrrr}
+ &\text{Full rank}&\text{Projected rank}&\text{Triples}&\text{Doubles}\\
+ \text{Elementary rows}&361&235&189&46\\
+ \text{With the six components}&365&238&191&47
+\end{array}
+\]
+The absolute values of the full rank minors are $2^{63}3^7$ and
+$2^{79}3^{11}$, respectively. To reproduce these numbers, process
+each integer row in the order specified in \texttt{relations.py}.
+In descending column priority eliminate every leading entry whose
+column already has a pivot. Keep each remaining nonzero row, without
+rescaling it, at its leading column. The product of the pivots in
+absolute value is the absolute determinant of the minor in the
+retained rows and pivot columns. Indeed row additions preserve the
+determinant and sorting by leading column makes the minor triangular.
+All calculations in this step use rational arithmetic.
+
+The eight nonpivot columns of the enlarged system are the five
+monomials above, $AH_{12}(0,0)$, $\Omega$ and $\Psi$.
+Reducing the three left sides of the following table gives the
+coefficients on the right, with zero coefficients in all other
+nonpivot columns.
+\[
+\begin{array}{lrrrr}
+ &\Psi&\Omega&D&B^2\\
+ 4H_{13}(2,0)&0&2&-1&0\\
+ 36H_{112}(1,2,1)&-4&-2&2&-1\\
+ 72H_{112}(1,2,3)&40&32&1&10
+\end{array}
+\]
+Since the selected minor is a unit for every $p>5$, the unique
+solution for the pivot columns in terms of the others reduces
+modulo $p$. This proves all three identities, including at $p=7$.
+\end{proof}
+
+\newpage
+\paragraph{Checking the three certificates.}
+There is also a direct integer certificate for each conclusion.
+Let $R_i$ denote the input rows and let $T_j$ be the left side
+minus the right side of the $j$th identity in the theorem.
+The file \texttt{w4cert.json} supplies signed integers $a_{ji}$ with
+\[
+ \sum_i a_{ji}R_i=s_jT_j,\qquad (s_1,s_2,s_3)=(64,3456,432).
+\]
+The three rows of multipliers have $218,257,257$ nonzero entries.
+The equality can be checked coordinate by coordinate using only
+integer addition and multiplication. Each $s_j$ is a unit for $p>5$.
+
+The projected minors in the two rows of the rank table have absolute
+values $2^{42}3$ and $2^{53}3^4$. Appending only the three identities
+of Theorem~\ref{w4:theorem} to the elementary rows gives a projected
+minor of size $238$ and absolute value $2^{46}3^7$. Thus all three
+relations contribute independently to this increase in rank.
+The counts refer to the specified coefficient matrices. They match
+the ranks reported in \cite[\S8.3]{Jha}. We make no identification
+with particular unprinted rows and no assertion of independence of
+the remaining sums as functions of $p$.
+
+\section*{Scope of the formal verification}
+For Theorem~\ref{w4:theorem} the kernel checks the three integer
+certificates in \texttt{Four.Linear}. The module
+\texttt{Four.WeightFour} interprets their columns as finite sums
+and proves the three conclusions assuming the selected input rows.
+The derivation of these rows and the computation of ranks are outside
+the formalization. The directory \texttt{check/weight4} contains the
+exact calculation and its input generator. To reproduce the elimination,
+run \texttt{python3 -B check.py} in that directory with assertions enabled.
+The command \texttt{python3 -B combinations.py} checks the signed
+combinations and writes the certificate to standard output.
+The verification uses Lean 4.24.0 and Mathlib v4.24.0.
+
+\paragraph{Use of artificial intelligence.}
+The author requested this investigation. OpenAI's Codex generated
+the mathematical arguments, manuscript, Lean sources and verification
+scripts. This draft makes no claim of independent human verification
+or priority.
+
+\begin{thebibliography}{9}
+\bibitem{Jha}
+S.~K. Jha, \emph{$p$-adic analogues of Ramanujan-type $1/\pi^k$ series
+from Au's Wilf--Zeilberger seeds: proofs, reductions, and a conjecture},
+Zenodo preprint, 2026,
+\href{https://doi.org/10.5281/zenodo.24769400}{doi:10.5281/zenodo.24769400}.
+\end{thebibliography}
+\end{document}

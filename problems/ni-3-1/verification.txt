@@ -1,0 +1,45 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Build completed successfully (2515 jobs).
+Four.Ni.ni_3_1 {n : ℕ} (hn : n % 4 = 3) : Polynomial.cyclotomic n ℤ ^ 2 ∣ Four.Ni.cleared Polynomial.X ((n - 1) / 2)
+'Four.Ni.ni_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Ni.ni_conjecture {m : ℕ} (ho : Odd m) :
+  have q := Four.Ni.ind m;
+  Four.Ni.doubleSum q (q ^ 2) (fun j => Ring.inverse (Four.Ni.poch (q ^ 2) (q ^ 2) j))
+      (fun j => Ring.inverse (Four.Ni.poch (q ^ 2) (-q ^ 2) j)) m =
+    0
+'Four.Ni.ni_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Ni.ni_divides_int {m : ℕ} (ho : Odd m) : Polynomial.cyclotomic (2 * m + 1) ℤ ^ 2 ∣ Four.Ni.cleared Polynomial.X m
+'Four.Ni.ni_divides_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Ni.ni_even (k : ℕ) :
+  let m := 2 * k;
+  have q := Four.Ni.ind m;
+  have Q := q ^ 2;
+  IsUnit (Four.Ni.poch (Q ^ 2) (Q ^ 2) k) ∧
+    Four.Ni.poch (Q ^ 2) (Q ^ 2) k ^ 2 *
+        Four.Ni.doubleSum q Q (fun j => Ring.inverse (Four.Ni.poch Q Q j))
+          (fun j => Ring.inverse (Four.Ni.poch Q (-Q) j)) m =
+      q ^ (m * (m + 2)) * Four.Ni.poch (Q ^ 2) Q k ^ 2
+'Four.Ni.ni_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Ni.row_zero.{u_1} {R : Type u_1} [CommRing R] (q Q x : R) (u : ℕ → R) (m : ℕ) (hQ : q ^ 2 = Q) (hx : x * Q ^ m = 1)
+  (hs : (1 - q * Q ^ m) ^ 2 = 0) (hu : ∀ j ≤ m, Four.Ni.poch Q Q j * u j = 1) :
+  Four.Ni.row q Q u m 0 = (-1) ^ m * Q ^ (m * (m + 1) / 2)
+'Four.Ni.row_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Ni.watson_step.{u_1} {R : Type u_1} [CommRing R] (q x : R) (u v : ℕ → R) (m : ℕ) (hx : x * q ^ (m + 2) = 1)
+  (hu : ∀ j ≤ m + 2, Four.Ni.poch q q j * u j = 1) (hv : ∀ j ≤ m + 2, Four.Ni.poch q (-q) j * v j = 1) :
+  (1 - q ^ (m + 2)) ^ 2 * Four.Ni.watson q x u v (m + 2) =
+    q * (1 - q ^ (m + 1)) ^ 2 * Four.Ni.watson q (x * q * q) u v m
+'Four.Ni.watson_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom: propext
+Axiom: Quot.sound
+Axiom: Classical.choice
+Transitive closure: 27380 declarations
+Rechecked 250 nonempty modules
+Rechecked 500 nonempty modules
+Rechecked 750 nonempty modules
+Rechecked 1000 nonempty modules
+PASS: Four.Ni.ni_3_1 and its dependencies replayed at trust level zero.
+PASS: Four.Ni.ni_conjecture and its dependencies replayed at trust level zero.
+PASS: Four.Ni.ni_divides_int and its dependencies replayed at trust level zero.
+PASS: Four.Ni.ni_even and its dependencies replayed at trust level zero.
+PASS: Four.Ni.row_zero and its dependencies replayed at trust level zero.
+PASS: Four.Ni.watson_step and its dependencies replayed at trust level zero.

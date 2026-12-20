@@ -1,0 +1,23 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Build completed successfully (1799 jobs).
+Four.Weight.weight_three_zmod {p : ℕ} [Fact (Nat.Prime p)] (hp : 7 < p) (hp4 : p % 4 = 3) :
+  have q := ↑((2 ^ (p - 1) - 1) / p);
+  have T := fun s =>
+    ∑ j ∈ Finset.Ico 1 p, ∑ k ∈ Finset.Ico (j + 1) p, if j % 4 = 0 ∧ k % 4 = s then 1 / (↑j * ↑k ^ 2) else 0;
+  have D := fun a => ∑ j ∈ Finset.Ico 1 p with j % 4 = 1, 1 / ↑j ^ a;
+  T 1 + T 0 / 3 = -3 / 4 * q * D 2 + 11 / 7 * D 3
+'Four.Weight.weight_three_zmod' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Weight.weight_three.{u_1} (K : Type u_1) [Field K] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (hp : 7 < p)
+  (hp4 : p % 4 = 3) :
+  have q := ↑((2 ^ (p - 1) - 1) / p);
+  have A := Four.Weight.colour (Four.Weight.triangle p) (Four.Weight.wx K);
+  A 0 1 + A 0 0 / 3 = -3 / 4 * q * Four.Weight.Z K p 2 1 + 11 / 7 * Four.Weight.Z K p 3 1
+'Four.Weight.weight_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom: propext
+Axiom: Quot.sound
+Axiom: Classical.choice
+Transitive closure: 18288 declarations
+Rechecked 250 nonempty modules
+Rechecked 500 nonempty modules
+PASS: Four.Weight.weight_three_zmod and its dependencies replayed at trust level zero.
+PASS: Four.Weight.weight_three and its dependencies replayed at trust level zero.

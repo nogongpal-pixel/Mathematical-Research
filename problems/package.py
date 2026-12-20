@@ -1,0 +1,132 @@
+"""Rebuild one or all portable archives with Python 3.10+.
+
+    python3 problems/package.py [--check] [problem-name ...]
+
+The manuscripts, replay logs and compiled PDFs are inputs. Repackaging
+does not run Lean or typeset the paper.
+"""
+import argparse
+import hashlib
+import re
+from pathlib import Path
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+FINITE = ROOT / 'finite-congruences'
+SUPPLEMENTS = {
+    'jha-equation-9': ['secondary/README.md', 'secondary/verify_from_source.py',
+                       'secondary/checked.log'],
+    'ni-3-1': ['check/ni.py'],
+    'jha-weight-three': ['check/weight3.py'],
+    'jha-weight-four': ['check/weight4/' + f for f in (
+        'README.md', 'check.py', 'checked.txt', 'combinations.py', 'relations.py',
+        'samples.py', 'w4cert.json', 'export_lean.py', 'export_semantic.py')],
+    'jha-prime-powers': ['check/towers.py'],
+    'guo-schlosser-fourth-power': ['check/termination.py', 'check/roots.py'],
+}
+
+
+def hashes(data):
+    return ''.join(f'{hashlib.sha256(body).hexdigest()}  {name}\n'
+                   for name, body in sorted(data.items())).encode()
+
+
+def read(path):
+    if path.is_symlink() or not path.resolve().is_relative_to(ROOT):
+        raise ValueError(f'Unexpected source path {path}')
+    return path.read_bytes()
+
+
+def contents(folder):
+    slug = folder.name
+    audit = read(folder / 'Audit.lean')
+    module, = re.findall(r'^import ([\w.]+)$', audit.decode(), re.M)
+    lib = module.split('.')[0]
+    if lib not in ('Jha', 'Four'):
+        raise ValueError(module)
+    base = ROOT if lib == 'Jha' else FINITE
+    data = {name: read(folder / name)
+            for name in ('proof.tex', 'proof.pdf', 'verification.txt')}
+    names = re.findall(r'^#check (\S+)$', audit.decode(), re.M)
+    log = data['verification.txt'].decode()
+    passed = re.findall(r'^PASS: (\S+) and its dependencies replayed', log, re.M)
+    if not names or sorted(names) != sorted(passed) or 'error:' in log:
+        raise ValueError(f'Check the replay log for {slug}')
+    data['check.sh'] = read(HERE / 'check.sh')
+    data['lean/Audit.lean'] = audit
+    for filename in ('lakefile.toml', 'lean-toolchain', 'lake-manifest.json', 'Replay.lean'):
+        data['lean/' + filename] = read(base / 'lean' / filename)
+
+    def include(mod):
+        name = 'lean/' + mod.replace('.', '/') + '.lean'
+        if name in data:
+            return
+        data[name] = read(base / name)
+        for dep in re.findall(r'^import ([\w.]+)$', data[name].decode(), re.M):
+            if dep.startswith(lib + '.'):
+                include(dep)
+
+    include(module)
+    if module != lib:
+        data['lean/' + lib + '.lean'] = f'import {module}\n'.encode()
+    for name in SUPPLEMENTS.get(slug, ()):
+        data[name] = read(base / name)
+    guide = read(folder / 'README.md').decode()
+    heading = next(s for s in guide.splitlines() if s.startswith('# '))
+    overview = guide.split('## Result\n', 1)[1].split('## Sources\n', 1)[0]
+    data['README.md'] = (heading + '\n\n' + overview + '''## Files
+
+[Reading edition](proof.pdf) · [LaTeX](proof.tex) · [Lean targets](lean/Audit.lean) · [Replay record](verification.txt)
+
+The local Lean imports are included. Install Git, elan and Bash. The first
+run downloads the pinned toolchain and Mathlib. From the extracted folder run
+
+~~~sh
+sha256sum -c SHA256SUMS.txt
+(cd lean && lake exe cache get)
+bash check.sh
+~~~
+
+The checker reports the types and hypotheses, then replays the selected
+declarations and their dependencies from an empty Lean kernel.
+The scope is stated above and at the end of the PDF. To typeset the text
+use pdfLaTeX three times on proof.tex. See the online guide for references
+and supplementary checks.
+
+The author requested the research. OpenAI Codex produced the arguments,
+manuscript, code and checks. No independent peer review is claimed.
+
+''' + 'https://github.com/nogongpal-pixel/Mathematical-Research/tree/main/problems/'
+            + slug + '\n').encode()
+    data['SHA256SUMS.txt'] = hashes(data)
+    return data
+
+
+def build(folder, check):
+    data = contents(folder)
+    archive = folder / (folder.name + '.zip')
+    if not check:
+        with ZipFile(archive, 'w') as z:
+            for name, body in sorted(data.items()):
+                entry = ZipInfo(name, (2026, 12, 20, 0, 0, 0))
+                entry.create_system = 3
+                entry.external_attr = (0o100755 if name.endswith('.sh') else 0o100644) << 16
+                z.writestr(entry, body, compress_type=ZIP_DEFLATED, compresslevel=9)
+    with ZipFile(archive) as z:
+        if (sorted(z.namelist()) != sorted(data) or z.testzip() is not None
+                or any(z.read(name) != body for name, body in data.items())):
+            raise ValueError(f'Archive differs from current sources: {archive.name}')
+    print(f'{folder.name}  {len(data)} entries verified')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check', action='store_true', help='Compare without writing')
+    parser.add_argument('problems', nargs='*')
+    args = parser.parse_args()
+    slugs = sorted(p.parent.name for p in HERE.glob('*/Audit.lean'))
+    for slug in args.problems or slugs:
+        if slug not in slugs:
+            parser.error(f'Unknown problem {slug}')
+        build(HERE / slug, args.check)

@@ -1,0 +1,135 @@
+% Model ID: GPT-6 (exact ID unavailable).
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,amsmath,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.68in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A counterexample to Guo and Schlosser's Conjecture 3},
+ pdfkeywords={supercongruences, finite sums, multiple harmonic sums, Lean}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\raggedbottom
+\begin{document}
+\title[A nonprimitive root in a cyclotomic congruence]{A counterexample to Guo and Schlosser's Conjecture 3}
+\date{}
+\thanks{Focused reading edition of Proposition~3.3 and the odd example that follows it in
+\href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/finite-congruences/paper/main.pdf}{\emph{Cyclotomic congruences, prime-power truncations and colored harmonic sums}}.
+The numbering follows the longer manuscript.}
+\begin{abstract}
+We disprove the proposed congruence modulo $[n]\Phi_n(q)^3$ at
+$n=12$ and $n=27$ for both truncations. A primitive cube root gives
+the obstruction in each case.
+\end{abstract}
+\maketitle
+
+\setcounter{section}{2}
+\section{The factor at nonprimitive roots}
+Let $\Phi_n(q)$ denote the $n$th cyclotomic polynomial. We interpret
+congruence to zero for a rational function of $q$ as divisibility
+of its reduced numerator in $\mathbb Q[q]$.
+
+Let $d,r$ be relatively prime odd integers with $d\ge5$ and $r\le d-4$.
+Take an integer $n\ge(d-r)/2$ with $d\mid 2n+r$, and put
+\begin{equation}\label{gs:data}
+ L=\frac{2n+r}{d},\quad M=n-L,\quad D=\frac{d-r-2}{2},
+ \qquad Q=q^d,\quad A=q^r.
+\end{equation}
+Thus $L$ is positive and odd, $\gcd(d,n)=1$ and
+$M=D+(d-2)(L-1)/2$, so $1\le M<n$.
+In this section write $[a]=(1-q^a)/(1-q)$ and
+$(z)_k=(z;Q)_k=\prod_{j=0}^{k-1}(1-zQ^j)$. Define
+\[
+ W_k(q)=[2dk+r]Q^{Dk}\left(\frac{(A)_k}{(Q)_k}\right)^d,
+ \qquad S_B(q)=\sum_{k=0}^{B} W_k(q).
+\]
+The conjecture in \cite[Conjecture 3]{GS} asks for
+\[
+ S_B(q)\equiv0\pmod{[n]\Phi_n(q)^3}
+ \qquad (B=M,\ n-1).
+\]
+For composite $n$, $[n]$ can vanish at roots where $\Phi_n$ does not.
+The following obstruction concerns this extra factor.
+
+\setcounter{theorem}{2}
+\setcounter{subsection}{2}
+\subsection{A nonprimitive root}
+\begin{proposition}\label{gs:negative}
+For $d=5$, $r=1$ and $n=12$, neither $S_7(q)$ nor $S_{11}(q)$
+has reduced numerator divisible by $[12]$. Consequently the modulus
+$[n]\Phi_n(q)^3$ in \cite[Conjecture 3]{GS} fails for both truncations.
+\end{proposition}
+\begin{proof}
+Here $L=5$, $M=7$, $D=1$. Let $\omega$ be a primitive cube root of
+unity. For $k=3j$ group the factors of $(q)_k/(q^5)_k$ with base
+$Q=q^5$ in triples. In triple $i$ starting at index $3i$, the two
+nonzero factors in each product evaluate to $1-\omega$ and
+$1-\omega^2$ in some order. The remaining factors satisfy
+\[
+ \lim_{q\to\omega}\frac{1-q^{15i+6}}{1-q^{15i+15}}
+     =\frac{15i+6}{15i+15}.
+\]
+Thus the quotient at $k=3j$ tends to
+$R_j=\prod_{i=0}^{j-1}(i+2/5)/(i+1)$, and $W_{3j}(\omega)=R_j^5$.
+At $k=3j+1$ the extra quotient tends to $(1-\omega)/(1-\omega^2)
+=-\omega$. Since $[11]\omega^5(-\omega)^5=1$ at $q=\omega$,
+$W_{3j+1}(\omega)=R_j^5$. At $k=3j+2$ an uncancelled zero remains
+in the numerator. Hence
+\[
+ S_7(\omega)=2\big(1+(2/5)^5+(7/25)^5\big)>0,\qquad
+ S_{11}(\omega)=S_7(\omega)+2(28/125)^5.
+\]
+Both rational functions are regular at $\omega$, whereas
+$[12]$ vanishes there.
+\end{proof}
+
+The same obstruction occurs at odd composite $n$. For instance, with
+$d=5$, $r=1$ and $n=27$ the two bounds are $16$ and $26$. The
+calculation above gives $2\sum_{j=0}^5 R_j^5$ and
+$2\sum_{j=0}^8 R_j^5$, respectively, at the same root $\omega$.
+In particular, the factor $[n]$ in the printed modulus of
+\cite[Theorem 2]{GS} also fails under the reduced-numerator convention.
+
+For comparison, the following integer certificate gives the obstruction
+for $S_7$ in the form used in the formal verification. Write $S_7=N/E$ with
+\begin{align*}
+ E(q)&=(q^5)_7^5,\\
+ N(q)&=\sum_{k=0}^7[10k+1]q^{5k}
+              \big((q)_k(q^{5+5k})_{7-k}\big)^5 .
+\end{align*}
+For $\phi(q)=\Phi_3(q)=q^2+q+1$, the factors $1-q^{15}$ and
+$1-q^{30}$ give $\phi^{10}\mid E$. Since $\phi\mid[12]$,
+divisibility of the reduced numerator by $[12]$ would require
+$\phi^{11}\mid N$ in $\mathbb Q[q]$, hence in $\mathbb Z[q]$ by
+monicity. But $\phi(3)=13$, and evaluation of the eight terms gives
+\[
+ N(3)\equiv827150951094\not\equiv0\pmod{13^{11}}.
+\]
+
+\section*{Scope of the formal verification}
+In \texttt{Four.Counter}, the theorems \texttt{counterexample12} and
+\texttt{counterexample27} disprove the additional factor for both
+bounds by considering the reduced numerator of the rational sum.
+The two statements cover $n=12$ and $27$ with $d=5$ and $r=1$.
+The verification uses Lean 4.24.0 and Mathlib v4.24.0.
+
+\paragraph{Use of artificial intelligence.}
+The author requested this investigation. OpenAI's Codex generated
+the mathematical arguments, manuscript, Lean sources and verification
+scripts. This draft makes no claim of independent human verification
+or priority.
+
+\begin{thebibliography}{9}
+\bibitem{GS}
+V.~J.~W. Guo and M.~J. Schlosser,
+\emph{Some $q$-supercongruences modulo the square and cube of a
+cyclotomic polynomial}, Rev. R. Acad. Cienc. Exactas F\'is. Nat.
+Ser. A Mat. RACSAM \textbf{115} (2021), article 132.
+\href{https://doi.org/10.1007/s13398-021-01070-y}{doi:10.1007/s13398-021-01070-y}.
+Numbering follows
+\href{https://arxiv.org/abs/2101.09753v1}{arXiv:2101.09753v1}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,20 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Build completed successfully (1694 jobs).
+Four.Counter.counterexample : ¬Four.Counter.bracket Polynomial.X 12 ∣ Four.Counter.S.num
+'Four.Counter.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Counter.counterexample12 :
+  ¬Four.Counter.bracket Polynomial.X 12 ∣ (Four.Counter.SB 7).num ∧
+    ¬Four.Counter.bracket Polynomial.X 12 ∣ (Four.Counter.SB 11).num
+'Four.Counter.counterexample12' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Counter.counterexample27 :
+  ¬Four.Counter.bracket Polynomial.X 27 ∣ (Four.Counter.SB 16).num ∧
+    ¬Four.Counter.bracket Polynomial.X 27 ∣ (Four.Counter.SB 26).num
+'Four.Counter.counterexample27' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom: propext
+Axiom: Quot.sound
+Axiom: Classical.choice
+Transitive closure: 11306 declarations
+Rechecked 250 nonempty modules
+PASS: Four.Counter.counterexample and its dependencies replayed at trust level zero.
+PASS: Four.Counter.counterexample12 and its dependencies replayed at trust level zero.
+PASS: Four.Counter.counterexample27 and its dependencies replayed at trust level zero.

@@ -1,0 +1,17 @@
+# Downloads
+
+[English problem index](../README.md) · [한국어 문제별 다운로드](../README.ko.md) · [How to verify](../problems/README.md)
+
+For a single problem, use the **PDF** or **ZIP** links in the index. For a complete manuscript with all related results, use the packages below.
+
+| Manuscript | Read | Complete package | Separate files |
+| --- | --- | --- | --- |
+| A · Jha’s series for π⁴ and its companion congruence | [PDF](v1.1.0/jha-equation-9.pdf) | [ZIP](v1.1.0/jha-complete.zip) | [LaTeX](v1.1.0/jha-arxiv-source.zip) · [Lean](v1.1.0/jha-lean.zip) · [Replay](v1.1.0/verification.txt) · [SHA-256](v1.1.0/SHA256SUMS.txt) |
+| B · Cyclotomic congruences, prime-power truncations and colored harmonic sums | [PDF](finite-congruences/four-congruences.pdf) | [ZIP](finite-congruences/four-complete.zip) | [LaTeX](finite-congruences/four-arxiv-source.zip) · [Lean](finite-congruences/four-lean.zip) · [Replay](finite-congruences/verification.txt) · [Checks](finite-congruences/checks.txt) · [SHA-256](finite-congruences/SHA256SUMS.txt) |
+
+## Archived editions
+
+- [v1.1.0](https://github.com/nogongpal-pixel/Mathematical-Research/releases/tag/v1.1.0) includes both the series and Jha’s Conjecture 9.5.
+- [v1.0.0](https://github.com/nogongpal-pixel/Mathematical-Research/releases/tag/v1.0.0) is the [original series-only edition](v1.0.0/).
+
+The per-problem reading editions are organized under [problems](../problems/). The two tagged releases retain their original files.
