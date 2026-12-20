@@ -2,14 +2,15 @@
 
 [English](README.md) · [검증 방법](problems/README.md) · [원고별 다운로드](downloads/README.md)
 
-정수론, 초기하급수, Lean 4 형식 증명
+정수론, 분할론, 초기하급수, Lean 4 형식 증명
 
 ## 문제별 목차
 
-문제 이름을 누르면 명제와 증명 방법, 출처, Lean 정리로 이동합니다. 각 PDF는 아래 두 원고에서 해당 문제의 증명을 따로 읽을 수 있게 편집한 자료입니다. ZIP에는 PDF, LaTeX, 개별 Lean 프로젝트와 검증 기록이 들어 있습니다.
+문제 이름을 누르면 명제와 증명 방법, 출처, Lean 정리로 이동합니다. Dousse–Kim 항목에는 독립 논문을, 그 외 항목에는 원고 A와 B에서 해당 문제의 증명을 발췌한 PDF를 실었습니다. ZIP에는 PDF, LaTeX, 개별 Lean 프로젝트와 검증 기록이 들어 있습니다.
 
 | 문제 | 핵심 결과 | Lean 검증 | 자료 |
 | --- | --- | --- | --- |
+| [Dousse–Kim · 추측 4.4](problems/dousse-kim-4-4/) | 모든 양의 정수 $n$에서 제한된 오버파티션 수의 단조성 | [전체](problems/dousse-kim-4-4/verification.txt) | [PDF](problems/dousse-kim-4-4/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/dousse-kim-4-4/dousse-kim-4-4.zip) |
 | [Jha 추측 9.5](problems/jha-9-5/) | 소수에 대한 유한합의 합동식 | [전체](problems/jha-9-5/verification.txt) | [PDF](problems/jha-9-5/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/jha-9-5/jha-9-5.zip) |
 | [Jha 식 (9)](problems/jha-equation-9/) | 무한급수의 수렴과 합 | [전체](problems/jha-equation-9/verification.txt) | [PDF](problems/jha-equation-9/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/jha-equation-9/jha-equation-9.zip) |
 | [Jha §10 (3) 가중치 3](problems/jha-weight-three/) | 레벨 4의 이중 조화합 관계식 ($p>7$, $p\equiv3\pmod4$) | [전체](problems/jha-weight-three/verification.txt) | [PDF](problems/jha-weight-three/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/jha-weight-three/jha-weight-three.zip) |
@@ -27,6 +28,7 @@ Guo–Schlosser의 두 항목은 서로 다른 인수를 다룹니다. 합성수
 
 - **A · Jha의 π⁴ 급수와 유한합 합동식** — [PDF](paper/jha-equation-9.pdf) · [LaTeX](paper/main.tex) · [Lean](lean/) · [두 번째 증명 검산](secondary/)
 - **B · 원분다항식 합동식, 소수 거듭제곱 절단합과 조화합** — [PDF](finite-congruences/paper/main.pdf) · [LaTeX](finite-congruences/paper/main.tex) · [Lean](finite-congruences/lean/) · [별도 검산](finite-congruences/check/)
+- **C · Dousse–Kim의 오버파티션 단조성 추측** — [PDF](problems/dousse-kim-4-4/proof.pdf) · [LaTeX](problems/dousse-kim-4-4/proof.tex) · [Lean](dousse-kim/lean/) · [검증 기록](problems/dousse-kim-4-4/verification.txt)
 
 ## 한 문제만 다시 검증하기
 
@@ -37,6 +39,6 @@ Guo–Schlosser의 두 항목은 서로 다른 인수를 다룹니다. 합성수
 bash check.sh
 ~~~
 
-저장소 전체를 복제한 경우 각 문제 페이지의 명령을 사용합니다. 두 프로젝트는 Lean과 Mathlib 4.24.0을 사용합니다.
+저장소 전체를 복제한 경우 각 문제 페이지의 명령을 사용합니다. 세 프로젝트는 Lean과 Mathlib 4.24.0을 사용합니다.
 
-저자의 요청으로 OpenAI Codex가 수학적 논증, 논문, Lean 증명과 검증 스크립트를 작성했습니다. 두 원고와 발췌본은 연구 초안입니다. 커널 검증이 독립적인 동료 심사나 우선권을 보증하지는 않습니다.
+저자의 요청으로 OpenAI Codex가 수학적 논증, 논문, Lean 증명과 검증 스크립트를 작성했습니다. 원고와 발췌본은 연구 초안입니다. 커널 검증이 독립적인 동료 심사나 우선권을 보증하지는 않습니다.

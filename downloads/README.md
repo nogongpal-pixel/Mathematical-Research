@@ -8,6 +8,7 @@ For a single problem, use the **PDF** or **ZIP** links in the index. For a compl
 | --- | --- | --- | --- |
 | A · Jha’s series for π⁴ and its companion congruence | [PDF](v1.1.0/jha-equation-9.pdf) | [ZIP](v1.1.0/jha-complete.zip) | [LaTeX](v1.1.0/jha-arxiv-source.zip) · [Lean](v1.1.0/jha-lean.zip) · [Replay](v1.1.0/verification.txt) · [SHA-256](v1.1.0/SHA256SUMS.txt) |
 | B · Cyclotomic congruences, prime-power truncations and colored harmonic sums | [PDF](finite-congruences/four-congruences.pdf) | [ZIP](finite-congruences/four-complete.zip) | [LaTeX](finite-congruences/four-arxiv-source.zip) · [Lean](finite-congruences/four-lean.zip) · [Replay](finite-congruences/verification.txt) · [Checks](finite-congruences/checks.txt) · [SHA-256](finite-congruences/SHA256SUMS.txt) |
+| C · Monotonicity of overpartitions with parts between n and 2n−1 | [PDF](../problems/dousse-kim-4-4/proof.pdf) | [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/dousse-kim-4-4/dousse-kim-4-4.zip) | [LaTeX](../problems/dousse-kim-4-4/proof.tex) · [Lean](../dousse-kim/lean/) · [Replay](../problems/dousse-kim-4-4/verification.txt) · [SHA-256](../problems/SHA256SUMS.txt) |
 
 ## Archived editions
 

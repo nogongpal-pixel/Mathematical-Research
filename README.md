@@ -2,14 +2,15 @@
 
 [한국어 안내](README.ko.md) · [Reproduction guide](problems/README.md) · [Downloads](downloads/README.md)
 
-Number theory, hypergeometric series and formal proofs in Lean 4
+Number theory, partitions, hypergeometric series and formal proofs in Lean 4
 
 ## Problems
 
-Open a problem for the statement, proof method, source references and Lean entry points. Each PDF is a reading edition of the corresponding section of one of the two manuscripts below. Each ZIP includes the proof, LaTeX, Lean project and replay record for that entry.
+Open a problem for the statement, proof method, source references and Lean entry points. The Dousse–Kim entry contains a standalone manuscript. The other PDFs are reading editions of manuscripts A and B. Each ZIP includes the proof, LaTeX, Lean project and replay record for that entry.
 
 | Problem | Result | Lean | Files |
 | --- | --- | --- | --- |
+| [Dousse–Kim · Conjecture 4.4](problems/dousse-kim-4-4/) | Monotonicity of overpartitions with parts in $[n,2n-1]$ | [Full](problems/dousse-kim-4-4/verification.txt) | [PDF](problems/dousse-kim-4-4/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/dousse-kim-4-4/dousse-kim-4-4.zip) |
 | [Jha · Conjecture 9.5](problems/jha-9-5/) | Half-length sum modulo a prime | [Full](problems/jha-9-5/verification.txt) | [PDF](problems/jha-9-5/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/jha-9-5/jha-9-5.zip) |
 | [Jha · Equation (9)](problems/jha-equation-9/) | A series for $\pi^4$ | [Full](problems/jha-equation-9/verification.txt) | [PDF](problems/jha-equation-9/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/jha-equation-9/jha-equation-9.zip) |
 | [Jha §10 (3) · Weight three](problems/jha-weight-three/) | A level-four identity for primes $p>7$, $p\equiv3\pmod4$ | [Full](problems/jha-weight-three/verification.txt) | [PDF](problems/jha-weight-three/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/jha-weight-three/jha-weight-three.zip) |
@@ -31,6 +32,9 @@ The two Guo–Schlosser entries concern different factors. At composite $n$, div
 **B · Cyclotomic congruences, prime-power truncations and colored harmonic sums**
 [PDF](finite-congruences/paper/main.pdf) · [LaTeX](finite-congruences/paper/main.tex) · [Lean](finite-congruences/lean/) · [Exact calculations](finite-congruences/check/) · [한국어 안내](finite-congruences/README.md)
 
+**C · Monotonicity of overpartitions with parts between n and 2n−1**
+[PDF](problems/dousse-kim-4-4/proof.pdf) · [LaTeX](problems/dousse-kim-4-4/proof.tex) · [Lean](dousse-kim/lean/) · [Kernel replay](problems/dousse-kim-4-4/verification.txt)
+
 ## Verify one result
 
 With Git, Bash and [elan](https://github.com/leanprover/elan) installed, run the following from the repository root to check Ni’s Conjecture 3.1.
@@ -40,7 +44,7 @@ With Git, Bash and [elan](https://github.com/leanprover/elan) installed, run the
 bash problems/check.sh ni-3-1
 ~~~
 
-Both projects use Lean and Mathlib 4.24.0. The [verification guide](problems/README.md) explains the kernel replay, local builds and checksums.
+All three projects use Lean and Mathlib 4.24.0. The [verification guide](problems/README.md) explains the kernel replay, local builds and checksums.
 
 ## Authorship and review
 

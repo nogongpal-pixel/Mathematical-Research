@@ -1,0 +1,28 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+✔ [1518/1530] Built DK.Defs (4.3s)
+✔ [1519/1530] Built DK.Pos (4.9s)
+✔ [1520/1530] Built DK.Strict (5.3s)
+✔ [1521/1530] Built DK.Small (5.8s)
+✔ [1522/1530] Built DK.Semi (3.5s)
+✔ [1523/1530] Built DK.Durfee (4.1s)
+✔ [1524/1530] Built DK.Assemble (6.8s)
+✔ [1525/1530] Built DK.Middle (6.8s)
+✔ [1526/1530] Built DK.Convert (4.7s)
+✔ [1527/1530] Built DK.Ends (4.5s)
+✔ [1528/1530] Built DK.Ordinary (3.7s)
+✔ [1529/1530] Built DK (4.2s)
+Build completed successfully (1530 jobs).
+DK.dousse_kim_4_4 (n : ℕ) (hn : 0 < n) (d : ℕ) :
+  0 ≤
+    (PowerSeries.coeff d)
+      (((1 - PowerSeries.X) * ∏ i ∈ Finset.range n, (1 + PowerSeries.X ^ (n + i))) *
+          (∏ i ∈ Finset.range n, (1 - PowerSeries.X ^ (n + i))).invOfUnit 1 +
+        PowerSeries.X)
+'DK.dousse_kim_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DK.inv_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom: propext
+Axiom: Quot.sound
+Axiom: Classical.choice
+Transitive closure: 7928 declarations
+Rechecked 250 nonempty modules
+PASS: DK.dousse_kim_4_4 and its dependencies replayed at trust level zero.

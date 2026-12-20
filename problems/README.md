@@ -2,10 +2,11 @@
 
 [Problem index](../README.md) · [한국어 목차](../README.ko.md) · [Full manuscripts](../downloads/README.md)
 
-Each folder contains a self-contained reading edition (`proof.pdf`, `proof.tex`), a statement audit, the recorded Lean output, and a ZIP with the Lean sources needed to run that audit. The editions retain the numbering in their parent manuscripts. Sections or theorem numbers may skip ahead.
+Each folder contains a self-contained reading edition (`proof.pdf`, `proof.tex`), a statement audit, the recorded Lean output, and a ZIP with the Lean sources needed to run that audit. The Dousse–Kim entry contains the complete paper. Other editions retain the numbering in their parent manuscripts. Sections or theorem numbers may skip ahead.
 
 | Problem | Main statement or limitation | Replay targets |
 | --- | --- | ---: |
+| [Dousse–Kim 4.4](dousse-kim-4-4/) | All coefficients, for every positive integer $n$ | [1](dousse-kim-4-4/Audit.lean) |
 | [Jha 9.5](jha-9-5/) | Divisibility of the rational sum after cancellation | [1](jha-9-5/Audit.lean) |
 | [Jha (9)](jha-equation-9/) | Convergence and value via the Wilf–Zeilberger proof | [1](jha-equation-9/Audit.lean) |
 | [Weight three](jha-weight-three/) | Residue 1 in both depth-one sums | [2](jha-weight-three/Audit.lean) |
@@ -36,14 +37,18 @@ Use the existing projects from the repository root. Only the project for the sel
 (cd lean && lake exe cache get)
 bash problems/check.sh jha-9-5
 
-# Manuscript B, the other six entries
+# Manuscript B, six finite congruence entries
 (cd finite-congruences/lean && lake exe cache get)
 bash problems/check.sh ni-3-1
+
+# Manuscript C, Dousse–Kim Conjecture 4.4
+(cd dousse-kim/lean && lake exe cache get)
+bash problems/check.sh dousse-kim-4-4
 ```
 
-[check.sh](check.sh) reads the import and the `#check` declarations in each `Audit.lean`. The first project has two dedicated replay modes. The second accepts a module and theorem names. Both recheck the target proofs and their dependencies in a fresh Lean kernel environment at trust level zero, allowing only `propext`, `Classical.choice` and `Quot.sound`. The printed types show which mathematical hypotheses remain.
+[check.sh](check.sh) selects the Dousse–Kim theorem directly and delegates the original eight entries to [check-ab.sh](check-ab.sh). All three projects recheck the target proofs and their dependencies in a fresh Lean kernel environment at trust level zero, allowing only `propext`, `Classical.choice` and `Quot.sound`. The printed types show which mathematical hypotheses remain.
 
-The 36 selected statements include intermediate lemmas. They do not count separate research problems. The dependency sets overlap, so their sizes must not be added together.
+The 37 selected statements include intermediate lemmas. They do not count separate research problems. The dependency sets overlap, so their sizes must not be added together.
 
 For the original joint audits, see [A](../lean/README.md) and [B](../finite-congruences/lean/README.md).
 

@@ -43,9 +43,9 @@ def contents(folder):
     audit = read(folder / 'Audit.lean')
     module, = re.findall(r'^import ([\w.]+)$', audit.decode(), re.M)
     lib = module.split('.')[0]
-    if lib not in ('Jha', 'Four'):
+    if lib not in ('Jha', 'Four', 'DK'):
         raise ValueError(module)
-    base = ROOT if lib == 'Jha' else FINITE
+    base = {'Jha': ROOT, 'Four': FINITE, 'DK': ROOT / 'dousse-kim'}[lib]
     data = {name: read(folder / name)
             for name in ('proof.tex', 'proof.pdf', 'verification.txt')}
     names = re.findall(r'^#check (\S+)$', audit.decode(), re.M)
@@ -53,7 +53,7 @@ def contents(folder):
     passed = re.findall(r'^PASS: (\S+) and its dependencies replayed', log, re.M)
     if not names or sorted(names) != sorted(passed) or 'error:' in log:
         raise ValueError(f'Check the replay log for {slug}')
-    data['check.sh'] = read(HERE / 'check.sh')
+    data['check.sh'] = read(HERE / ('check.sh' if lib == 'DK' else 'check-ab.sh'))
     data['lean/Audit.lean'] = audit
     for filename in ('lakefile.toml', 'lean-toolchain', 'lake-manifest.json', 'Replay.lean'):
         data['lean/' + filename] = read(base / 'lean' / filename)

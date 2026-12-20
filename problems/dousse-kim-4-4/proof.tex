@@ -1,0 +1,376 @@
+% Single-file source for pdfLaTeX. No bibliography program or shell escape is required.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,hmargin=1.26in,vmargin=1.13in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{23,68,101}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={Monotonicity of overpartitions with parts between n and 2n-1},
+pdfkeywords={Overpartitions, Dousse and Kim, formal power series, Lean}}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\nn}{\succeq}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ga}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{\!q}}
+\newcommand{\dk}{Dousse--Kim}
+\newcommand{\src}{https://github.com/nogongpal-pixel/Mathematical-Research}
+\newcommand{\code}[1]{\texttt{#1}}
+\numberwithin{equation}{section}
+\linespread{1.11}
+\raggedbottom
+\begin{document}
+\title[Monotonicity of restricted overpartitions]{Monotonicity of overpartitions with parts\\ between $n$ and $2n-1$}
+\date{}
+\thanks{Research draft. OpenAI Codex developed the arguments, wrote the text
+and produced the Lean formalization at the author's request. See Section~\ref{sec:lean}.}
+\subjclass[2020]{Primary 05A17, Secondary 05A30, 68V15}
+\keywords{Overpartitions, partition inequalities, Gaussian polynomials, Lean}
+\begin{abstract}
+We prove Conjecture~4.4 of Dousse and Kim. For every positive integer $n$,
+the number of overpartitions of $d$ into parts in $[n,2n-1]$ is
+nondecreasing for $d\ge1$. We derive a coefficientwise lower bound for
+the ordinary partition series from a finite Durfee dissection. For even
+$n\ge4$ the bound retains a negative term at degree $3n+1$.
+Two elementary shifts of a product over distinct parts compensate
+for this term. We formalize the proof over $\Z[[q]]$ in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{The conjecture}
+In an overpartition the first occurrence of each distinct part may
+be overlined. Let $\overline p_n(d)$ count overpartitions of $d$
+with all parts in $\{n,n+1,\ldots,2n-1\}$, with the empty overpartition
+counted once. Write
+\[
+ P_n=\prod_{j=n}^{2n-1}(1+q^j),\qquad
+ G_n=\prod_{j=n}^{2n-1}\frac{1}{1-q^j}.
+\]
+For each allowed size, a positive multiplicity gives two choices.
+Thus $\sum_{d\ge0}\overline p_n(d)q^d=P_nG_n$. For $A,B\in\Z[[q]]$
+write $A\nn B$ when all coefficients of $A-B$ are nonnegative.
+\begin{theorem}[\dk{} conjecture]\label{thm}
+For every integer $n\ge1$,
+\begin{equation}\label{target}
+  (1-q) P_nG_n+q\nn 0 .
+\end{equation}
+Equivalently, $\overline p_n(d+1)\ge\overline p_n(d)$ for every $d\ge1$.
+\end{theorem}
+Indeed, the constant coefficient is $1$ and the coefficient of $q$
+is $\overline p_n(1)$. Higher coefficients are consecutive differences.
+Dousse and Kim posed \eqref{target} in \cite[Conjecture~4.4]{DK}.
+Munagi and Ngubane revisited it in \cite[Conjecture~1.3 and \S4]{MN}.
+
+The ordinary series $H_n=(1-q)G_n+q$ is nonnegative for odd $n\ge3$
+by Prellberg and Stanton~\cite{PS}. The parity condition matters.
+For $n=4$, there are three ordinary partitions of $12$ and two of $13$
+with the allowed parts, so $[q^{13}]H_4=-1$. Our proof uses the identity
+\[
+ (1-q)P_nG_n+q=H_nP_n-q(P_n-1)
+\]
+and retains enough information about $H_n$ to handle both parities.
+Related positivity results for Gaussian polynomials divided by finite
+products appear in \cite{AMZ,P}. The argument here derives
+the bounds it needs from the finite dissection in Section~2.
+
+\newpage
+\section{A finite dissection}
+For $a\ge1$ and $l\ge0$ put $D(a,l)=\prod_{i=0}^{l-1}(1-q^{a+i})$,
+$R(a,l)=D(a,l)^{-1}$, and $g_a=R(a,1)$. In particular $G_n=R(n,n)$.
+All denominators below have constant term $1$. We use the Gaussian
+polynomial
+\[
+ C(u,v)=\ga{u}{v}=\frac{D(u-v+1,v)}{D(1,v)}
+ \quad(0\le v\le u),
+\]
+extended by zero for $v<0$ or $v>u$. Cancellation gives
+$C(u+1,v)=q^v C(u,v)+C(u,v-1)$ for $v\ge0$.
+
+We record the finite dissection of Prellberg and Stanton
+\cite{PS}, also displayed immediately before \cite[Theorem~4.3]{DK}.
+We give its telescoping proof to specify the boundary terms.
+\begin{lemma}\label{durfee}
+For $a,n\ge1$, set $y=q^{a+m}$ in the definition
+\[
+ T_m(n,a)=y^{2m}C(n+m-1,2m)R(a,m)
+       +y^{2m+1}C(n+m,2m+1)R(a,m+1).
+\]
+Then $R(a,n)=\sum_{m=0}^{n-1}T_m(n,a)$.
+\end{lemma}
+\begin{proof}
+For $n\ge1$ write $V_m=y^{2m}C(n+m-1,2m-1)R(a,m+1)$.
+Using the two Pascal recurrences in $T_m(n+1,a)$ gives
+\begin{equation}\label{tel}
+ T_m(n+1,a)-g_a T_m(n,a+1)=V_m-V_{m+1}.
+\end{equation}
+Indeed, replace $g_aR(a+1,l)$ by $R(a,l+1)$, and use
+$R(a,m)=(1-y)R(a,m+1)$. The terms with $C(n+m-1,2m)$ cancel,
+leaving the term $V_m$ and
+\[
+ -y^{2m+2}q^{2m+2}C(n+m,2m+1)R(a,m+2)=-V_{m+1}.
+\]
+Both $V_0$ and $V_{n+1}$ vanish, as does $T_n(n,a+1)$.
+Summing \eqref{tel} over $0\le m\le n$ therefore proves the induction
+step. The initial identity is $T_0(1,a)=1+q^a g_a=g_a$.
+\end{proof}
+
+For $1\le r\le m$ and $N\ge r$ define
+\begin{equation}\label{B}
+ B_{m,r}(N)=\frac{D(N-r+1,r)}{D(2,r-1)D(m+1,m)}.
+\end{equation}
+Put $W_m=(1-q)T_m(n,n)$. For $m=0$ we have $W_0+q=1+q^n$.
+For $1\le m<n$, cancellation gives
+\begin{equation}\label{convert}
+ W_m=q^{2m(n+m)}B_{m,m}(n-1)(1+q^{n+m}g_{2m+1}).
+\end{equation}
+In the first summand the numerator $D(n-m,2m)$ loses its last $m$
+factors against $R(n,m)$. In the second, $D(n-m,2m+1)$ loses
+its last $m+1$ factors. In both, the outside factor $1-q$ removes
+the first factor of the Gaussian denominator.
+
+\newpage
+\section{The middle terms}
+The auxiliary index $r$ in \eqref{B} lets us prove positivity by
+a recurrence in $N$. The only exceptional step involves two factors
+in the numerator.
+
+\begin{lemma}\label{mid}
+For $m\ge2$ and $N\ge m+1$ we have $B_{m,m}(N)\nn0$.
+\end{lemma}
+\begin{proof}
+When $m+1\le N\le2m$, the numerator exponents
+$N-m+1,\ldots,N$ all lie in $[2,2m]$. Each cancels a denominator
+factor, leaving a product of geometric series.
+
+Fix $m\ge2$. First consider $r=1$. All integers $N\ge m+1$ except
+$2m+1$ are sums of elements of $[m+1,2m]$. Indeed, $s$ summands
+give the entire integer interval $[s(m+1),2sm]$. For $s\ge2$ one has
+$(s+1)(m+1)\le2sm+1$, so these intervals cover every integer from
+$2m+2$ onwards. For $j\in[m+1,2m]$ we have
+$(1-q^j)R(m+1,m)\nn0$ by cancellation. The identity
+\[
+ 1-q^{x+y}=(1-q^x)+q^x(1-q^y)
+\]
+extends this to every sum of such $j$. Thus $B_{m,1}(N)\nn0$
+throughout the stated range except possibly at $N=2m+1$.
+
+We now prove $B_{m,r}(N)\nn0$ simultaneously for $2\le r\le m$
+and $N\ge m+r$ by induction on $N$. At $N=m+r$ the numerator
+cancels the first $r$ factors of $D(m+1,m)$. For $N>m+r$,
+subtracting the two products with successive top exponents gives
+\begin{equation}\label{step}
+ B_{m,r}(N)=B_{m,r}(N-1)+q^{N-r}B_{m,r-1}(N-1).
+\end{equation}
+In fact the two numerators share $D(N-r+1,r-1)$, and the
+difference of the remaining factors is $q^{N-r}(1-q^r)$.
+The induction hypothesis and the case $r=1$ prove the claim
+except at $r=2$, $N=2m+2$.
+
+At this step, cancel $1-q^{m+1}$ against $1-q^{2m+2}$ to obtain
+\[
+ B_{m,2}(2m+2)=(1+q^{m+1})(1-q^{2m+1})g_2 R(m+2,m-1).
+\]
+For $m\ge3$ both $2$ and $2m-1$ occur as denominator exponents.
+Their sum is $2m+1$, so the same two-term identity proves positivity.
+For $m=2$ use
+\[
+ (1+q^3)(1-q^5)=(1-q^8)+q^3(1-q^2).
+\]
+After multiplication by $g_2g_4$ this gives $(1+q^4)g_2+q^3g_4$.
+This completes the induction. Taking $r=m$ covers $N\ge2m$.
+\end{proof}
+
+In particular, \eqref{convert} implies $W_m\nn0$ for $2\le m\le n-2$.
+We will need a more precise estimate for $m=n-2$.
+
+\newpage
+\section{A lower bound for ordinary partitions}
+\begin{proposition}\label{ordinary}
+For $n\ge3$ define
+\[
+ L_n=\begin{cases}
+ q^{3n-1},& n\ \text{odd},\\
+ q^{2n+2}+q^{3n}-q^{3n+1}+q^{3n+2}+q^{5n},& n\ \text{even}.
+ \end{cases}
+\]
+Then $H_n\nn1+q^n+L_n$.
+\end{proposition}
+\begin{proof}
+Set $D=2(n-1)(2n-1)$ and $F=(2n-3)(2n-2)$.
+In \eqref{convert}, the term with $m=n-1$ reduces to
+$q^D(1-q)G_n$ since $1+q^{2n-1}g_{2n-1}=g_{2n-1}$.
+Lemma~\ref{durfee} therefore gives
+\begin{equation}\label{rec}
+ H_n=1+q^n+\sum_{m=1}^{n-2}W_m+q^D(H_n-q).
+\end{equation}
+
+For $n\ge4$ we first show $W_1\nn L_n$. Put $J_s=(1-q^s)g_2$.
+By \eqref{convert},
+\[
+ W_1=q^{2n+2}J_{n-1}(1+q^{n+1}g_3).
+\]
+For odd $n$, $J_{n-1}=1+q^2+\cdots+q^{n-3}$ gives the desired term.
+For even $n$, multiplication by $(1-q^2)(1-q^3)$ verifies
+\[
+ J_{n-1}(1+q^{n+1}g_3)=J_n-q^{n-1}+q^n g_2+q^{n+4}J_{n-4}g_3.
+\]
+Here $J_n\nn1+q^{n-2}$, $g_2\nn1+q^{2n-2}$ and $J_{n-4}\nn0$,
+so the even bound follows as well.
+
+For all $n\ge3$, cancellation at $m=n-2$ gives the exact identity
+\[
+ W_{n-2}=q^{2(n-2)(2n-2)}R(n,n-3)+q^F R(n,n-2).
+\]
+The second summand contains $q^{D+1}$ and $q^{D+3n+1}$ because
+\[
+ D+1-F=(2n-3)+2n,\qquad D+3n+1-F=(2n-3)+5n.
+\]
+Both $n$ and $2n-3$ are allowed parts, with repetitions permitted.
+For $n=3$ the first summand is $q^8=L_3$, so the same block
+supplies the low term without counting anything twice. For $n\ge4$
+the remaining indices $2\le m<n-2$ contribute nonnegatively by
+Lemma~\ref{mid}. Hence in all cases
+\[
+ \sum_{m=1}^{n-2}W_m\nn L_n+q^D(q+q^{3n+1}).
+\]
+With $M=1+q^n+L_n$, equation~\eqref{rec} now yields
+\[
+ (1-q^D)(H_n-M)\nn q^D(M+q^{3n+1})\nn0.
+\]
+Multiplication by $g_D$ proves the proposition.
+\end{proof}
+
+\newpage
+\section{The product over distinct parts}
+For $a\ge1$ and $l\ge0$ put $Q(a,l)=\prod_{i=0}^{l-1}(1+q^{a+i})$.
+We use the two inequalities
+\begin{align}
+ (1+q^{a+l})Q(a,l)&\nn q(Q(a,l)-1),\label{up}\\
+ q(1+q^a)Q(a+1,l)&\nn Q(a+1,l)-1.\label{down}
+\end{align}
+In \eqref{up}, increase the largest member of a nonempty subset
+of $[a,a+l-1]$ by one. In \eqref{down}, decrease the smallest member
+of a nonempty subset of $[a+1,a+l]$ by one. The changed element
+is still extremal, so both maps are injective.
+
+For a sharper form of \eqref{up}, denote the left side minus the
+right side by $U(a,l)$. Direct expansion gives
+\[
+ U(a,0)=1+q^a,\qquad
+ U(a,l+1)=U(a,l)+q^{2(a+l)+1}Q(a,l).
+\]
+In particular $U(n,n-1)\nn q^{2j-1}$ whenever $n<j<2n$.
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+For $n=1,2$ the series in \eqref{target} equals $1+2q$ and
+$1+2q^2g_3$, respectively. Take $n\ge3$ and abbreviate
+\[
+ x=q^n,\quad y=q^{2n-1},\quad c=q^{3n},\quad
+ S=Q(n+1,n-2),\quad P=P_n=(1+x)(1+y)S.
+\]
+Splitting off the two endpoints gives
+\[
+ (1+x)P-q(P-1)+cS=U(n,n-1)+xS+q^{3n-1}(1+x)S.
+\]
+Choose $j=\lfloor(3n+2)/2\rfloor$, so $n<j<2n$.
+By Proposition~\ref{ordinary}, it suffices to prove
+\begin{equation}\label{balance}
+ L_nP+q^{2j-1}\nn cS.
+\end{equation}
+If $n$ is odd, $q^{2j-1}=c$. By \eqref{up},
+$P\nn(1+y)S\nn q(S-1)$, so $L_nP\nn c(S-1)$.
+
+For even $n$ we have $q^{2j-1}=cq$. Write $e=q^{2n+2}$, so that
+$ey=cqx$ and $q^{5n}=cqy$. To prove \eqref{balance} we must cover
+$cq(P-1)$, where
+\[
+ P-1=y(1+x)S+(S-1)+x+x(S-1).
+\]
+Each summand has a corresponding bound.
+\begin{align*}
+ q^{5n}P&\nn cqy(1+x)S, & cq^2P&\nn cq(S-1),\\
+ eP&\nn ey=cqx, & c(P-S)&\nn cx(1+y)S\nn cqx(S-1).
+\end{align*}
+The second uses \eqref{down} with $a=n$ and $l=n-2$, and the last
+uses \eqref{up} with $a=n+1$ and $l=n-2$. Adding proves
+\eqref{balance} and completes the proof.
+\end{proof}
+
+\newpage
+\section{Formal verification and scope}\label{sec:lean}
+We use Lean and Mathlib version 4.24.0.
+The theorem \code{DK.dousse\_kim\_4\_4} takes a number
+$n$ of type \code{Nat}, a proof of $0<n$, and an arbitrary
+$d$ of type \code{Nat}. Its conclusion is the nonnegativity of
+the coefficient of degree $d$ in \eqref{target}. It uses
+\code{PowerSeries} over $\Z$. The denominator has constant term
+$1$ and \code{DK.inv\_product} identifies its inverse with the product
+of geometric series. No hypothesis on the signs of the coefficients
+of another power series is required.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\hline
+Argument & Lean declaration in namespace \code{DK}\\
+\hline
+Lemma~\ref{durfee} and \eqref{convert} & \code{durfee}, \code{block\_conv}\\
+Lemma~\ref{mid} & \code{pos\_B\_one}, \code{pos\_B}\\
+Low and final terms & \code{small\_bound}, \code{pen\_bound}, \code{last\_block}\\
+Proposition~\ref{ordinary} & \code{ordinary\_bound}\\
+Distinct parts & \code{shift\_right}, \code{shift\_left}, \code{strict\_bound}\\
+Theorem~\ref{thm} & \code{assemble}, \code{small\_n}, \code{dousse\_kim\_4\_4}\\
+\hline
+\end{tabular}
+\end{center}
+
+The implementation proves the two shifts by induction on the
+interval length. For Proposition~\ref{ordinary} it writes $n=t+3$
+to avoid subtraction in the final exponents.
+The replay program starts with an empty Lean kernel environment at
+trust level zero. It checks the transitive dependencies of the theorem
+and compares the resulting proof term and type with the originals.
+For this build the closure contains 7,928 declarations.
+Its only axioms are \code{propext},
+\code{Classical.choice} and \code{Quot.sound}.
+The \href{\src/tree/main/dousse-kim/lean}{Lean project} and
+\href{\src/tree/main/problems/dousse-kim-4-4}{reproduction instructions and log}
+are available in the accompanying repository.
+
+\medskip
+\noindent\textbf{Research and AI disclosure.}
+The author requested the investigation and its publication in this
+repository. OpenAI Codex developed the proof, drafted the manuscript,
+wrote the formalization and ran the verification.
+The kernel checks concern the formal theorem. No claim of priority or
+independent peer review is made.
+
+\begin{thebibliography}{9}
+\bibitem{AMZ}
+H.-Z. Ai, L. Mu and B.-X. Zhu, \emph{Proof of a nonnegativity conjecture of
+Prellberg--Stanton}, preprint (2026).
+\href{https://arxiv.org/abs/2610.18377}{arXiv:2610.18377}.
+\bibitem{DK}
+J. Dousse and B. Kim,
+\emph{An overpartition analogue of $q$-binomial coefficients, II:
+Combinatorial proofs and $(q,t)$-log concavity},
+J. Combin. Theory Ser. A \textbf{158} (2018), 228--253.
+\href{https://doi.org/10.1016/j.jcta.2018.03.011}{doi:10.1016/j.jcta.2018.03.011}.
+\href{https://arxiv.org/abs/1701.07915v2}{arXiv:1701.07915v2}.
+\bibitem{MN}
+A. O. Munagi and S. Ngubane,
+\emph{Conjugation of overpartitions and some applications of over $q$-binomial coefficients},
+Ann. Math. Inform. \textbf{59} (2023), 71--82.
+\href{https://doi.org/10.33039/ami.2023.10.001}{doi:10.33039/ami.2023.10.001}.
+\bibitem{P}
+T. Prellberg, \emph{A positivity conjecture of Prellberg and Stanton},
+preprint (2026). \href{https://arxiv.org/abs/2610.26878}{arXiv:2610.26878}.
+\bibitem{PS}
+T. Prellberg and D. Stanton, \emph{Proof of a monotonicity conjecture},
+J. Combin. Theory Ser. A \textbf{103} (2003), 377--381.
+\href{https://doi.org/10.1016/S0097-3165(03)00056-6}{doi:10.1016/S0097-3165(03)00056-6}.
+\end{thebibliography}
+\end{document}
