@@ -1,0 +1,48 @@
+192 terminating rational identities passed
+2278 tests at q of order n modulo a test prime, check modulo its fourth power
+PASS. Weight three including the regular formula at p = 7, 338 primes through 5000.
+PASS. All three original binomial sums for 65 pairs with 7 <= p <= 101, 1 <= r <= 6 and p^r <= 140000.
+n= 3 direct polynomial mod cyclotomic squared PASS
+n= 5 direct polynomial mod cyclotomic squared PASS
+n= 7 direct polynomial mod cyclotomic squared PASS
+n= 9 direct polynomial mod cyclotomic squared PASS
+n= 11 direct polynomial mod cyclotomic squared PASS
+n= 13 direct polynomial mod cyclotomic squared PASS
+n= 15 direct polynomial mod cyclotomic squared PASS
+n= 17 direct polynomial mod cyclotomic squared PASS
+n= 19 direct polynomial mod cyclotomic squared PASS
+n= 21 direct polynomial mod cyclotomic squared PASS
+n= 23 direct polynomial mod cyclotomic squared PASS
+n= 25 direct polynomial mod cyclotomic squared PASS
+n= 27 direct polynomial mod cyclotomic squared PASS
+n= 29 direct polynomial mod cyclotomic squared PASS
+n= 31 direct polynomial mod cyclotomic squared PASS
+n= 33 direct polynomial mod cyclotomic squared PASS
+n= 35 direct polynomial mod cyclotomic squared PASS
+n= 37 direct polynomial mod cyclotomic squared PASS
+n= 39 direct polynomial mod cyclotomic squared PASS
+n= 41 direct polynomial mod cyclotomic squared PASS
+n= 43 direct polynomial mod cyclotomic squared PASS
+n= 45 direct polynomial mod cyclotomic squared PASS
+n= 47 direct polynomial mod cyclotomic squared PASS
+n= 49 direct polynomial mod cyclotomic squared PASS
+n= 51 direct polynomial mod cyclotomic squared PASS
+Weight two, rank and absolute minor: 16 180
+Ordinary rows: 1132
+Full system: rank 361 absolute minor 20171514644601394692096
+Weight-four projection: 235 triples 189 double-only 46
+Projected absolute minor: 13194139533312
+Transform pivot: ('', (1, 1, 2), (0, 1, 1))
+Transform pivot: ('', (1, 3), (0, 1))
+Transform pivot: ('A', (1, 2), (0, 1))
+Transform pivot: None
+Transform pivot: ('', (1, 1, 2), (0, 0, 2))
+Transform pivot: None
+Full system: rank 365 absolute minor 107078791083636357205837479936
+Weight-four projection: 238 triples 191 double-only 47
+Projected absolute minor: 729583139634020352
+Ordinary rows plus the three examples, absolute minor: 235280546814630667688607744
+Projection with examples, rank and absolute minor: 238 153896443516551168
+PASS. Both operator factors, all three congruences, and elimination ranks.
+Exact correspondence between integer data and Lean file verified.
+PASS. All three conclusions and 1138 rows at all 92 primes from 7 to 500.

@@ -1,0 +1,56 @@
+# Finite congruences in Lean
+
+**Model ID:** GPT-6 (exact ID unavailable)
+
+OpenAI Codex generated this project. It accompanies
+*Cyclotomic congruences, prime-power truncations and colored harmonic sums*.
+The statements describe exactly what was verified. There are no custom
+axioms or admitted proofs. Some results are implications from explicit
+mathematical hypotheses.
+
+## Reproduction
+
+Install Git, Bash, elan and the toolchain named in `lean-toolchain`.
+In this directory run
+
+```sh
+lake exe cache get
+bash check.sh
+```
+
+The first step downloads dependencies and Mathlib's compiled library.
+The manifest pins Mathlib v4.24.0 to commit
+`f897ebcf72cd16f89ab4577d0c826cd14afaafc7`. Keep the manifest.
+The test prints the types and axioms of the selected theorems, then
+imports the library and rechecks the union of their dependencies.
+To check a single theorem after the build, for example, use
+
+```sh
+lake env lean -s 65536 --run Replay.lean Four.NiPoly Four.Ni.ni_3_1
+```
+
+`Replay.lean` starts with an empty environment at trust level zero,
+replays equality, installs the primitive quotient declaration and
+replays the transitive closure. It checks that the types and target
+proof terms agree with the imported ones. Permitted axioms are
+`propext`, `Classical.choice` and `Quot.sound`. Computations in
+certificates use `decide +kernel`. The replay uses the same Lean
+kernel as the compiler. It is not an independent proof assistant.
+The check of formal terms does not establish priority or that a
+translation of a conjecture is the only possible reading.
+
+## Proof map
+
+| Manuscript | Selected declarations in namespace Four | Coverage |
+| --- | --- | --- |
+| Theorem 2.1 | Ni.ni_conjecture, Ni.ni_3_1, Ni.ni_even | Complete. For odd m, the double sum in the quotient ring vanishes and its cleared integer polynomial is divisible by the square. For even m the theorem includes the unit assertion for the factor moved across the equality. |
+| Proposition 3.3 and odd example | Counter.counterexample12, Counter.counterexample27 | Complete. For d=5 and r=1 both truncations fail divisibility by [n] after cancellation in each case. |
+| Theorem 3.1 | Expansion.both_of_field | Partial. Both sums vanish modulo x⁴ under explicit specialization and local ring data. The proofs include the interpolation sum, expansion and reflection. The concrete local model, parameter conditions, lifts and passage to cyclotomic divisibility remain outside Lean. |
+| Lemma 4.2 | Tower.finite_rows | Complete finite identities for all N. Tower.centered_quotients and Tower.entries_nonzero check the neighboring quotients and nonvanishing. |
+| Theorem 4.1 | Tower.factorial_towers | Conditional. Needs Represents for each row, ProductData (including scales and valuation bounds), harmonic congruences hL and hJ, and the initial congruences for a supplied Bernoulli residue. The code does not identify B with a Bernoulli number independently. |
+| Theorem 5.1 | Weight.weight_three_zmod | Complete for primes p>7 with p ≡ 3 mod 4 under the displayed residue convention. The separate p=7 reformulation is in the written proof. |
+| Theorem 6.1 | Linear.relation1–3, WeightFour.double_sum, WeightFour.triple_first, WeightFour.triple_second | Exact integer certificates and consequences for the actual sums given the selected input equations. The validity of those equations for every prime and the rank analysis are outside Lean. |
+
+`targets.txt` is the replay list. The full archive also provides
+the exact integer elimination scripts and a check of all 373 column
+definitions against the generating code.

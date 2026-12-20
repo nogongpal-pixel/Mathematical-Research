@@ -2,6 +2,8 @@
 
 [Paper (PDF)](paper/jha-equation-9.pdf) · [LaTeX](paper/main.tex) · [Lean proofs](lean/README.md) · [Kernel log](lean/verification.txt) · [Complete package](downloads/v1.1.0/jha-complete.zip)
 
+**Companion paper** · [Cyclotomic congruences, prime-power truncations and colored harmonic sums](finite-congruences/paper/main.pdf) · [Results and verification scope](#finite-congruences)
+
 The manuscript addresses questions (1) and (2) in §10 of
 [Sumit Kumar Jha’s preprint](https://doi.org/10.5281/zenodo.24769400).
 The two problems involve the same rational numbers
@@ -81,6 +83,24 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 The local build writes `paper/main.pdf`. The archived manuscript is
 [`paper/jha-equation-9.pdf`](paper/jha-equation-9.pdf).
+
+## Finite congruences
+
+The [second paper](finite-congruences/paper/main.pdf) studies questions (3) and (4)
+in §10 of Jha’s preprint, Ni’s Conjecture 3.1 and Guo–Schlosser’s Conjecture 3.
+The [Lean guide](finite-congruences/lean/README.md) lists the hypotheses of each formal result.
+
+| Question | Result and Lean coverage |
+| --- | --- |
+| [Ni, Conjecture 3.1](https://arxiv.org/abs/2607.04583v2) | Lean verifies both residue classes of the double-sum evaluation modulo the cyclotomic square. |
+| [Guo–Schlosser, Conjecture 3](https://arxiv.org/abs/2101.09753v1) | Lean verifies counterexamples at $n=12,27$ for both truncations using the reduced numerator. The separate fourth-power theorem at primitive roots is partially formalized. |
+| Jha, §10 (3) | Lean verifies the weight-three identity for primes $p>7$ with $p\equiv3\pmod 4$, interpreting the omitted arguments as $Z_2(1)$ and $Z_3(1)$. For weight four, Lean verifies three consequences of explicit input relations. The paper explains the inputs and how the ranks compare with Jha’s report. |
+| Jha, §10 (4) | The paper lifts series VII, VIII and IX to all prime powers for $p>5$. Lean verifies the finite row identities and the transfer under the hypotheses in Section 7. |
+
+OpenAI’s Codex generated the proofs, manuscript, Lean code and verification scripts
+at the author’s request. This draft has not undergone independent peer review.
+
+[LaTeX](finite-congruences/paper/main.tex) · [Lean sources](finite-congruences/lean/Four) · [Kernel log](finite-congruences/lean/verification.txt) · [Arithmetic checks](finite-congruences/check/checks.txt) · [Complete ZIP](downloads/finite-congruences/four-complete.zip) · [Other downloads](downloads/finite-congruences) · [한국어 안내](finite-congruences/README.md)
 
 ## Versions
 

@@ -1,0 +1,17 @@
+Weight two, rank and absolute minor: 16 180
+Ordinary rows: 1132
+Full system: rank 361 absolute minor 20171514644601394692096
+Weight-four projection: 235 triples 189 double-only 46
+Projected absolute minor: 13194139533312
+Transform pivot: ('', (1, 1, 2), (0, 1, 1))
+Transform pivot: ('', (1, 3), (0, 1))
+Transform pivot: ('A', (1, 2), (0, 1))
+Transform pivot: None
+Transform pivot: ('', (1, 1, 2), (0, 0, 2))
+Transform pivot: None
+Full system: rank 365 absolute minor 107078791083636357205837479936
+Weight-four projection: 238 triples 191 double-only 47
+Projected absolute minor: 729583139634020352
+Ordinary rows plus the three examples, absolute minor: 235280546814630667688607744
+Projection with examples, rank and absolute minor: 238 153896443516551168
+PASS. Both operator factors, all three congruences, and elimination ranks.
