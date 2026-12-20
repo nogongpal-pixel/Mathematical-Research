@@ -1,0 +1,373 @@
+% Model ID: GPT-6 (exact ID unavailable)
+% Self-contained pdfLaTeX source. The bibliography is included.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[letterpaper,hmargin=1.29in,vmargin=1.16in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two proofs of Jha's series for pi to the fourth power},
+ pdfkeywords={binomial series, WZ pairs, Riemann zeta function, Lean}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb C}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\coeff}{[x^5]}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Zp}{\mathcal P_{\mathrm Z}}
+\raggedbottom
+\begin{document}
+
+\title[Two proofs of Jha's series]{Two proofs of Jha's series for $\pi^4$}
+\date{}
+\subjclass[2020]{Primary 33C20, Secondary 11M06, 68V15}
+\keywords{Binomial series, WZ pairs, Riemann zeta function, Lean}
+\begin{abstract}
+We evaluate the alternating binomial series proposed in equation~(9)
+of a preprint by Sumit Kumar Jha. Our first proof differentiates a
+rational Wilf--Zeilberger pair in the column variable. This removes a
+nonzero boundary term at infinity and reduces the sum to $-36\zeta(4)$.
+We give an explicit summable estimate for the differentiated pair
+and formalize this proof in Lean~4. A second proof extracts a fifth-order
+coefficient at an excluded parameter of Shalev's extended Zhao identity.
+A rational telescoping correction identifies that coefficient with
+Jha's series.
+\end{abstract}
+\maketitle
+
+\section{The identity}
+
+Jha \cite[\S9.5, (9)]{Jha} reported numerical evidence for a series for
+$\pi^4$ arising in the study of congruences for a Ramanujan-type
+series of Zhao. He asked for a proof in \cite[\S10, problem~(2)]{Jha}.
+We use the notation
+\[
+ Q(t)=566t^2-445t+89,\qquad
+ B_t=(-1)^t\frac{\binom{3t}{t}}{\binom{2t}{t}^{3}},\qquad
+ T_t=\frac{B_t Q(t)}{t^4(2t-1)(3t-1)} \quad (t\ge1).
+\]
+\begin{theorem}\label{thm}
+The series converges absolutely and satisfies
+\begin{equation}\label{goal}
+ \sum_{t=1}^{\infty}
+ \frac{(-1)^t(566t^2-445t+89)\binom{3t}{t}}
+      {t^4(2t-1)(3t-1)\binom{2t}{t}^{3}}
+ =-\frac{2\pi^4}{5}.
+\end{equation}
+\end{theorem}
+
+Absolute convergence follows at once from
+\begin{equation}\label{ratio}
+ \frac{B_{t+1}}{B_t}=
+ -\frac{3(3t+1)(3t+2)(t+1)^2}{16(2t+1)^4}
+ \longrightarrow -\frac{27}{256}.
+\end{equation}
+The problem is to evaluate the sum. We address the real identity
+\eqref{goal} only. The congruence~(C) in Jha's Conjecture~9.5 is a
+separate question.
+
+The first proof starts with the pair XIV of \cite[\S9.1]{Jha}.
+Jha's proposed deformation moves the two arguments in opposite
+directions. We fix the first argument at a half-integer and differentiate
+in the second argument alone. The resulting initial row is an elementary
+fourth-power sum. The second proof uses the four-parameter theorem of
+Shalev \cite[Theorem~3.1(ii)]{Shalev}, which predates Jha's question.
+We explain the specialization and the two exceptional terms explicitly.
+
+\section{A rational Wilf--Zeilberger proof}\label{sec:wz}
+
+Write $(w)_r=\prod_{j=0}^{r-1}(w+j)$, with $(w)_0=1$.
+For $n\ge0$ set
+\begin{equation}\label{kernel}
+ U_n(w)=\frac{(-1)^n}{\binom{2n}{n}^5}
+       \frac{(w-2n)_{5n+1}}{(w)_{n+1}^{5}},
+ \qquad D_n=(4n+2)^5.
+\end{equation}
+Define
+\begin{align*}
+ P(t,z)={}&(205t^2-160t+32)z^2(z+4t)\\
+           &+t^2(1145t^2-895t+179)z+t^3Q(t),\\
+ F_n(w)={}&(2w+n)U_n(w),\\
+ G_n(w)={}&-\frac{(w-2n-1)P(n+1,w-1)}{D_n}\,U_n(w).
+\end{align*}
+These functions are holomorphic for $\re w>0$.
+
+For context, in Jha's $F_{14}$ take the arguments $n+\tfrac12$
+and $w-\tfrac12$, with sign $(-1)^n$. The gamma recurrence gives
+$F_n(w)$ above. Jha's relation (6) connects this pair to the Cullen
+direction in Au's construction
+\cite[Example~I]{Au}, \cite[Examples XIII and XIV]{AuQ}.
+For the unshifted Cullen certificate see also
+\cite[(15.20) and the ancillary files]{Patel}.
+We verify the rational identity needed here directly.
+
+\begin{lemma}\label{pair}
+For $n\ge0$ and $\re w>0$,
+\begin{equation}\label{wz}
+ G_n(w+1)-G_n(w)=F_{n+1}(w)-F_n(w).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $L_n(w)=(w-2n-2)(w-2n-1)(w+3n+1)_3$.
+Cancelling factors in \eqref{kernel} gives
+\begin{align}
+ U_{n+1}(w)&=-\frac{(n+1)^5 L_n(w)}{D_n(w+n+1)^5}\,U_n(w),\label{rec}\\
+ (w-2n)(w+n+1)^5U_n(w+1)&=(w+3n+1)w^5 U_n(w).\label{shift}
+\end{align}
+Let $p=P(n+1,w)$ and $q=P(n+1,w-1)$. Substitution in
+\eqref{wz} reduces it to the polynomial identity
+\begin{equation}\label{cert}
+\begin{aligned}
+ &(w+3n+1)w^5 p-(w+n+1)^5(w-2n-1)q\\
+ &\quad=(2w+n+1)(n+1)^5L_n(w)+D_n(2w+n)(w+n+1)^5 .
+\end{aligned}
+\end{equation}
+Expansion verifies the identity. Multiplying
+\eqref{cert} by $-U_n(w)/(D_n(w+n+1)^5)$ and using
+\eqref{shift} proves \eqref{wz} even at the zeros of $U_n$.
+\end{proof}
+
+\begin{lemma}\label{edges}
+The two initial boundaries are
+\[
+ F_0'(w)=-\frac{6}{w^4},\qquad G_n'(1)=\frac{T_{n+1}}6 .
+\]
+\end{lemma}
+\begin{proof}
+Since $U_0(w)=w^{-4}$, we have $F_0(w)=2w^{-3}$.
+The product $(w-2n-1)(w-2n)_{5n+1}$ has a simple zero at $w=1$.
+The remaining factors at that point multiply to $(2n)!(3n+1)!$,
+including when $n=0$. Hence
+\[
+ \left.\frac{\dd}{\dd w}\big((w-2n-1)U_n(w)\big)\right|_{w=1}
+ =\frac{(-1)^n(n!)^5(3n+1)!}{(n+1)^5((2n)!)^4}.
+\]
+Multiplying by $-(n+1)^3Q(n+1)/D_n$ and using
+$B_t=(-1)^t(3t)!(t!)^5/((2t)!)^4$ gives the second assertion.
+\end{proof}
+
+The leading coefficients in $G_n$ give
+\[
+ \lim_{w\to+\infty}G_n(w)
+ =\frac{(-1)^{n+1}\big(205(n+1)^2-160(n+1)+32\big)}
+ {D_n\binom{2n}{n}^5}\ne0.
+\]
+Differentiating \eqref{wz} removes this boundary term.
+
+\begin{lemma}\label{est}
+For all $n,k\ge0$,
+\begin{equation}\label{major}
+ |F_n'(k+1)|\le \frac{256(n+1)}{2^n(k+1)^3}.
+\end{equation}
+For each fixed $n$, $G_n'(k+1)\to0$ as $k\to\infty$.
+\end{lemma}
+\begin{proof}
+For $\re w>0$, $b>0$ and real $a$ with $|a|\le cb$ and $c\ge1$,
+comparison of squared moduli gives $|w+a|\le c|w+b|$.
+Apply this to the five factors of $L_n(w)$, with $b=n+1$ and
+$c=2,2,3,3,3$ in order. By \eqref{rec},
+\[
+ |U_{n+1}(w)|\le
+ 108\left(\frac{n+1}{4n+2}\right)^5 |U_n(w)|.
+\]
+The multiplier is $27/8$ for $n=0$ and at most $4/9$ for $n\ge1$.
+Consequently
+\begin{equation}\label{ugeom}
+ |U_n(w)|\le 8\,2^{-n}|w|^{-4}.
+\end{equation}
+On $|w-(k+1)|=1/2$ we have $|w|\ge(k+1)/2$ and
+$|2w+n|\le 2(n+1)|w|$. It follows that
+$|F_n(w)|\le128(n+1)2^{-n}(k+1)^{-3}$. Cauchy's derivative
+estimate gives \eqref{major}.
+
+For fixed $n$ the factor multiplying $U_n$ in $G_n$ is a polynomial
+of degree four. By \eqref{ugeom}, $|G_n|$ is bounded by a constant
+$C_n$ on $\re w\ge1$. For $k\ge1$, Cauchy's estimate on the circle
+of radius $k$ centered at $k+1$ gives $|G_n'(k+1)|\le C_n/k$.
+\end{proof}
+
+\begin{proof}[First proof of Theorem~\ref{thm}]
+By Lemma~\ref{est}, $\sum_{n,k\ge0}|F_n'(k+1)|<\infty$.
+Thus the row sums $s_n=\sum_{k\ge0}F_n'(k+1)$ tend to zero.
+Differentiate \eqref{wz} and sum over $w=1,\ldots,K$. This gives
+\[
+ G_n'(K+1)-G_n'(1)
+ =\sum_{k=0}^{K-1}\big(F_{n+1}'(k+1)-F_n'(k+1)\big).
+\]
+Letting $K\to\infty$ yields $G_n'(1)=s_n-s_{n+1}$.
+Using Lemma~\ref{edges} and Euler's evaluation of $\zeta(4)$, we obtain
+\[
+ \sum_{t=1}^{\infty}T_t=6s_0=-36\zeta(4)=-\frac{2\pi^4}{5}.
+ \qedhere
+\]
+\end{proof}
+
+\section{A specialization of Shalev's identity}\label{sec:shalev}
+
+We give a second proof of Theorem~\ref{thm} by reducing the desired
+series to a coefficient in Shalev's extended Zhao identity. The
+coefficient is taken about a point excluded in the statement of that
+identity. Local uniform convergence on a small circle suffices.
+
+\subsection{The parameter line}
+Use $s=x-\tfrac12$ and take
+\[
+ \theta=s(1,1,1,3),\qquad
+ \varphi=s(0,2,2,2),\qquad
+ \tau=s(3,-1,-1,1)
+\]
+in the notation of \cite[(9)]{Shalev}.
+In particular $V=E=\cos^3(\pi s)\cos(3\pi s)$. Write $Z_n(x)$ for
+the $n$th summand of \cite[(12)]{Shalev} with these parameters.
+For $0<|x|<1/2$, no $\varphi_i$ is a nonzero integer. Thus
+\cite[Theorem~3.1(ii)]{Shalev} gives
+\begin{align}
+ \sum_{n=0}^{\infty} Z_n(x)
+ &=\frac{768s^3\cos(3\pi s)}{\pi\sin^3(\pi s)}\notag\\
+ &=\frac{768s^3}{\pi}\big(3\tan(\pi x)-\tan^3(\pi x)\big).
+ \label{spec}
+\end{align}
+Here the first equality uses
+$\sin(2\pi s)=2\sin(\pi s)\cos(\pi s)$ and the convention
+$\sinc(0)=1$ for $\sinc(y)=\sin(y)/y$.
+
+Fix $0<r<1/2$. The local uniform convergence in the cited theorem
+permits termwise integration against $\dd x/(2\pi i x^6)$ on the
+positively oriented circle $|x|=r$. We use $\coeff$ for the resulting
+Laurent coefficient. Since
+$3\tan y-\tan^3 y=3y-\tfrac35y^5+O(y^7)$, we obtain
+\begin{equation}\label{five}
+ \sum_{n=0}^{\infty}\coeff Z_n(x)=\frac{288}{5}\pi^4.
+\end{equation}
+
+\subsection{Computing the coefficient}
+Let $P_n(x)=\Zp(n;\theta)$ be the polynomial in
+\cite[(33)]{Shalev} on this line. Shalev's product formula
+\cite[(31)]{Shalev} becomes
+\begin{equation}\label{poch}
+ Z_n(x)=
+ \frac{(-1)^n(3n)!(2n+1)^3P_n(x)}{(n!)^2((2n)!)^2}
+ \frac{(x)_n^6(3x-1)_n(1-x)_n^3(3x-1)_{2n}}
+ {(2-2x)_n^3(2x)_{2n+1}^3}.
+\end{equation}
+For example, the constant factor follows by using
+$(\tfrac13)_n(\tfrac23)_n=(3n)!/(27^n n!)$,
+$(\tfrac14)_n(\tfrac34)_n=4^{-n}(\tfrac12)_{2n}$ and
+$(\tfrac12)_n=(2n)!/(4^n n!)$.
+
+We record the polynomial substitutions needed to check the calculation.
+The four elementary symmetric functions of $\theta$ are
+$(6s,12s^2,10s^3,3s^4)$. Substitution into
+\cite[(6), (14), (33) and Table~4]{Shalev} and collection of powers
+give, with $H_n=566n^4+579n^3+107n^2-75n-25$,
+\begin{align}
+ P_n(0)&=\frac{256n^4(n+1)}{(2n+1)^5}\,H_n,\label{pstar}\\
+ P_0(x)&=-2304x^4(x-1)^3(3x-1),\notag\\
+ P_1(x)&=-\frac{1024}{27}(x+1)^3
+ (3x^5-8x^4-5x^3+84x^2-50x-64).\notag
+\end{align}
+Consequently \eqref{poch} gives
+\begin{align*}
+ Z_0(x)&=-288x(x-1)^3(3x-1),\\
+ Z_1(x)&=-576x^4+6462x^5+O(x^6).
+\end{align*}
+The two terms contribute $-864+6462=5598$ to \eqref{five}.
+
+For $n\ge2$, the last quotient in \eqref{poch} has order
+$6+1+1-3=5$ at zero. Indeed,
+$(x)_m=(m-1)!x+O(x^2)$ for $m\ge1$ and
+$(3x-1)_m=-3(m-2)!x+O(x^2)$ for $m\ge2$.
+Thus only the constant term of $P_n$ enters. After cancelling the
+factorials we obtain
+\begin{align}
+ \frac{\coeff Z_n(x)}{B_n}
+ &=\frac{9(2n+1)^3P_n(0)}
+ {16n^8(n-1)(n+1)^3(2n-1)}\notag\\
+ &=\frac{144H_n}{n^4(n-1)(n+1)^2(2n-1)(2n+1)^2}.\label{an}
+\end{align}
+
+\begin{proof}[Completion of the second proof]
+For $n\ge2$ define the rational correction
+\[
+ R_n=-\frac{9216(2n-1)^2}{n^4(n-1)(3n-1)}.
+\]
+Using \eqref{ratio} and \eqref{an}, clearing denominators gives
+\[
+ \coeff Z_n(x)+144T_n=B_{n+1}R_{n+1}-B_nR_n.
+\]
+The right side telescopes, with $B_2R_2=-72$ and $B_nR_n\to0$.
+Since $T_1=-315/8$, equation \eqref{five} now yields
+\[
+ \frac{288}{5}\pi^4
+ =5598+72-144\sum_{n=2}^{\infty}T_n
+ =-144\sum_{n=1}^{\infty}T_n.
+\]
+This proves \eqref{goal} as a consequence of Shalev's theorem.
+\end{proof}
+
+\section{Formal verification}\label{sec:lean}
+The accompanying Lean~4 development proves Theorem~\ref{thm}
+by the argument of Section~\ref{sec:wz}. Its entry point is
+\texttt{Jha.equation\_nine}. The statement uses the real
+\texttt{HasSum} predicate, with $t=n+1$ for $n$ ranging over the
+natural numbers starting at zero. In particular, convergence is part
+of the conclusion. The source defines $U_n$ by $U_0(w)=1/w^4$ and
+\eqref{rec}. It proves \eqref{shift} by induction, verifies
+\eqref{cert} by ring normalization and obtains the factorial expression
+in Lemma~\ref{edges} by the product rule and induction on $n$.
+
+The development uses Lean and Mathlib version 4.24.0.
+The script \texttt{Audit.lean} restates the conclusion using standard
+definitions. The script \texttt{Replay.lean} rechecks the theorem and
+its transitive dependencies with Lean's kernel, starting from an empty
+environment at trust level zero. The run covered $47\,435$ declarations.
+The only axioms reported were \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}. Section~\ref{sec:shalev} is a separate
+mathematical argument. A supplementary symbolic check covers the
+polynomial substitutions and telescoping correction in that section.
+
+\subsection*{Use of artificial intelligence}
+The author requested the investigation and its formal verification.
+OpenAI's Codex developed the two arguments, wrote the Lean formalization
+and verification scripts, and drafted this manuscript. The kernel
+verification described above applies to the formal theorem.
+
+\begin{thebibliography}{9}
+
+\bibitem{Au}
+K.~C. Au,
+\emph{Wilf--Zeilberger seeds and non-trivial hypergeometric identities},
+J. Symbolic Comput. \textbf{130} (2025), article 102421.
+\href{https://arxiv.org/abs/2312.14051v4}{arXiv:2312.14051v4}.
+
+\bibitem{AuQ}
+K.~C. Au,
+\emph{$q$-analogues of Wilf--Zeilberger seeds and Ramanujan
+$1/\pi^k$-formulas}, preprint (2026).
+\href{https://arxiv.org/abs/2403.04555v4}{arXiv:2403.04555v4}.
+
+\bibitem{Jha}
+S.~K. Jha,
+\emph{$p$-adic analogues of Ramanujan-type $1/\pi^k$ series from
+Au's Wilf--Zeilberger seeds: proofs, reductions, and a conjecture},
+Zenodo preprint, 3 December 2026.
+\href{https://doi.org/10.5281/zenodo.24769400}{doi:10.5281/zenodo.24769400}.
+
+\bibitem{Patel}
+S.~N. Patel,
+\emph{Derivative sums of balanced gamma quotients and multiple zeta
+values: five conjectures of Zhi-Wei Sun}, preprint (2026).
+\href{https://arxiv.org/abs/2607.27229v2}{arXiv:2607.27229v2}.
+
+\bibitem{Shalev}
+N.~Shalev,
+\emph{Borwein--Bradley-type identities for Ramanujan-type series
+for $1/\pi^4$}, preprint, 3 October 2026.
+\href{https://arxiv.org/abs/2610.04770v1}{arXiv:2610.04770v1}.
+
+\end{thebibliography}
+\end{document}

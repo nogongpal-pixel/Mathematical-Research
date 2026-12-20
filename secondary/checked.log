@@ -1,0 +1,4 @@
+Source SHA256: abad4e401fd13fa8a57178da1112d1715df7a28f40fa3270f9cc49f257b4167d
+Eqs. (6), (14), (33) and all 40 entries of Table 4 PASS
+RHS and n = 0, 1, 2, directly from Eq. (12) PASS
+All n >= 2, factorial reduction and telescoping including endpoints PASS

@@ -1,0 +1,18 @@
+# Lean build products and dependency cache
+/lean/.lake/
+*.olean
+*.ilean
+*.olean.*
+
+# Local LaTeX output (keep the published PDF)
+/paper/*.aux
+/paper/*.log
+/paper/*.out
+/paper/*.fls
+/paper/*.fdb_latexmk
+/paper/*.synctex.gz
+/paper/main.pdf
+
+# Local Python cache
+__pycache__/
+*.pyc
