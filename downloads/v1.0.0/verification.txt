@@ -1,0 +1,69 @@
+Jha equation (9)   /   Lean 4 verification
+Target: Jha.equation_nine
+Source: https://doi.org/10.5281/zenodo.24769400, pp. 28 and 30.
+Mathlib: v4.24.0 at f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+Scope: direct WZ proof and transitive dependencies. The second proof is not formalized.
+
+Fresh project build, pinned dependency cache
+
+✔ [2648/2658] Built Jha.Defs (4.0s)
+✔ [2649/2658] Built Jha.Sum (10s)
+✔ [2650/2658] Built Jha.Bound (18s)
+✔ [2651/2658] Built Jha.Regular (9.3s)
+✔ [2652/2658] Built Jha.GTop (11s)
+✔ [2653/2658] Built Jha.Factorial (33s)
+✔ [2654/2658] Built Jha.WZ (16s)
+✔ [2655/2658] Built Jha.Combine (9.5s)
+✔ [2656/2658] Built Jha.Term (12s)
+✔ [2657/2658] Built Jha (4.4s)
+Build completed successfully (2658 jobs).
+
+Reproduction command: bash check.sh
+
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Build completed successfully (2658 jobs).
+Jha.equation_nine :
+  HasSum
+    (fun n =>
+      have t := n + 1;
+      (-1) ^ t * (566 * ↑t ^ 2 - 445 * ↑t + 89) * ↑((3 * t).choose t) /
+        (↑t ^ 4 * (2 * ↑t - 1) * (3 * ↑t - 1) * ↑((2 * t).choose t) ^ 3))
+    (-2 * Real.pi ^ 4 / 5)
+'Jha.equation_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jha.wz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jha.G_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jha.F_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jha.G_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jha.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jha.first_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom: propext
+Axiom: Classical.choice
+Axiom: Quot.sound
+Transitive closure: 47435 declarations
+Rechecked 250 nonempty modules
+Rechecked 500 nonempty modules
+Rechecked 750 nonempty modules
+Rechecked 1000 nonempty modules
+Rechecked 1250 nonempty modules
+Rechecked 1500 nonempty modules
+PASS: Jha.equation_nine and its dependencies replayed at trust level zero.
+
+SHA-256 of the verified package inputs
+
+d5b9b17306683416471143dbed9102eccefa69971a5b4f5f97d14f629038d1d4  Audit.lean
+19ab378b0bf7eca48195b426ad4d855cae632217a8b9097032c8310981000a59  Jha.lean
+b322b462da4b7e5000c2f56ae97c35e554fc77a06abd792ce31e51ccc14615ba  Jha/Bound.lean
+55fe8072f9e144975b289e8b83bbf6442ef9e58c9a608acd821f686ab82ff09d  Jha/Combine.lean
+cfd0e42347cecdae777b91490ed310d46f6a60e1fe85325734eb915bd8816852  Jha/Defs.lean
+23c4d5e12d43388fce388b9dbfe4b27aed2309fd355d8e4490d4de1b872f3641  Jha/Factorial.lean
+f63515c8b3ee9d60fba62d9e5a32bf29159de103a65769f14be40093bb06372a  Jha/GTop.lean
+f45a994e77598857c77c047627ec389287c1696b1b80cfa30f09be3c6d0ac63e  Jha/Regular.lean
+22b8e65186ef45215e203ec36b41c9b63ee7f3492a046bac50c7f81f78058033  Jha/Sum.lean
+05d2bcde78bc0b5672362d616d25f0216f6b331880ab50e2a991b6b8c564ca72  Jha/Term.lean
+2d4d7d07589ea73835ba21a1de86a70f33c9b57d7d8ade60f04b5a7080bb9160  Jha/WZ.lean
+7278a21444779cc47d8aedb9493ebfdbcb93326e919eff82704834da3b6fb601  README.md
+1b0647a3bae6dab3003355262d10891c789789bcaf346ce87cdb60e1c78421d2  Replay.lean
+9fcfa2db1abcd4c574f9935add578fe9f4b58d54800f282a74c85fa8012ad47e  check.sh
+b01c9b1e594c01543eebe52f1e6f2bb7911561c3c3d484dce1cb5d6df1dbc446  lake-manifest.json
+a610260aa66ae2b6fa422861484a655dd8e484a2bff3476e3a5cd5c2ae3fc31b  lakefile.toml
+42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434  lean-toolchain
