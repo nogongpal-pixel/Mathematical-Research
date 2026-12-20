@@ -1,3 +1,4 @@
+import Jha.Congruence
 import Jha.WZ
 import Jha.Combine
 import Jha.GTop

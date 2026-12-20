@@ -8,10 +8,12 @@
 \ifdefined\pdftrailerid\pdftrailerid{}\fi
 \usepackage[letterpaper,hmargin=1.29in,vmargin=1.16in]{geometry}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Two proofs of Jha's series for pi to the fourth power},
- pdfkeywords={binomial series, WZ pairs, Riemann zeta function, Lean}}
+\hypersetup{pdftitle={Jha's series for pi to the fourth power and its companion congruence},
+ pdfkeywords={binomial series, WZ pairs, supercongruences, Lean}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Fp}{\mathbb F_p}
 \numberwithin{equation}{section}
 \newcommand{\C}{\mathbb C}
 \newcommand{\re}{\operatorname{Re}}
@@ -22,29 +24,30 @@
 \raggedbottom
 \begin{document}
 
-\title[Two proofs of Jha's series]{Two proofs of Jha's series for $\pi^4$}
+\title[Jha's series and its companion congruence]{Jha's series for $\pi^4$ and its companion congruence}
 \date{}
-\subjclass[2020]{Primary 33C20, Secondary 11M06, 68V15}
-\keywords{Binomial series, WZ pairs, Riemann zeta function, Lean}
+\subjclass[2020]{Primary 11A07, 33C20, Secondary 11M06, 68V15}
+\keywords{Binomial series, WZ pairs, supercongruences, Lean}
 \begin{abstract}
-We evaluate the alternating binomial series proposed in equation~(9)
-of a preprint by Sumit Kumar Jha. Our first proof differentiates a
-rational Wilf--Zeilberger pair in the column variable. This removes a
-nonzero boundary term at infinity and reduces the sum to $-36\zeta(4)$.
-We give an explicit summable estimate for the differentiated pair
-and formalize this proof in Lean~4. A second proof extracts a fifth-order
-coefficient at an excluded parameter of Shalev's extended Zhao identity.
-A rational telescoping correction identifies that coefficient with
-Jha's series.
+We prove two assertions of Sumit Kumar Jha about the same sequence
+of rational numbers. Its infinite sum is $-2\pi^4/5$, and the sum of
+its first $(p-1)/2$ terms vanishes modulo every prime $p>5$.
+The second assertion proves Jha's Conjecture~9.5 and, by his reduction,
+gives a congruence modulo $p^9$ for a truncation of Zhao's series.
+A single rational Wilf--Zeilberger pair proves both assertions.
+For the finite sum a reflection identity cancels the boundary
+contributions of a rectangle and a triangle. We formalize both
+arguments in Lean~4. We also give a second proof of the infinite
+sum by extracting a coefficient from Shalev's extended Zhao identity.
 \end{abstract}
 \maketitle
 
-\section{The identity}
+\section{Two questions of Jha}
 
 Jha \cite[\S9.5, (9)]{Jha} reported numerical evidence for a series for
 $\pi^4$ arising in the study of congruences for a Ramanujan-type
-series of Zhao. He asked for a proof in \cite[\S10, problem~(2)]{Jha}.
-We use the notation
+series of Zhao. The same summand occurs in the two problems
+\cite[\S10, (1) and (2)]{Jha}. We write
 \[
  Q(t)=566t^2-445t+89,\qquad
  B_t=(-1)^t\frac{\binom{3t}{t}}{\binom{2t}{t}^{3}},\qquad
@@ -66,17 +69,25 @@ Absolute convergence follows at once from
  -\frac{3(3t+1)(3t+2)(t+1)^2}{16(2t+1)^4}
  \longrightarrow -\frac{27}{256}.
 \end{equation}
-The problem is to evaluate the sum. We address the real identity
-\eqref{goal} only. The congruence~(C) in Jha's Conjecture~9.5 is a
-separate question.
+For the second assertion, a congruence of rational numbers is taken in
+$\mathbb Z_{(p)}$. We first cancel common factors over $\mathbb Q$.
 
-The first proof starts with the pair XIV of \cite[\S9.1]{Jha}.
-Jha's proposed deformation moves the two arguments in opposite
-directions. We fix the first argument at a half-integer and differentiate
-in the second argument alone. The resulting initial row is an elementary
-fourth-power sum. The second proof uses the four-parameter theorem of
-Shalev \cite[Theorem~3.1(ii)]{Shalev}, which predates Jha's question.
-We explain the specialization and the two exceptional terms explicitly.
+\begin{theorem}[Jha's Conjecture~9.5]\label{congr}
+For every prime $p>5$, put $m=(p-1)/2$. Then $T_t\in\mathbb Z_{(p)}$
+for $1\le t\le m$ and
+\begin{equation}\label{C}
+ \sum_{t=1}^{m}T_t\equiv0\pmod p. \tag{C}
+\end{equation}
+\end{theorem}
+
+We prove Theorems~\ref{thm} and \ref{congr} using the same rational
+pair. It comes from fixing the first argument of Jha's pair XIV
+at a half-integer and varying the second argument alone.
+In Section~\ref{sec:wz} the initial row sums to $-6\zeta(4)$ after
+differentiation. In Section~\ref{sec:finite} its finite counterpart
+vanishes modulo $p$. Section~\ref{sec:shalev} gives another proof of
+Theorem~\ref{thm} using Shalev's four-parameter theorem
+\cite[Theorem~3.1(ii)]{Shalev}, which predates Jha's question.
 
 \section{A rational Wilf--Zeilberger proof}\label{sec:wz}
 
@@ -309,32 +320,166 @@ Since $T_1=-315/8$, equation \eqref{five} now yields
 This proves \eqref{goal} as a consequence of Shalev's theorem.
 \end{proof}
 
-\section{Formal verification}\label{sec:lean}
-The accompanying Lean~4 development proves Theorem~\ref{thm}
-by the argument of Section~\ref{sec:wz}. Its entry point is
-\texttt{Jha.equation\_nine}. The statement uses the real
-\texttt{HasSum} predicate, with $t=n+1$ for $n$ ranging over the
-natural numbers starting at zero. In particular, convergence is part
-of the conclusion. The source defines $U_n$ by $U_0(w)=1/w^4$ and
-\eqref{rec}. It proves \eqref{shift} by induction, verifies
-\eqref{cert} by ring normalization and obtains the factorial expression
-in Lemma~\ref{edges} by the product rule and induction on $n$.
+\section{The finite congruence}\label{sec:finite}
 
-The development uses Lean and Mathlib version 4.24.0.
-The script \texttt{Audit.lean} restates the conclusion using standard
-definitions. The script \texttt{Replay.lean} rechecks the theorem and
-its transitive dependencies with Lean's kernel, starting from an empty
-environment at trust level zero. The run covered $47\,435$ declarations.
-The only axioms reported were \texttt{propext}, \texttt{Classical.choice}
-and \texttt{Quot.sound}. Section~\ref{sec:shalev} is a separate
-mathematical argument. A supplementary symbolic check covers the
-polynomial substitutions and telescoping correction in that section.
+Fix a prime $p>5$ and set $m=(p-1)/2$. We shall sum the differentiated
+pair over two finite regions. The reflection below identifies the right
+edge of one region with the sloping edge of the other.
+
+\subsection{Reduction modulo a prime}
+The factor $3t-1$ can equal $p$. Expanding the binomial coefficients
+and cancelling this factor over $\mathbb Q$ gives
+\begin{equation}\label{cancelT}
+ T_t=\frac{(-1)^t Q(t)\,3t(3t-2)!(t!)^5}
+ {t^4(2t-1)((2t)!)^4}.
+\end{equation}
+For $1\le t\le m$ the denominator in \eqref{cancelT} is prime to $p$,
+proving the integrality claim in Theorem~\ref{congr}.
+
+Work in the ring $A=\Fp[\varepsilon]/(\varepsilon^2)$. A rational
+function $R$ with coefficients in $\mathbb Z_{(p)}$ and unit denominator
+at $k$ satisfies
+\[
+ R(k+\varepsilon)=R(k)+R'(k)\varepsilon\quad\text{in }A.
+\]
+This follows from $(a+b\varepsilon)^{-1}=a^{-1}-ba^{-2}\varepsilon$
+for $a\ne0$. Define
+\[
+ f_n(k)=[\varepsilon]F_n(k+\varepsilon),\qquad
+ g_n(k)=[\varepsilon]G_n(k+\varepsilon).
+\]
+We use $f_n(k)$ for $0\le n\le m$, $1\le k\le m$ and $g_n(k)$ for
+$0\le n<m$, $1\le k\le m+1$. All denominators are units on these
+respective ranges. Indeed $2n<p$ and $k+n\le 2m=p-1$, and for $g_n$
+also $2n+1<p$.
+
+Taking the linear coefficient in \eqref{wz} and using Lemma~\ref{edges}
+with \eqref{cancelT} gives, in $\Fp$,
+\begin{align}
+ g_n(k+1)-g_n(k)&=f_{n+1}(k)-f_n(k)
+        &&(0\le n<m,\ 1\le k\le m),\label{gwz}\\
+ 6g_n(1)&=T_{n+1} &&(0\le n<m).\label{gb}
+\end{align}
+
+\begin{lemma}\label{reflect}
+For $0\le n<m$,
+\begin{equation}\label{reflectg}
+ g_n(m+1)+g_n(m-n)=f_n(m-n).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Reversing the products in \eqref{kernel} gives $U_n(-n-w)=U_n(w)$.
+The signs from the numerator and denominator agree, since their
+degrees differ by four. Put $L(w)=-(w-2n-1)P(n+1,w-1)$ for this fixed
+$n$. Expanding the polynomial $P$ gives
+\[
+ L(w)-L(-n-w)=(2w+n)(4n+2)^5.
+\]
+Multiplication by $U_n(w)/D_n$ proves the rational identity
+\[
+ G_n(w)-G_n(-n-w)=F_n(w).
+\]
+Set $w=m-n+\varepsilon$. Then $-n-w=-m-\varepsilon=m+1-\varepsilon$
+in $A$. Reading the coefficient of $\varepsilon$ gives \eqref{reflectg}.
+\end{proof}
+
+\begin{lemma}\label{hor}
+In $\Fp$ one has
+\[
+ \sum_{k=1}^{m}f_0(k)=0,\qquad f_m(k)=0\quad(1\le k\le m).
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{edges}, $f_0(k)=-6k^{-4}$. Doubling the half sum of
+$k^{-4}$ gives the sum over $\Fp^\times$, which vanishes since
+$p-1\nmid 4$. For the last row the product $(w-2m)_{5m+1}$ contains
+the two factors $w-k$ and $w+p-k$. Their indices, starting from zero,
+are $2m-k$ and $2m-k+p$, both in $[0,5m]$. At $w=k+\varepsilon$
+their product is $\varepsilon^2=0$ in $A$. This proves the second claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{congr}]
+Let $R_n(a)=\sum_{k=1}^{a}f_n(k)$ for $0\le a\le m$ and set
+\[
+ s_n=R_n(m)+R_n(m-n)\qquad (0\le n\le m).
+\]
+For $0\le n<m$, summing \eqref{gwz} to $a=m$ and to $a=m-n-1$ gives
+\begin{align*}
+ R_{n+1}(m)-R_n(m)&=g_n(m+1)-g_n(1),\\
+ R_{n+1}(m-n-1)-R_n(m-n)&=g_n(m-n)-g_n(1)-f_n(m-n).
+\end{align*}
+The final term in the second line accounts for the shortening of the
+row by one. Adding and applying \eqref{reflectg} yields
+$s_{n+1}-s_n=-2g_n(1)$. Lemma~\ref{hor} gives $s_0=s_m=0$.
+By \eqref{gb} we obtain in $\Fp$
+\[
+ \sum_{t=1}^{m}T_t=6\sum_{n=0}^{m-1}g_n(1)=3(s_0-s_m)=0.
+ \qedhere
+\]
+\end{proof}
+
+\subsection{A consequence for Zhao's series}
+Following \cite[\S9]{Jha}, write
+\begin{align*}
+ S_{\mathrm{XIV}}(p)
+ &=\sum_{n=0}^{p-1}
+ \frac{(\frac12)_n^5(\frac14)_n(\frac34)_n(\frac13)_n(\frac23)_n}{(n!)^9}
+ \left(-\frac{27}{256}\right)^n W(n),\\
+ W(n)&=4528n^4+3180n^3+972n^2+147n+9.
+\end{align*}
+\begin{corollary}\label{zhaocor}
+For every prime $p>5$ one has
+$S_{\mathrm{XIV}}(p)\equiv9p^4\pmod{p^9}$.
+\end{corollary}
+\begin{proof}
+Jha \cite[Theorem~9.1(3)]{Jha} proves that this congruence is equivalent
+to \eqref{C}. Apply Theorem~\ref{congr}.
+\end{proof}
+
+\section{Formal verification}\label{sec:lean}
+
+The formalization uses Lean and Mathlib version 4.24.0.
+The sources and the verification log are available in release
+\texttt{v1.1.0} at
+\url{https://github.com/nogongpal-pixel/Jha-Equation-9/tree/v1.1.0/lean}.
+
+\subsection*{The real sum}
+The theorem \texttt{Jha.equation\_nine} proves Theorem~\ref{thm}
+by the argument of Section~\ref{sec:wz}. It uses the real
+\texttt{HasSum} predicate, with $t=n+1$ for $n$ starting at zero.
+The source defines $U_n$ by $U_0(w)=1/w^4$ and \eqref{rec},
+proves \eqref{shift} by induction and verifies \eqref{cert} by ring
+normalization. It obtains the factorial expression in Lemma~\ref{edges}
+by the product rule and induction on $n$.
+
+\subsection*{The finite sum}
+The theorem \texttt{Jha.conjecture\_9\_5} forms the sum in \eqref{C}
+over $\mathbb Q$ using the original binomial expression and proves
+that $p$ divides its reduced numerator and does not divide its reduced
+denominator. The proof establishes \eqref{cancelT} in $\mathbb Q$,
+verifies the product recurrences and the WZ certificate in the dual
+numbers of $\Fp$, and combines the two finite sums as in
+Section~\ref{sec:finite}. The only hypotheses are that $p$ is prime
+and $p>5$.
+
+\subsection*{Kernel checks and scope}
+The file \texttt{Audit.lean} restates the two conclusions using standard
+definitions. For each theorem \texttt{Replay.lean} starts from a fresh
+empty environment at trust level zero and rechecks its proof and
+transitive dependencies with Lean's kernel. The runs covered $47\,435$
+declarations for the real sum and $14\,662$ for the finite sum.
+The only axioms reported in either run were \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+
+The use of Jha's reduction in Corollary~\ref{zhaocor} and the second
+proof of Theorem~\ref{thm} in Section~\ref{sec:shalev} are outside
+the formalization. A supplementary symbolic check covers the polynomial
+substitutions and telescoping correction in Section~\ref{sec:shalev}.
 
 \subsection*{Use of artificial intelligence}
 The author requested the investigation and its formal verification.
-OpenAI's Codex developed the two arguments, wrote the Lean formalization
-and verification scripts, and drafted this manuscript. The kernel
-verification described above applies to the formal theorem.
+OpenAI's Codex developed the mathematical arguments, wrote the Lean
+formalization and verification scripts, and drafted this manuscript.
 
 \begin{thebibliography}{9}
 

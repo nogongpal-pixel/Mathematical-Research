@@ -1,0 +1,99 @@
+Jha’s series for π⁴ and its companion congruence
+Lean 4 verification for v1.1.0
+
+Jha.conjecture_9_5 proves (C) for every prime p > 5.
+Jha.equation_nine proves the real HasSum identity in equation (9).
+Source  https://doi.org/10.5281/zenodo.24769400, §§9.5 and 10.
+Mathlib  v4.24.0 at f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+
+Each direct WZ proof was replayed with its dependencies from an empty
+Lean environment at trust level zero. The dependency sets overlap.
+This run excludes Jha’s reduction for the corollary modulo p⁹ and
+the second proof of the series via Shalev.
+
+Run from the directory containing lean-toolchain with the pinned
+dependencies installed. The complete command is bash check.sh.
+
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+✔ [2732/2735] Built Jha.CWZ (5.1s)
+✔ [2733/2735] Built Jha.Congruence (4.2s)
+✔ [2734/2735] Built Jha (4.5s)
+Build completed successfully (2735 jobs).
+Jha.equation_nine :
+  HasSum
+    (fun n =>
+      have t := n + 1;
+      (-1) ^ t * (566 * ↑t ^ 2 - 445 * ↑t + 89) * ↑((3 * t).choose t) /
+        (↑t ^ 4 * (2 * ↑t - 1) * (3 * ↑t - 1) * ↑((2 * t).choose t) ^ 3))
+    (-2 * Real.pi ^ 4 / 5)
+'Jha.equation_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jha.wz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jha.G_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jha.F_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jha.G_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jha.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jha.first_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Jha.conjecture_9_5 (p : ℕ) (prime : Nat.Prime p) (hp : 5 < p) :
+  have s :=
+    ∑ i ∈ Finset.range ((p - 1) / 2),
+      have t := i + 1;
+      (-1) ^ t * (566 * ↑t ^ 2 - 445 * ↑t + 89) * ↑((3 * t).choose t) /
+        (↑t ^ 4 * (2 * ↑t - 1) * (3 * ↑t - 1) * ↑((2 * t).choose t) ^ 3);
+  ↑p ∣ s.num ∧ ¬p ∣ s.den
+'Jha.conjecture_9_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jha.C.wz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jha.C.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jha.C.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jha.C.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jha.C.rational_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying Jha.conjecture_9_5
+Axiom: propext
+Axiom: Quot.sound
+Axiom: Classical.choice
+Transitive closure: 14662 declarations
+Rechecked 250 nonempty modules
+Rechecked 500 nonempty modules
+PASS: Jha.conjecture_9_5 and its dependencies replayed at trust level zero.
+Replaying Jha.equation_nine
+Axiom: propext
+Axiom: Classical.choice
+Axiom: Quot.sound
+Transitive closure: 47435 declarations
+Rechecked 250 nonempty modules
+Rechecked 500 nonempty modules
+Rechecked 750 nonempty modules
+Rechecked 1000 nonempty modules
+Rechecked 1250 nonempty modules
+Rechecked 1500 nonempty modules
+PASS: Jha.equation_nine and its dependencies replayed at trust level zero.
+
+SHA-256 of the verified project inputs
+
+e4abb9f48065ce42806b9dde88208abca953a338bc44c2c8a5920d9d4b806224  Audit.lean
+b47eddc12738e3e1bb441f5030ff29fd59270b3d044f1dedf79929c01c9c8a25  Jha.lean
+b322b462da4b7e5000c2f56ae97c35e554fc77a06abd792ce31e51ccc14615ba  Jha/Bound.lean
+2bb06a9c04afd75a2593fd9c4cbd44c6990b536a58bccbf64284f10e7b4f47ce  Jha/CBoundary.lean
+43883c8efae078bf25f0fcd390056c34a7b711c8050cc0d6c41b83b74b8eea9c  Jha/CCert.lean
+20660b5e8430b8e356e7627d573dbbc26bc84c85cf6e9673095e7f9f93ff2a4c  Jha/CDefs.lean
+2f2ce6c6be34d6ac26eba3e8102a8eb62ddae32e19141a8224cafdf4ceeb1660  Jha/CEdge.lean
+17683bd6dd2569b1949306a1dcc7cedf5fe46ed0a0425e60e20e39f13275113c  Jha/CGrid.lean
+b6125d8156030c7178eef8fe75adf01f25404d27040b649a40d33fe29177567c  Jha/CHarm.lean
+ea363a102bc0a294eea0b31e5686e3145796f173eb982ca6afad34f186756f6f  Jha/CRat.lean
+9651c09b7230723e1f4a0ec47daf75a7e0f2f6c9a98315e5f09b836647839f93  Jha/CReflect.lean
+d256421dafd189d0329976b33c3479b55f1933eff7d5257e244258eaeb2aca4f  Jha/CStep.lean
+99864c3ba0a082f0d8ae7e0694f28b2de3c8b283f1107d9b931d2570acbdcf0e  Jha/CWZ.lean
+55fe8072f9e144975b289e8b83bbf6442ef9e58c9a608acd821f686ab82ff09d  Jha/Combine.lean
+4e84192f582e343471ccbdf2f79114eb3ba888a344ab236aab678fda7386cf22  Jha/Congruence.lean
+cfd0e42347cecdae777b91490ed310d46f6a60e1fe85325734eb915bd8816852  Jha/Defs.lean
+23c4d5e12d43388fce388b9dbfe4b27aed2309fd355d8e4490d4de1b872f3641  Jha/Factorial.lean
+f63515c8b3ee9d60fba62d9e5a32bf29159de103a65769f14be40093bb06372a  Jha/GTop.lean
+f45a994e77598857c77c047627ec389287c1696b1b80cfa30f09be3c6d0ac63e  Jha/Regular.lean
+22b8e65186ef45215e203ec36b41c9b63ee7f3492a046bac50c7f81f78058033  Jha/Sum.lean
+05d2bcde78bc0b5672362d616d25f0216f6b331880ab50e2a991b6b8c564ca72  Jha/Term.lean
+2d4d7d07589ea73835ba21a1de86a70f33c9b57d7d8ade60f04b5a7080bb9160  Jha/WZ.lean
+4939d560d62b29b57b9661da794aa9e540fc9083eeb882a3b180fe4d63ae6770  README.md
+079aa64cfb65923a08430e26f458bda549b4926f4edfbd3392905efa7f4e2bc8  Replay.lean
+00b7f89c28f7b94586ce667ca270886dce26cfa85fdc1fc45b91fe86515a0d96  check.sh
+b01c9b1e594c01543eebe52f1e6f2bb7911561c3c3d484dce1cb5d6df1dbc446  lake-manifest.json
+a610260aa66ae2b6fa422861484a655dd8e484a2bff3476e3a5cd5c2ae3fc31b  lakefile.toml
+42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434  lean-toolchain

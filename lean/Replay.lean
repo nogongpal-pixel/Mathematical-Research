@@ -1,7 +1,7 @@
 import Lean
 import Lean.Replay
 
-/-! Recheck the main theorem and its transitive proof dependencies starting
+/-! Recheck the selected theorem and its transitive proof dependencies starting
     with an empty kernel environment. No Mathlib declaration is preinstalled. -/
 open Lean
 
@@ -23,11 +23,15 @@ partial def gather (src : Kernel.Environment) (key : Name) :
   | _ => pure ()
   for d in ci.getUsedConstantsAsSet do gather src d
 
-def main : IO Unit := do
+def main (args : List String) : IO Unit := do
+  let (mod, target) ← match args with
+    | [] | ["real"] => pure (`Jha, `Jha.equation_nine)
+    | ["congruence"] => pure (`Jha.Congruence, `Jha.conjecture_9_5)
+    | _ => throw (IO.userError "Expected real or congruence")
+  IO.println s!"Replaying {target}"
   initSearchPath (← findSysroot)
-  let env ← importModules #[{module := `Jha}] {}
+  let env ← importModules #[{module := mod}] {}
   let src := env.toKernelEnv
-  let target := `Jha.equation_nine
   let (_, decls) ← (gather src target).run {}
   IO.println s!"Transitive closure: {decls.size} declarations"
   (← IO.getStdout).flush
