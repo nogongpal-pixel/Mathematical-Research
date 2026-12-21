@@ -7,7 +7,7 @@
 \usepackage[letterpaper,textwidth=6.15in,textheight=8.72in]{geometry}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={A cyclotomic square for Ni's truncated Appell sum},
- pdfkeywords={supercongruences, finite sums, multiple harmonic sums, Lean}}
+ pdfkeywords={cyclotomic congruences, Appell series, q-Watson summation, Lean}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -50,8 +50,8 @@ Let $n=2m+1\ge3$ and $Q=q^2$. In $\mathbb Q[q]/(\Phi_n(q)^2)$,
 \end{equation}
 \end{theorem}
 
-The first case proves \cite[Conjecture 3.1]{Ni}. In the second case the
-exponent differs from $3(n-1)/4$ by $mn/2$, a multiple of $n$.
+The first case proves \cite[Conjecture 3.1]{Ni}. In the second case
+$m(m+2)-3(n-1)/4=mn/2$ is a multiple of $n$.
 We give finite difference proofs of the required specializations of
 the $q$-Chu--Vandermonde and $q$-Watson formulas
 \cite[(1.17), (1.20)]{Ni}.
@@ -147,11 +147,13 @@ $(Q)_m^4(-Q)_m$ gives an integer polynomial divisible by $\Phi_n^2$
 in $\mathbb Z[q]$, since $\Phi_n^2$ is monic.
 
 \section*{Scope of the formal verification}
-In \texttt{Four.Ni}, the theorems \texttt{ni\_conjecture} and
-\texttt{ni\_even} prove the two branches of Theorem~\ref{ni:main}
-in the quotient ring. The theorem \texttt{ni\_3\_1} also gives the
-odd-$m$ divisibility in $\mathbb Z[q]$.
-The verification uses Lean 4.24.0 and Mathlib v4.24.0.
+In \texttt{Four.Ni}, \texttt{ni\_conjecture} proves vanishing for odd $m$
+and \texttt{ni\_3\_1} proves the corresponding divisibility in $\mathbb Z[q]$.
+For $m=2k$, \texttt{ni\_even} verifies the second branch of~\eqref{ni:double}
+after multiplying by $(Q^2;Q^2)_k^2$ and proves this factor is a unit.
+The \href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/problems/ni-3-1/Audit.lean}{six statements}
+\href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/problems/ni-3-1/verification.txt}{replayed at trust level zero}
+with Lean and Mathlib 4.24.0 cover 27,380 declarations.
 
 \paragraph{Use of artificial intelligence.}
 The author requested this investigation. OpenAI's Codex generated

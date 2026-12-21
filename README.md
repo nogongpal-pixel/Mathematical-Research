@@ -29,10 +29,10 @@ The two Guo–Schlosser entries concern different factors. At composite $n$, div
 ## Manuscripts
 
 **A · Jha’s series for π⁴ and its companion congruence**
-[PDF](paper/jha-equation-9.pdf) · [LaTeX](paper/main.tex) · [Lean](lean/) · [Second proof](secondary/) · [v1.1.0](https://github.com/nogongpal-pixel/Mathematical-Research/releases/tag/v1.1.0) · [v1.0.0](https://github.com/nogongpal-pixel/Mathematical-Research/releases/tag/v1.0.0)
+[PDF](paper/jha-equation-9.pdf) · [LaTeX](paper/main.tex) · [Lean](lean/) · [Second proof](secondary/) · [Current package](downloads/jha/jha-complete.zip) · [v1.1.0](https://github.com/nogongpal-pixel/Mathematical-Research/releases/tag/v1.1.0) · [v1.0.0](https://github.com/nogongpal-pixel/Mathematical-Research/releases/tag/v1.0.0)
 
 **B · Cyclotomic congruences, prime-power truncations and colored harmonic sums**
-[PDF](finite-congruences/paper/main.pdf) · [LaTeX](finite-congruences/paper/main.tex) · [Lean](finite-congruences/lean/) · [Exact calculations](finite-congruences/check/) · [한국어 안내](finite-congruences/README.md)
+[PDF](finite-congruences/paper/main.pdf) · [LaTeX](finite-congruences/paper/main.tex) · [Lean](finite-congruences/lean/) · [Prime-power proof](problems/jha-prime-powers/lean/) · [Exact calculations](finite-congruences/check/) · [한국어 안내](finite-congruences/README.md)
 
 **C · Monotonicity of overpartitions with parts between n and 2n−1**
 [PDF](problems/dousse-kim-4-4/proof.pdf) · [LaTeX](problems/dousse-kim-4-4/proof.tex) · [Lean](dousse-kim/lean/) · [Kernel replay](problems/dousse-kim-4-4/verification.txt)
@@ -52,7 +52,7 @@ With Git, Bash and [elan](https://github.com/leanprover/elan) installed, run the
 bash problems/check.sh ni-3-1
 ~~~
 
-All five projects use Lean and Mathlib 4.24.0. The [verification guide](problems/README.md) explains the kernel replay, local builds and checksums.
+The five manuscripts use six Lean projects, all pinned to Lean and Mathlib 4.24.0. The prime-power proof has a dedicated [project and replay](problems/jha-prime-powers/lean/). The [verification guide](problems/README.md) explains the kernel replay, local builds and checksums.
 
 ## Authorship and review
 

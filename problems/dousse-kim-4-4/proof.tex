@@ -41,7 +41,7 @@ for this term. We formalize the proof over $\Z[[q]]$ in Lean~4.
 \maketitle
 
 \section{The conjecture}
-In an overpartition the first occurrence of each distinct part may
+In an overpartition the last occurrence of each distinct part may
 be overlined. Let $\overline p_n(d)$ count overpartitions of $d$
 with all parts in $\{n,n+1,\ldots,2n-1\}$, with the empty overpartition
 counted once. Write
@@ -302,14 +302,14 @@ uses \eqref{up} with $a=n+1$ and $l=n-2$. Adding proves
 \newpage
 \section{Formal verification and scope}\label{sec:lean}
 We use Lean and Mathlib version 4.24.0.
-The theorem \code{DK.dousse\_kim\_4\_4} takes a number
-$n$ of type \code{Nat}, a proof of $0<n$, and an arbitrary
-$d$ of type \code{Nat}. Its conclusion is the nonnegativity of
-the coefficient of degree $d$ in \eqref{target}. It uses
-\code{PowerSeries} over $\Z$. The denominator has constant term
-$1$ and \code{DK.inv\_product} identifies its inverse with the product
-of geometric series. No hypothesis on the signs of the coefficients
-of another power series is required.
+For every $n>0$ and $d\ge0$, the theorem
+\href{\src/blob/main/dousse-kim/lean/DK.lean}{\code{DK.dousse\_kim\_4\_4}}
+proves the nonnegativity of the coefficient of degree $d$ in
+\eqref{target} over $\Z[[q]]$. The denominator has constant term
+$1$, and \code{DK.inv\_product} identifies its inverse with the product
+of geometric series. The counting interpretation in Section~1
+then gives $\overline p_n(d+1)\ge\overline p_n(d)$ for $d\ge1$ by
+taking the coefficient of degree $d+1$.
 
 \begin{center}
 \small
@@ -337,8 +337,9 @@ For this build the closure contains 7,928 declarations.
 Its only axioms are \code{propext},
 \code{Classical.choice} and \code{Quot.sound}.
 The \href{\src/tree/main/dousse-kim/lean}{Lean project} and
-\href{\src/tree/main/problems/dousse-kim-4-4}{reproduction instructions and log}
-are available in the accompanying repository.
+\href{\src/blob/main/problems/dousse-kim-4-4/verification.txt}{kernel log}
+include the formal statement and the replay result.
+For reproduction, follow the \href{\src/tree/main/problems/dousse-kim-4-4}{project instructions}.
 
 \medskip
 \noindent\textbf{Research and AI disclosure.}

@@ -8,16 +8,17 @@
 
 For each fixed loop count $N\ge1$ and real $x=t/s>0$, the paper gives the first four Laurent coefficients of the massless on-shell planar ladder integral with unit propagator powers in $D=4-2\varepsilon$ dimensions. The conventions follow [Cesinger et al., Eq. (15)](https://arxiv.org/pdf/2611.39615v1#page=3). Their [Appendix A](https://arxiv.org/pdf/2611.39615v1#page=7) gives the patterns through eight loops and conjectures the general formulas.
 
-In the notation of the paper, $q=-\varepsilon$ and $C_N=4^N/(N!)^2$. Equation (1) gives the cubic Taylor polynomial of $q^{2N}B^{(N)}(x)/C_N$ with a remainder $q^4g(q)$ holomorphic near zero. The coefficient at order $q^3$ comes from evaluating the terms with one or two active spacings. The leading coefficient also follows from the one-row case of the [rectangular fishnet formula](https://arxiv.org/pdf/2202.12296v2#page=7).
+Set $q=-\varepsilon$ and $C_N=4^N/(N!)^2$. The Schwinger integral is holomorphic on $0<\Re q<1/(2N)$. Equation (1) gives the continuation of $q^{2N}B^{(N)}(x)/C_N$ to zero as a cubic Taylor polynomial plus $q^4g_{N,x}(q)$, with $g_{N,x}$ holomorphic at zero. The coefficient of $q^3$ comes from terms with one or two active spacings. The leading coefficient also follows from the one-row case of the [rectangular fishnet formula](https://arxiv.org/pdf/2202.12296v2#page=7).
 
 ## Formal statements
 
 | Claim | Lean declaration |
 | --- | --- |
-| The four coefficients in the original $\varepsilon$ convention, (A.3)–(A.6) | [`Ordered.appendix_A3_A6`](lean/LadderBox/Appendix.lean) |
-| Complex expansion in equation (1) of the paper | [`Ordered.equation_one`](lean/LadderBox/Laurent.lean) |
-| Real expansion and the boundary integral identity | [`Ordered.four_coefficients` and `Ordered.boundary_identity`](lean/LadderBox/Main.lean) |
-| Bessel generating function in (20) of Cesinger et al., coefficientwise | [`BesselFormal.all_loops`](lean/LadderBox/Appendix.lean) |
+| Schwinger integral in the strip and its continuation after multiplying by $q^{2N}$ | [`Ordered.box_strip`](lean/LadderBox/BoxStrip.lean#L12) and [`Ordered.complexBox_half_disk`](lean/LadderBox/BoxStrip.lean#L42) |
+| The four coefficients in the original $\varepsilon$ convention, (A.3)–(A.6) | [`Ordered.appendix_A3_A6`](lean/LadderBox/Appendix.lean#L34) |
+| Complex expansion in equation (1) of the paper | [`Ordered.equation_one`](lean/LadderBox/Laurent.lean#L32) |
+| Real expansion and the boundary integral identity | [`Ordered.four_coefficients`](lean/LadderBox/Main.lean#L35) and [`Ordered.boundary_identity`](lean/LadderBox/Main.lean#L28) |
+| Bessel generating function in (20) of Cesinger et al., including the constant term | [`BesselFormal.all_loops`](lean/LadderBox/Appendix.lean#L66) |
 
 In Lean, `Ordered.box n x q` has $N=n+1$ loops. The proof starts from the positive Schwinger integral in Section 1. Deriving that representation from a momentum integral in noninteger dimension and summing an infinite series over loop orders lie outside the claim. The [kernel replay](lean/Replay.lean) rechecks 3,977 declarations in 153 project modules with Lean and mathlib preloaded.
 

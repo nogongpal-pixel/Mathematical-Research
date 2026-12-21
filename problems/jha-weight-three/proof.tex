@@ -202,12 +202,17 @@ The proof still gives $X_{01}+X_{00}/3=-3qZ_2(1)/4-11Z_3(0)/9$
 at this prime, since the elimination divides by six.
 
 \section*{Scope of the formal verification}
-The theorem \texttt{Four.Weight.weight\_three\_zmod} is the
-finite-sum statement of Theorem~\ref{w3:theorem}.
-It covers primes $p>7$ with $p\equiv3\pmod4$ under the stated
-residue convention. The separate formula at $p=7$ is outside
-this formalization.
-The verification uses Lean 4.24.0 and Mathlib v4.24.0.
+The Lean theorem
+\href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/finite-congruences/lean/Four/WeightMain.lean}{\texttt{Four.Weight.weight\_three\_zmod}}
+proves Theorem~\ref{w3:theorem} directly for the sums over $1\le j<k<p$.
+Its hypotheses are primality, $p>7$ and $p\equiv3\pmod4$.
+Both single sums use residue $1$. The companion theorem
+\texttt{weight\_three} proves the identity over any field of
+characteristic $p$ under the same hypotheses. The separate formula for
+$p=7$ is proved above. The
+\href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/problems/jha-weight-three/verification.txt}{kernel record}
+lists both statements and the replay of their dependencies from an
+empty environment in Lean~4.24.0 with Mathlib~v4.24.0.
 
 \paragraph{Use of artificial intelligence.}
 The author requested this investigation. OpenAI's Codex generated

@@ -374,7 +374,7 @@ prove \eqref{tw:main}.
 \end{proof}
 
 \section*{Scope of the formal verification}
-The Lean theorem \texttt{jha\_prime\_powers} in \texttt{PPJhaPrimePowers.lean}
+The Lean theorem \href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/problems/jha-prime-powers/lean/PPJhaPrimePowers.lean}{\texttt{jha\_prime\_powers}} in \texttt{PPJhaPrimePowers.lean}
 states all three congruences for every prime $p>5$ and integer $r\ge1$.
 In its unnormalized form, put $P=p^{2r}$ and
 $\Delta=\tfrac76 p^{2r+3}B_{p-3}$. The conclusion is
@@ -403,7 +403,10 @@ prime-level evaluations within the proof.
 
 The archive uses Lean~4.24.0 and Mathlib~v4.24.0. Starting from an
 empty kernel environment at trust level zero, \texttt{Replay.lean}
-rechecks the final theorem and its transitive dependencies. It checks
+rechecks the final theorem and its transitive dependencies. The
+\href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/problems/jha-prime-powers/verification.txt}{replay log}
+records $22\,045$ declarations for the joint theorem alone and $22\,054$
+for the six selected targets together. The checker verifies
 that the replayed proof and type agree with the originals. The
 accepted axioms are propositional extensionality
 (\texttt{propext}), classical choice (\texttt{Classical.choice})

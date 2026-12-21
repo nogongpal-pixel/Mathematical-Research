@@ -47,13 +47,25 @@ translation of a conjecture is the only possible reading.
 | Proposition 3.3 and odd example | Counter.counterexample12, Counter.counterexample27 | Complete. For d=5 and r=1 both truncations fail divisibility by [n] after cancellation in each case. |
 | Theorem 3.1 | Expansion.both_of_field | Partial. Both sums vanish modulo x⁴ under explicit specialization and local ring data. The proofs include the interpolation sum, expansion and reflection. The concrete local model, parameter conditions, lifts and passage to cyclotomic divisibility remain outside Lean. |
 | Lemma 4.2 | Tower.finite_rows | Complete finite identities for all N. Tower.centered_quotients and Tower.entries_nonzero check the neighboring quotients and nonvanishing. |
-| Theorem 4.1 | Tower.factorial_towers | Conditional. Needs Represents for each row, ProductData (including scales and valuation bounds), harmonic congruences hL and hJ, and the initial congruences for a supplied Bernoulli residue. The code does not identify B with a Bernoulli number independently. |
+| Theorem 4.1 | Tower.PrimePower.jha_prime_powers | Complete in the separate prime-power project. All three rational congruences hold for primes $p>5$ and $r\ge1$. The project proves the prime-level evaluations, including the Bernoulli coefficient, and lifts them to every exponent. |
 | Theorem 5.1 | Weight.weight_three_zmod | Complete for primes p>7 with p ≡ 3 mod 4 under the displayed residue convention. The separate p=7 reformulation is in the written proof. |
 | Theorem 6.1 | WeightFour.jha_weight_four, WeightFour.weight_four, WeightFour.weight_four_original | Complete for every prime p>5. Includes the input proofs, both residue conventions and the projected ranks. |
 
 `targets.txt` is the replay list. The full archive also provides
 the exact integer elimination scripts and a check of all 373 column
 definitions against the generating code.
+
+## Prime powers
+
+The checker in this directory includes the earlier conditional transfer lemma, <code>Tower.factorial_towers</code>. The full proof of Theorem 4.1 has a dedicated [source directory](https://github.com/nogongpal-pixel/Mathematical-Research/tree/main/problems/jha-prime-powers/lean) and [replay record](https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/problems/jha-prime-powers/verification.txt). The two B archives include the dedicated project as a subdirectory of this Lean project. In either extracted archive, run the following from the directory containing this README.
+
+~~~sh
+cd prime-powers
+lake exe cache get
+bash check.sh
+~~~
+
+In a repository clone, run the dedicated checker from <code>problems/jha-prime-powers/lean</code>. The final theorem alone depends on 22,045 declarations. The six-target audit covers 22,054 declarations including the dependencies shared among the targets.
 
 ## Weight four
 

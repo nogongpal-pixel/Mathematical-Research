@@ -7,7 +7,7 @@
 \usepackage[letterpaper,textwidth=6.15in,textheight=8.68in]{geometry}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={A counterexample to Guo and Schlosser's Conjecture 3},
- pdfkeywords={supercongruences, finite sums, multiple harmonic sums, Lean}}
+ pdfkeywords={q-supercongruences, counterexamples, reduced numerators, Lean}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -93,28 +93,43 @@ $2\sum_{j=0}^8 R_j^5$, respectively, at the same root $\omega$.
 In particular, the factor $[n]$ in the printed modulus of
 \cite[Theorem 2]{GS} also fails under the reduced-numerator convention.
 
-For comparison, the following integer certificate gives the obstruction
-for $S_7$ in the form used in the formal verification. Write $S_7=N/E$ with
+An integer certificate treats all four bounds uniformly. Write
+$S_B=N_B/E_B$, where
 \begin{align*}
- E(q)&=(q^5)_7^5,\\
- N(q)&=\sum_{k=0}^7[10k+1]q^{5k}
-              \big((q)_k(q^{5+5k})_{7-k}\big)^5 .
+ E_B(q)&=(q^5)_B^5,\\
+ N_B(q)&=\sum_{k=0}^B[10k+1]q^{5k}
+              \big((q)_k(q^{5+5k})_{B-k}\big)^5 .
 \end{align*}
-For $\phi(q)=\Phi_3(q)=q^2+q+1$, the factors $1-q^{15}$ and
-$1-q^{30}$ give $\phi^{10}\mid E$. Since $\phi\mid[12]$,
-divisibility of the reduced numerator by $[12]$ would require
-$\phi^{11}\mid N$ in $\mathbb Q[q]$, hence in $\mathbb Z[q]$ by
-monicity. But $\phi(3)=13$, and evaluation of the eight terms gives
+Put $\phi(q)=\Phi_3(q)=q^2+q+1$ and $t=\lfloor B/3\rfloor$.
+The factors $1-q^{15j}$ for $1\le j\le t$ give $\phi^{5t}\mid E_B$.
+If the reduced numerator were divisible by $[n]$, then it would
+contain $\phi$ since $3\mid n$. Its reduced denominator would be
+coprime to $\phi$, forcing $\phi^{5t+1}\mid N_B$ over $\mathbb Q[q]$
+and hence over $\mathbb Z[q]$ by monicity. But $\phi(3)=13$ and
+direct evaluation gives
 \[
- N(3)\equiv827150951094\not\equiv0\pmod{13^{11}}.
+ N_B(3)\equiv c_B\,13^{5t}\pmod{13^{5t+1}},\qquad
+ \begin{array}{c|rrrr}
+ B&7&11&16&26\\ \hline
+ t&2&3&5&8\\
+ c_B&6&4&3&3
+ \end{array}
 \]
+For example, $6\cdot13^{10}=827150951094$ is the residue for $B=7$.
 
 \section*{Scope of the formal verification}
-In \texttt{Four.Counter}, the theorems \texttt{counterexample12} and
-\texttt{counterexample27} disprove the additional factor for both
-bounds by considering the reduced numerator of the rational sum.
-The two statements cover $n=12$ and $27$ with $d=5$ and $r=1$.
-The verification uses Lean 4.24.0 and Mathlib v4.24.0.
+In the namespace \texttt{Four.Counter}, the theorems
+\texttt{counterexample12} and \texttt{counterexample27} cover both
+bounds at each $n$ for $(d,r)=(5,1)$. They use the reduced numerator of the
+original rational function and certify the obstruction by integer
+evaluation at $q=3$. The argument at $\omega$ above explains why
+the same factor fails for all four bounds.
+
+The \href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/problems/guo-schlosser-3/Audit.lean}{Lean audit}
+selects three statements. Its
+\href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/problems/guo-schlosser-3/verification.txt}{kernel replay record}
+covers 11,306 declarations at trust level zero with Lean and
+Mathlib 4.24.0.
 
 \paragraph{Use of artificial intelligence.}
 The author requested this investigation. OpenAI's Codex generated

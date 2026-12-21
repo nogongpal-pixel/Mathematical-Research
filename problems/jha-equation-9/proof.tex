@@ -60,12 +60,14 @@ The series converges absolutely and satisfies
 \end{equation}
 \end{theorem}
 
-Absolute convergence follows at once from
+We have
 \begin{equation}\label{ratio}
  \frac{B_{t+1}}{B_t}=
  -\frac{3(3t+1)(3t+2)(t+1)^2}{16(2t+1)^4}
  \longrightarrow -\frac{27}{256}.
 \end{equation}
+Since $T_t/B_t\sim(283/3)t^{-4}$, the ratio $T_{t+1}/T_t$ has
+the same limit. The ratio test gives absolute convergence.
 
 The rational pair in Section~\ref{sec:wz} comes from fixing the first
 argument of Jha's pair XIV at a half-integer and varying the second
@@ -194,7 +196,10 @@ Differentiate \eqref{wz} and sum over $w=1,\ldots,K$. This gives
  =\sum_{k=0}^{K-1}\big(F_{n+1}'(k+1)-F_n'(k+1)\big).
 \]
 Letting $K\to\infty$ yields $G_n'(1)=s_n-s_{n+1}$.
-Using Lemma~\ref{edges} and Euler's evaluation of $\zeta(4)$, we obtain
+Thus Lemma~\ref{edges} gives the finite identity
+$\sum_{t=1}^N T_t=6(s_0-s_N)$. By \eqref{major},
+$|s_N|\le 256(N+1)2^{-N}\zeta(3)$.
+Taking the limit and using Euler's evaluation of $\zeta(4)$ gives
 \[
  \sum_{t=1}^{\infty}T_t=6s_0=-36\zeta(4)=-\frac{2\pi^4}{5}.
  \qedhere
@@ -306,19 +311,21 @@ This proves \eqref{goal} as a consequence of Shalev's theorem.
 
 \section*{Scope of the formal verification}
 
-The \href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/main/problems/jha-equation-9}{problem guide}
-links to the Lean sources and verification record. The development
-uses Lean and Mathlib version 4.24.0.
-The theorem \texttt{Jha.equation\_nine} proves Theorem~\ref{thm}
-by the argument of Section~\ref{sec:wz}. It uses the real
-\texttt{HasSum} predicate, with $t=n+1$ for $n$ starting at zero.
+The development uses Lean and Mathlib 4.24.0.
+The theorem
+\href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/lean/Jha.lean}{\texttt{Jha.equation\_nine}}
+states \eqref{goal} as a real \texttt{HasSum} with $t=n+1$ for
+$n\ge0$. It uses the proof in Section~\ref{sec:wz}.
+In Lean, \texttt{HasSum} takes the limit over all finite subsets of
+the index set. For real terms this also implies absolute convergence
+by \texttt{Summable.abs}.
 The source defines $U_n$ by $U_0(w)=1/w^4$ and \eqref{rec},
 proves \eqref{shift} by induction and verifies \eqref{cert} by ring
 normalization. It obtains the factorial expression in Lemma~\ref{edges}
 by the product rule and induction on $n$.
 
-The file \texttt{Audit.lean} restates the conclusion using standard
-definitions. The recorded run of \texttt{Replay.lean} starts from
+The \href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/problems/jha-equation-9/Audit.lean}{audit file} restates the conclusion using standard
+definitions. The \href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/problems/jha-equation-9/verification.txt}{recorded kernel check} starts from
 an empty environment at trust level zero and rechecks the proof
 and its transitive dependencies with Lean's kernel. The run covered
 47\,435 declarations. The only axioms reported were

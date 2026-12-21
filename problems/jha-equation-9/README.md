@@ -19,17 +19,17 @@ $$
 
 The first proof sums a differentiated Wilf–Zeilberger identity. The second extracts a coefficient from Shalev’s identity.
 
-**Lean scope.** The real HasSum theorem verifies convergence and the value by the first route. The paper proves absolute convergence by the ratio test. The symbolic calculation for the second route is a separate check.
+**Lean scope.** The theorem `Jha.equation_nine` uses the real `HasSum` predicate. Its consequence `Jha.equation_nine.summable.abs` gives absolute convergence. The paper also derives this by the ratio test. The kernel replay for the first proof covered 47,435 declarations. A separate symbolic check verifies the substitutions and telescoping correction for the second proof.
 
-**한국어** · 첫 번째 증명으로 무한급수의 수렴과 값을 검증했습니다. 절대수렴 판정과 두 번째 증명의 대수 계산은 별도로 다룹니다.
+**한국어** · 첫 번째 증명으로 무한급수의 합을 검증했고, 실수 급수의 절대수렴도 이 정리에서 따라옵니다. 두 번째 증명에서 사용한 다항식 대입과 망원합 계산은 별도로 검산했습니다.
 
 ## Sources
 
 - [Original question · Jha §10 (2) and Equation (9)](https://doi.org/10.5281/zenodo.24769400)
-- [Manuscript A · Theorem 1.1, pp. 1–5](../../paper/jha-equation-9.pdf) · [Relevant LaTeX](../../paper/main.tex#L47-L73)
+- [Manuscript A · Theorem 1.1, pp. 1–5](../../paper/jha-equation-9.pdf) · [Relevant LaTeX](../../paper/main.tex#L47-L75)
 - [`Jha.equation_nine`](../../lean/Jha.lean#L11-L22)
 
-[First proof](../../paper/main.tex#L94-L220) · [Second proof](../../paper/main.tex#L222-L323) · [Supplementary algebra check](../../secondary/) · [Finite analogue](../jha-9-5/)
+[First proof](../../paper/main.tex#L96-L225) · [Second proof](../../paper/main.tex#L227-L328) · [Supplementary algebra check](../../secondary/) · [Finite analogue](../jha-9-5/)
 
 ## Reproduce
 

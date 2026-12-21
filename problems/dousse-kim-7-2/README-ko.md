@@ -4,13 +4,12 @@
 
 ## 어떤 파일을 읽으면 되나
 
-- paper/DK72-ko.pdf는 한국어 해설이다. DK72-ko.tex는 Noto Serif CJK KR과 Noto Sans CJK KR을 설치한 환경에서 XeLaTeX으로 컴파일한다.
-- paper/DK72.pdf는 영문 증명이고 paper/DK72.tex는 원본이다. pdflatex를 두 번 실행하면 된다.
-- Lean/Main.lean의 DK72.conjecture_7_2는 원문 식 (2.3)의 점화식을 사용한다.
-- 같은 파일의 DK72.conjecture_7_2_polynomial은 식 (2.2)의 가우스 다항식 전개를 사용한다. 두 표현이 계수별로 일치한다는 정리가 Lean/Origin.lean의 DK72.original_coeff이다.
-- Lean/logs/types.txt는 정리의 타입과 공리를 보여 준다. Lean/logs/replay.txt는 의존성을 빈 환경에서 다시 검사한 기록이다.
-- checks/CROSSCHECK.md에는 변경된 논증과 별도 검산의 범위를 정리했다.
-- Widths.md는 폭 5와 6에서 Lean이 사용한 별도의 직접 증명에 대한 설명이다.
+- [한국어 해설](paper/DK72-ko.pdf)과 [LaTeX 원본](paper/DK72-ko.tex). Noto Serif CJK KR과 Noto Sans CJK KR을 설치한 환경에서 XeLaTeX으로 컴파일한다.
+- [영문 증명](paper/DK72.pdf)과 [LaTeX 원본](paper/DK72.tex). pdfLaTeX을 두 번 실행하면 된다.
+- [Lean 최종 정리](Lean/Main.lean) 중 `DK72.conjecture_7_2`는 원문 식 (2.3)의 점화식을, `DK72.conjecture_7_2_polynomial`은 식 (2.2)의 가우스 다항식 전개를 사용한다. [`DK72.original_coeff`](Lean/Origin.lean)는 두 표현의 계수가 모든 차수에서 일치함을 보인다.
+- [정리의 타입과 공리](Lean/logs/types.txt) 및 [빈 환경에서 의존성을 재검사한 기록](Lean/logs/replay.txt)
+- [논증과 별도 검산의 범위](checks/CROSSCHECK.md)
+- [폭 5와 6에서 Lean이 사용한 직접 증명](Widths.md)
 
 ## 증명의 흐름
 
@@ -29,7 +28,7 @@ lake exe cache get
 bash check.sh
 ```
 
-신뢰 수준 0의 Lean 자체 커널을 쓴다. 독립 구현 커널에 의한 검사는 수행하지 않았다. 16개 대상에는 최종 정리 두 개와 보조정리 14개가 포함된다. 최종 정리는 m,n 이외의 수학적 가정이 없다. 큰 정수 계산이 있어 여유 메모리가 충분한 환경을 권장한다.
+신뢰 수준 0의 Lean 자체 커널을 쓴다. 독립 구현 커널에 의한 검사는 수행하지 않았다. 최종 정리 두 개와 보조정리 14개를 검증하기 위해 총 41,260개 선언을 재검사했다. 최종 정리는 m,n 이외의 수학적 가정이 없다. 큰 정수 계산이 있어 여유 메모리가 충분한 환경을 권장한다.
 
 PDF의 계산은 checks 폴더에서 아래 명령으로 재현할 수 있다. 마지막 두 검사는 다른 식을 쓰는 독립 구현이다. C++ 검사에 GMP 개발 라이브러리가 필요하다.
 
@@ -41,7 +40,7 @@ g++ -O2 -std=c++17 independent_box.cpp -lgmpxx -lgmp -o independent_box
 ./independent_box
 ```
 
-AI가 작성한 연구 자료다. 인간 동료 심사나 최초성 확인은 거치지 않았다.
+OpenAI Codex가 증명을 개발하고 논문과 Lean 코드를 작성했다. 인간 동료 심사나 최초성 확인은 거치지 않았다.
 
 ## 재현 결과
 

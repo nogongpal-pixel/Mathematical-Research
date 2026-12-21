@@ -1,4 +1,5 @@
 \documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
 \usepackage[margin=26mm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
@@ -22,7 +23,8 @@
 \begin{abstract}
 For a planar ladder with four massless external legs and unit propagator
 powers in $4-2\varepsilon$ dimensions, we derive the first four Laurent
-coefficients for every fixed loop order. The leading coefficient agrees with
+coefficients for each fixed positive loop order and real $x=t/s>0$.
+The leading coefficient agrees with
 the one-row case of the rectangular fishnet formula of Arkani-Hamed, Hillman
 and Mizera. The next three coefficients give the all-loop formulas
 conjectured by Cesinger, Kardos, Klann, Moch and Schnetz in
@@ -79,7 +81,8 @@ Write $L=\log x$, $C_n=4^n/(n!)^2$, $T=4^{-n}\binom{2n}{n}$, $U=n^2T/[2(2n-1)]$ 
 \[
  H(x)=\int_0^x\frac{\frac12\log^2 t+3\zeta_2}{1+t}\,dt.
 \]
-Then the normalized integral is holomorphic in $q$ near zero and
+The normalized integral extends holomorphically from the strip
+$0<\Re q<1/(2n)$ to a neighborhood of zero, where
 \[
 \begin{aligned}
  \frac{q^{2n}}{C_n}B^{(n)}(x)
@@ -87,9 +90,10 @@ Then the normalized integral is holomorphic in $q$ near zero and
  &\quad + q^3\left\{nU\left[2H(x)-\frac{2n^2-2n-1}{n}\zeta_2L
  +\frac{2(2n^2-1)}{n^2}\zeta_3\right]\right.
  \\ &\qquad\quad\left.
- +\frac{n(n^2-6n+19)}6\zeta_3\right\}+O(q^4).
+ +\frac{n(n^2-6n+19)}6\zeta_3\right\}+q^4g_{n,x}(q).
 \end{aligned} \tag{1}
 \]
+Here $g_{n,x}$ is holomorphic at zero.
 \end{mainthm}
 Here $H=H_{-1,0,0}+3\zeta_2 H_{-1}$ in the notation of \cite{CKKMS}.
 In comparing coefficients, the substitution $q=-\varepsilon$ reverses
@@ -553,16 +557,15 @@ and every real $x>0$. \hfill$\square$
 
 \section{The Bessel generating function}
 
-We now deduce the generating function in \cite[Eq.~(20)]{CKKMS}, including the
-normalizing factor under the square root. Take $B^{(0)}=1$ and write
+For the generating function \cite[Eq.~(20)]{CKKMS}, take $B^{(0)}=1$ and write
 \[
  r_\Gamma=e^{\gamma_E\varepsilon}
  \frac{\Gamma(1+\varepsilon)\Gamma(1-\varepsilon)^2}{\Gamma(1-2\varepsilon)},
  \qquad y=\frac{g r_\Gamma}{\varepsilon^2},\quad v=2\sqrt{y},
  \quad I_j=I_j(v),\quad J_j=I_j(2v)
 \]
-where $I_j$ denotes the modified Bessel function. Coefficientwise in $y$,
-the result is
+where $I_j$ denotes the modified Bessel function. As $\varepsilon\uparrow0$,
+coefficientwise in $y$, we have
 \begin{align*}
  \sum_{n\ge0}g^nB^{(n)}
  &=J_0+\varepsilon v I_0 I_1 L+
@@ -611,33 +614,32 @@ At one loop, (1) gives
  -\varepsilon\left(2H(x)+\zeta_2 L+\frac{34}{3}\zeta_3\right)
  +O(\varepsilon^2).
 \]
-As a check on the normalization, all twelve coefficients at one, two
-and three loops were compared with Appendix B of \cite{BDS}. With
-the logarithm there set to $-L$ and the polylogarithm argument to $-x$,
-the conversion factors are respectively $x^\varepsilon$, $-x^{2\varepsilon}$
-and $1$. All twelve agree. The boundary tables were also reconstructed
-directly from the monomials for all $1\,770$ sorted sign-count sectors
-through twenty loops.
+All twelve coefficients at one, two and three loops agree with
+Appendix B of \cite{BDS} after setting the logarithm to $-L$ and the
+polylogarithm argument to $-x$ and multiplying by $x^\varepsilon$,
+$-x^{2\varepsilon}$ and $1$, respectively. We also recovered both tables
+from the monomials in all $1\,770$ sorted sign-count sectors through twenty loops.
 
 \paragraph{Formal verification.}
 The \href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/main/problems/ladder-box/lean}{Lean 4 proof}
-starts from the positive Schwinger integral in Section~1. For every
-$n\geq 1$ and $x>0$, it proves (1) with remainder $q^4 g(q)$ for a function
-$g$ holomorphic at zero. It also proves the four formulas
-\cite[(A.3)--(A.6)]{CKKMS} in the original $\varepsilon$ convention
-and the generating function \cite[(20)]{CKKMS} coefficient by coefficient.
-The derivation of the Schwinger representation from a momentum integral
-in noninteger dimension lies outside this formalization.
+starts at the positive Schwinger integral of Section~1, indexed by
+$n-1$ for $n$ loops. The momentum-space prescription precedes this
+definition. \href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/problems/ladder-box/lean/LadderBox/Laurent.lean\#L32}{\texttt{Ordered.equation\_one}}
+proves (1) in a small right half-disk with the stated holomorphic
+remainder. For real $\varepsilon\uparrow0$,
+\href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/problems/ladder-box/lean/LadderBox/Appendix.lean\#L34}{\texttt{Ordered.appendix\_A3\_A6}}
+gives \cite[(A.3)--(A.6)]{CKKMS} in the original convention, and
+\href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/problems/ladder-box/lean/LadderBox/Appendix.lean\#L66}{\texttt{BesselFormal.all\_loops}}
+proves \cite[(20)]{CKKMS} coefficient by coefficient.
 
-With Lean and mathlib 4.24.0 preloaded, the kernel rechecked all
-$3\,977$ project declarations in $153$ modules at trust level zero.
-The only axioms used were \texttt{propext}, \texttt{Classical.choice}
-and \texttt{Quot.sound}. The
-\href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/problems/ladder-box/lean/statements.txt}{theorem statements}
-and \href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/problems/ladder-box/lean/replay.txt}{replay log}
-are available with the proof.
+With Lean and mathlib 4.24.0 preloaded, the
+\href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/problems/ladder-box/lean/replay.txt}{kernel replay}
+checked $3\,977$ declarations in $153$ project modules at trust level zero.
+The \href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/problems/ladder-box/lean/statements.txt}{main theorems}
+use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
-\paragraph{Use of AI.} OpenAI Codex generated the mathematical derivation, manuscript and
+\paragraph{Use of AI.} The author requested this investigation.
+OpenAI Codex generated the mathematical derivation, manuscript and
 verification code, and performed the internal checks. This draft has
 not undergone independent human peer review.
 

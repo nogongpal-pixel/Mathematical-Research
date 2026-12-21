@@ -310,15 +310,17 @@ with particular unprinted rows and no assertion of independence of
 the remaining sums as functions of $p$.
 
 \section*{Scope of the formal verification}
-Lean 4.24.0 and Mathlib v4.24.0 verify all $254$ distinct elementary
-rows and the four components of \eqref{w4:operator} used in the certificates.
-The proof checks the change of variable coefficient by coefficient,
-restores the term of degree $p$ and
-separates components by evaluating at both roots of $I^2=-1$ in
-$\overline{\mathbb F}_p$. Thus \texttt{Four.WeightFour.certificate\_rows}
-supplies every input. The theorems \texttt{weight\_four} and
-\texttt{weight\_four\_original} give Theorem~\ref{w4:theorem} in both
-residue conventions without row hypotheses.
+In Lean~4.24.0 with Mathlib~v4.24.0, \texttt{certificate\_rows} proves
+all $254$ elementary rows and the four components of \eqref{w4:operator}
+used here. It checks the substitution coefficientwise, restores the
+degree-$p$ term and separates components at both roots of $I^2=-1$
+in $\overline{\mathbb F}_p$. Thus \texttt{weight\_four} and
+\texttt{weight\_four\_original} prove Theorem~\ref{w4:theorem}
+in both conventions. The
+\href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/finite-congruences/lean/Four/W4Complete.lean}{\texttt{jha\_weight\_four}}
+gives all three identities and the six ranks for every prime $p>5$.
+The \href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/problems/jha-weight-four/verification.txt}{kernel log}
+records all fourteen checks.
 
 \paragraph{Independence.}
 Over $\mathbb Q$ and $\mathbb F_p$ for $p>5$, consider the $1132$ elementary
@@ -346,8 +348,8 @@ of \eqref{w4:operator}. Thus \texttt{operator\_ranks\_rat} and
 
 \paragraph{Python checks.}
 In \texttt{check/weight4}, \texttt{check.py} verifies the $373$-column
-ranks and minor determinants. The script \texttt{combinations.py}
-checks the integer certificates.
+ranks and minor determinants, and \texttt{combinations.py} checks
+the integer certificates.
 
 \paragraph{Use of artificial intelligence.}
 The author requested this investigation. OpenAI's Codex generated

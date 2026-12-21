@@ -7,7 +7,7 @@
 \usepackage[letterpaper,textwidth=6.15in,textheight=8.68in]{geometry}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Fourth powers in the Guo-Schlosser congruences},
- pdfkeywords={supercongruences, finite sums, multiple harmonic sums, Lean}}
+ pdfkeywords={cyclotomic congruences, basic hypergeometric sums, primitive roots, Lean}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -225,15 +225,25 @@ For $d=7$, $r=1$ and $B=p-1$ this recovers the congruence of
 \cite{JhaGS} for $p\equiv3\pmod7$.
 
 \section*{Scope of the formal verification}
-The formalization is partial. In \texttt{Four.Expansion},
-\texttt{both\_of\_field} establishes the vanishing of both sums
-in a ring with $x^4=0$ under explicit local and field hypotheses.
-For Theorem~\ref{gs:positive}, the formal proofs include the
-interpolation argument, two shifted summations, cubic expansions
-and the cancellation by reflection. The field and local ring in
-these lemmas are abstract. Instantiation at a primitive root and
-the passage to polynomial divisibility remain in the written proof.
-The verification uses Lean 4.24.0 and Mathlib v4.24.0.
+The Lean theorem \texttt{Four.Expansion.both\_of\_field} proves that
+the two sums vanish in a ring with $x^4=0$. Its hypotheses specify
+the maps from a common ring into a field and into the ring of the
+expansion, the evaluation at $x=0$, the interpolation parameters
+and the lifts of the shifted summands. Under these hypotheses, Lean
+checks the interpolation, both terminating identities, the cubic
+expansions and the cancellation by reflection.
+
+For Theorem~\ref{gs:positive}, the written proof supplies the
+specialization at $q=\zeta\exp(x/n)$, verifies the parameter and
+nonvanishing conditions and passes from the local zeros to divisibility
+by $\Phi_n^4$. These steps and the specialization at $q=1$ lie outside
+the current formalization.
+
+The \href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/problems/guo-schlosser-fourth-power/Audit.lean}{Lean audit}
+selects ten statements. Its
+\href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/problems/guo-schlosser-fourth-power/verification.txt}{kernel replay record}
+covers 12,975 declarations at trust level zero with Lean and
+Mathlib 4.24.0.
 
 \paragraph{Use of artificial intelligence.}
 The author requested this investigation. OpenAI's Codex generated

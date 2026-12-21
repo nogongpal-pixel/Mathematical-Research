@@ -29,7 +29,7 @@ Guo–Schlosser의 두 항목은 서로 다른 인수를 다룹니다. 합성수
 ## 원고 전체
 
 - **A · Jha의 π⁴ 급수와 유한합 합동식** — [PDF](paper/jha-equation-9.pdf) · [LaTeX](paper/main.tex) · [Lean](lean/) · [두 번째 증명 검산](secondary/)
-- **B · 원분다항식 합동식, 소수 거듭제곱 절단합과 조화합** — [PDF](finite-congruences/paper/main.pdf) · [LaTeX](finite-congruences/paper/main.tex) · [Lean](finite-congruences/lean/) · [별도 검산](finite-congruences/check/)
+- **B · 원분다항식 합동식, 소수 거듭제곱 절단합과 조화합** — [PDF](finite-congruences/paper/main.pdf) · [LaTeX](finite-congruences/paper/main.tex) · [Lean](finite-congruences/lean/) · [소수 거듭제곱 증명](problems/jha-prime-powers/lean/) · [별도 검산](finite-congruences/check/)
 - **C · Dousse–Kim의 오버파티션 단조성 추측** — [PDF](problems/dousse-kim-4-4/proof.pdf) · [LaTeX](problems/dousse-kim-4-4/proof.tex) · [Lean](dousse-kim/lean/) · [검증 기록](problems/dousse-kim-4-4/verification.txt)
 - **D · 오버파티션 가우스 다항식의 단봉성** — [PDF](problems/dousse-kim-7-2/paper/DK72.pdf) · [한국어 해설](problems/dousse-kim-7-2/paper/DK72-ko.pdf) · [LaTeX](problems/dousse-kim-7-2/paper/DK72.tex) · [Lean](problems/dousse-kim-7-2/Lean/) · [커널 검증 기록](problems/dousse-kim-7-2/Lean/logs/replay.txt)
 - **E · 임의의 루프 수에서 질량 없는 온셸 래더 박스의 로랑 전개 첫 네 계수** — [PDF](problems/ladder-box/ladder.pdf) · [LaTeX](problems/ladder-box/ladder.tex) · [arXiv ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/ladder-box/ladder-arxiv.zip) · [Lean](problems/ladder-box/lean/) · [커널 검증 기록](problems/ladder-box/lean/replay.txt)
@@ -54,6 +54,6 @@ Lean 전용 ZIP은 이미 Lean 프로젝트 폴더이므로 위에서 `cd Lean`�
 bash check.sh
 ~~~
 
-저장소 전체를 복제한 경우 각 문제 페이지의 명령을 사용합니다. 다섯 프로젝트는 Lean과 Mathlib 4.24.0을 사용합니다.
+저장소 전체를 복제한 경우 각 문제 페이지의 명령을 사용합니다. 논문 5편의 Lean 프로젝트 6개 모두 Lean과 Mathlib 4.24.0을 사용합니다. [소수 거듭제곱의 증명과 검증 기록](problems/jha-prime-powers/)은 별도 프로젝트에 있습니다.
 
 저자의 요청으로 OpenAI Codex가 수학적 논증, 논문, Lean 증명과 검증 스크립트를 작성했습니다. 원고와 발췌본은 연구 초안입니다. 커널 검증이 독립적인 동료 심사나 우선권을 보증하지는 않습니다.

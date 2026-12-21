@@ -21,6 +21,8 @@
 \title{\textbf{Unimodality of the overpartition\\ Gaussian polynomial}}
 \author{}
 \date{\small OpenAI Codex developed the proof and wrote the manuscript and Lean code.}
+\newcommand{\leanrepo}{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/problems/dousse-kim-7-2/Lean}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -414,9 +416,10 @@ in Section~2. The coefficients are unimodal.
 \end{proof}
 
 \section{Companion formal proof}
-The entry points in \texttt{Main.lean} have no hypotheses on the two
-natural numbers. The first uses the recurrence, and the second uses the
-polynomial in~\eqref{eq:dk-gauss}. The definitions permit a side of length
+The two theorems in \href{\leanrepo/Main.lean}{\texttt{Main.lean}},
+in the namespace \texttt{DK72}, hold for all natural numbers $m,n$.
+The first uses the recurrence, and the second uses the polynomial
+in~\eqref{eq:dk-gauss}. The definitions permit a side of length
 zero, in which case the polynomial is $1$. The code uses zero extension
 above the degree. Since $a_{mn}>0$ the peak in the formal conclusion
 cannot lie past $mn$.
@@ -425,22 +428,22 @@ theorem conjecture_7_2 (m n : Nat) : Unimodal (F m n)
 theorem conjecture_7_2_polynomial (m n : Nat) :
     Unimodal (fun j => (original m n).coeff j)
 \end{verbatim}
-The Lean argument and the paper have the same conclusion. The following
-details distinguish the proofs and identify the computational inputs.
+The identity \href{\leanrepo/Origin.lean}{\texttt{DK72.original\_coeff}}
+equates the two sequences at every index. The proof splits by the shorter
+side $m$ and the longer side $n$.
 
 \begin{itemize}
-\item \texttt{Origin.lean} identifies the Gaussian expansion with the
-recurrence. \texttt{Sylvester.lean} proves Gaussian unimodality by the
-subset operators above. For widths at most six the formal proof uses
-explicit first differences. In particular \texttt{SmallSix.lean} exhibits
+\item \texttt{Sylvester.lean} proves Gaussian unimodality using the
+subset operators of Section~2. For $m\le6$, \texttt{DK72.either\_six}
+proves unimodality directly by first differences. In particular \texttt{SmallSix.lean} exhibits
 peaks at $\lfloor(5n+3)/2\rfloor$ for width five and $3n+1$ for width six
 when $n\ge1$. Its formulas for unrestricted coefficients and their
 partial sums are verified by recurrence.
-\item For $m\le n\le99$ the file \texttt{Packed.lean} proves that
+\item For $7\le m\le n\le99$ the file \texttt{Packed.lean} proves that
 the digits in the base-$2^{248}$ calculation are the individual
 coefficients. The value at one bounds their sizes at each addition.
 The kernel reduces the finite test in \texttt{BatchCert.lean}.
-\item For large rectangles, \texttt{DKFourier.lean},
+\item For $m\ge7$ and $n\ge100$, \texttt{DKFourier.lean},
 \texttt{PhaseLower.lean} and \texttt{DK72/TailMain.lean}
 give the Fourier identity and the inner estimate.
 The outer estimate uses the logarithmic derivative of the generating
@@ -452,12 +455,12 @@ The rational bound is proved by exact kernel computations in
 \texttt{Large.lean}.
 \end{itemize}
 
-The companion project pins Lean and Mathlib to version 4.24.0.
-The kernel replay starts from an empty environment at trust level zero.
-It checks the proof dependencies of both entry points and fourteen
-intermediate statements. The only axioms in their combined dependency
-closure are \texttt{propext}, \texttt{Classical.choice} and
-\texttt{Quot.sound}.
+The project uses Lean and Mathlib 4.24.0. The
+\href{\leanrepo/logs/replay.txt}{kernel replay} started from an empty
+environment at trust level zero and rechecked 41,260 declarations for
+the two final theorems and fourteen intermediate results. The
+\href{\leanrepo/logs/types.txt}{statement and axiom report} lists
+only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The Python and C++ scripts give reproducible checks of the calculations
 in the text. No result of those scripts enters the Lean proof as an axiom.
 This AI-generated note makes no claim of priority or independent human
@@ -468,8 +471,10 @@ peer review.
 J. Dousse and B. Kim,
 \emph{An overpartition analogue of $q$-binomial coefficients, II:
 combinatorial proofs and $(q,t)$-log concavity},
-\href{https://arxiv.org/abs/1701.07915v2}{arXiv:1701.07915v2} (2017),
-Theorems 2.2 and 2.3, Conjecture 7.2.
+\href{https://doi.org/10.1016/j.jcta.2018.03.011}{J. Combin. Theory Ser. A
+\textbf{158} (2018), 228--253}.
+See \href{https://arxiv.org/abs/1701.07915v2}{arXiv:1701.07915v2},
+Theorems 2.2 and 2.3 and Conjecture 7.2.
 \bibitem{S}
 J. J. Sylvester,
 \emph{Proof of the hitherto undemonstrated fundamental theorem of invariants},

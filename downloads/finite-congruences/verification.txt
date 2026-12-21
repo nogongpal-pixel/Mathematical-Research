@@ -1,3 +1,5 @@
+Manuscript B. The original joint audit follows, then the dedicated audit for Theorem 4.1.
+
 Finite congruences | Lean verification
 Run from lean/ with bash check.sh, then python3 -B ../check/weight4/export_semantic.py --check.
 The printed types list the assumptions for each statement.
@@ -409,3 +411,64 @@ ab5c6bc31c060c2985f0897d379b351b9d051c6f633521e84bbad7de05734fd3  lake-manifest.
 42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434  lean-toolchain
 46ef98531f436419dfd96f6501efafb4e7ee3f234b4385da909ff5de25c660ec  targets.txt
 d483589d27a0ca9854cf3f5459872690fd127a580e96ce9c79c61513b64b80cd  check.sh
+
+
+Theorem 4.1. Dedicated prime-power project
+
+Jha §10 (4) and the two companion prime-power supercongruences
+Lean 4.24.0 / Mathlib v4.24.0
+The joint theorem by itself has 22045 declarations in its transitive closure.
+The audit below also selects five associated theorems.
+
+Independent replay of the final theorem alone
+  Axiom: propext
+  Axiom: Quot.sound
+  Axiom: Classical.choice
+  Transitive closure: 22045 declarations
+  Rechecked 250 nonempty modules
+  Rechecked 500 nonempty modules
+  Rechecked 750 nonempty modules
+  PASS: Four.Tower.PrimePower.jha_prime_powers and its dependencies replayed at trust level zero.
+
+Package audit of the six targets
+Four.Tower.PrimePower.jha_prime_powers (p r : ℕ) (prime : Nat.Prime p) (h5 : 5 < p) (hr : 1 ≤ r) :
+  Four.Tower.PrimePower.Congruent p (2 * r + 4) (Four.Tower.total Four.Tower.t7 (p ^ r))
+      (↑p ^ (2 * r) * (1 - Four.Tower.PrimePower.bernoulliTerm p)) ∧
+    Four.Tower.PrimePower.Congruent p (2 * r + 4) (Four.Tower.total Four.Tower.t8 (p ^ r))
+        (↑p ^ (2 * r) * (13 - Four.Tower.PrimePower.bernoulliTerm p)) ∧
+      Four.Tower.PrimePower.Congruent p (2 * r + 4) (Four.Tower.total Four.Tower.t9 (p ^ r))
+        (↑p ^ (2 * r) * (3 + 3 * Four.Tower.PrimePower.bernoulliTerm p))
+'Four.Tower.PrimePower.jha_prime_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Tower.PrimePower.all_bernoulli_residues {p : ℕ} [hp : Fact (Nat.Prime p)] (h5 : 5 < p) {r : ℕ} (hr : 1 ≤ r) :
+  Four.Tower.Conclusion p r (Four.Tower.correction p)
+'Four.Tower.PrimePower.all_bernoulli_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Tower.PrimePower.prime_power_transfer {p : ℕ} [hp : Fact (Nat.Prime p)] (h5 : 5 < p) {r : ℕ} (hr : 1 ≤ r)
+  (j : Four.Tower.Centered.Kind) :
+  Four.Tower.PrimePower.Congruent p (2 * r + 4) (Four.Tower.total (Four.Tower.PrimePower.summand j) (p ^ r))
+    (↑p ^ (2 * (r - 1)) * Four.Tower.total (Four.Tower.PrimePower.summand j) p)
+'Four.Tower.PrimePower.prime_power_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Tower.PrimePower.seven_bernoulli {p : ℕ} [Fact (Nat.Prime p)] (h5 : 5 < p) {r : ℕ} (hr : 1 ≤ r) :
+  Four.Tower.PrimePower.Congruent p (2 * r + 4) (Four.Tower.total Four.Tower.t7 (p ^ r))
+    (↑p ^ (2 * r) * (1 - Four.Tower.PrimePower.bernoulliTerm p))
+'Four.Tower.PrimePower.seven_bernoulli' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Tower.PrimePower.nine_bernoulli {p : ℕ} [hp : Fact (Nat.Prime p)] (h5 : 5 < p) {r : ℕ} (hr : 1 ≤ r) :
+  Four.Tower.PrimePower.Congruent p (2 * r + 4) (Four.Tower.total Four.Tower.t9 (p ^ r))
+    (↑p ^ (2 * r) * (3 + 3 * Four.Tower.PrimePower.bernoulliTerm p))
+'Four.Tower.PrimePower.nine_bernoulli' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Tower.PrimePower.inverse_moment_bernoulli {p : ℕ} [Fact (Nat.Prime p)] (h5 : 5 < p) :
+  Four.Tower.PrimePower.inverseMoment p = -14 * Rat.zmodOf p (bernoulli (p - 3))
+'Four.Tower.PrimePower.inverse_moment_bernoulli' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Axiom: propext
+Axiom: Quot.sound
+Axiom: Classical.choice
+Transitive closure: 22054 declarations
+Rechecked 250 nonempty modules
+Rechecked 500 nonempty modules
+Rechecked 750 nonempty modules
+PASS: Four.Tower.PrimePower.jha_prime_powers and its dependencies replayed at trust level zero.
+PASS: Four.Tower.PrimePower.all_bernoulli_residues and its dependencies replayed at trust level zero.
+PASS: Four.Tower.PrimePower.prime_power_transfer and its dependencies replayed at trust level zero.
+PASS: Four.Tower.PrimePower.seven_bernoulli and its dependencies replayed at trust level zero.
+PASS: Four.Tower.PrimePower.nine_bernoulli and its dependencies replayed at trust level zero.
+PASS: Four.Tower.PrimePower.inverse_moment_bernoulli and its dependencies replayed at trust level zero.

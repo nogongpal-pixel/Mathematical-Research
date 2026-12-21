@@ -15,9 +15,9 @@ $$
 
 At a primitive root two terminating specializations cancel the quadratic correction. Reflection cancels the cubic correction. If $n$ is prime, $[n]=\Phi_n(q)$, so this gives the full proposed modulus in that case.
 
-**Lean scope.** The abstract local argument includes interpolation, expansions and reflection. The field and local ring data, parameter conditions, lifts of the summands and passage to polynomial divisibility still require the written argument.
+**Lean scope.** The abstract local argument includes interpolation, expansions and reflection. The written argument supplies the concrete local ring and field, parameter conditions and lifts of the summands. It also derives polynomial divisibility and the prime specialization at $q=1$.
 
-**한국어** · 두 종료 항등식, 3차 전개와 반사에 의한 소거를 검증했습니다. 구체적인 국소환과 사상, 매개변수 조건 및 다항식의 가분성으로 옮기는 단계는 원고에 있습니다.
+**한국어** · 두 종료 항등식, 3차 전개와 반사에 의한 소거를 검증했습니다. 구체적인 국소환과 사상, 매개변수 조건, 다항식의 가분성 및 소수에서의 $q=1$ 특수화는 원고에서 증명했습니다.
 
 ## Sources
 

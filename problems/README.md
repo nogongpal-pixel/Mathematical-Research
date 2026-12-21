@@ -48,9 +48,13 @@ Use the existing projects from the repository root. Only the project for the sel
 (cd lean && lake exe cache get)
 bash problems/check.sh jha-9-5
 
-# Manuscript B, six finite congruence entries
+# Manuscript B, Ni, Guo–Schlosser and the two weight problems
 (cd finite-congruences/lean && lake exe cache get)
 bash problems/check.sh ni-3-1
+
+# Manuscript B, Jha §10 (4), including the prime-level evaluations
+(cd problems/jha-prime-powers/lean && lake exe cache get)
+bash problems/check.sh jha-prime-powers
 
 # Manuscript C, Dousse–Kim Conjecture 4.4
 (cd dousse-kim/lean && lake exe cache get)
@@ -65,11 +69,11 @@ bash problems/check.sh dousse-kim-7-2
 bash problems/check.sh ladder-box
 ```
 
-[check.sh](check.sh) routes each problem to its checker for [A and B](check-ab.sh), [C](check-c.sh), [D](dousse-kim-7-2/Lean/check.sh) or [E](ladder-box/check.sh). The projects recheck proofs at trust level zero, allowing only `propext`, `Classical.choice` and `Quot.sound`. The printed types show which mathematical hypotheses remain.
+[check.sh](check.sh) routes each problem to its checker for [A and B](check-ab.sh), [the full prime-power proof](jha-prime-powers/lean/check.sh), [C](check-c.sh), [D](dousse-kim-7-2/Lean/check.sh) or [E](ladder-box/check.sh). The projects recheck proofs at trust level zero, allowing only `propext`, `Classical.choice` and `Quot.sound`. The printed types show which mathematical hypotheses remain.
 
-Manuscripts A–D select 61 statements, including intermediate lemmas. Manuscript E prints four main statements and [replays all 3,977 project declarations](ladder-box/lean/replay.txt) with Lean and mathlib preloaded. These counts include auxiliary results. The dependency sets overlap, so their sizes must not be added together.
+Manuscripts A–D select 60 statements, including intermediate lemmas. Manuscript E prints four main statements and [replays all 3,977 project declarations](ladder-box/lean/replay.txt) with Lean and mathlib preloaded. These counts include auxiliary results. The dependency sets overlap, so their sizes must not be added together.
 
-For the original joint audits, see [A](../lean/README.md) and [B](../finite-congruences/lean/README.md).
+The [A](../lean/README.md) and [B](../finite-congruences/lean/README.md) project guides describe the joint audits. The six B problem editions select 41 statements, including the [six prime-power targets](jha-prime-powers/lean/targets.txt).
 
 ## Rebuild and verify the files
 

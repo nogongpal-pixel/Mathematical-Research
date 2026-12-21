@@ -46,4 +46,4 @@ $$
 S_i(p^r)\equiv p^{2(r-1)} S_i(p)\pmod{p^{2r+4}}.
 $$
 
-The Lean declaration `prime_power_transfer` states this for the explicit binomial summands. The original rational congruence means that the difference is $p^{2r+4}$ times a rational number whose denominator is prime to $p$. The target for the final kernel replay is the conjunction of the three unnormalized congruences, with only primality and the bounds on p and r as hypotheses.
+The Lean declaration `prime_power_transfer` states this for the explicit binomial summands. The original rational congruence means that the difference is $p^{2r+4}$ times a rational number whose denominator is prime to $p$. The joint theorem `jha_prime_powers` gives the three unnormalized congruences assuming only primality, $p>5$ and $r\ge1$. Replaying it from an empty kernel at trust level zero checked 22,045 declarations. The six-target audit checked 22,054 declarations in total. [Theorem](lean/PPJhaPrimePowers.lean) · [Replay log](verification.txt)

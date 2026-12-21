@@ -63,12 +63,14 @@ The series converges absolutely and satisfies
 \end{equation}
 \end{theorem}
 
-Absolute convergence follows at once from
+We have
 \begin{equation}\label{ratio}
  \frac{B_{t+1}}{B_t}=
  -\frac{3(3t+1)(3t+2)(t+1)^2}{16(2t+1)^4}
  \longrightarrow -\frac{27}{256}.
 \end{equation}
+Since $T_t/B_t\sim(283/3)t^{-4}$, the ratio $T_{t+1}/T_t$ has
+the same limit. The ratio test gives absolute convergence.
 For the second assertion, a congruence of rational numbers is taken in
 $\mathbb Z_{(p)}$. We first cancel common factors over $\mathbb Q$.
 
@@ -210,7 +212,10 @@ Differentiate \eqref{wz} and sum over $w=1,\ldots,K$. This gives
  =\sum_{k=0}^{K-1}\big(F_{n+1}'(k+1)-F_n'(k+1)\big).
 \]
 Letting $K\to\infty$ yields $G_n'(1)=s_n-s_{n+1}$.
-Using Lemma~\ref{edges} and Euler's evaluation of $\zeta(4)$, we obtain
+Thus Lemma~\ref{edges} gives the finite identity
+$\sum_{t=1}^N T_t=6(s_0-s_N)$. By \eqref{major},
+$|s_N|\le 256(N+1)2^{-N}\zeta(3)$.
+Taking the limit and using Euler's evaluation of $\zeta(4)$ gives
 \[
  \sum_{t=1}^{\infty}T_t=6s_0=-36\zeta(4)=-\frac{2\pi^4}{5}.
  \qedhere
@@ -327,8 +332,11 @@ pair over two finite regions. The reflection below identifies the right
 edge of one region with the sloping edge of the other.
 
 \subsection{Reduction modulo a prime}
-The factor $3t-1$ can equal $p$. Expanding the binomial coefficients
-and cancelling this factor over $\mathbb Q$ gives
+In the range $1\le t\le m$, the only possible multiple of $p$ among
+the factors $3t-1$ occurs at $t=(p+1)/3$ when $p\equiv2\pmod3$.
+Here $\binom{3t}{t}=\binom{p+1}{t}$ contains the same factor $p$.
+Expanding the binomial coefficients and cancelling $3t-1$ over
+$\mathbb Q$ gives
 \begin{equation}\label{cancelT}
  T_t=\frac{(-1)^t Q(t)\,3t(3t-2)!(t!)^5}
  {t^4(2t-1)((2t)!)^4}.
@@ -438,43 +446,59 @@ to \eqref{C}. Apply Theorem~\ref{congr}.
 
 \section{Formal verification}\label{sec:lean}
 
-The formalization uses Lean and Mathlib version 4.24.0.
-The sources and the verification log are available in release
-\texttt{v1.1.0} at
-\url{https://github.com/nogongpal-pixel/Jha-Equation-9/tree/v1.1.0/lean}.
+The two WZ proofs in the
+\href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/main/lean}{project repository}
+use Lean and Mathlib 4.24.0.
 
 \subsection*{The real sum}
-The theorem \texttt{Jha.equation\_nine} proves Theorem~\ref{thm}
-by the argument of Section~\ref{sec:wz}. It uses the real
-\texttt{HasSum} predicate, with $t=n+1$ for $n$ starting at zero.
+The theorem
+\href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/lean/Jha.lean}{\texttt{Jha.equation\_nine}}
+states \eqref{goal} as a real \texttt{HasSum} with $t=n+1$ for
+$n\ge0$. It uses the proof in Section~\ref{sec:wz}.
+In Lean, \texttt{HasSum} takes the limit over all finite subsets of
+the index set. For real terms this also implies absolute convergence
+by \texttt{Summable.abs}.
 The source defines $U_n$ by $U_0(w)=1/w^4$ and \eqref{rec},
 proves \eqref{shift} by induction and verifies \eqref{cert} by ring
 normalization. It obtains the factorial expression in Lemma~\ref{edges}
 by the product rule and induction on $n$.
 
 \subsection*{The finite sum}
-The theorem \texttt{Jha.conjecture\_9\_5} forms the sum in \eqref{C}
-over $\mathbb Q$ using the original binomial expression and proves
-that $p$ divides its reduced numerator and does not divide its reduced
-denominator. The proof establishes \eqref{cancelT} in $\mathbb Q$,
-verifies the product recurrences and the WZ certificate in the dual
-numbers of $\Fp$, and combines the two finite sums as in
+The theorem
+\href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/lean/Jha/Congruence.lean}{\texttt{Jha.conjecture\_9\_5}}
+forms $S=\sum_{t=1}^{(p-1)/2}T_t$ over $\mathbb Q$ using the original
+binomial expression. Its conclusion is
+$p\mid\operatorname{num}(S)$ and $p\nmid\operatorname{den}(S)$
+in lowest terms. The
+\href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/lean/Jha/CRat.lean}{rational reduction}
+establishes \eqref{cancelT} and checks that each resulting denominator
+is prime to $p$. The proof
+verifies the recurrences and the WZ certificate over the dual
+numbers of $\Fp$ and combines the two finite sums as in
 Section~\ref{sec:finite}. The only hypotheses are that $p$ is prime
 and $p>5$.
 
 \subsection*{Kernel checks and scope}
-The file \texttt{Audit.lean} restates the two conclusions using standard
-definitions. For each theorem \texttt{Replay.lean} starts from a fresh
+The \href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/lean/Audit.lean}{audit file}
+restates both conclusions using standard definitions. For each theorem
+\href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/lean/Replay.lean}{\texttt{Replay.lean}}
+starts from a fresh
 empty environment at trust level zero and rechecks its proof and
 transitive dependencies with Lean's kernel. The runs covered $47\,435$
-declarations for the real sum and $14\,662$ for the finite sum.
+declarations for the
+\href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/problems/jha-equation-9/verification.txt}{real sum}
+and $14\,662$ for the
+\href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/problems/jha-9-5/verification.txt}{finite sum}.
+The two dependency sets overlap.
 The only axioms reported in either run were \texttt{propext},
 \texttt{Classical.choice} and \texttt{Quot.sound}.
 
-The use of Jha's reduction in Corollary~\ref{zhaocor} and the second
-proof of Theorem~\ref{thm} in Section~\ref{sec:shalev} are outside
-the formalization. A supplementary symbolic check covers the polynomial
-substitutions and telescoping correction in Section~\ref{sec:shalev}.
+Corollary~\ref{zhaocor} additionally uses Jha's external
+reduction \cite[Theorem~9.1(3)]{Jha}. The second proof in
+Section~\ref{sec:shalev} uses Shalev's analytic identity.
+A separate \href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/main/secondary}{symbolic check}
+verifies the polynomial substitutions and telescoping correction
+in that proof.
 
 \subsection*{Use of artificial intelligence}
 The author requested the investigation and its formal verification.

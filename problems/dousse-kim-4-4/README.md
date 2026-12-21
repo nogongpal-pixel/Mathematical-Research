@@ -12,7 +12,7 @@ $$
 (1-q)\prod_{j=n}^{2n-1}\frac{1+q^j}{1-q^j}+q.
 $$
 
-Equivalently, the number of overpartitions of $d$ with parts between $n$ and $2n-1$ is nondecreasing for $d\ge 1$. Each part size that occurs has two choices for its first occurrence.
+Equivalently, the number of overpartitions of $d$ with parts between $n$ and $2n-1$ is nondecreasing for $d\ge 1$. The last occurrence of each part size may be overlined.
 
 The proof uses a finite Durfee dissection. For even $n\ge4$ the ordinary partition series has a negative first difference at degree $3n+1$. The lower bound in Proposition 4.1 retains that term. Two shifts of a product over distinct parts then compensate for it.
 

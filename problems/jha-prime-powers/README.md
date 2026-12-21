@@ -30,6 +30,12 @@ From the repository root, with elan, Git and Bash installed, run
 bash problems/check.sh jha-prime-powers
 ~~~
 
-From an extracted ZIP, run the same commands with the paths shortened to lean and check.sh.
+From an extracted ZIP, run
+
+~~~sh
+sha256sum -c SHA256SUMS.txt
+(cd lean && lake exe cache get)
+bash check.sh
+~~~
 
 The author requested this investigation. OpenAI Codex produced the research draft and Lean formalization. The PDF includes the authorship disclosure.

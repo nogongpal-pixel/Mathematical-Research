@@ -15,7 +15,7 @@ For $d=5$ and $r=1$, the reduced numerator of the proposed sum fails divisibilit
 
 This disproves the proposed modulus $[n]\Phi_n(q)^3$ under the reduced-numerator convention. The failure at a proper divisor of $n$ is consistent with fourth-order vanishing at primitive $n$th roots.
 
-**Lean scope.** The four counterexamples concern the original rational functions after cancellation. The proof uses exact integer evaluation to rule out the required extra factor.
+**Lean scope.** The four counterexamples concern the original rational functions after cancellation. The proof evaluates the common-denominator numerator at $q=3$. For bounds $7,11,16,26$, the resulting residues modulo $13^{5\lfloor B/3\rfloor+1}$ are respectively $6,4,3,3$ times $13^{5\lfloor B/3\rfloor}$.
 
 **한국어** · 약분한 분자를 기준으로 $n=12,27$에서 원문이 제시한 두 상한 모두 반례임을 검증했습니다. 원시근에서의 네제곱 결과와는 구분해야 합니다.
 

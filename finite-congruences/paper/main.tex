@@ -27,11 +27,11 @@ Guo and Schlosser we establish divisibility by the fourth power at
 primitive roots. The extra factor required at nonprimitive roots in
 their Conjecture~3 fails already at $n=12$ under the reduced-numerator
 definition of congruence. We also lift three of Jha's congruences for
-Guillera series to all prime powers, prove a weight-three relation at
+Guillera series to $p^r$ for $p>5$ and $r\ge1$, prove a weight-three relation at
 level four and obtain three weight-four relations by exact elimination.
-Lean verifies the Appell evaluation, a counterexample and the
-harmonic-sum identities at weights three and four. It also verifies
-parts of the remaining arguments.
+Lean verifies the Appell evaluation, the counterexamples, all three
+prime-power congruences and the harmonic-sum identities. For the fourth
+power at primitive roots, Lean verifies the abstract local argument.
 \end{abstract}
 \maketitle
 
@@ -54,9 +54,9 @@ strengthens the modulus in \cite[Theorem 1.2]{Ni} for both classes.
 divisors of $n$. Theorem~\ref{gs:positive} proves the former.
 Proposition~\ref{gs:negative} disproves the joint assertion.
 \item Theorem~\ref{tw:theorem} treats the higher truncation in
-\cite[\S10, problem~(4)]{Jha} and two related series. Only the
-initial prime-level values require the corresponding evaluations
-of the three series in \cite{Jha}.
+\cite[\S10, problem~(4)]{Jha} and two related series. The proof in
+Section~\ref{tw:section} uses Jha's evaluations at $r=1$. The Lean proof
+also derives these initial values from finite sums.
 \item For \cite[\S10, problem~(3)]{Jha}, Theorem~\ref{w3:theorem}
 makes explicit a residue convention in the displayed weight-three
 example. Theorem~\ref{w4:theorem} gives three independent additions
@@ -1233,26 +1233,56 @@ with particular unprinted rows and no assertion of independence of
 the remaining sums as functions of $p$.
 
 \section{Scope of the formal verification}\label{formal}
-The companion sources use Lean 4.24.0 and Mathlib v4.24.0.
-The script \texttt{check.sh} builds the library and replays the
-selected theorems with their transitive dependencies in a fresh
-kernel environment at trust level zero. It allows only propositional
-extensionality, classical choice and the primitive quotient principle
-as axioms. The kernel checks the stated implications, including
-any explicit hypotheses. The identification with the cited
-questions requires comparison of the definitions.
+The \href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/main/problems}{companion repository}
+contains the Lean sources, the types of the checked statements and
+the kernel records. The six problem audits for this paper select
+$41$ statements, including intermediate results. Each audit replays
+its selected proofs and their dependencies in an empty Lean~4.24.0
+kernel at trust level zero, with Mathlib~v4.24.0 as the library.
+The three permitted axioms are propositional extensionality,
+classical choice and quotient soundness. The links in the paragraph
+headings lead to the individual records.
 
-\paragraph{Complete statements.}
+\newcommand{\auditrecord}[2]{\href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/problems/#1/verification.txt}{\textbf{#2}}}
+\paragraph{\auditrecord{ni-3-1}{Appell evaluation.}}
 In \texttt{Four.Ni}, the theorems \texttt{ni\_conjecture} and
 \texttt{ni\_even} prove the two branches of Theorem~\ref{ni:main}
 in the quotient ring. The theorem \texttt{ni\_3\_1} also gives the
 odd-$m$ divisibility in $\mathbb Z[q]$.
-In \texttt{Four.Counter}, the theorems \texttt{counterexample12} and
-\texttt{counterexample27} disprove the additional factor for both
-bounds by considering the reduced numerator of the rational sum.
-The theorem \texttt{Four.Weight.weight\_three\_zmod} is the
-finite-sum statement of Theorem~\ref{w3:theorem}.
 
+\paragraph{\auditrecord{guo-schlosser-3}{Counterexamples.}}
+For both bounds, $[n]$ fails to divide the reduced
+numerator at $n=12$ and $27$. The results in
+\texttt{Four.Counter} are \texttt{counterexample12} and \texttt{counterexample27}.
+
+\paragraph{\auditrecord{guo-schlosser-fourth-power}{Fourth power at primitive roots.}}
+For Theorem~\ref{gs:positive}, Lean verifies the interpolation argument,
+two shifted summations, cubic expansions and reflection.
+In \texttt{Four.Expansion}, the theorem \texttt{both\_of\_field} assumes
+an abstract field and local ring, parameter conditions and lifts of the summands.
+Section~\ref{gs:section} supplies the specialization at a primitive
+root and the passage to polynomial divisibility.
+
+\paragraph{\auditrecord{jha-prime-powers}{Prime powers.}}
+The theorem \texttt{jha\_prime\_powers} in the namespace
+\texttt{Four.Tower.PrimePower} proves all three congruences of
+Theorem~\ref{tw:theorem} for every prime $p>5$ and integer $r\ge1$.
+Lean works with the original rational sums modulo $p^{2r+4}$.
+The theorem \texttt{prime\_power\_transfer} gives
+$S_i(p^r)\equiv p^{2(r-1)}S_i(p)\pmod{p^{2r+4}}$ for $i=7,8,9$.
+To derive the initial values in \cite[Theorems 4.1, 6.2 and 6.1]{Jha},
+the formal proof evaluates the centered rows at $r=1$. It applies
+Pfaff--Saalsch\"utz summation to the nonnegative offsets, with an
+odd-square correction for the auxiliary row in series VIII.
+For the negative offsets it proves and applies Sun's inverse-binomial
+congruence \cite[Theorem~1.1, (1.4)]{Sun}.
+
+\paragraph{\auditrecord{jha-weight-three}{Weight three.}}
+In \texttt{Four.Weight}, the theorem \texttt{weight\_three\_zmod}
+proves Theorem~\ref{w3:theorem} with residue $1$ in both single sums.
+The variant at $p=7$ appears only in Section~\ref{w3:section}.
+
+\paragraph{\auditrecord{jha-weight-four}{Weight four.}}
 For Theorem~\ref{w4:theorem}, \texttt{Four.WeightFour.certificate\_rows}
 proves all $254$ distinct elementary rows and the four scalar components
 of \eqref{w4:operator} used by the integer certificates in \texttt{Four.Linear}.
@@ -1266,20 +1296,6 @@ $\mathbb F_p$ with $p>5$, the rank rises from $235$ to $238$, with triples
 increasing from $189$ to $191$ and the remaining doubles from $46$ to $47$.
 The $373$-column ranks and the stated minor determinants are separate
 calculations in \texttt{check/weight4}.
-
-\paragraph{Partial formalizations.}
-For Theorem~\ref{gs:positive}, the formal proofs include the
-interpolation argument, two shifted summations, cubic expansions
-and the cancellation by reflection. The field and local ring in
-these lemmas are abstract. Instantiation at a primitive root and
-the passage to polynomial divisibility remain in the written proof.
-
-In \texttt{Four.Tower}, the theorem \texttt{finite\_rows} proves
-Lemma~\ref{tw:rows} with the given factorials. The transfer in
-\texttt{factorial\_towers} uses initial congruences, identifications
-of the residues of the rows, scale and valuation estimates, short
-product formulas and two harmonic congruences as hypotheses. The
-parameter for the Bernoulli residue is supplied by the initial values.
 
 \paragraph{Use of artificial intelligence.}
 The author requested this investigation. OpenAI's Codex generated
@@ -1316,5 +1332,8 @@ Zenodo preprint, 2026,
 H.-X. Ni, \emph{Supercongruences arising from truncated Appell series},
 preprint, 2026,
 \href{https://arxiv.org/abs/2607.04583v2}{arXiv:2607.04583v2}.
+\bibitem{Sun}
+Z.-W.~Sun, \href{https://arxiv.org/abs/1111.4988}{\emph{$p$-adic congruences motivated by series}},
+J. Number Theory \textbf{134} (2014), 181--196.
 \end{thebibliography}
 \end{document}

@@ -2,7 +2,7 @@
 
 **Model ID:** GPT-6 (exact ID unavailable)
 
-저자가 연구를 요청했고 OpenAI Codex가 수학적 논증, 영문 원고, Lean 코드와 검산 자료를 작성했습니다. 외부 심사, 우선권 확인, 공개 제출을 마친 원고가 아닙니다.
+저자가 연구를 요청했고 OpenAI Codex가 수학적 논증, 영문 원고, Lean 코드와 검산 자료를 작성했습니다. 공개 연구 초안이며 독립적인 동료 심사와 우선권 확인은 별도로 필요합니다.
 
 ## 읽는 순서
 
@@ -14,8 +14,8 @@
 | --- | --- |
 | Ni 추측 3.1 | 요구된 모든 n 및 n ≡ 1 (mod 4)의 확장 공식을 Lean으로 검증했습니다. |
 | Guo–Schlosser 추측 3 | 기약분자 기준에서 n=12, 27의 두 상한 모두 반례입니다. 별도의 원시근 네제곱 정리는 구체적인 국소환 구성 등을 제외한 단계까지 검증했습니다. |
-| Jha §10 (4) | VII, VIII, IX의 일반 증명을 수록했습니다. 유한합 변환은 완전히 검증했고, 모든 r로 가는 귀납은 일부 항별 조건, 조화합, 기초 합동식 등을 가정합니다. |
-| Jha §10 (3) | 가중치 3의 생략된 기호를 Z₂(1), Z₃(1)로 해석해 p>7에서 완전히 검증했습니다. 가중치 4에서는 모든 소수 p>5에 대해 증명에 필요한 출발식과 세 합동식을 Lean으로 증명했습니다. 240열 사영 행렬의 랭크 변화도 유리수체와 각 소수체에서 검증했습니다. 이중합은 46에서 47로, 삼중합은 189에서 191로 늘어납니다. 보조 변수를 포함한 373열의 랭크와 특정 소행렬식은 Python으로 검산했습니다. Jha가 개별 식을 싣지 않아 일대일 대조는 할 수 없습니다. |
+| Jha §10 (4) | 모든 소수 $p>5$와 $r\ge1$에 대해 VII·VIII·IX의 합동식을 법 $p^{2r+4}$에서 검증했습니다. 원문이 물은 VII와 동반 결과 VIII·IX 모두 소수 단계의 베르누이 계수부터 거듭제곱 단계까지 Lean으로 증명했습니다. [최종 정리와 검증 기록](https://github.com/nogongpal-pixel/Mathematical-Research/tree/main/problems/jha-prime-powers) |
+| Jha §10 (3) | 가중치 3의 생략된 기호를 Z₂(1), Z₃(1)로 해석해 $p>7$, $p\equiv3\pmod4$에서 검증했습니다. 가중치 4에서는 모든 소수 p>5에 대해 증명에 필요한 출발식과 세 합동식을 Lean으로 증명했습니다. 240열 사영 행렬의 랭크 변화도 유리수체와 각 소수체에서 검증했습니다. 이중합은 46에서 47로, 삼중합은 189에서 191로 늘어납니다. 보조 변수를 포함한 373열의 랭크와 특정 소행렬식은 Python으로 검산했습니다. Jha가 개별 식을 싣지 않아 일대일 대조는 할 수 없습니다. |
 
 ## 재현
 
@@ -29,7 +29,7 @@ sha256sum -c SHA256SUMS.txt
 
 ```sh
 cd paper
-export SOURCE_DATE_EPOCH=1797782400 FORCE_SOURCE_DATE=1
+export SOURCE_DATE_EPOCH=1797811200 FORCE_SOURCE_DATE=1 TZ=UTC
 for pass in 1 2 3; do pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex || exit 1; done
 cd ..
 ```
@@ -42,6 +42,17 @@ lake exe cache get
 bash check.sh
 cd ..
 ```
+
+4절의 소수 거듭제곱 전체 증명은 전용 Lean 프로젝트에 있습니다. 전체 ZIP을 푼 폴더에서는 다음 명령을 실행하세요.
+
+~~~sh
+cd lean/prime-powers
+lake exe cache get
+bash check.sh
+cd ../..
+~~~
+
+GitHub 저장소를 복제했다면 저장소 루트의 [문제별 재현 안내](https://github.com/nogongpal-pixel/Mathematical-Research/tree/main/problems/jha-prime-powers#kernel-verification)를 따르세요. 논문 B에 해당하는 여섯 검증 목록에서 총 41개 정리와 보조정리를 확인할 수 있습니다.
 
 추가 검산에는 Python 3.10 이상과 SymPy 1.14.0을 권장합니다. 가중치 4의 유리수 소거 자체에는 Python 표준 라이브러리만 사용합니다.
 

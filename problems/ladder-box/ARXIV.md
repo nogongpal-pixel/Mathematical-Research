@@ -6,7 +6,7 @@ Four leading Laurent coefficients of the massless on-shell ladder box at arbitra
 
 ## Abstract
 
-For a planar ladder with four massless external legs and unit propagator powers in $4-2\varepsilon$ dimensions, we derive the first four Laurent coefficients for every fixed loop order. The leading coefficient agrees with the one-row case of the rectangular fishnet formula of Arkani-Hamed, Hillman and Mizera. The next three coefficients give the all-loop formulas conjectured by Cesinger, Kardos, Klann, Moch and Schnetz in arXiv:2611.39615. A change of Schwinger parameters produces two ordered samples with independent exponential spacings on each half-axis. We show that only one- and two-spacing corrections enter through relative order three. We also obtain the corresponding formal Bessel generating function. We formalize both results in Lean 4 starting from the positive Schwinger integral.
+For a planar ladder with four massless external legs and unit propagator powers in $4-2\varepsilon$ dimensions, we derive the first four Laurent coefficients for each fixed positive loop order and real $x=t/s>0$. The leading coefficient agrees with the one-row case of the rectangular fishnet formula of Arkani-Hamed, Hillman and Mizera. The next three coefficients give the all-loop formulas conjectured by Cesinger, Kardos, Klann, Moch and Schnetz in arXiv:2611.39615. A change of Schwinger parameters produces two ordered samples with independent exponential spacings on each half-axis. We show that only one- and two-spacing corrections enter through relative order three. We also obtain the corresponding formal Bessel generating function. We formalize both results in Lean 4 starting from the positive Schwinger integral.
 
 ## Comments
 

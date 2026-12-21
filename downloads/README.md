@@ -6,11 +6,13 @@ For a single problem, use the **PDF** or **ZIP** links in the index. For a compl
 
 | Manuscript | Read | Complete package | Separate files |
 | --- | --- | --- | --- |
-| A · Jha’s series for π⁴ and its companion congruence | [PDF](v1.1.0/jha-equation-9.pdf) | [ZIP](v1.1.0/jha-complete.zip) | [LaTeX](v1.1.0/jha-arxiv-source.zip) · [Lean](v1.1.0/jha-lean.zip) · [Replay](v1.1.0/verification.txt) · [SHA-256](v1.1.0/SHA256SUMS.txt) |
+| A · Jha’s series for π⁴ and its companion congruence | [PDF](jha/jha-equation-9.pdf) | [ZIP](jha/jha-complete.zip) | [LaTeX](jha/jha-arxiv-source.zip) · [Lean](jha/jha-lean.zip) · [Replay](jha/verification.txt) · [SHA-256](jha/SHA256SUMS.txt) |
 | B · Cyclotomic congruences, prime-power truncations and colored harmonic sums | [PDF](finite-congruences/four-congruences.pdf) | [ZIP](finite-congruences/four-complete.zip) | [LaTeX](finite-congruences/four-arxiv-source.zip) · [Lean](finite-congruences/four-lean.zip) · [Replay](finite-congruences/verification.txt) · [Checks](finite-congruences/checks.txt) · [SHA-256](finite-congruences/SHA256SUMS.txt) |
 | C · Monotonicity of overpartitions with parts between n and 2n−1 | [PDF](../problems/dousse-kim-4-4/proof.pdf) | [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/dousse-kim-4-4/dousse-kim-4-4.zip) | [LaTeX](../problems/dousse-kim-4-4/proof.tex) · [Lean](../dousse-kim/lean/) · [Replay](../problems/dousse-kim-4-4/verification.txt) · [SHA-256](../problems/SHA256SUMS.txt) |
 | D · Unimodality of the overpartition Gaussian polynomial | [PDF](../problems/dousse-kim-7-2/paper/DK72.pdf) · [한국어](../problems/dousse-kim-7-2/paper/DK72-ko.pdf) | [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/dousse-kim-7-2/dousse-kim-7-2.zip) | [LaTeX](../problems/dousse-kim-7-2/paper/DK72.tex) · [Lean ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/dousse-kim-7-2/DK72-Lean.zip) · [Replay](../problems/dousse-kim-7-2/Lean/logs/replay.txt) · [SHA-256](../problems/SHA256SUMS.txt) |
 | E · Four leading Laurent coefficients of the massless on-shell ladder box | [PDF](../problems/ladder-box/ladder.pdf) | [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/ladder-box/ladder-box.zip) | [arXiv source](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/ladder-box/ladder-arxiv.zip) · [Lean](../problems/ladder-box/lean/) · [Replay](../problems/ladder-box/lean/replay.txt) · [SHA-256](../problems/SHA256SUMS.txt) |
+
+The complete and Lean-only packages for B include the separate prime-power project. The complete ZIP places it in <code>lean/prime-powers/</code>, and the Lean-only ZIP places it in <code>prime-powers/</code>. Run the checker there for all three congruences of Theorem 4.1. [Verification guide](../problems/README.md) · [Prime-power log](../problems/jha-prime-powers/verification.txt)
 
 ## Archived editions
 
