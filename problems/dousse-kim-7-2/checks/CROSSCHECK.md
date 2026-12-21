@@ -2,7 +2,7 @@
 
 This document records a second AI review of the mathematical steps that changed between the draft and paper/DK72.tex. It is not human peer review. The independent arithmetic programs described below are separate from the kernel replay in Lean/logs.
 
-Reviewed source hash, SHA-256 fa8ab109075efada4c699572e7e0181927d560ea489c89630ffe752e843854d4.
+The reviewed LaTeX source had SHA-256 `fa8ab109075efada4c699572e7e0181927d560ea489c89630ffe752e843854d4`. The credited edition has SHA-256 `ebaee1fe3cd9ba24fc057e3b41c5c021c98053984a423892ded2536322ec6e71`. The author line, PDF metadata and AI disclosure changed. The body from `\begin{document}` onward is byte-for-byte identical.
 
 ## Source and Lean statements
 
