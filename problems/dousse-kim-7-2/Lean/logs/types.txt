@@ -1,0 +1,78 @@
+def DK72.Unimodal : (ℕ → ℕ) → Prop :=
+fun a => ∃ p, (∀ j < p, a j ≤ a (j + 1)) ∧ ∀ (j : ℕ), p ≤ j → a (j + 1) ≤ a j
+def DK72.original : ℕ → ℕ → Polynomial ℕ :=
+fun m n =>
+  ∑ k ∈ Finset.range (min m n + 1), Polynomial.X ^ (k * (k + 1) / 2) * DK72.rect m (n - k) * DK72.rect k (m - k)
+@[irreducible] def DK72.rect : ℕ → ℕ → Polynomial ℕ :=
+fun a a_1 => DK72.rect._unary ⟨a, a_1⟩
+@[irreducible] def DK72.F : ℕ → ℕ → ℕ → ℕ :=
+fun a a_1 a_2 => DK72.F._unary ⟨a, ⟨a_1, a_2⟩⟩
+theorem DK72.conjecture_7_2 : ∀ (m n : ℕ), DK72.Unimodal (DK72.F m n) :=
+fun m n =>
+  have ordered := fun a b h =>
+    if ha : a ≤ 6 then
+      DK72.either_six a b (Decidable.byContradiction fun a_1 => DK72.conjecture_7_2._proof_1_1 a b h ha a_1)
+    else
+      DK72.unimodal_of_curvature a b h
+        (if hb : b ≤ 99 then DK72.Packed.square_central a b h hb
+        else
+          DK72.large_central a b (Decidable.byContradiction fun a_1 => DK72.conjecture_7_2._proof_1_2 a b ha a_1)
+            (Decidable.byContradiction fun a_1 => DK72.conjecture_7_2._proof_1_3 a b hb a_1) h);
+  if h : m ≤ n then ordered m n h
+  else
+    Eq.mpr (id (congrArg (fun _a => DK72.Unimodal _a) (DK72.F_symm m n)))
+      (ordered n m (Decidable.byContradiction fun a => DK72.conjecture_7_2._proof_1_4 m n h a))
+theorem DK72.conjecture_7_2_polynomial : ∀ (m n : ℕ), DK72.Unimodal fun j => (DK72.original m n).coeff j :=
+fun m n => (DK72.original_unimodal_iff m n).mpr (DK72.conjecture_7_2 m n)
+DK72.original_coeff (m n j : ℕ) : (DK72.original m n).coeff j = DK72.F m n j
+'DK72.original_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+DK72.sylvester : DK72.Sylvester
+'DK72.sylvester' depends on axioms: [propext, Classical.choice, Quot.sound]
+DK72.either_six (m n : ℕ) (hs : min m n ≤ 6) : DK72.Unimodal (DK72.F m n)
+'DK72.either_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+DK72.Packed.square_central (m n : ℕ) (hm : m ≤ n) (hn : n ≤ 99) : DK72.Central m n
+'DK72.Packed.square_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+DK72.fourier_extraction (m n d : ℕ) (hd : 0 < d) :
+  ∫ (θ : ℝ) in 0..Real.pi,
+      4 * Real.sin (θ / 2) ^ 2 *
+        (Complex.exp (-↑d * ↑θ * Complex.I) *
+            Polynomial.eval₂ (Nat.castRingHom ℂ) (Complex.exp (↑θ * Complex.I)) (DK72.box m n)).re =
+    Real.pi * (2 * ↑(DK72.F m n d) - ↑(DK72.F m n (d - 1)) - ↑(DK72.F m n (d + 1)))
+'DK72.fourier_extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+DK72.box_lower {m n d : ℕ} {θ : ℝ} (hmn : m ≤ n) (hn : 100 ≤ n) (hd : m * n ≤ 2 * d) (hd' : 2 * d ≤ m * n + m)
+  (ht : 0 ≤ θ) (ha : (↑m + ↑n) * θ < 2 * Real.pi) (hb : ↑m * θ < Real.pi) :
+  DK72.Phase.proj (DK72.box m n) d 0 * (1 - ↑m * ↑n ^ 2 * θ ^ 2 / 8) ≤ DK72.Phase.proj (DK72.box m n) d θ
+'DK72.box_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+DK72.main_integral_lower {m n L : ℝ} {f : ℝ → ℝ} (hm : 1 ≤ m) (hn : 100 ≤ n) (hL : 3 ≤ L) (hf : Continuous f)
+  (hf0 : 0 < f 0) (hpos : ∀ θ ∈ Set.Icc 0 (L / n), 0 ≤ f θ)
+  (hlower : ∀ θ ∈ Set.Icc 0 (5 / (2 * n * √m)), f 0 * (1 - m * n ^ 2 * θ ^ 2 / 8) ≤ f θ) :
+  5 / 2 * f 0 ≤ n ^ 3 * m * √m * ∫ (θ : ℝ) in 0..L / n, 4 * Real.sin (θ / 2) ^ 2 * f θ
+'DK72.main_integral_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+DK72.box_log_deriv (m n : ℕ) (z : ℂ) :
+  (↑m + 1) * DK72.boxEval (m + 1) n z = ∑ r ∈ Finset.range (m + 1), DK72.boxEval (m - r) n z * DK72.logWeight n r z
+'DK72.box_log_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DK72.Major.recA (n m : ℕ) (x : ℝ) :
+  (↑m + 1) * DK72.Major.A n x (m + 1) = ∑ r ∈ Finset.range (m + 1), DK72.Major.A n x (m - r) * DK72.Major.W n x r
+'DK72.Major.recA' depends on axioms: [propext, Classical.choice, Quot.sound]
+DK72.boxEval_exp_norm (m n : ℕ) (hn : 0 < n) (θ : ℝ) :
+  ‖DK72.boxEval m n (Complex.exp (↑θ * Complex.I))‖ ≤ DK72.Major.A n (2 * ↑n * DK72.phi n θ) m
+'DK72.boxEval_exp_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+DK72.tail_integral {φ : ℝ → ℝ} {n : ℕ} (m w : ℕ) (hn : 100 ≤ n) (hc : Continuous φ)
+  (hφ : ∀ x ∈ Set.Ioc 0 Real.pi, 0 ≤ φ x ∧ φ x ≤ 1 / (↑n * Real.sin (x / 2))) :
+  ↑n ^ 3 * ∫ (x : ℝ) in ↑(QProof.Tail.l₂ m) / 2 / ↑n..Real.pi, 4 * Real.sin (x / 2) ^ 2 * φ x ^ w ≤
+    ↑(QProof.Tail.Tq m n w)
+'DK72.tail_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+DK72.outer (m n d : ℕ) (hn : 100 ≤ n) :
+  ↑n ^ 3 *
+      |∫ (θ : ℝ) in ↑(QProof.Tail.l₂ m) / 2 / ↑n..Real.pi,
+          4 * Real.sin (θ / 2) ^ 2 * DK72.projection (DK72.box m n) d θ| ≤
+    DK72.projection (DK72.box m n) d 0 * ↑(QProof.Tail.V m n)
+'DK72.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+QProof.Tail.full_tail_bound (m n : ℕ) (hm : 7 ≤ m) (hmn : m ≤ n) (hn : 100 ≤ n) : ↑m ^ 3 * QProof.Tail.V m n ^ 2 < 4
+'QProof.Tail.full_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DK72.large_central (m n : ℕ) (hm : 7 ≤ m) (hn : 100 ≤ n) (hmn : m ≤ n) : DK72.Central m n
+'DK72.large_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+DK72.conjecture_7_2 (m n : ℕ) : DK72.Unimodal (DK72.F m n)
+'DK72.conjecture_7_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+DK72.conjecture_7_2_polynomial (m n : ℕ) : DK72.Unimodal fun j => (DK72.original m n).coeff j
+'DK72.conjecture_7_2_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]

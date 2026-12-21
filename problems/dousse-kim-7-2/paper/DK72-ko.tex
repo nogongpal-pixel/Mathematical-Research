@@ -1,0 +1,152 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=22mm,top=23mm,bottom=23mm,headheight=16pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,tikz,booktabs,fancyhdr}
+\setmainfont{Noto Serif CJK KR}
+\setsansfont{Noto Sans CJK KR}
+\setmonofont{Latin Modern Mono}
+\XeTeXlinebreaklocale "ko"
+\XeTeXlinebreakskip=0pt plus .7pt
+\usepackage[unicode]{hyperref}
+\definecolor{teal}{HTML}{075A54}
+\definecolor{slate}{HTML}{1C3332}
+\definecolor{terra}{HTML}{AA4521}
+\definecolor{mint}{HTML}{E9F3EF}
+\hypersetup{pdftitle={Dousse–Kim 추측 7.2의 증명 해설},pdfauthor={OpenAI Codex},colorlinks=true,urlcolor=teal}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{.8pt}
+\fancyhead[L]{\sffamily\color{teal}\small\bfseries 수학 연구 노트\quad / \quad 오버파티션}
+\fancyhead[R]{\sffamily\color{teal}\small Dousse–Kim 7.2}
+\fancyfoot[L]{\sffamily\color{teal}\footnotesize OpenAI Codex가 작성한 증명 해설}
+\fancyfoot[R]{\sffamily\color{teal}\small\thepage\ / 4}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\linespread{1.22}
+\newcommand{\pageheading}[2]{\noindent{\sffamily\color{teal}\small\bfseries #1}\par\vspace{4pt}
+{\sffamily\color{slate}\bfseries\fontsize{22}{28}\selectfont #2\par}\vspace{6pt}}
+\newcommand{\subhead}[1]{\par\vspace{8pt}{\sffamily\color{teal}\large\bfseries #1}\par\nobreak}
+\newcommand{\stamp}[1]{\smallskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{mint}{\parbox{\dimexpr\linewidth-20pt\relax}{\raggedright #1}}\endgroup\par}
+\newcommand{\gb}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_q}
+\newcommand{\file}[1]{{\color{teal}\texttt{#1}}}
+\begin{document}
+\color{slate}
+\pageheading{01\quad 문제와 결론}{오버파티션 다항식의 단봉성}
+정수를 양의 정수들의 합으로 나타내되 큰 수부터 적는 것을 분할이라고 한다. 각 크기가 마지막으로 나올 때 그 수 위에 선을 긋거나 그대로 둘 수 있게 하면 오버파티션이 된다. 예를 들어 $3+3+1$은 마지막 3과 1에 각각 표시할 수 있어 총 네 가지가 된다.
+
+$m$개 이하의 부분을 쓰고 각 부분은 $n$ 이하로 제한하자. 합이 $d$인 오버파티션의 개수를 $a_d$라 하면, 대칭성에 따라 두 변을 바꿔도 계수가 같다.
+\[
+ F_{m,n}(q)=\sum_{d=0}^{mn} a_d q^d
+   =\overline{\left[\begin{smallmatrix}m+n\\ n\end{smallmatrix}\right]}_{q,1}.
+\]
+\stamp{\textbf{정리.}\quad 모든 양의 정수 $m,n$에 대해 다음을 만족하는 정수 $p$가 존재한다.
+\[
+ a_0\le a_1\le\cdots\le a_p\ge a_{p+1}\ge\cdots\ge a_{mn}.
+\]
+이 성질이 단봉성이다. 한 번 감소하기 시작하면 다시 커지지 않는다.}
+
+\subhead{두 변이 모두 4인 경우}
+\begin{center}
+\begin{tikzpicture}[x=.86cm,y=.067cm,font=\sffamily\footnotesize]
+\draw[teal!55] (-.55,0)--(16.55,0);
+\foreach \hh [count=\i from 0] in {1,2,4,8,14,20,28,36,40,42,40,32,24,16,8,4,2}{
+ \ifnum\i=9\def\cc{terra}\else\def\cc{teal}\fi
+ \fill[\cc] (\i-.4,0) rectangle (\i+.4,\hh);
+ \node[above,text=\cc,inner sep=2pt] at (\i,\hh) {\hh};
+ \node[below,inner sep=3pt] at (\i,0) {\i};
+}
+\end{tikzpicture}
+\end{center}
+가로축은 차수 $d$이고 막대 위의 수가 $a_d$다. 전체 개수는 321이며 $a_9=42$가 가장 크다. 정점은 구간의 정중앙인 $d=8$에서 한 칸 오른쪽으로 옮겨 있다. 이처럼 정점이 이동하는 이유를 이해하는 것이 증명의 출발점이다.
+
+\subhead{원문과의 대응}
+\href{https://arxiv.org/pdf/1701.07915v2\#page=18}{Dousse와 Kim의 논문 18쪽 추측 7.2}에서 $t$는 윗줄을 표시한 부분의 개수를 세는 변수다. 이 자료의 대상은 $t=1$로 두어 모든 표시 방법을 합한 경우다. 추측 7.1의 두 변수에 관한 결론은 포함하지 않는다.
+\newpage
+\pageheading{02\quad 핵심 환원}{계수가 다시 커질 수 있는 구간}
+이제 대칭성으로 $m\le n$이라 놓는다. 원문 식 (2.2)에서 윗줄을 표시한 부분의 개수를 $k$로 고정하면 다음과 같이 분해된다.
+\[
+ F_{m,n}(q)=\sum_{k=0}^{m}q^{k(k+1)/2}
+       \gb{m+n-k}{m}\gb{m}{k}.
+\]
+대괄호는 가우스 이항계수다. $\gb{r+s}{r}$는 $r$개 이하의 부분이 각각 $s$ 이하인 보통 분할의 생성다항식이다. 차수는 $rs$이고 계수는 그 절반을 중심으로 대칭이며 단봉이다. \file{Sylvester.lean}은 부분집합의 원소 합을 1씩 늘리는 선형사상으로 이를 증명한다.
+
+\subhead{각 항의 중심은 조금씩 다르다}
+대칭 단봉 다항식은 같은 중심을 가진 연속한 단항식 열의 음이 아닌 합으로 분해된다. 이러한 열 두 개의 곱은 계수가 사다리꼴을 이루므로 두 다항식을 곱해도 단봉성이 유지된다. 여기에 맨 앞의 거듭제곱이 중심을 옮긴다.
+\[
+ c_k=\frac{k(k+1)}2+\frac{m(n-k)+k(m-k)}2=\frac{mn+k}{2}.
+\]
+따라서 $\Delta_j=a_{j+1}-a_j$는 $j+1/2\le mn/2$에서 음수가 될 수 없고, $j+1/2\ge (mn+m)/2$에서는 양수가 될 수 없다.
+
+\stamp{두 경계 사이에 있는 정수 $d$에 대해 다음 부등식이 성립하면 충분하다.
+\[
+ \Delta_{d-1}-\Delta_d=2a_d-a_{d-1}-a_{d+1}\ \ge\ 0,
+ \qquad mn<2d<mn+m.
+\]
+가운데 구간의 증가량들이 차례로 작아지므로 감소에서 증가로 돌아갈 수 없다.}
+
+\subhead{유한 구간과 짧은 폭}
+$m\le6$이면 Lean에서는 일차차분의 부호를 직접 결정한다. 특히 $m=5$와 $6$에서는 각각 $\lfloor(5n+3)/2\rfloor$와 $3n+1$을 정점으로 택할 수 있다. 영문 논문 4절은 별도로 준다항식과 뉴턴 전진차분을 사용한다.
+
+$7\le m\le n\le99$에서는 아래 점화식과 $F_{0,n}=F_{m,0}=1$을 쓴다.
+\[
+ F_{m,n}=F_{m,n-1}+q^n(F_{m-1,n}+F_{m-1,n-1}).
+\]
+계수를 $2^{248}$진법의 자릿값으로 묶어서 계산한다. $F_{99,99}(1)<2^{248}$이고 모든 작은 사각형의 계수는 이 값 이하이므로 자리올림이 없다. Lean 커널에서 이를 직접 검사했다.
+\newpage
+\pageheading{03\quad 무한 범위의 증명}{원점 부근의 적분이 부호를 결정한다}
+$7\le m\le n$, $n\ge100$이라 하자. $F=F_{m,n}$으로 쓰고
+$P(\theta)=\operatorname{Re}(e^{-id\theta}F(e^{i\theta}))$라 두자. 코사인의 직교성과 $4\sin^2(\theta/2)=2-2\cos\theta$를 사용하면
+\[
+ \pi(2a_d-a_{d-1}-a_{d+1})
+   =\int_0^\pi 4\sin^2(\theta/2)\,P(\theta)\,d\theta.
+\]
+이제 $L=11/2$를 $7\le m\le12$에서, $L=3$을 $m\ge13$에서 쓴다. 적분을 $0$부터 $L/n$까지인 $I_0$와 나머지 $I_1$로 나눈다.
+
+\subhead{원점 부근에서 각 항은 같은 부호에 기여한다}
+$0\le\theta\le L/n$에서 $(m+n)\theta<2\pi$이고 $m\theta<\pi$이다. 가우스 이항계수의 곱에서 위상 $e^{ic_k\theta}$를 꺼내면 남은 사인 비율은 모두 양수다. 또한 $|c_k-d|\le m/2$이므로 $\cos((c_k-d)\theta)\ge0$이다. 따라서 $P(\theta)\ge0$이다.
+
+크기를 더 정확히 추정하기 위해 $A_j=\sin(j\theta/2)/\sin(\theta/2)$로 두고 $A_j(0)=j$로 정한다. 등비합과 사인의 삼차 하한으로 다음을 얻는다.
+\[
+ 1-\frac{j^2\theta^2}{24}\le\frac{A_j}{j}\le1
+ \qquad(1\le j\le m+n).
+\]
+가우스 이항계수 하나의 진폭을 원점의 값으로 나누면 $\prod_{i=1}^r\frac{A_{s+i}/(s+i)}{A_i/i}$가 된다. 분모의 각 인수는 1 이하이다. 분자의 각 인수가 1에서 얼마나 작아지는지 합하면 가우스 이항계수 두 개의 상대적 감소량은 $5mn^2\theta^2/48$ 이하이다. 여기에는 $\sum_{i=1}^r(s+i)^2\le5rn^2/2$와 두 직사각형 $(m-k,n),(k,n-k)$에서 첫 변의 합이 $m$이라는 사실을 쓴다. 코사인의 감소량 $m^2\theta^2/8$까지 더해도
+\[
+ P(\theta)\ge F(1)\left(1-\frac{mn^2\theta^2}{8}\right).
+\]
+
+\subhead{정규화한 두 적분의 비교}
+$0\le\theta\le 5/(2n\sqrt m)$에서 위 하한은 양수이며 $4\sin^2(\theta/2)\ge 49\theta^2/50$이다. $u=n\sqrt m\,\theta$를 대입하면
+\[
+ \frac{n^3m^{3/2}I_0}{F(1)}
+ \ge \frac{49}{50}\int_0^{5/2}u^2(1-u^2/8)\,du
+ =\frac{4165}{1536}>\frac52.
+\]
+\stamp{따라서 $n^3m^{3/2}|I_1|/F(1)<2$만 보이면 $I_0+I_1>0$이 된다. 이 비교가 모든 큰 직사각형에 같은 방향의 이차차분을 보장한다.}
+\newpage
+\pageheading{04\quad 나머지 적분과 검증}{무한히 많은 크기를 한꺼번에 처리하는 법}
+부분의 개수를 기록하는 변수 $z$를 추가하면
+\[
+ F(q)=[z^m]\frac1{1-z}\prod_{j=1}^n\frac{1+zq^j}{1-zq^j}.
+\]
+곱의 각 인수에서 크기 $j$인 부분을 한 개 이상 쓸 때마다 표시 방법이 두 가지다. $1/(1-z)$는 부족한 개수를 채운다. 곱의 로그에서 일차항 $2z\sum_{j=1}^n q^j$을 분리한다. 나머지 항은 $q=1$에서 계수별 상계를 얻는다. 이때 쓰는 정수 $B_s=B_s(n)$은 다음 식으로 정의된다.
+\[
+ B_s=s!\,[z^s]\frac{1}{1-z}\exp\left(2n\!\!\sum_{\substack{r\ge3\\r\ \mathrm{odd}}}\frac{z^r}{r}\right).
+\]
+지수함수의 미분을 이용해 다음 점화식을 얻는다.
+\[
+ \begin{aligned}
+ B_0&=B_1=1,\qquad B_2=2,\\
+ B_s&=B_{s-1}+(s-1)^2B_{s-2}+2n(s-1)(s-2)B_{s-3}\quad(s\ge3).
+ \end{aligned}
+\]
+$\phi(\theta)=|\sum_{j=1}^n e^{ij\theta}|/n$은 $0<\theta\le\pi$에서 $1/(n\sin(\theta/2))$ 이하이다. 영문 논문 식 (5)의 $T_w(n)$은 $n^3\int_{L/n}^{\pi}4\sin^2(\theta/2)\phi(\theta)^w\,d\theta$의 유리수 상계다. 이 결과를 합치면
+\[
+ \frac{n^3 |I_1|}{F(1)}
+ \ \le\ V(m,n)=\sum_{w=0}^m T_w(n)\binom mw
+             \frac{B_{m-w}(n)}{(2n)^{m-w}} .
+\]
+\subhead{마지막 두 구간}
+$B_s(n)$은 계수가 음이 아닌 $\lfloor s/3\rfloor$차 이하의 다항식이다. 분모의 $n$의 지수가 이 차수와 $T_w$의 차수를 합한 값 이상이어서 $V$는 $n$이 커져도 증가하지 않는다. 따라서 $n=\max(100,m)$만 확인하면 된다.
+
+$7\le m\le300$의 294개 경우는 유리수 계산으로 $m^3 V^2<4$를 증명한다. $m>300$에서는 이항계수 부분합과 $B_s$의 점화식으로 $V(m,m)\le8m^4(89/100)^m$을 얻는다. 그 결과 $m^3V^2$의 상계인 $64m^{11}(89/100)^{2m}$은 $m=300$에서 이미 4보다 작고 이후 감소한다. 이로써 앞에서 사용한 적분 비교가 성립하고 모든 경우의 단봉성이 증명된다.
+
+\stamp{\textbf{검증 기록}\quad \file{DK72.conjecture\_7\_2\_polynomial}은 원문 전개를, \file{DK72.conjecture\_7\_2}는 점화식을 사용한다. 두 정리와 보조정리 14개의 의존성을 Lean 4.24.0 커널에서 신뢰 수준 0으로 재검사했다. 최초성 및 독립 동료 심사는 다루지 않았다.}
+\end{document}

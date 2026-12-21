@@ -1,0 +1,11 @@
+full polynomials, including extrapolation: 11754
+original central checks: 84269, zeros: 0
+additional central checks: 2160
+maximum mass (248 bits): 354133039609265536846415517309219320565185505702928148184024525417873569343
+maximum coefficient (238 bits): 416152960041508443606474453902629840161177751362795438903649920943970512
+width 3 start 46 step 12 progressions 12 minima 2 0 0
+width 4 start 74 step 24 progressions 24 minima 98 32 0 0
+width 5 start 110 step 120 progressions 240 minima 4068 13640 9600 0 0
+width 6 start 154 step 120 progressions 240 minima 327706 1510640 2108160 921600 0 0
+out-of-interpolation predictions checked: 1548
+PASS

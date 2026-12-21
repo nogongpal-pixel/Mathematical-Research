@@ -1,0 +1,9 @@
+Checked 294 strict inequalities m^3 V^2 < 4.
+Maximum at m = 7
+Maximum = 1093910414190756596019781447/308676788640000000000000000
+Margin 4 - max = 140796740369243403980218553/308676788640000000000000000
+m = 7..12, maximum at 7, less than 354387002/10^8
+m = 13..99, maximum at 13, less than 209452462/10^8
+m = 100..300, maximum at 100, less than 1/10^8
+Main integral lower bound = 4165/1536 , margin over 5/2 = 325/1536
+PASS

@@ -53,7 +53,7 @@ def contents(folder):
     passed = re.findall(r'^PASS: (\S+) and its dependencies replayed', log, re.M)
     if not names or sorted(names) != sorted(passed) or 'error:' in log:
         raise ValueError(f'Check the replay log for {slug}')
-    data['check.sh'] = read(HERE / ('check.sh' if lib == 'DK' else 'check-ab.sh'))
+    data['check.sh'] = read(HERE / ('check-c.sh' if lib == 'DK' else 'check-ab.sh'))
     data['lean/Audit.lean'] = audit
     for filename in ('lakefile.toml', 'lean-toolchain', 'lake-manifest.json', 'Replay.lean'):
         data['lean/' + filename] = read(base / 'lean' / filename)
@@ -103,9 +103,38 @@ manuscript, code and checks. No independent peer review is claimed.
     return data
 
 
-def build(folder, check):
-    data = contents(folder)
-    archive = folder / (folder.name + '.zip')
+def dk72_contents(folder):
+    # This manuscript ships both a standalone Lean project and a full archive.
+    project = folder / 'Lean'
+    modules = read(project / 'modules.txt').decode().splitlines()
+    sources = [name + '.lean' for name in modules]
+    sources += ['Audit.lean', 'Replay.lean', 'README.md', 'check.sh', 'verify.sh',
+                'lake-manifest.json', 'lakefile.toml', 'lean-toolchain', 'modules.txt',
+                'targets.txt', 'logs/build.txt', 'logs/replay.txt', 'logs/types.txt']
+    lean = {name: read(project / name) for name in sources}
+    targets = lean['targets.txt'].decode().splitlines()
+    audit = re.findall(r'^#check (\S+)$', lean['Audit.lean'].decode(), re.M)
+    passed = re.findall(r'^PASS: (\S+) and its dependencies replayed at trust level zero\.$',
+                        lean['logs/replay.txt'].decode(), re.M)
+    if not targets or targets != audit or targets != passed:
+        raise ValueError('Check the Dousse–Kim 7.2 audit and replay log')
+    lean['SHA256SUMS'] = hashes(lean)
+    if read(project / 'SHA256SUMS') != lean['SHA256SUMS']:
+        raise ValueError('Check the Dousse–Kim 7.2 Lean manifest')
+    data = {'Lean/' + name: body for name, body in lean.items()}
+    for name in ('README-ko.md', 'Widths.md', 'paper/DK72.pdf', 'paper/DK72.tex',
+                 'paper/DK72-ko.pdf', 'paper/DK72-ko.tex', 'checks/CROSSCHECK.md',
+                 'checks/box_check.txt', 'checks/dk_small.py', 'checks/dk_tail.py',
+                 'checks/independent_box.cpp', 'checks/independent_tail.py',
+                 'checks/small.txt', 'checks/tail.txt', 'checks/tail_check.txt'):
+        data[name] = read(folder / name)
+    data['SHA256SUMS'] = hashes(data)
+    if read(folder / 'SHA256SUMS') != data['SHA256SUMS']:
+        raise ValueError('Check the Dousse–Kim 7.2 full manifest')
+    return lean, data
+
+
+def build_archive(archive, data, check):
     if not check:
         with ZipFile(archive, 'w') as z:
             for name, body in sorted(data.items()):
@@ -117,7 +146,16 @@ def build(folder, check):
         if (sorted(z.namelist()) != sorted(data) or z.testzip() is not None
                 or any(z.read(name) != body for name, body in data.items())):
             raise ValueError(f'Archive differs from current sources: {archive.name}')
-    print(f'{folder.name}  {len(data)} entries verified')
+    print(f'{archive.name}  {len(data)} entries verified')
+
+
+def build(folder, check):
+    if folder.name == 'dousse-kim-7-2':
+        lean, data = dk72_contents(folder)
+        build_archive(folder / 'DK72-Lean.zip', lean, check)
+    else:
+        data = contents(folder)
+    build_archive(folder / (folder.name + '.zip'), data, check)
 
 
 if __name__ == '__main__':
@@ -126,6 +164,7 @@ if __name__ == '__main__':
     parser.add_argument('problems', nargs='*')
     args = parser.parse_args()
     slugs = sorted(p.parent.name for p in HERE.glob('*/Audit.lean'))
+    slugs.append('dousse-kim-7-2')
     for slug in args.problems or slugs:
         if slug not in slugs:
             parser.error(f'Unknown problem {slug}')

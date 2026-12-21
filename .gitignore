@@ -18,3 +18,9 @@ __pycache__/
 *.pyc
 
 /dousse-kim/lean/.lake/
+
+/problems/dousse-kim-7-2/Lean/.lake/
+/problems/dousse-kim-7-2/paper/*.aux
+/problems/dousse-kim-7-2/paper/*.log
+/problems/dousse-kim-7-2/paper/*.out
+/problems/dousse-kim-7-2/checks/independent_box

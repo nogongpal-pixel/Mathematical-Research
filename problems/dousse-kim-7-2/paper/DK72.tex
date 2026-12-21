@@ -1,0 +1,478 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1.05in,headheight=14pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{124D50}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Unimodality of the overpartition Gaussian polynomial},pdfauthor={OpenAI Codex, AI-generated research note}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Unimodality of the overpartition Gaussian polynomial}}
+\fancyhead[R]{\small Dousse--Kim 7.2}
+\fancyfoot[C]{\thepage}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\gb}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_q}
+\renewcommand{\theequation}{\arabic{equation}}
+\raggedbottom
+\title{\textbf{Unimodality of the overpartition\\ Gaussian polynomial}}
+\author{AI-generated research note prepared with OpenAI Codex}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Conjecture~7.2 of Dousse and Kim. In the sum indexed by the
+number of overlined parts, the centers of symmetry drift across a short
+interval. We establish discrete concavity there by separating a positive
+part of a Fourier integral from a tail controlled by a generating function
+in the number of parts. The argument is uniform when the shorter side
+is at least seven and the longer side is at least one hundred.
+An exact finite calculation and a quasipolynomial argument complete the
+proof. A companion Lean~4 development proves the result for all rectangles
+and gives a separate treatment of small widths.
+\end{abstract}
+
+\section{The problem}
+An overpartition is an integer partition in which the last occurrence
+of each distinct positive part may be overlined. Its weight is the sum
+of the parts. In the notation of Dousse and Kim~\cite{DK}, let
+\[
+ F_{m,n}(q)=\overline{\left[\begin{smallmatrix}m+n\\n\end{smallmatrix}\right]}_{q,1}
+     =\sum_{d=0}^{mn}a_dq^d
+\]
+denote the over-$(q,t)$-binomial at $t=1$.
+Thus $a_d$ counts weight-$d$ overpartitions in a rectangle.
+The source takes at most $n$ parts of size at most $m$. Symmetry in
+$m,n$ lets us use at most $m$ parts of size at most $n$.
+Extend $a_d$ by zero outside $[0,mn]$.
+
+\begin{theorem}[Dousse--Kim, Conjecture 7.2]\label{thm:dk72}
+For every pair of positive integers $m,n$ there is a $p$ with
+$0\le p\le mn$ such that
+\[
+ a_0\le a_1\le\cdots\le a_p\ge a_{p+1}\ge\cdots\ge a_{mn}.
+\]
+\end{theorem}
+The statement permits ties at the maximum. We use only the specialization
+$t=1$. For example, when $m=n=4$ the coefficient sequence is
+\[
+ 1,\,2,\,4,\,8,\,14,\,20,\,28,\,36,\,40,\,42,\,40,\,32,\,24,\,16,\,8,\,4,\,2.
+\]
+
+\section{Reduction to the central interval}
+With $(q)_h=\prod_{j=1}^h(1-q^j)$ write
+$\gb{r}{s}=(q)_r/((q)_s(q)_{r-s})$.
+Equation (2.2) of~\cite{DK} gives
+\begin{equation}\label{eq:dk-gauss}
+ F_{m,n}(q)=\sum_{k=0}^{\min(m,n)}
+ q^{k(k+1)/2}\genfrac{[}{]}{0pt}{}{m+n-k}{m}_q\genfrac{[}{]}{0pt}{}{m}{k}_q.
+\end{equation}
+Indeed the product of Gaussian polynomials equals
+\(\genfrac{[}{]}{0pt}{}{m+n-k}{n}_q\genfrac{[}{]}{0pt}{}{n}{k}_q\) by cancellation.
+For $k$ overlined parts, the first factor in this latter product
+counts the ordinary parts in an $(m-k)$-by-$n$ box.
+The second factor with its staircase shift counts $k$ distinct
+overlined sizes chosen from $\{1,\dots,n\}$.
+We assume $m\le n$ throughout.
+
+\begin{lemma}[Gaussian unimodality]\label{lem:gauss}
+The coefficients of $\gb{N}{k}$ are symmetric and unimodal.
+\end{lemma}
+\begin{proof}
+We recall a raising-operator proof of the classical result~\cite{S}.
+For fixed $k$, take the vector space over $\mathbb Q$ with basis
+the $k$-subsets $S$ of $\{1,\ldots,N\}$. Give $S$ degree $d=\sum_{i\in S}i$.
+The generating polynomial of these degrees is
+$q^{k(k+1)/2}\gb{N}{k}$, by separating subsets containing $N$.
+Reflection $i\mapsto N+1-i$ proves symmetry.
+
+Let $U$ replace $i$ by $i+1$ with weight $w_i=i(N-i)$, summing
+over all possible moves to vacant positions. Let $D$ sum the reverse
+moves with weight one. Put $w_0=w_N=0$.
+Moves in opposite directions on distinct edges commute. On adjacent
+edges sharing a source or a destination, both compositions vanish.
+Writing $\epsilon_i=\mathbf1_{i\in S}$, the diagonal terms of $DU-UD$
+therefore give
+\[
+ \sum_{i=1}^{N-1}w_i(\epsilon_i-\epsilon_{i+1})
+ =\sum_{i=1}^N(N+1-2i)\epsilon_i=k(N+1)-2d.
+\]
+If $Uv=0$ in degree $d$ with $r=k(N+1)-2d>0$, then
+$UDv=-rv$. More generally, $UDv=-av$ with $a>0$ and $v\ne0$
+implies $Dv\ne0$ and $UD(Dv)=-(a+r+2)Dv$.
+Iteration contradicts the lower bound on the degrees. Hence $U$ is
+injective strictly below the center. Comparing consecutive dimensions
+concludes the proof.
+\end{proof}
+
+Each summand in \eqref{eq:dk-gauss} is symmetric and unimodal about
+$c_k=(mn+k)/2$. The two Gaussian polynomials are symmetric and
+unimodal by Lemma~\ref{lem:gauss}, and their degrees sum to
+$m(n-k)+k(m-k)=mn-k^2$. Products retain these properties because a
+symmetric unimodal polynomial with nonnegative coefficients is a
+nonnegative sum of consecutive monomial strings with the same center.
+The product of two such strings has a trapezoidal coefficient sequence.
+
+Consequently $a_{j+1}-a_j$ is nonnegative for $j+1/2\le mn/2$
+and nonpositive for $j+1/2\ge (mn+m)/2$.
+To prove Theorem~\ref{thm:dk72} it suffices to show
+\begin{equation}\label{eq:dk-central}
+  2a_d-a_{d-1}-a_{d+1}\ge0
+  \qquad\left(\frac{mn}{2}<d<\frac{mn+m}{2},\quad d\in\mathbb Z\right).
+\end{equation}
+This makes the first differences with midpoints strictly between the
+two bounds nonincreasing, so their signs can change at most once
+from positive to negative. For $m\le2$ the interval in
+\eqref{eq:dk-central} contains no integer.
+
+\section{The range \texorpdfstring{$m\ge7$, $n\ge100$}{m at least 7, n at least 100}}
+
+\begin{proposition}\label{prop:dk-large}
+If $7\le m\le n$ and $n\ge100$, then the inequality
+\eqref{eq:dk-central} is strict.
+\end{proposition}
+
+\begin{proof}
+Fix an integer $d$ in the indicated interval and abbreviate
+$F=F_{m,n}$. Orthogonality of the cosines gives
+\begin{equation}\label{eq:dk-fourier}
+\pi(2a_d-a_{d-1}-a_{d+1})=
+\int_0^\pi 4\sin^2(\theta/2)\,
+ \operatorname{Re}\!\left(e^{-id\theta} F(e^{i\theta})\right)\,d\theta .
+\end{equation}
+Set $L=11/2$ for $7\le m\le12$, and $L=3$ for $m\ge13$.
+We estimate the integral on either side of $L/n$.
+
+\paragraph{A lower bound near zero.}
+For $0\le\theta\le L/n$ we have $(m+n)\theta<2\pi$ and
+$m\theta<\pi$. Indeed for $m\le12$ we have $m/n\le12/100$,
+and for the other range $m/n\le1$ suffices.
+The identity $1-e^{ix}=-2i e^{ix/2}\sin(x/2)$ shows that
+the $k$th summand in \eqref{eq:dk-gauss} evaluated at $e^{i\theta}$
+is $e^{ic_k\theta}$ times a nonnegative real number.
+All the sine factors have arguments in $(0,\pi)$ for positive
+$\theta$ in this interval. As $|d-c_k|\le m/2$, the integrand in
+\eqref{eq:dk-fourier} is nonnegative throughout the interval.
+
+For a quantitative estimate set $A_j=\sin(j\theta/2)/\sin(\theta/2)$
+with $A_j(0)=j$. For $1\le j\le m+n$ the geometric sum and
+$\sin x\ge x-x^3/6$ give
+\[
+ 0<A_j\le j,\qquad A_j\ge j(1-j^2\theta^2/24).
+\]
+For $r+s\le m+n$ at $q=e^{i\theta}$ the amplitude of $\gb{r+s}{r}$ after removal of
+its phase, divided by its value at one, is
+\[
+ \prod_{i=1}^r \frac{A_{s+i}/(s+i)}{A_i/i}.
+\]
+The product is bounded below by the product of the numerators.
+If $0\le t_i\le 1$ then $\prod_i t_i\ge1-\sum_i(1-t_i)$.
+For $r,s\le n$ with $r+s\le m+n$, using $n\ge100$, we have
+\[
+ \sum_{i=1}^r(s+i)^2
+ =r\left(s^2+s(r+1)+\frac{(r+1)(2r+1)}6\right)
+ \le\frac52 rn^2.
+\]
+Use the factorization with rectangles $(r,s)=(m-k,n),(k,n-k)$,
+whose first dimensions add to $m$. The combined loss relative to the
+value at one is at most $5mn^2\theta^2/48$. To take the real part
+include $\cos((c_k-d)\theta)\in[0,1]$ in the same product estimate.
+Its additional loss is at most $m^2\theta^2/8\le mn^2\theta^2/48$.
+Multiplying by the value of each summand at one and adding, we obtain
+\[
+ \operatorname{Re}(e^{-id\theta}F(e^{i\theta}))
+       \ge F(1)(1-mn^2\theta^2/8).
+\]
+On $0\le\theta\le5/(2n\sqrt m)$ this is positive, and
+$4\sin^2(\theta/2)\ge(49/50)\theta^2$ by $\sin x\ge x-x^3/6$.
+The integral $I_0$ over $[0,L/n]$ therefore satisfies
+\begin{equation}\label{eq:dk-main}
+ \frac{n^3m^{3/2}I_0}{F(1)}
+ \ge \frac{49}{50}\int_0^{5/2} u^2(1-u^2/8)\,du=\frac{4165}{1536}>\frac52.
+\end{equation}
+
+\paragraph{Controlling the remaining frequencies.}
+A variable $z$ counts parts, with the factor $(1-z)^{-1}$ allowing
+fewer than $m$ parts. Directly from the definition,
+\begin{align*}
+ F(q)
+ &= [z^m]\frac{1}{1-z}\prod_{j=1}^{n}\frac{1+zq^j}{1-zq^j}\\
+ &= [z^m]\frac{1}{1-z}
+ \exp\!\left(2\sum_{\substack{r\ge1\\r\ {\rm odd}}}
+       \frac{z^r}{r}\sum_{j=1}^{n}q^{rj}\right).
+\end{align*}
+We separate the $r=1$ term and bound the other coefficients in absolute
+value by evaluating at $q=1$. Define
+\[
+ b_n(z)=\frac{1}{1-z}\exp\!\left(
+  2n\sum_{\substack{r\ge3\\r\ {\rm odd}}}\frac{z^r}{r}\right),
+ \quad B_s(n)=s!\,[z^s]b_n(z),
+\]
+\[
+ \phi(\theta)=\frac{1}{n}\left|\sum_{j=1}^{n} e^{ij\theta}\right|.
+\]
+Then
+\[
+ |F(e^{i\theta})|
+ \le \sum_{w=0}^m \frac{(2n)^w\phi(\theta)^w}{w!}
+                 \frac{B_{m-w}(n)}{(m-w)!},
+ \qquad F(1)\ge\frac{(2n)^m}{m!}.
+\]
+Equality holds in the first bound at zero, and the second follows from
+its $w=m$ term.
+
+For each $w$ we bound $n^3\int_{L/n}^\pi
+4\sin^2(\theta/2)\phi(\theta)^w\,d\theta$ by $T_w(n)$, where
+\begin{align}
+ (T_0,T_1,T_2,T_3)&=(7n^3,8n^2,13n,2n),\notag\\
+ T_w&=\frac{L^3(21/(10L))^w+16384\cdot8^{-w}}{w-3}
+                   \qquad (w\ge4).\label{eq:dk-T}
+\end{align}
+In fact, $\phi(\theta)\le 1/(n\sin(\theta/2))$ by geometric summation.
+For $w=0,1,2$ this gives, respectively, the bounds
+$2\pi n^3$, $8n^2$, $4\pi n$. For $w=3$ use
+$4\sin^2(\theta/2)\le\theta^2$ and
+$\phi(\theta)\le\pi/(n\theta)$ to obtain
+$\pi^3\log(\pi n/L)\le2n$.
+Here $\pi^3<32$ and $\log(\pi n/3)\le n/16$ at $n=100$
+and thereafter by differentiation.
+
+For $w\ge4$, put $y=n\theta$ and again use
+$4\sin^2(\theta/2)\le\theta^2$. For $y\le 8\pi$,
+$\sin(y/(2n))\ge(20/21)y/(2n)$ by the same cubic lower bound,
+because $n\ge100$. Hence $\phi(\theta)\le21/(10y)$ there.
+For larger $y$ use $\phi(\theta)\le\pi/y$.
+The required bound follows by integrating
+$y^2(21/(10y))^w$ from $L$ to infinity and
+$y^2(\pi/y)^w$ from $8\pi$ to infinity,
+using $(8\pi)^3<16384$.
+
+Consequently the integral $I_1$ in \eqref{eq:dk-fourier} over
+$[L/n,\pi]$ satisfies
+\begin{equation}\label{eq:dk-V}
+ \frac{n^3 |I_1|}{F(1)}
+ \le V(m,n):=
+ \sum_{w=0}^m T_w(n)\binom{m}{w}\frac{B_{m-w}(n)}{(2n)^{m-w}} .
+\end{equation}
+For fixed $m$, this bound is nonincreasing in $n$.
+Indeed $B_s(n)$ is a polynomial in $n$ with nonnegative coefficients
+of degree at most $\lfloor s/3\rfloor$, by its generating function.
+With $s=m-w$, the exponent of $n$ in $T_w$ is at most
+$s-\lfloor s/3\rfloor$ for every $w$, as is immediate for $w\ge4$
+and follows from $m\ge7$ for $w\le3$.
+It thus suffices to take $n=N_m:=\max(100,m)$.
+
+\paragraph{The rational bounds.}
+For $7\le m\le300$, exact rational arithmetic gives
+\begin{equation}\label{eq:dk-exact}
+ m^3 V(m,N_m)^2<4.
+\end{equation}
+The supplementary script \texttt{dk\_tail.py} checks these 294 inequalities.
+For reproducibility, the entire computation uses the initial values
+$B_0=1$, $B_1=1$, $B_2=2$, and, for $s=3,\ldots,m$,
+\[
+ B_s=B_{s-1}+(s-1)^2 B_{s-2}
+             +2N_m(s-1)(s-2)B_{s-3}.
+\]
+This follows by comparing coefficients in
+$(1-z^2)b'_{N_m}=(1+z+2N_m z^2)b_{N_m}$.
+For each $m$ substitute these integers into \eqref{eq:dk-V}
+with the rational bounds \eqref{eq:dk-T}, square the sum, and
+multiply by $m^3$. The largest value occurs at $m=7$ and is less than $3.544$.
+
+For $m>300$, set $n=m$. We give a discrete argument for the remaining
+widths. Define
+\[
+ c_i=\binom mi8^{-i},\qquad M_j=\sum_{i=0}^j c_i.
+\]
+For $0\le j\le m$, the binomial theorem gives
+$1\le M_j\le(9/8)^m$. The identity
+$m c_i=8(i+1)c_{i+1}+i c_i$ also gives
+\[
+ m M_j\le 8(j+1)M_{j+1}+j M_j\le(9j+8)M_{j+1}.
+\]
+Write $b_s=B_s(m)/(s!\,2^s)$. We claim
+$b_s\le M_{\lfloor s/3\rfloor}$ for $0\le s\le m$.
+This holds at $s=0,1,2$. The recurrence above becomes
+\[
+ 4(s+3)b_{s+3}=2b_{s+2}+(s+2)b_{s+1}+m b_s .
+\]
+If $s+3\le m$ and $j=\lfloor s/3\rfloor$, the induction hypothesis
+and monotonicity of the partial sums bound the right side by
+\[
+ (s+4)M_{j+1}+(9j+8)M_{j+1}\le 4(s+3) M_{j+1}.
+\]
+This proves the claim and hence $B_s(m)\le s!\,2^s (9/8)^m$.
+
+Put $\alpha=7/10$. By \eqref{eq:dk-T} we have
+$T_w(m)\le 7m^3\alpha^w$ for all $w$. The first four cases
+follow directly, and for $w\ge4$ we use
+$L=3$, $1/8<\alpha$ and $27+16384<7m^3$.
+For $0\le s\le m$ define
+\[
+ u_s=\alpha^{m-s}\frac{m!}{(m-s)!\,m^s}.
+\]
+If $3s\le m$, then $u_s^3\le\alpha^{3(m-s)}
+\le\alpha^{2m}\le (79/100)^{3m}$.
+If $3s>m$, then $s-1\ge 3m/10$ because $m>300$, whence
+$u_s/u_{s-1}=(m-s+1)/(\alpha m)\le1$.
+Consequently $u_s\le(79/100)^m$ throughout.
+Taking $w=m-s$ in \eqref{eq:dk-V} gives
+\[
+ V(m,m)\le 7m^3(9/8)^m\sum_{s=0}^m u_s
+          \le 8m^4(89/100)^m.
+\]
+Put $E_m=64m^{11}(89/100)^{2m}$. For $m\ge300$ we have
+\[
+    E_{m+1}/E_m\le(301/300)^{11}(89/100)^2<1.
+\]
+As $(89/100)^{10}<1/3$, we have
+$E_{300}\le64\cdot300^{11}/3^{60}<4$.
+This proves $m^3V(m,m)^2<4$ for all remaining widths.
+In both ranges $n^3m^{3/2}|I_1|/F(1)<2$, so \eqref{eq:dk-main}
+gives $I_0+I_1>0$ as desired.
+
+\end{proof}
+\section{Small widths and the finite calculation}
+We finish the verification of \eqref{eq:dk-central}. If $m=1$ or $2$
+there is no integer strictly between $mn/2$ and $(mn+m)/2$.
+For $3\le m\le6$ put
+\[
+ A_m=4m^2+10,\qquad p_m=2\operatorname{lcm}(1,\ldots,m).
+\]
+Fix $1\le r<m$ and a residue class of $n$ modulo $p_m$ for which
+$mn+r$ is even. Set $d=(mn+r)/2$. The quantity
+$C(n,r)=2a_d-a_{d-1}-a_{d+1}$ is polynomial in $n$ of degree at most
+$m-1$ on this progression once $n\ge A_m$.
+
+Indeed, in \eqref{eq:dk-gauss} the $k$th summand is
+\[
+ q^{k(k+1)/2}\frac{\prod_{i=1}^m(1-q^{n-k+i})}
+ {\displaystyle\prod_{i=1}^k(1-q^i)\prod_{i=1}^{m-k}(1-q^i)}.
+\]
+For $a_{d+\epsilon}$, where $|\epsilon|\le1$, choosing a subset
+$S\subseteq\{1,\dots,m\}$ in the numerator gives a signed coefficient
+of the reciprocal denominator at index
+\[
+ \left(\frac m2-|S|\right)n+
+ \frac r2+\epsilon-\frac{k(k+1)}2-\sum_{i\in S}(i-k).
+\]
+The constant part has absolute value at most
+$m/2+1+m(m+1)/2+m(m-1)< A_m/2$. For $k\ge1$ use $|i-k|\le m-1$, and for $k=0$ use
+$\sum_{i\in S}i\le m(m+1)/2\le m(m-1)$.
+A nonzero slope has
+absolute value at least $1/2$, so the sign of the index is fixed on the
+specified range. A negative index contributes zero. For nonnegative
+indices, partial fractions give a polynomial of degree at most $m-1$
+on each residue class modulo $p_m/2$, since every pole has order at
+most $m$ and is a root of unity of order dividing $p_m/2$.
+Increasing $n$ by $p_m$ preserves this residue. This proves the claim,
+including the zero-slope case.
+
+For each admissible $r$ and $A_m\le n_0<A_m+p_m$ we take the first
+$m$ values of $C(n_0+jp_m,r)$. The table gives the minima, across
+these progressions, of the initial forward differences of orders
+$0,\dots,m-1$ in the variable $j$.
+\[
+\begin{array}{c|r|r|r|rrrrrr}
+m&A_m&p_m&\text{progressions}&0&1&2&3&4&5\\ \hline
+3&46&12&12&2&0&0\\
+4&74&24&24&98&32&0&0\\
+5&110&120&240&4068&13640&9600&0&0\\
+6&154&120&240&327706&1510640&2108160&921600&0&0
+\end{array}
+\]
+Newton's formula expresses each polynomial at $j\ge0$ as the sum
+of its initial differences times $\binom{j}{i}$ for $0\le i<m$.
+The entries therefore prove nonnegativity for all later $j$.
+
+For reproducibility, the same calculation tests the remaining finite
+rectangle $m\le n\le99$ and all $3\le m\le6$, $m\le n<A_m$.
+It uses the recurrence (Dousse--Kim, equation (2.3))
+\[
+ F_{m,n}=F_{m,n-1}+q^n(F_{m-1,n}+F_{m-1,n-1}),\qquad
+ F_{m,0}=F_{0,n}=1.
+\]
+The supplied \texttt{dk\_small.py} evaluates the recurrence at
+$q=2^{248}$, strictly larger than every coefficient since the largest
+total at $q=1$ has bit length 248. Hence each base-$2^{248}$ digit is
+an exact coefficient, without carries. The script tested $84\,269$
+individual second differences, including the interpolation inputs,
+and all were nonnegative. Together with the large-parameter bound,
+this proves \eqref{eq:dk-central} for all rectangles.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:dk72}]
+By symmetry take $m\le n$. The small-width calculation covers $m\le6$
+at every height, and the finite calculation covers all $n\le99$.
+Proposition~\ref{prop:dk-large} covers $m\ge7$ and $n\ge100$.
+Thus all the first differences in the central interval are in
+nonincreasing order, while those outside have the signs established
+in Section~2. The coefficients are unimodal.
+\end{proof}
+
+\section{Companion formal proof}
+The entry points in \texttt{Main.lean} have no hypotheses on the two
+natural numbers. The first uses the recurrence, and the second uses the
+polynomial in~\eqref{eq:dk-gauss}. The definitions permit a side of length
+zero, in which case the polynomial is $1$. The code uses zero extension
+above the degree. Since $a_{mn}>0$ the peak in the formal conclusion
+cannot lie past $mn$.
+\begin{verbatim}
+theorem conjecture_7_2 (m n : Nat) : Unimodal (F m n)
+theorem conjecture_7_2_polynomial (m n : Nat) :
+    Unimodal (fun j => (original m n).coeff j)
+\end{verbatim}
+The Lean argument and the paper have the same conclusion. The following
+details distinguish the proofs and identify the computational inputs.
+
+\begin{itemize}
+\item \texttt{Origin.lean} identifies the Gaussian expansion with the
+recurrence. \texttt{Sylvester.lean} proves Gaussian unimodality by the
+subset operators above. For widths at most six the formal proof uses
+explicit first differences. In particular \texttt{SmallSix.lean} exhibits
+peaks at $\lfloor(5n+3)/2\rfloor$ for width five and $3n+1$ for width six
+when $n\ge1$. Its formulas for unrestricted coefficients and their
+partial sums are verified by recurrence.
+\item For $m\le n\le99$ the file \texttt{Packed.lean} proves that
+the digits in the base-$2^{248}$ calculation are the individual
+coefficients. The value at one bounds their sizes at each addition.
+The kernel reduces the finite test in \texttt{BatchCert.lean}.
+\item For large rectangles, \texttt{DKFourier.lean},
+\texttt{PhaseLower.lean} and \texttt{DK72/TailMain.lean}
+give the Fourier identity and the inner estimate.
+The outer estimate uses the logarithmic derivative of the generating
+function for $F$, coefficient comparison with the majorant, and the
+power integrals of \texttt{TailIntegral.lean}.
+The rational bound is proved by exact kernel computations in
+\texttt{QProof/TailCert.lean} and the discrete argument in
+\texttt{QProof/TailLarge.lean}. The two estimates meet in
+\texttt{Large.lean}.
+\end{itemize}
+
+The companion project pins Lean and Mathlib to version 4.24.0.
+The kernel replay starts from an empty environment at trust level zero.
+It checks the proof dependencies of both entry points and fourteen
+intermediate statements. The only axioms in their combined dependency
+closure are \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}.
+The Python and C++ scripts give reproducible checks of the calculations
+in the text. No result of those scripts enters the Lean proof as an axiom.
+This AI-generated note makes no claim of priority or independent human
+peer review.
+
+\begin{thebibliography}{9}
+\bibitem{DK}
+J. Dousse and B. Kim,
+\emph{An overpartition analogue of $q$-binomial coefficients, II:
+combinatorial proofs and $(q,t)$-log concavity},
+\href{https://arxiv.org/abs/1701.07915v2}{arXiv:1701.07915v2} (2017),
+Theorems 2.2 and 2.3, Conjecture 7.2.
+\bibitem{S}
+J. J. Sylvester,
+\emph{Proof of the hitherto undemonstrated fundamental theorem of invariants},
+Philosophical Magazine, ser. 5, \textbf{5} (1878), 178--188.
+\end{thebibliography}
+\end{document}

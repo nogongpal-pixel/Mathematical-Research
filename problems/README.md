@@ -2,10 +2,11 @@
 
 [Problem index](../README.md) · [한국어 목차](../README.ko.md) · [Full manuscripts](../downloads/README.md)
 
-Each folder contains a self-contained reading edition (`proof.pdf`, `proof.tex`), a statement audit, the recorded Lean output, and a ZIP with the Lean sources needed to run that audit. The Dousse–Kim entry contains the complete paper. Other editions retain the numbering in their parent manuscripts. Sections or theorem numbers may skip ahead.
+Each folder contains a PDF, LaTeX source, a statement audit, recorded Lean output and a ZIP with the Lean sources needed to run that audit. Both Dousse–Kim entries contain a complete paper. Other editions retain the numbering in their parent manuscripts. Sections or theorem numbers may skip ahead.
 
 | Problem | Main statement or limitation | Replay targets |
 | --- | --- | ---: |
+| [Dousse–Kim 7.2](dousse-kim-7-2/) | Weak unimodality for all nonnegative dimensions at $t=1$ | [16](dousse-kim-7-2/Lean/Audit.lean) |
 | [Dousse–Kim 4.4](dousse-kim-4-4/) | All coefficients, for every positive integer $n$ | [1](dousse-kim-4-4/Audit.lean) |
 | [Jha 9.5](jha-9-5/) | Divisibility of the rational sum after cancellation | [1](jha-9-5/Audit.lean) |
 | [Jha (9)](jha-equation-9/) | Convergence and value via the Wilf–Zeilberger proof | [1](jha-equation-9/Audit.lean) |
@@ -18,7 +19,16 @@ Each folder contains a self-contained reading edition (`proof.pdf`, `proof.tex`)
 
 ## Recheck a single ZIP
 
-Install Git, [elan](https://github.com/leanprover/elan) and Bash. Download one ZIP from the [index](../README.md) and extract it into a new folder. From that folder on Linux, run
+Install Git, [elan](https://github.com/leanprover/elan) and Bash. Download one ZIP from the [index](../README.md) and extract it into a new folder. For **Dousse–Kim 7.2** use the following commands in the extracted folder on Linux. For the Lean-only ZIP, omit `cd Lean`.
+
+```sh
+sha256sum -c SHA256SUMS
+cd Lean
+lake exe cache get
+bash check.sh
+```
+
+For the other problem ZIPs, run
 
 ```sh
 sha256sum -c SHA256SUMS.txt
@@ -44,17 +54,21 @@ bash problems/check.sh ni-3-1
 # Manuscript C, Dousse–Kim Conjecture 4.4
 (cd dousse-kim/lean && lake exe cache get)
 bash problems/check.sh dousse-kim-4-4
+
+# Manuscript D, Dousse–Kim Conjecture 7.2
+(cd problems/dousse-kim-7-2/Lean && lake exe cache get)
+bash problems/check.sh dousse-kim-7-2
 ```
 
-[check.sh](check.sh) selects the Dousse–Kim theorem directly and delegates the original eight entries to [check-ab.sh](check-ab.sh). All three projects recheck the target proofs and their dependencies in a fresh Lean kernel environment at trust level zero, allowing only `propext`, `Classical.choice` and `Quot.sound`. The printed types show which mathematical hypotheses remain.
+[check.sh](check.sh) routes each problem to its checker for [A and B](check-ab.sh), [C](check-c.sh) or [D](dousse-kim-7-2/Lean/check.sh). All four projects recheck the target proofs and their dependencies in a fresh Lean kernel environment at trust level zero, allowing only `propext`, `Classical.choice` and `Quot.sound`. The printed types show which mathematical hypotheses remain.
 
-The 37 selected statements include intermediate lemmas. They do not count separate research problems. The dependency sets overlap, so their sizes must not be added together.
+The 53 selected statements include intermediate lemmas. They do not count separate research problems. The dependency sets overlap, so their sizes must not be added together.
 
 For the original joint audits, see [A](../lean/README.md) and [B](../finite-congruences/lean/README.md).
 
 ## Rebuild and verify the files
 
-Run pdfLaTeX three times on the chosen reading edition, for example
+For manuscript D, follow the [typesetting instructions](dousse-kim-7-2/README.md) for the English proof and Korean guide. For other entries, run pdfLaTeX three times on the chosen reading edition, for example
 
 ```sh
 cd problems/ni-3-1
@@ -71,4 +85,4 @@ python3 problems/package.py --check
 (cd problems && sha256sum -c SHA256SUMS.txt)
 ```
 
-To refresh an archive after updating the proof, rerunning the audit and saving its output as `verification.txt`, use `python3 problems/package.py ni-3-1`. The packager checks the list of successful targets against the audit. It uses the existing logs and PDFs. Neither packaging nor a checksum test runs a proof.
+To refresh an archive after updating the proof, rerunning the audit and saving its output as `verification.txt`, use `python3 problems/package.py ni-3-1`. For 7.2, the [full manifest](dousse-kim-7-2/SHA256SUMS) and [Lean manifest](dousse-kim-7-2/Lean/SHA256SUMS) must match the sources and the logs in `Lean/logs/` before repacking. The packager checks the list of successful targets against the audit. It uses the existing logs and PDFs. Neither packaging nor a checksum test runs a proof.

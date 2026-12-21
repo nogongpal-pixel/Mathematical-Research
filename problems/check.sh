@@ -1,20 +1,11 @@
 #!/usr/bin/env bash
-# Route older entries to their original, byte-for-byte portable checker.
+# The original portable checkers are also distributed inside their ZIPs.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
-if [[ $# == 0 && -f "$here/lean/DK.lean" ]]; then
-    project="$here/lean"
-    audit="$project/Audit.lean"
-elif [[ $# == 1 && $1 == dousse-kim-4-4 ]]; then
-    project="$here/../dousse-kim/lean"
-    audit="$here/dousse-kim-4-4/Audit.lean"
-else
-    exec bash "$here/check-ab.sh" "$@"
-fi
-cd "$project"
-export LEAN_ABORT_ON_PANIC=1
-export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
-lake env lean --version
-lake build DK
-lake env lean "$audit"
-lake env lean -s 65536 --run Replay.lean DK DK.dousse_kim_4_4
+case "${1:-}" in
+    dousse-kim-7-2)
+        if [[ $# != 1 ]]; then echo 'Expected one problem name.' >&2; exit 2; fi
+        exec bash "$here/dousse-kim-7-2/Lean/check.sh" ;;
+    dousse-kim-4-4) exec bash "$here/check-c.sh" "$@" ;;
+    *) exec bash "$here/check-ab.sh" "$@" ;;
+esac

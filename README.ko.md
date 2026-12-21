@@ -6,10 +6,11 @@
 
 ## 문제별 목차
 
-문제 이름을 누르면 명제와 증명 방법, 출처, Lean 정리로 이동합니다. Dousse–Kim 항목에는 독립 논문을, 그 외 항목에는 원고 A와 B에서 해당 문제의 증명을 발췌한 PDF를 실었습니다. ZIP에는 PDF, LaTeX, 개별 Lean 프로젝트와 검증 기록이 들어 있습니다.
+문제 이름을 누르면 명제와 증명 방법, 출처, Lean 정리로 이동합니다. Dousse–Kim의 두 추측에는 각각 독립 논문을, 그 외 항목에는 원고 A와 B에서 해당 문제의 증명을 발췌한 PDF를 실었습니다. ZIP에는 PDF, LaTeX, 개별 Lean 프로젝트와 검증 기록이 들어 있습니다.
 
 | 문제 | 핵심 결과 | Lean 검증 | 자료 |
 | --- | --- | --- | --- |
+| [Dousse–Kim · 추측 7.2](problems/dousse-kim-7-2/) | 오버파티션 가우스 다항식의 계수열이 $t=1$에서 단봉임을 증명 | [전체](problems/dousse-kim-7-2/Lean/logs/replay.txt) | [PDF](problems/dousse-kim-7-2/paper/DK72.pdf) · [한국어 해설](problems/dousse-kim-7-2/paper/DK72-ko.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/dousse-kim-7-2/dousse-kim-7-2.zip) |
 | [Dousse–Kim · 추측 4.4](problems/dousse-kim-4-4/) | 모든 양의 정수 $n$에서 제한된 오버파티션 수의 단조성 | [전체](problems/dousse-kim-4-4/verification.txt) | [PDF](problems/dousse-kim-4-4/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/dousse-kim-4-4/dousse-kim-4-4.zip) |
 | [Jha 추측 9.5](problems/jha-9-5/) | 소수에 대한 유한합의 합동식 | [전체](problems/jha-9-5/verification.txt) | [PDF](problems/jha-9-5/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/jha-9-5/jha-9-5.zip) |
 | [Jha 식 (9)](problems/jha-equation-9/) | 무한급수의 수렴과 합 | [전체](problems/jha-equation-9/verification.txt) | [PDF](problems/jha-equation-9/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/jha-equation-9/jha-equation-9.zip) |
@@ -29,16 +30,28 @@ Guo–Schlosser의 두 항목은 서로 다른 인수를 다룹니다. 합성수
 - **A · Jha의 π⁴ 급수와 유한합 합동식** — [PDF](paper/jha-equation-9.pdf) · [LaTeX](paper/main.tex) · [Lean](lean/) · [두 번째 증명 검산](secondary/)
 - **B · 원분다항식 합동식, 소수 거듭제곱 절단합과 조화합** — [PDF](finite-congruences/paper/main.pdf) · [LaTeX](finite-congruences/paper/main.tex) · [Lean](finite-congruences/lean/) · [별도 검산](finite-congruences/check/)
 - **C · Dousse–Kim의 오버파티션 단조성 추측** — [PDF](problems/dousse-kim-4-4/proof.pdf) · [LaTeX](problems/dousse-kim-4-4/proof.tex) · [Lean](dousse-kim/lean/) · [검증 기록](problems/dousse-kim-4-4/verification.txt)
+- **D · 오버파티션 가우스 다항식의 단봉성** — [PDF](problems/dousse-kim-7-2/paper/DK72.pdf) · [한국어 해설](problems/dousse-kim-7-2/paper/DK72-ko.pdf) · [LaTeX](problems/dousse-kim-7-2/paper/DK72.tex) · [Lean](problems/dousse-kim-7-2/Lean/) · [커널 검증 기록](problems/dousse-kim-7-2/Lean/logs/replay.txt)
 
 ## 한 문제만 다시 검증하기
 
-문제별 ZIP을 풀고 Git, Bash, [elan](https://github.com/leanprover/elan)을 설치한 뒤 압축을 푼 폴더에서 실행합니다.
+Git, Bash, [elan](https://github.com/leanprover/elan)을 설치합니다. **Dousse–Kim 7.2** 전체 ZIP을 푼 폴더에서는 다음 명령을 실행합니다.
+
+~~~sh
+sha256sum -c SHA256SUMS
+cd Lean
+lake exe cache get
+bash check.sh
+~~~
+
+Lean 전용 ZIP은 이미 Lean 프로젝트 폴더이므로 위에서 `cd Lean`을 생략합니다. [한국어 안내](problems/dousse-kim-7-2/README-ko.md)에서 증명과 검증 범위를 확인할 수 있습니다.
+
+다른 문제의 ZIP을 푼 폴더에서는 아래 명령을 실행합니다.
 
 ~~~sh
 (cd lean && lake exe cache get)
 bash check.sh
 ~~~
 
-저장소 전체를 복제한 경우 각 문제 페이지의 명령을 사용합니다. 세 프로젝트는 Lean과 Mathlib 4.24.0을 사용합니다.
+저장소 전체를 복제한 경우 각 문제 페이지의 명령을 사용합니다. 네 프로젝트는 Lean과 Mathlib 4.24.0을 사용합니다.
 
 저자의 요청으로 OpenAI Codex가 수학적 논증, 논문, Lean 증명과 검증 스크립트를 작성했습니다. 원고와 발췌본은 연구 초안입니다. 커널 검증이 독립적인 동료 심사나 우선권을 보증하지는 않습니다.

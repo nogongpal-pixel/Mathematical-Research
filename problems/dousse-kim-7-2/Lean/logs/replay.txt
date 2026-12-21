@@ -1,0 +1,25 @@
+Axiom: propext
+Axiom: Quot.sound
+Axiom: Classical.choice
+Transitive closure: 41260 declarations
+Rechecked 250 nonempty modules
+Rechecked 500 nonempty modules
+Rechecked 750 nonempty modules
+Rechecked 1000 nonempty modules
+Rechecked 1250 nonempty modules
+PASS: DK72.original_coeff and its dependencies replayed at trust level zero.
+PASS: DK72.sylvester and its dependencies replayed at trust level zero.
+PASS: DK72.either_six and its dependencies replayed at trust level zero.
+PASS: DK72.Packed.square_central and its dependencies replayed at trust level zero.
+PASS: DK72.fourier_extraction and its dependencies replayed at trust level zero.
+PASS: DK72.box_lower and its dependencies replayed at trust level zero.
+PASS: DK72.main_integral_lower and its dependencies replayed at trust level zero.
+PASS: DK72.box_log_deriv and its dependencies replayed at trust level zero.
+PASS: DK72.Major.recA and its dependencies replayed at trust level zero.
+PASS: DK72.boxEval_exp_norm and its dependencies replayed at trust level zero.
+PASS: DK72.tail_integral and its dependencies replayed at trust level zero.
+PASS: DK72.outer and its dependencies replayed at trust level zero.
+PASS: QProof.Tail.full_tail_bound and its dependencies replayed at trust level zero.
+PASS: DK72.large_central and its dependencies replayed at trust level zero.
+PASS: DK72.conjecture_7_2 and its dependencies replayed at trust level zero.
+PASS: DK72.conjecture_7_2_polynomial and its dependencies replayed at trust level zero.

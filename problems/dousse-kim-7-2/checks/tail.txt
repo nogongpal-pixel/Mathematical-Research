@@ -1,0 +1,1 @@
+Verified m^3 V^2 < 4 for all 294 cases. Maximum at m=7.

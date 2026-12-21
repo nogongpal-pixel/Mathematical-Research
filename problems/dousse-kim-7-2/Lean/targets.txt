@@ -1,0 +1,16 @@
+DK72.original_coeff
+DK72.sylvester
+DK72.either_six
+DK72.Packed.square_central
+DK72.fourier_extraction
+DK72.box_lower
+DK72.main_integral_lower
+DK72.box_log_deriv
+DK72.Major.recA
+DK72.boxEval_exp_norm
+DK72.tail_integral
+DK72.outer
+QProof.Tail.full_tail_bound
+DK72.large_central
+DK72.conjecture_7_2
+DK72.conjecture_7_2_polynomial
