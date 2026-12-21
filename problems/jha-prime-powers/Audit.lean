@@ -1,16 +1,14 @@
-import Four.TowerExtra
+import Study
 
-#check Four.Tower.finite_rows
-#print axioms Four.Tower.finite_rows
-#check Four.Tower.factorial_towers
-#print axioms Four.Tower.factorial_towers
-#check Four.Tower.factorial_kernels
-#print axioms Four.Tower.factorial_kernels
-#check Four.Tower.kernel_towers
-#print axioms Four.Tower.kernel_towers
-#check Four.Tower.centered_quotients
-#print axioms Four.Tower.centered_quotients
-#check Four.Tower.entries_nonzero
-#print axioms Four.Tower.entries_nonzero
-#check Four.Tower.explicit_exp
-#print axioms Four.Tower.explicit_exp
+#check Four.Tower.PrimePower.jha_prime_powers
+#print axioms Four.Tower.PrimePower.jha_prime_powers
+#check Four.Tower.PrimePower.all_bernoulli_residues
+#print axioms Four.Tower.PrimePower.all_bernoulli_residues
+#check Four.Tower.PrimePower.prime_power_transfer
+#print axioms Four.Tower.PrimePower.prime_power_transfer
+#check Four.Tower.PrimePower.seven_bernoulli
+#print axioms Four.Tower.PrimePower.seven_bernoulli
+#check Four.Tower.PrimePower.nine_bernoulli
+#print axioms Four.Tower.PrimePower.nine_bernoulli
+#check Four.Tower.PrimePower.inverse_moment_bernoulli
+#print axioms Four.Tower.PrimePower.inverse_moment_bernoulli

@@ -3,6 +3,9 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 case "${1:-}" in
+    jha-prime-powers)
+        if [[ $# != 1 ]]; then echo 'Expected one problem name.' >&2; exit 2; fi
+        exec bash "$here/jha-prime-powers/lean/check.sh" ;;
     ladder-box)
         if [[ $# != 1 ]]; then echo 'Expected one problem name.' >&2; exit 2; fi
         exec bash "$here/ladder-box/check.sh" ;;

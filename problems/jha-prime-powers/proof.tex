@@ -374,13 +374,40 @@ prove \eqref{tw:main}.
 \end{proof}
 
 \section*{Scope of the formal verification}
-In \texttt{Four.Tower}, the theorem \texttt{finite\_rows} proves
-Lemma~\ref{tw:rows} with the given factorials. The transfer in
-\texttt{factorial\_towers} uses initial congruences, identifications
-of the residues of the rows, scale and valuation estimates, short
-product formulas and two harmonic congruences as hypotheses. The
-parameter for the Bernoulli residue is supplied by the initial values.
-The verification uses Lean 4.24.0 and Mathlib v4.24.0.
+The Lean theorem \texttt{jha\_prime\_powers} in \texttt{PPJhaPrimePowers.lean}
+states all three congruences for every prime $p>5$ and integer $r\ge1$.
+In its unnormalized form, put $P=p^{2r}$ and
+$\Delta=\tfrac76 p^{2r+3}B_{p-3}$. The conclusion is
+\[
+ \bigl(S_7(p^r),S_8(p^r),S_9(p^r)\bigr)
+ \equiv (P-\Delta,\,13P-\Delta,\,3P+3\Delta)\pmod{p^{2r+4}}.
+\]
+In each coordinate the difference is $p^{2r+4}$ times a rational
+number with denominator prime to $p$. The first coordinate answers
+Jha's explicit question in \cite[\S10, problem~(4)]{Jha}. The second
+and third give companion formulas for VIII and IX.
+
+The formal proof has two parts. The theorem
+\texttt{prime\_power\_transfer} in \texttt{PPTransfer.lean} proves
+$S_i(p^r)\equiv p^{2(r-1)}S_i(p)\pmod{p^{2r+4}}$ for each
+$i\in\{7,8,9\}$. It uses the finite row identities, the valuations of
+their entries and the block sums in \eqref{tw:blocksum}. At $r=1$
+the three evaluations recover Jha's Theorems~4.1, 6.2 and~6.1,
+respectively. Lean derives them by evaluating the centered rows.
+For the nonnegative indices, the proof uses the terminating
+Pfaff--Saalsch\"utz summation and, in row VIII, a correction involving
+reciprocals of odd squares. For the negative indices, it proves and
+uses Sun's inverse-binomial congruence \cite[Theorem~1.1, (1.4)]{Sun}.
+Thus the Bernoulli coefficients in the formal conclusion come from
+prime-level evaluations within the proof.
+
+The archive uses Lean~4.24.0 and Mathlib~v4.24.0. Starting from an
+empty kernel environment at trust level zero, \texttt{Replay.lean}
+rechecks the final theorem and its transitive dependencies. It checks
+that the replayed proof and type agree with the originals. The
+accepted axioms are propositional extensionality
+(\texttt{propext}), classical choice (\texttt{Classical.choice})
+and quotient soundness (\texttt{Quot.sound}).
 
 \paragraph{Use of artificial intelligence.}
 The author requested this investigation. OpenAI's Codex generated
@@ -394,5 +421,8 @@ S.~K. Jha, \emph{$p$-adic analogues of Ramanujan-type $1/\pi^k$ series
 from Au's Wilf--Zeilberger seeds: proofs, reductions, and a conjecture},
 Zenodo preprint, 2026,
 \href{https://doi.org/10.5281/zenodo.24769400}{doi:10.5281/zenodo.24769400}.
+\bibitem{Sun}
+Z.-W.~Sun, \href{https://arxiv.org/abs/1111.4988}{\emph{$p$-adic congruences motivated by series}},
+J. Number Theory \textbf{134} (2014), 181--196.
 \end{thebibliography}
 \end{document}

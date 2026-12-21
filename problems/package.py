@@ -106,6 +106,78 @@ manuscript, code and checks. No independent peer review is claimed.
     return data
 
 
+def prime_power_contents(folder):
+    project = folder / 'lean'
+    data = {name: read(folder / name) for name in
+            ('proof.tex', 'proof.pdf', 'verification.txt', 'proof-notes.md')}
+    for name in ('Audit.lean', 'Replay.lean', 'check.sh', 'lakefile.toml',
+                 'lake-manifest.json', 'lean-toolchain', 'modules.txt', 'targets.txt',
+                 'LICENSE-PaperLib.txt', 'NOTICE.md'):
+        data['lean/' + name] = read(project / name)
+
+    modules = data['lean/modules.txt'].decode().splitlines()
+    module_name = r'[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*'
+    if (not modules or len(modules) != len(set(modules))
+            or any(not re.fullmatch(module_name, name) for name in modules)):
+        raise ValueError('Invalid prime-power module list')
+    for module in modules:
+        name = 'lean/' + module.replace('.', '/') + '.lean'
+        data[name] = read(folder / name)
+    for name, source in data.items():
+        if name.endswith('.lean'):
+            for dep in re.findall(r'^import ([\w.]+)$', source.decode(), re.M):
+                path = 'lean/' + dep.replace('.', '/') + '.lean'
+                if (folder / path).is_file() and path not in data:
+                    raise ValueError(f'{name} imports missing archive member {path}')
+
+    targets = data['lean/targets.txt'].decode().splitlines()
+    audit = data['lean/Audit.lean'].decode()
+    log = data['verification.txt'].decode()
+    passed = re.findall(r'^PASS: (\S+) and its dependencies replayed at trust level zero\.$', log, re.M)
+    if (not targets or len(targets) != len(set(targets))
+            or len(passed) != sum(line.startswith('PASS:') for line in log.splitlines())
+            or re.findall(r'^#check (\S+)$', audit, re.M) != targets
+            or re.findall(r'^#print axioms (\S+)$', audit, re.M) != targets
+            or passed != targets or 'error:' in log):
+        raise ValueError('Check the prime-power audit, selected targets and kernel replay record')
+
+    data['check.sh'] = b"""#!/usr/bin/env bash
+set -euo pipefail
+if [[ $# != 0 ]]; then echo 'In the extracted package, run bash check.sh.' >&2; exit 2; fi
+exec bash "$(dirname "$0")/lean/check.sh"
+"""
+    check = FINITE / 'check/towers.py'
+    if check.is_file():
+        data['check/towers.py'] = read(check)
+    data['README.md'] = b"""# Jha section 10 (4), prime powers
+
+Read the [paper](proof.pdf) and [proof notes](proof-notes.md). The
+[Lean audit](lean/Audit.lean) lists the selected statements. The
+[verification record](verification.txt) gives their types and kernel replay results.
+
+## Reproduce the kernel check
+
+Install Git, elan and Bash. In the extracted directory, run
+
+```sh
+sha256sum -c SHA256SUMS.txt
+(cd lean && lake exe cache get)
+bash check.sh
+```
+
+The project pins Lean and Mathlib. Its checker builds the local modules, prints
+the selected statements and axioms, and replays their dependencies from an
+empty Lean kernel. The first run needs internet access for the pinned dependencies.
+
+The archive includes the [LaTeX source](proof.tex), [Lean module list](lean/modules.txt),
+[selected targets](lean/targets.txt), and [source acknowledgments](lean/NOTICE.md).
+"""
+    if 'check/towers.py' in data:
+        data['README.md'] += b'\nRun `python3 check/towers.py` with SymPy installed for independent finite examples.\n'
+    data['SHA256SUMS.txt'] = hashes(data)
+    return data
+
+
 def dk72_contents(folder):
     # This manuscript ships both a standalone Lean project and a full archive.
     project = folder / 'Lean'
@@ -203,6 +275,8 @@ def build(folder, check):
         build_archive(folder / 'DK72-Lean.zip', lean, check)
     elif folder.name == 'ladder-box':
         data = ladder_contents(folder)
+    elif folder.name == 'jha-prime-powers':
+        data = prime_power_contents(folder)
     else:
         data = contents(folder)
     build_archive(folder / (folder.name + '.zip'), data, check)
@@ -213,8 +287,8 @@ if __name__ == '__main__':
     parser.add_argument('--check', action='store_true', help='Compare without writing')
     parser.add_argument('problems', nargs='*')
     args = parser.parse_args()
-    slugs = sorted(p.parent.name for p in HERE.glob('*/Audit.lean'))
-    slugs.extend(['dousse-kim-7-2', 'ladder-box'])
+    slugs = sorted({p.parent.name for p in HERE.glob('*/Audit.lean')} |
+                   {'dousse-kim-7-2', 'jha-prime-powers', 'ladder-box'})
     for slug in args.problems or slugs:
         if slug not in slugs:
             parser.error(f'Unknown problem {slug}')

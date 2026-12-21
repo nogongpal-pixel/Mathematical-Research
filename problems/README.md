@@ -13,7 +13,7 @@ Each folder contains a PDF, LaTeX source, a statement audit, recorded Lean outpu
 | [Jha (9)](jha-equation-9/) | Convergence and value via the Wilf–Zeilberger proof | [1](jha-equation-9/Audit.lean) |
 | [Weight three](jha-weight-three/) | Residue 1 in both depth-one sums | [2](jha-weight-three/Audit.lean) |
 | [Weight four](jha-weight-four/) | Three identities and the projected ranks for every prime $p>5$ | [14](jha-weight-four/Audit.lean) |
-| [Prime powers](jha-prime-powers/) | Finite rows and conditional transfer | [7](jha-prime-powers/Audit.lean) |
+| [Prime powers](jha-prime-powers/) | Three rational congruences for every prime $p>5$ and exponent $r\ge1$ | [6](jha-prime-powers/lean/Audit.lean) |
 | [Ni 3.1](ni-3-1/) | Both odd residue classes | [6](ni-3-1/Audit.lean) |
 | [Guo–Schlosser 3](guo-schlosser-3/) | Reduced-numerator counterexamples for both truncations | [3](guo-schlosser-3/Audit.lean) |
 | [Guo–Schlosser fourth power](guo-schlosser-fourth-power/) | Requires the concrete local model and passage to polynomial divisibility | [10](guo-schlosser-fourth-power/Audit.lean) |
