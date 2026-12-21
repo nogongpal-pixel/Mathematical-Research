@@ -29,9 +29,9 @@ their Conjecture~3 fails already at $n=12$ under the reduced-numerator
 definition of congruence. We also lift three of Jha's congruences for
 Guillera series to all prime powers, prove a weight-three relation at
 level four and obtain three weight-four relations by exact elimination.
-The accompanying Lean development proves the double-sum evaluation,
-a counterexample and the weight-three identity, and verifies parts of
-the remaining arguments.
+Lean verifies the Appell evaluation, a counterexample and the
+harmonic-sum identities at weights three and four. It also verifies
+parts of the remaining arguments.
 \end{abstract}
 \maketitle
 
@@ -1253,6 +1253,20 @@ bounds by considering the reduced numerator of the rational sum.
 The theorem \texttt{Four.Weight.weight\_three\_zmod} is the
 finite-sum statement of Theorem~\ref{w3:theorem}.
 
+For Theorem~\ref{w4:theorem}, \texttt{Four.WeightFour.certificate\_rows}
+proves all $254$ distinct elementary rows and the four scalar components
+of \eqref{w4:operator} used by the integer certificates in \texttt{Four.Linear}.
+The theorems \texttt{weight\_four} and \texttt{weight\_four\_original} give
+all three identities for every prime $p>5$ in the two residue conventions.
+
+For the $1132$ elementary rows projected to $240$ columns, Lean proves
+that adjoining the three identities or all six components of
+\eqref{w4:operator} gives the same kernel. Over $\mathbb Q$ and every
+$\mathbb F_p$ with $p>5$, the rank rises from $235$ to $238$, with triples
+increasing from $189$ to $191$ and the remaining doubles from $46$ to $47$.
+The $373$-column ranks and the stated minor determinants are separate
+calculations in \texttt{check/weight4}.
+
 \paragraph{Partial formalizations.}
 For Theorem~\ref{gs:positive}, the formal proofs include the
 interpolation argument, two shifted summations, cubic expansions
@@ -1266,14 +1280,6 @@ Lemma~\ref{tw:rows} with the given factorials. The transfer in
 of the residues of the rows, scale and valuation estimates, short
 product formulas and two harmonic congruences as hypotheses. The
 parameter for the Bernoulli residue is supplied by the initial values.
-
-For Theorem~\ref{w4:theorem} the kernel checks the three integer
-certificates in \texttt{Four.Linear}. The module
-\texttt{Four.WeightFour} interprets their columns as finite sums
-and proves the three conclusions assuming the selected input rows.
-The derivation of these rows and the computation of ranks are outside
-the formalization. The directory \texttt{check/weight4} contains the
-exact calculation and its input generator.
 
 \paragraph{Use of artificial intelligence.}
 The author requested this investigation. OpenAI's Codex generated

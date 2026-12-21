@@ -1,37 +1,111 @@
 Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
-Build completed successfully (1117 jobs).
-Four.WeightFour.double_sum {p : ℕ} [Fact (Nat.Prime p)] (hp : 5 < p)
-  (h : Four.Arithmetic.equations (Four.WeightFour.evalVec p) Four.Linear.cert1) :
+Build completed successfully (1843 jobs).
+Four.WeightFour.jha_weight_four {p : ℕ} [Fact (Nat.Prime p)] (hp : 5 < p) :
+  have r := -↑p;
+  4 * Four.WeightFour.T p 1 3 2 0 = 2 * Four.WeightFour.T p 1 3 0 0 - Four.WeightFour.Z p 4 r ∧
+    36 * Four.WeightFour.U p 1 1 2 r 2 r =
+        -4 * Four.WeightFour.U p 1 1 2 0 0 0 - 2 * Four.WeightFour.T p 1 3 0 0 + 2 * Four.WeightFour.Z p 4 r -
+          Four.WeightFour.Z p 2 r ^ 2 ∧
+      72 * Four.WeightFour.U p 1 1 2 r 2 (-r) =
+          40 * Four.WeightFour.U p 1 1 2 0 0 0 + 32 * Four.WeightFour.T p 1 3 0 0 + Four.WeightFour.Z p 4 r +
+            10 * Four.WeightFour.Z p 2 r ^ 2 ∧
+        Four.WeightFour.Projection.systemRank (ZMod p) 240 false = 235 ∧
+          Four.WeightFour.Projection.systemRank (ZMod p) 240 true = 238 ∧
+            Four.WeightFour.Projection.systemRank (ZMod p) 192 false = 189 ∧
+              Four.WeightFour.Projection.systemRank (ZMod p) 192 true = 191 ∧
+                Four.WeightFour.Projection.doubleRank (ZMod p) false = 46 ∧
+                  Four.WeightFour.Projection.doubleRank (ZMod p) true = 47
+'Four.WeightFour.jha_weight_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.WeightFour.weight_four {p : ℕ} [Fact (Nat.Prime p)] (hp : 5 < p) :
+  4 * Four.WeightFour.H2 p 1 3 2 0 = 2 * Four.WeightFour.H2 p 1 3 0 0 - Four.WeightFour.H1 p 4 1 ∧
+    36 * Four.WeightFour.H3 p 1 1 2 1 2 1 =
+        -4 * Four.WeightFour.H3 p 1 1 2 0 0 0 - 2 * Four.WeightFour.H2 p 1 3 0 0 + 2 * Four.WeightFour.H1 p 4 1 -
+          Four.WeightFour.H1 p 2 1 ^ 2 ∧
+      72 * Four.WeightFour.H3 p 1 1 2 1 2 3 =
+        40 * Four.WeightFour.H3 p 1 1 2 0 0 0 + 32 * Four.WeightFour.H2 p 1 3 0 0 + Four.WeightFour.H1 p 4 1 +
+          10 * Four.WeightFour.H1 p 2 1 ^ 2
+'Four.WeightFour.weight_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.WeightFour.weight_four_original {p : ℕ} [Fact (Nat.Prime p)] (hp : 5 < p) :
+  have r := -↑p;
+  4 * Four.WeightFour.T p 1 3 2 0 = 2 * Four.WeightFour.T p 1 3 0 0 - Four.WeightFour.Z p 4 r ∧
+    36 * Four.WeightFour.U p 1 1 2 r 2 r =
+        -4 * Four.WeightFour.U p 1 1 2 0 0 0 - 2 * Four.WeightFour.T p 1 3 0 0 + 2 * Four.WeightFour.Z p 4 r -
+          Four.WeightFour.Z p 2 r ^ 2 ∧
+      72 * Four.WeightFour.U p 1 1 2 r 2 (-r) =
+        40 * Four.WeightFour.U p 1 1 2 0 0 0 + 32 * Four.WeightFour.T p 1 3 0 0 + Four.WeightFour.Z p 4 r +
+          10 * Four.WeightFour.Z p 2 r ^ 2
+'Four.WeightFour.weight_four_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.WeightFour.double_sum_all {p : ℕ} [Fact (Nat.Prime p)] (hp : 5 < p) :
   4 * Four.WeightFour.H2 p 1 3 2 0 = 2 * Four.WeightFour.H2 p 1 3 0 0 - Four.WeightFour.H1 p 4 1
-'Four.WeightFour.double_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
-Four.WeightFour.triple_first {p : ℕ} [Fact (Nat.Prime p)] (hp : 5 < p)
-  (h : Four.Arithmetic.equations (Four.WeightFour.evalVec p) Four.Linear.cert2) :
+'Four.WeightFour.double_sum_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.WeightFour.triple_first_all {p : ℕ} [Fact (Nat.Prime p)] (hp : 5 < p) :
   36 * Four.WeightFour.H3 p 1 1 2 1 2 1 =
     -4 * Four.WeightFour.H3 p 1 1 2 0 0 0 - 2 * Four.WeightFour.H2 p 1 3 0 0 + 2 * Four.WeightFour.H1 p 4 1 -
       Four.WeightFour.H1 p 2 1 ^ 2
-'Four.WeightFour.triple_first' depends on axioms: [propext, Classical.choice, Quot.sound]
-Four.WeightFour.triple_second {p : ℕ} [Fact (Nat.Prime p)] (hp : 5 < p)
-  (h : Four.Arithmetic.equations (Four.WeightFour.evalVec p) Four.Linear.cert3) :
+'Four.WeightFour.triple_first_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.WeightFour.triple_second_all {p : ℕ} [Fact (Nat.Prime p)] (hp : 5 < p) :
   72 * Four.WeightFour.H3 p 1 1 2 1 2 3 =
     40 * Four.WeightFour.H3 p 1 1 2 0 0 0 + 32 * Four.WeightFour.H2 p 1 3 0 0 + Four.WeightFour.H1 p 4 1 +
       10 * Four.WeightFour.H1 p 2 1 ^ 2
-'Four.WeightFour.triple_second' depends on axioms: [propext, Classical.choice, Quot.sound]
-Four.Linear.relation1.{u_1} {K : Type u_1} [CommRing K] (f : ℕ → K) (hu : IsUnit ↑64)
-  (h : Four.Arithmetic.equations f Four.Linear.cert1) : Four.Arithmetic.ev f Four.Linear.target1 1 = 0
-'Four.Linear.relation1' depends on axioms: [propext, Quot.sound]
-Four.Linear.relation2.{u_1} {K : Type u_1} [CommRing K] (f : ℕ → K) (hu : IsUnit ↑3456)
-  (h : Four.Arithmetic.equations f Four.Linear.cert2) : Four.Arithmetic.ev f Four.Linear.target2 1 = 0
-'Four.Linear.relation2' depends on axioms: [propext, Quot.sound]
-Four.Linear.relation3.{u_1} {K : Type u_1} [CommRing K] (f : ℕ → K) (hu : IsUnit ↑432)
-  (h : Four.Arithmetic.equations f Four.Linear.cert3) : Four.Arithmetic.ev f Four.Linear.target3 1 = 0
-'Four.Linear.relation3' depends on axioms: [propext, Quot.sound]
+'Four.WeightFour.triple_second_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.WeightFour.component_rows {p : ℕ} [Fact (Nat.Prime p)] (hp : 5 < p) :
+  Four.Arithmetic.ev (Four.WeightFour.Wvec p) Four.Linear.r1132 1 = 0 ∧
+    Four.Arithmetic.ev (Four.WeightFour.Wvec p) Four.Linear.r1133 1 = 0 ∧
+      Four.Arithmetic.ev (Four.WeightFour.Wvec p) Four.Linear.r1134 1 = 0 ∧
+        Four.WeightFour.aux10 p = 0 ∧
+          Four.Arithmetic.ev (Four.WeightFour.Wvec p) Four.Linear.r1136 1 = 0 ∧ Four.WeightFour.aux11 p = 0
+'Four.WeightFour.component_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.WeightFour.certificate_rows {p : ℕ} [Fact (Nat.Prime p)] (hp : 5 < p) :
+  Four.Arithmetic.equations (Four.WeightFour.evalVec p) Four.Linear.cert1 ∧
+    Four.Arithmetic.equations (Four.WeightFour.evalVec p) Four.Linear.cert2 ∧
+      Four.Arithmetic.equations (Four.WeightFour.evalVec p) Four.Linear.cert3
+'Four.WeightFour.certificate_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.WeightFour.Projection.independent_prime {p : ℕ} [Fact (Nat.Prime p)] (hp : 5 < p) (a b c : ZMod p)
+  (h :
+    ∀ (x : ℕ → ZMod p),
+      Four.WeightFour.Projection.Holds x →
+        a * (4 * x 232 - 2 * x 240) + b * (36 * x 167 + 4 * x 192 + 2 * x 240) +
+            c * (72 * x 165 - 40 * x 192 - 32 * x 240) =
+          0) :
+  a = 0 ∧ b = 0 ∧ c = 0
+'Four.WeightFour.Projection.independent_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.WeightFour.Projection.projected_ranks_prime {p : ℕ} [Fact (Nat.Prime p)] (hp : 5 < p) :
+  Four.WeightFour.Projection.RankTable (ZMod p)
+'Four.WeightFour.Projection.projected_ranks_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.WeightFour.Projection.projected_ranks_rat : Four.WeightFour.Projection.RankTable ℚ
+'Four.WeightFour.Projection.projected_ranks_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.WeightFour.Projection.operators_iff.{u_1} {K : Type u_1} [Field K] (h2 : 2 ≠ 0) (h3 : 3 ≠ 0) {x : ℕ → K}
+  (hx : Four.WeightFour.Projection.Holds x) :
+  Four.WeightFour.Projection.Operators x ↔ Four.WeightFour.Projection.Extra x
+'Four.WeightFour.Projection.operators_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.WeightFour.Projection.operator_ranks_prime {p : ℕ} [Fact (Nat.Prime p)] (hp : 5 < p) :
+  Four.WeightFour.Projection.sixRank (ZMod p) 240 = 238 ∧
+    Four.WeightFour.Projection.sixRank (ZMod p) 192 = 191 ∧
+      Four.WeightFour.Projection.sixRank (ZMod p) 240 - Four.WeightFour.Projection.sixRank (ZMod p) 192 = 47
+'Four.WeightFour.Projection.operator_ranks_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.WeightFour.Projection.operator_ranks_rat :
+  Four.WeightFour.Projection.sixRank ℚ 240 = 238 ∧
+    Four.WeightFour.Projection.sixRank ℚ 192 = 191 ∧
+      Four.WeightFour.Projection.sixRank ℚ 240 - Four.WeightFour.Projection.sixRank ℚ 192 = 47
+'Four.WeightFour.Projection.operator_ranks_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
 Axiom: propext
 Axiom: Quot.sound
 Axiom: Classical.choice
-Transitive closure: 4302 declarations
-PASS: Four.WeightFour.double_sum and its dependencies replayed at trust level zero.
-PASS: Four.WeightFour.triple_first and its dependencies replayed at trust level zero.
-PASS: Four.WeightFour.triple_second and its dependencies replayed at trust level zero.
-PASS: Four.Linear.relation1 and its dependencies replayed at trust level zero.
-PASS: Four.Linear.relation2 and its dependencies replayed at trust level zero.
-PASS: Four.Linear.relation3 and its dependencies replayed at trust level zero.
+Transitive closure: 22335 declarations
+Rechecked 250 nonempty modules
+Rechecked 500 nonempty modules
+Rechecked 750 nonempty modules
+PASS: Four.WeightFour.jha_weight_four and its dependencies replayed at trust level zero.
+PASS: Four.WeightFour.weight_four and its dependencies replayed at trust level zero.
+PASS: Four.WeightFour.weight_four_original and its dependencies replayed at trust level zero.
+PASS: Four.WeightFour.double_sum_all and its dependencies replayed at trust level zero.
+PASS: Four.WeightFour.triple_first_all and its dependencies replayed at trust level zero.
+PASS: Four.WeightFour.triple_second_all and its dependencies replayed at trust level zero.
+PASS: Four.WeightFour.component_rows and its dependencies replayed at trust level zero.
+PASS: Four.WeightFour.certificate_rows and its dependencies replayed at trust level zero.
+PASS: Four.WeightFour.Projection.independent_prime and its dependencies replayed at trust level zero.
+PASS: Four.WeightFour.Projection.projected_ranks_prime and its dependencies replayed at trust level zero.
+PASS: Four.WeightFour.Projection.projected_ranks_rat and its dependencies replayed at trust level zero.
+PASS: Four.WeightFour.Projection.operators_iff and its dependencies replayed at trust level zero.
+PASS: Four.WeightFour.Projection.operator_ranks_prime and its dependencies replayed at trust level zero.
+PASS: Four.WeightFour.Projection.operator_ranks_rat and its dependencies replayed at trust level zero.

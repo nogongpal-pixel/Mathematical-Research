@@ -45,4 +45,18 @@ Ordinary rows plus the three examples, absolute minor: 2352805468146306676886077
 Projection with examples, rank and absolute minor: 238 153896443516551168
 PASS. Both operator factors, all three congruences, and elimination ranks.
 Exact correspondence between integer data and Lean file verified.
+Checked W4OrdColumns.lean
+Checked W4OrdPair.lean
+Checked W4OrdTriple.lean
+Checked W4OrdTri.lean
+Checked W4Ord.lean
+All 12 Fourier expansions match the Lean source.
+Checked W4Color01.lean
+Checked W4Color10.lean
+Checked W4Color11.lean
+Checked W4RankOrd.lean
+Checked W4IndependentRows.lean
+Checked W4IndependentData.lean
+Checked W4IndependentSixData.lean
+PASS. The generated Lean inputs agree with the weight-four calculation.
 PASS. All three conclusions and 1138 rows at all 92 primes from 7 to 500.

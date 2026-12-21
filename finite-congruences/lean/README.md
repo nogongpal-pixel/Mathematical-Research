@@ -49,8 +49,35 @@ translation of a conjecture is the only possible reading.
 | Lemma 4.2 | Tower.finite_rows | Complete finite identities for all N. Tower.centered_quotients and Tower.entries_nonzero check the neighboring quotients and nonvanishing. |
 | Theorem 4.1 | Tower.factorial_towers | Conditional. Needs Represents for each row, ProductData (including scales and valuation bounds), harmonic congruences hL and hJ, and the initial congruences for a supplied Bernoulli residue. The code does not identify B with a Bernoulli number independently. |
 | Theorem 5.1 | Weight.weight_three_zmod | Complete for primes p>7 with p ≡ 3 mod 4 under the displayed residue convention. The separate p=7 reformulation is in the written proof. |
-| Theorem 6.1 | Linear.relation1–3, WeightFour.double_sum, WeightFour.triple_first, WeightFour.triple_second | Exact integer certificates and consequences for the actual sums given the selected input equations. The validity of those equations for every prime and the rank analysis are outside Lean. |
+| Theorem 6.1 | WeightFour.jha_weight_four, WeightFour.weight_four, WeightFour.weight_four_original | Complete for every prime p>5. Includes the input proofs, both residue conventions and the projected ranks. |
 
 `targets.txt` is the replay list. The full archive also provides
 the exact integer elimination scripts and a check of all 373 column
 definitions against the generating code.
+
+## Weight four
+
+Start at [W4Complete](Four/W4Complete.lean). The only mathematical
+hypotheses of `Four.WeightFour.jha_weight_four` are primality and
+`5 < p`. In [W4Original](Four/W4Original.lean), `Z`, `T` and `U` are
+sums over strictly increasing indices with their residues modulo four.
+
+1. [W4Ord](Four/W4Ord.lean) assembles proofs for the elementary rows
+   needed by the three certificates. [W4Mobius](Four/W4Mobius.lean)
+   proves the change of variable. [W4Color](Four/W4Color.lean) extracts
+   its six components using both roots of the quadratic.
+2. [W4Final](Four/W4Final.lean) supplies every row hypothesis of the
+   integer-certificate lemmas in [WeightFour](Four/WeightFour.lean).
+   This proves the three equations directly for the finite sums.
+3. [W4IndependentMap](Four/W4IndependentMap.lean) defines the linear maps
+   on the 240 double and triple coordinates and on the 192 triple
+   coordinates. [W4RankCore](Four/W4RankCore.lean) verifies the elimination
+   steps. [W4IndependentRank](Four/W4IndependentRank.lean) combines them
+   with explicit kernel vectors to give the ranks over the rationals and
+   all prime fields with p>5. [W4IndependentSix](Four/W4IndependentSix.lean)
+   proves the same ranks with all six projected operator components.
+
+The rank calculation uses all 1,132 projected elementary rows as integer
+vectors. The sum identities use 254 distinct elementary rows and four
+operator components. The remaining 373-column rank and minor calculations
+are separate Python checks in the full archive.

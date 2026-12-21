@@ -4,4 +4,4 @@ import Four.Terminate
 import Four.Expansion
 import Four.TowerExtra
 import Four.WeightMain
-import Four.WeightFour
+import Four.W4Complete

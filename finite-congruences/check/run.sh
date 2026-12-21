@@ -7,6 +7,5 @@ for prog in termination roots weight3 towers ni; do
 done
 cd weight4
 python3 -B check.py
-python3 -B combinations.py | cmp - w4cert.json
-python3 -B export_lean.py --check
+python3 -B check_generated.py
 python3 -B samples.py

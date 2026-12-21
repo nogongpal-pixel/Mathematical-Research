@@ -22,7 +22,9 @@ SUPPLEMENTS = {
     'jha-weight-three': ['check/weight3.py'],
     'jha-weight-four': ['check/weight4/' + f for f in (
         'README.md', 'check.py', 'checked.txt', 'combinations.py', 'relations.py',
-        'samples.py', 'w4cert.json', 'export_lean.py', 'export_semantic.py')],
+        'samples.py', 'w4cert.json', 'export_lean.py', 'export_semantic.py',
+        'check_generated.py', 'export_ordinary.py', 'export_points.py', 'export_color.py',
+        'export_projection.py', 'export_projected_six.py', 'export_rank.py')],
     'jha-prime-powers': ['check/towers.py'],
     'guo-schlosser-fourth-power': ['check/termination.py', 'check/roots.py'],
 }

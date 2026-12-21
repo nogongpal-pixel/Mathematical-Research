@@ -12,7 +12,7 @@ Each folder contains a PDF, LaTeX source, a statement audit, recorded Lean outpu
 | [Jha 9.5](jha-9-5/) | Divisibility of the rational sum after cancellation | [1](jha-9-5/Audit.lean) |
 | [Jha (9)](jha-equation-9/) | Convergence and value via the Wilf–Zeilberger proof | [1](jha-equation-9/Audit.lean) |
 | [Weight three](jha-weight-three/) | Residue 1 in both depth-one sums | [2](jha-weight-three/Audit.lean) |
-| [Weight four](jha-weight-four/) | Assumes the input rows for each certificate | [6](jha-weight-four/Audit.lean) |
+| [Weight four](jha-weight-four/) | Three identities and the projected ranks for every prime $p>5$ | [14](jha-weight-four/Audit.lean) |
 | [Prime powers](jha-prime-powers/) | Finite rows and conditional transfer | [7](jha-prime-powers/Audit.lean) |
 | [Ni 3.1](ni-3-1/) | Both odd residue classes | [6](ni-3-1/Audit.lean) |
 | [Guo–Schlosser 3](guo-schlosser-3/) | Reduced-numerator counterexamples for both truncations | [3](guo-schlosser-3/Audit.lean) |
@@ -67,7 +67,7 @@ bash problems/check.sh ladder-box
 
 [check.sh](check.sh) routes each problem to its checker for [A and B](check-ab.sh), [C](check-c.sh), [D](dousse-kim-7-2/Lean/check.sh) or [E](ladder-box/check.sh). The projects recheck proofs at trust level zero, allowing only `propext`, `Classical.choice` and `Quot.sound`. The printed types show which mathematical hypotheses remain.
 
-Manuscripts A–D select 53 statements, including intermediate lemmas. Manuscript E prints four main statements and [replays all 3,977 project declarations](ladder-box/lean/replay.txt) with Lean and mathlib preloaded. These counts include auxiliary results. The dependency sets overlap, so their sizes must not be added together.
+Manuscripts A–D select 61 statements, including intermediate lemmas. Manuscript E prints four main statements and [replays all 3,977 project declarations](ladder-box/lean/replay.txt) with Lean and mathlib preloaded. These counts include auxiliary results. The dependency sets overlap, so their sizes must not be added together.
 
 For the original joint audits, see [A](../lean/README.md) and [B](../finite-congruences/lean/README.md).
 

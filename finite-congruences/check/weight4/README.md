@@ -1,12 +1,12 @@
 # Weight-four identities at level four
 
 This directory contains the exact finite calculation in the section
-“Three weight-four relations at level four”. It uses Python 3.9 or newer
+“Three weight-four relations at level four”. It uses Python 3.10 or newer
 and only the standard library. From this directory run
 
 ```sh
 python3 -B check.py
-python3 -B combinations.py > w4cert.json
+python3 -B combinations.py | cmp - w4cert.json
 python3 -B samples.py
 ```
 
@@ -81,3 +81,33 @@ The general proof uses the polynomial identity and the integer calculation.
 The ranks concern the stated matrices. The calculation does not test
 independence of the unreduced sums as functions of the prime or identify
 the particular numerical rows omitted from Jha’s preprint.
+
+## Reproducing the Lean inputs
+
+The complete and single-problem ZIPs include Lean sources and generators.
+In either package, from this directory, run
+
+~~~sh
+python3 -B check_generated.py
+# After building Lean
+python3 -B export_semantic.py --check
+~~~
+
+The first command regenerates the integer certificates, compares the three
+projected targets, and checks the following source files without replacing
+them. The second checks each of the 373 column definitions in Lean.
+
+| Script | Lean inputs |
+| --- | --- |
+| `export_lean.py` | Integer certificates in `Linear` |
+| `export_ordinary.py` | Column equalities and proofs for the elementary rows used by the certificates |
+| `export_points.py` and `export_color.py` | Fourier expansions and evaluations of the change of variable |
+| `export_projection.py` | All 1,132 projected elementary rows and five integer kernel vectors |
+| `export_projected_six.py` | Six projected operator components |
+| `export_rank.py` | Combinations giving triangular pivots on the projected system |
+
+Lean checks the generated proofs and witnesses. The rank argument in
+`W4IndependentRank` and `W4IndependentSix` uses the 240-column projection.
+The exact ranks on all 373 columns and the listed minor values are
+checked by `check.py`. The arXiv ancillary files contain the calculation
+and certificates only. Use a full or single-problem ZIP for Lean.

@@ -1,0 +1,70 @@
+import Four.W4IndependentRows
+
+/-! # Five integral witnesses for the projected system
+
+The numbers pack bytes in increasing column order with bias 128. Each
+witness is checked on all 1,132 rows. No results of elimination are
+assumed by the verifier.
+-/
+namespace Four.WeightFour.Projection
+
+set_option maxRecDepth 4096
+set_option maxHeartbeats 1200000
+
+def unpack (n i : ℕ) : ℤ :=
+  (((n / 256^(i-1)) % 256 : ℕ) : ℤ) - 128
+
+def witness187 : ℕ → ℤ := unpack
+  0x808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808081807f8080818280808080828080818080808081807d7f7e80807f7f80807e7f7d8081808080808180808280808080828180807f80818080808080807e8180807f808080807f80808080807e8080807f80837f808083808080808181808080808380807f83807f8080807e80808080807f808080807f8080817e8080827f8080807f828081807f807e81808080808081807d8180808080808080808080808080808080817d80818080808080817e807f808180827f8080807f8280
+
+def witness190 : ℕ → ℤ := unpack
+  0x80808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808180808081807f7a7f8280827f80807f7a7f7e80827f848180817c8188818188817c818081847f82807e7f7a7f80807f8280827f7a7f80818080808180808080808080817e7f7e85807f8081828080847b8281807f80857c7f7e81827b80807b82817e7f7c85807f8081827b8480808281807f80857e7f7e81808080808080808180807e81827f847f80807c7f80807f887f8080807f7a81828182817a81817a81828182817a7f8080807f887f80807f7c80807f847f82817e8080818080
+
+def witness192 : ℕ → ℤ := unpack
+  0x8080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808180808081808080808080807f8080827e808080807f80808080808080808080808080808080808080807f808080807e8280807f8080808080808081808080817e81807f80808080808080808080807f81808080808280808080808080808080808080808080808080808280808080817f80808080808080808080807f80817e817e808281808080808080807f80808080808080807f80808080808080808080808080808080808080807f80808080808080807f808080808080808182807e81
+
+def witness239 : ℕ → ℤ := unpack
+  0x80907080807e70926e9082808090708080607c80a080c07c844080608084a080808092807082707090907e90806e808080908080808080907f709280809080809080808070816082908070707080807082808070706080907ea07f9080808090808090808082707f90809080807c708080707f808070907084807e7080709080708080908080a07e8080a0907080807f91808070909080806e9080709080807080907080706e8084709080808091708080907080809070807f9082908070808070808080907f709270806080908080807c80809080a08070826081808080809080807080907e907f8070708080829080
+
+def witness240 : ℕ → ℤ := unpack
+  0x908080709072807e82808e709080807080a084c0608080847c8080a0407c608070707e70808e80808080728090829090808080709080807081808ea08080808080808090907f807e90805070608080706e80806070508090828071709080809070808080a08e808170808090b084a09070709190608080807c80728060808090608080808090b0728080b080808080918f80808080b0808072b0908080808070808080608072807c80808060808f607090907080907070a081907e7080609070a08080808071508e808080808080808084808080808080808e507f8080808080b090608070829081a0709090706e8080
+
+def testRow (r : Row) : Bool :=
+  (evalRow witness187 r == 0) &&
+  (evalRow witness190 r == 0) &&
+  (evalRow witness192 r == 0) &&
+  (evalRow witness239 r == 0) &&
+  (evalRow witness240 r == 0)
+
+private theorem test0 : block0.all testRow = true := by decide +kernel
+private theorem test1 : block1.all testRow = true := by decide +kernel
+private theorem test2 : block2.all testRow = true := by decide +kernel
+private theorem test3 : block3.all testRow = true := by decide +kernel
+private theorem test4 : block4.all testRow = true := by decide +kernel
+private theorem test5 : block5.all testRow = true := by decide +kernel
+private theorem test6 : block6.all testRow = true := by decide +kernel
+private theorem test7 : block7.all testRow = true := by decide +kernel
+private theorem test8 : block8.all testRow = true := by decide +kernel
+private theorem test9 : block9.all testRow = true := by decide +kernel
+private theorem test10 : block10.all testRow = true := by decide +kernel
+private theorem test11 : block11.all testRow = true := by decide +kernel
+private theorem test12 : block12.all testRow = true := by decide +kernel
+private theorem test13 : block13.all testRow = true := by decide +kernel
+private theorem test14 : block14.all testRow = true := by decide +kernel
+private theorem test15 : block15.all testRow = true := by decide +kernel
+private theorem test16 : block16.all testRow = true := by decide +kernel
+private theorem test17 : block17.all testRow = true := by decide +kernel
+private theorem test18 : block18.all testRow = true := by decide +kernel
+private theorem test19 : block19.all testRow = true := by decide +kernel
+private theorem test20 : block20.all testRow = true := by decide +kernel
+private theorem test21 : block21.all testRow = true := by decide +kernel
+private theorem test22 : block22.all testRow = true := by decide +kernel
+private theorem test23 : block23.all testRow = true := by decide +kernel
+
+theorem elementary_checked : elementary.all testRow = true := by
+  simp only [elementary, List.all_append,
+    test0, test1, test2, test3, test4, test5, test6, test7,
+    test8, test9, test10, test11, test12, test13, test14, test15,
+    test16, test17, test18, test19, test20, test21, test22, test23, Bool.and_true]
+
+end Four.WeightFour.Projection

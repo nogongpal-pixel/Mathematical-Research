@@ -20,10 +20,10 @@
 \href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/finite-congruences/paper/main.pdf}{\emph{Cyclotomic congruences, prime-power truncations and colored harmonic sums}}.
 The numbering follows the longer manuscript.}
 \begin{abstract}
-We derive one relation for double harmonic sums and two for
-triple harmonic sums in residue classes modulo four. We compute
-the change of rank in a specified system and provide integer
-certificates for all three identities.
+For every prime $p>5$ we prove one double and two triple
+harmonic-sum identities in residue classes modulo four. We give
+integer certificates and verify in Lean both the identities and
+their independence modulo a specified system of projected rows.
 \end{abstract}
 \maketitle
 
@@ -310,17 +310,44 @@ with particular unprinted rows and no assertion of independence of
 the remaining sums as functions of $p$.
 
 \section*{Scope of the formal verification}
-For Theorem~\ref{w4:theorem} the kernel checks the three integer
-certificates in \texttt{Four.Linear}. The module
-\texttt{Four.WeightFour} interprets their columns as finite sums
-and proves the three conclusions assuming the selected input rows.
-The derivation of these rows and the computation of ranks are outside
-the formalization. The directory \texttt{check/weight4} contains the
-exact calculation and its input generator. To reproduce the elimination,
-run \texttt{python3 -B check.py} in that directory with assertions enabled.
-The command \texttt{python3 -B combinations.py} checks the signed
-combinations and writes the certificate to standard output.
-The verification uses Lean 4.24.0 and Mathlib v4.24.0.
+Lean 4.24.0 and Mathlib v4.24.0 verify all $254$ distinct elementary
+rows and the four components of \eqref{w4:operator} used in the certificates.
+The proof checks the change of variable coefficient by coefficient,
+restores the term of degree $p$ and
+separates components by evaluating at both roots of $I^2=-1$ in
+$\overline{\mathbb F}_p$. Thus \texttt{Four.WeightFour.certificate\_rows}
+supplies every input. The theorems \texttt{weight\_four} and
+\texttt{weight\_four\_original} give Theorem~\ref{w4:theorem} in both
+residue conventions without row hypotheses.
+
+\paragraph{Independence.}
+Over $\mathbb Q$ and $\mathbb F_p$ for $p>5$, consider the $1132$ elementary
+rows projected to $240$ columns. In the one-based certificate order put
+$(x_{187},x_{190},x_{192},x_{239},x_{240})=(u,v,w,16d,16e)$.
+Lean checks triangular row combinations with powers of two as pivots.
+These determine every other coordinate. Five explicit solutions show
+that the parameters are free. On this kernel the projections of $T_1,T_2,T_3$ are
+\[
+ -72d-24e,\quad 36v+4w+32e,\quad
+ 72(-u+v-16d-16e)-40w-512e.
+\]
+Setting these forms to zero determines $d,v,u$ successively, lowering
+the nullity from $5$ to $2$. All double variables vanish exactly when
+$d=e=0$, so the triple nullity drops from $3$ to $1$. Thus
+\texttt{projected\_ranks\_rat} and \texttt{projected\_ranks\_prime}
+give $235\to238$ overall, $189\to191$ on triples and $46\to47$ on
+the remaining doubles. The theorem \texttt{independent\_prime} records
+independence modulo the elementary rows.
+
+On the elementary kernel \texttt{operators\_iff} proves by linear combinations
+that the three equations are equivalent to all six projected components
+of \eqref{w4:operator}. Thus \texttt{operator\_ranks\_rat} and
+\texttt{operator\_ranks\_prime} give the same ranks.
+
+\paragraph{Python checks.}
+In \texttt{check/weight4}, \texttt{check.py} verifies the $373$-column
+ranks and minor determinants. The script \texttt{combinations.py}
+checks the integer certificates.
 
 \paragraph{Use of artificial intelligence.}
 The author requested this investigation. OpenAI's Codex generated
