@@ -1,0 +1,661 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Four leading Laurent coefficients of the massless on-shell ladder box at arbitrary loop order}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\Li}{\operatorname{Li}}
+\theoremstyle{definition}
+\newtheorem*{mainthm}{Theorem}
+\allowdisplaybreaks[2]
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\title{Four leading Laurent coefficients of the massless\\on-shell ladder box at arbitrary loop order\thanks{AI-assisted research draft. The disclosure at the end describes the role of AI in the derivation, writing and checks.}}
+\author{}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a planar ladder with four massless external legs and unit propagator
+powers in $4-2\varepsilon$ dimensions, we derive the first four Laurent
+coefficients for every fixed loop order. The leading coefficient agrees with
+the one-row case of the rectangular fishnet formula of Arkani-Hamed, Hillman
+and Mizera. The next three coefficients give the all-loop formulas
+conjectured by Cesinger, Kardos, Klann, Moch and Schnetz in
+arXiv:2611.39615. A change of Schwinger
+parameters produces two ordered samples with independent exponential
+spacings on each half-axis. We show that only one- and two-spacing
+corrections enter through relative order three. We also obtain the
+corresponding formal Bessel generating function. We formalize both
+results in Lean~4 starting from the positive Schwinger integral.
+\end{abstract}
+
+\pdfbookmark[1]{Introduction}{intro}
+\section*{Introduction}
+The scalar ladder is a family of four-point Feynman integrals in which the
+loop order controls the depth of the infrared singularity. Its first
+three cases occur, for example, in Appendix B of \cite{BDS}.
+Arkani-Hamed, Hillman and Mizera \cite{AHM} describe the leading
+divergence of rectangular fishnets using tropical geometry. For a single row,
+their multidimensional Catalan number in (23) is $C_{1,n}=1$. Applying the
+fully massless prescription immediately after their (25) squares
+$2^n/(n!\varepsilon^n)$ while retaining one copy of the kinematic denominator.
+After the normalization below, this gives $4^n/(n!)^2$ at leading order.
+
+Cesinger et al.~\cite{CKKMS} calculated the four leading coefficients
+through eight loops and conjectured their form at arbitrary loop order.
+We give a single integral derivation of all four. The first coefficient
+also serves as a normalization check against \cite{AHM}.
+The derivation uses no input from fixed-loop evaluations.
+
+\paragraph{Conventions.}
+Let $p_1,p_2,p_3,p_4$ be incoming momenta with $\sum_i p_i=0$,
+$p_i^2=0$, $p_{ij}=p_i+p_j$, $s=p_{12}^2<0$, $t=p_{23}^2<0$ and
+$x=t/s$. We use the Euclidean-region parametric convention of
+\cite[Eq.~(15)]{CKKMS} and write $D=4-2\varepsilon$. In this notation
+\[
+ B^{(n)}(x)=e^{n\gamma_E\varepsilon}(-s)^n(-t)^{1+n\varepsilon}
+ \int\frac{\prod_{i=1}^n (d^Dk_i/\pi^{D/2})}
+ {(k_1-p_1)^2(k_n+p_4)^2
+ \prod_{i=1}^n k_i^2(k_i-p_{12})^2
+ \prod_{i=1}^{n-1}(k_i-k_{i+1})^2}.
+\]
+Here and below, the momenta in the integrand stand for the
+dimensionally regularized expression with the given invariants.
+The positive parametric integral in Section 1 fixes its precise meaning.
+We take $\zeta_j=\zeta(j)$.
+
+\clearpage
+\pdfbookmark[1]{Main result}{main}
+\section*{Main result}
+\begin{mainthm}
+For each fixed integer $n\ge 1$ and real $x>0$, set $q=-\varepsilon$.
+
+Write $L=\log x$, $C_n=4^n/(n!)^2$, $T=4^{-n}\binom{2n}{n}$, $U=n^2T/[2(2n-1)]$ and
+\[
+ H(x)=\int_0^x\frac{\frac12\log^2 t+3\zeta_2}{1+t}\,dt.
+\]
+Then the normalized integral is holomorphic in $q$ near zero and
+\[
+\begin{aligned}
+ \frac{q^{2n}}{C_n}B^{(n)}(x)
+ &=1-nTLq+\left[\frac{n(n-2)}2-(2n+1)nT\right]\zeta_2q^2\\
+ &\quad + q^3\left\{nU\left[2H(x)-\frac{2n^2-2n-1}{n}\zeta_2L
+ +\frac{2(2n^2-1)}{n^2}\zeta_3\right]\right.
+ \\ &\qquad\quad\left.
+ +\frac{n(n^2-6n+19)}6\zeta_3\right\}+O(q^4).
+\end{aligned} \tag{1}
+\]
+\end{mainthm}
+Here $H=H_{-1,0,0}+3\zeta_2 H_{-1}$ in the notation of \cite{CKKMS}.
+In comparing coefficients, the substitution $q=-\varepsilon$ reverses
+the signs at odd relative orders. Since $C_n T=(2n)!/(n!)^4$ and $C_n nU=(2n-2)!/((n-1)!)^4$, this is exactly \cite[Eqs.~(A.3)--(A.6)]{CKKMS}.
+
+\paragraph{Proof strategy.} A change of Schwinger parameters produces two independently ordered lists.
+At leading order both have the two-sided exponential density. Conditional
+on their sign counts, the gaps on each half-line are independent.
+An exact finite difference decomposition shows that at most two gaps at
+a time contribute to the corrections studied here. The non-polynomial
+part of the fourth coefficient comes from one type of double boundary.
+Sections 1--3 establish the integral representation and the number of
+gaps that can contribute. Sections 4 and 5 evaluate the boundary terms.
+Section 6 completes the proof of (1), and Section 7 gives the equivalent
+generating function.
+
+\section{An ordered integral}
+By homogeneity set $-s=1$, $-t=x$. Assign $a_i,b_i$ to the two propagators to the fixed points $0,p_{12}$, and $c_0,\ldots,c_n$ to successive edges along the chain from $p_1$ to $-p_4$. Use the symmetric tridiagonal matrix
+\[Q_{ii}=a_i+b_i+c_{i-1}+c_i,\qquad Q_{i,i+1}=Q_{i+1,i}=-c_i.\]
+
+Integrating the Gaussian loop momenta gives the Schwinger representation on the positive orthant
+\[B^{(n)}=e^{-n\gamma_E q}x^{1-nq}
+ \int\frac{\exp[-a^\top Q^{-1}b-xc_0c_n(Q^{-1})_{1n}]}{(\det Q)^{2+q}}
+ \,da\,db\,dc .\]
+
+Indeed, the Schur complement of $Q$ in the weighted Laplacian is the Laplacian on the four terminals. Its effective weights for two distinct terminals with incident conductance vectors $d,f$ are $d^\top Q^{-1}f$. The only nonzero squared terminal separations are $1$ and $x$. After completing the square, the exponent is polynomial in the terminal
+scalar products for each fixed set of positive Schwinger parameters.
+We specialize these products to the continued on-shell invariants.
+No real Euclidean realization of nonzero null momenta is required.
+The resulting positive integral is our starting definition for real $q>0$
+in its convergence strip.
+
+Put $r=Q^{-1}c_0 e_1$, $r_0=1$, $r_{n+1}=0$. Strict positivity of $r$ follows by the minimum principle for the chain.
+
+Define
+
+\[A_i=\sum_{j\ge i} r_j a_j,\quad B_i=\sum_{j\ge i}r_jb_j,\quad
+ \tau =r_n c_n,\quad h_i=(c_{i-1}r_{i-1}r_i)^{-1},\quad R_i=1/r_i .\]
+
+Summing the equations for $Qr$ from $i$ through $n$ yields
+
+\[c_{i-1}(r_{i-1}-r_i)=A_i+B_i+\tau ,\qquad
+ R_i-R_{i-1}=h_i(A_i+B_i+\tau ).\]
+
+Thus each strictly decreasing positive $A,B$ and arbitrary positive $h,\tau $ yield a unique input by setting $R_0=1$, iterating this recurrence, and recovering $c,a,b$ by the defining formulas. Subtracting successive current identities proves $Qr=c_0e_1$ for the recovered input. This is a smooth bijection in both directions, also when $n=1$.
+
+For $D_r=\operatorname{diag}(r_i)$, $D_r QD_r$ has row sums zero except $1/h_1$ in the first row, and off-diagonals $-1/h_{i+1}$. Its quadratic form is $\sum_{i=1}^n(f_i-f_{i-1})^2/h_i$ with $f_0=0$. Triangular factorization yields
+
+\[\det Q=\prod_i R_i^2/h_i,\qquad
+ (Q^{-1})_{ij}=r_i r_j\sum_{k\le\min(i,j)}h_k.\]
+
+At fixed $b,c$, differentiating $Qr=c_0e_1$ gives the absolute Jacobian $|\partial a/\partial r|=\det Q/\prod_i r_i$. Next fix $r$ and change $b,c$ to $B,h,\tau $ with absolute Jacobian
+
+\[\prod_i r_i^{-1}\cdot r_n^{-1}\prod_i (h_i^2r_{i-1}r_i)^{-1}.\]
+
+The last step replaces $r$ by $R$, then $R$ by $A$ with $B,h,\tau $ fixed. It contributes $\prod_i r_i^2 h_i$. Multiplication gives
+
+\[da\,db\,dc=(\det Q)^2 \,dA\,dB\,dh\,d\tau  .\]
+
+Finally, $w_i=h_i A_i B_i$ gives $a^\top Q^{-1} b=\sum_i w_i$ and $c_0 c_n (Q^{-1})_{1n}=\tau $. Hence
+
+\[B^{(n)}=e^{-n\gamma_E q}x^{1-nq}
+ \int e^{-x\tau -\sum_i w_i}
+ \prod_i\left[\left(\frac{w_i}{A_i B_i R_i^2}\right)^q
+ \frac{dA_i}{A_i}\frac{dB_i}{B_i}dw_i\right]d\tau ,\]
+
+\[R_i=1+\sum_{k\le i}w_k\left(A_k^{-1}+B_k^{-1}+\frac{\tau }{A_kB_k}\right).\]
+
+Now set $t_0=x\tau$, $t_i=w_i$ for $i>0$, $u_i=\tau/A_i$, $v_i=\tau/B_i$.
+Both new lists are strictly increasing. With $H_i=\tau R_i$ we have
+\[
+ H_i=t_0/x+\sum_{j=1}^i t_j(u_j+v_j+u_jv_j),
+\]
+and the integral becomes
+\[
+ B^{(n)}=e^{-n\gamma_E q}x^{-nq}
+ \int_{t_j>0}e^{-\sum_{j=0}^n t_j}dt_0\prod_{j=1}^n(t_j^qdt_j)
+ \int_{\substack{0<u_1<\cdots<u_n\\0<v_1<\cdots<v_n}}
+ \prod_{i=1}^n\left(\frac{u_iv_i}{H_i^2}\right)^q
+ \frac{du_i}{u_i}\frac{dv_i}{v_i} .
+ \tag{2}
+\]
+
+\section{Independent spacings}
+Use $w^+=\max(w,0)$. Let $\alpha_i=q\log u_i$, $\beta_i=q\log v_i$, and choose the two arrays independently as ordered samples of $n$ variables with density $\exp(-|w|)/2$. Let $k\le p$ be the two counts of negative entries, sorted by exchanging the arrays if necessary so that the $\alpha$ array has $k$ negatives. Define
+\[
+ D_i=\begin{cases} t_0/x&i\le k,\\
+ t_i\exp((\alpha_i^++\beta_i^+)/q)&i>k,\end{cases}
+ \qquad F=\sum_i \log(H_i/D_i),\qquad B=2k-n.
+\]
+For fixed $t_0,\ldots,t_n$,
+the exponent from $u_i^q v_i^q$ and the position-dependent part
+of $D_i^{-2q}$ is
+$\alpha_i+\beta_i-2(\alpha_i^++\beta_i^+)=-|\alpha_i|-|\beta_i|$.
+The logarithmic differentials yield $q^{-2n}$, and each ordered list
+has unnormalized mass $2^n/n!$. Thus the two masses multiply to $C_n$.
+The term $D_i$ occurs in $H_i$, so $H_i/D_i\ge1$. The remaining factors give
+\[
+ \frac{q^{2n}}{C_n}B^{(n)}
+ =\mathbb E_{k,p}\left[G_k(q)\,\mathbb E_q(e^{-2qF}\mid k,p)\right],
+\quad
+ G_k=e^{qBL-n\gamma_E q}
+ \Gamma(1-2kq)\Gamma(1+q)^k\Gamma(1-q)^{n-k}.
+ \tag{3}
+\]
+Under the inner expectation the independent $t_j$ have gamma laws of rate 1 and shapes $1-2kq$ at $j=0$, $1+q$ at $1\le j\le k$, and $1-q$ at $j>k$. This proves convergence for $0<q<1/(2n)$. The original Schwinger integral is therefore holomorphic on
+$0<\Re q<1/(2n)$. On any closed substrip strictly inside these bounds the
+absolute integrand is bounded by the sum of its values at the two real
+endpoints, since each $q$-dependent factor in that representation is
+an exponential of $q$ times a real quantity. Thus a holomorphic extension
+agreeing with (3) on the real interval also identifies the continued
+regularized integral by uniqueness.
+
+Conditional on the signs, measure each array's spacings outwards from zero on each half-axis. On a side with $m$ entries the successive spacings are independent exponentials of rates $m,m-1,\ldots,1$, by ordering the exponential densities. All four sides are independent.
+
+Write $h=p-k$, $l=n-k$, $r=n-p$, $d=\mathbf{1}_{h=0}$, $e=\mathbf{1}_{h=1}$. Set $S=k+p-n$. For the averages used below
+\[
+\begin{gathered}
+ \mathbb E h=nT,\qquad \mathbb E h^2=n/2,\qquad \mathbb E h^3=n^2T,\qquad
+ \mathbb P(h=0)=T,\quad \mathbb P(h=1)=2nT/(n+1),\\
+ \mathbb E[S\mid h]=\mathbb E[S^3\mid h]=0,\qquad
+ \mathbb E[S^2\mid h]=(n^2-h^2)/(2n-1).
+\end{gathered}\tag{4}
+\]
+Indeed the unsorted difference has probabilities $4^{-n}\binom{2n}{n-t}$ by Vandermonde. For $b_t=\binom{2n}{n-t}$, the identity $2t b_t=(n+t)b_t-(n+t+1)b_{t+1}$ telescopes to give the first absolute moment. For the third, use $(n^2-t^2)b_t=2n(2n-1)\binom{2n-2}{n-1-t}$ and the first moment for $n-1$. Given $h$, the variable $k$ has the hypergeometric distribution counting successes in a sample of size $n-h$ from $n$ successes and $n$ failures. Indeed, the multiplicity of a sorted pair is one for $h=0$ and two for $h>0$, independent of $k$ at fixed $h$.
+Put $m=n-h$. The weights for $k$ are proportional to
+$\binom nk\binom n{m-k}$, and $S=2k-m$. The substitution $k\mapsto m-k$
+annihilates the odd moments, and the hypergeometric variance
+$m(2n-m)/(4(2n-1))$ gives the even moment. Equations (4) evaluate all polynomials of degree at most three with optional factors $d,e$ by $k=(n+S-h)/2$, $p=(n+S+h)/2$.
+
+We use $\av{\cdot}$ for the average over $k,p$. The Taylor expansion of
+$\log\Gamma(1+z)$ at zero gives
+\begin{align*}
+G_k={}&1+qBL+q^2\big[(2k^2+n/2)\zeta_2+B^2L^2/2\big]\\
+&+q^3\big[(8k^3+n-2k)\zeta_3/3+B(2k^2+n/2)\zeta_2L+B^3L^3/6\big]+O(q^4).
+\end{align*}
+\section{Why only two gaps are needed}
+For a gap $g$ of rate $\lambda$, the variable $y_g=\exp(-g/q)$ has density
+$\lambda q\, y_g^{\lambda q-1}$ on $(0,1)$. The gap indexed
+by $i$ is the distance to its neighbor toward zero, or to zero itself for the
+innermost point of that sign. Its rate is $i$ on the negative side and
+$n+1-i$ on the positive side.
+
+Each $H_i/D_i$ is a polynomial in these gap variables with nonnegative
+coefficients and constant term 1. This follows by comparing each numerator
+exponent with $\alpha_i^++\beta_i^+$, as detailed below.
+For $f=\exp(-2qF)$, decompose $f=\sum_S\Delta_S f$ using
+\[
+ \Delta_S f=\sum_{J\subseteq S}(-1)^{|S|-|J|}f(y_J,0_{J^c})
+\]
+over the $2n$ gaps. Let $K$ be one plus the sum of all coefficients in the polynomials.
+Switching off any $y_j$ changes $F$ by at most $n\log(1+K y_j)$.
+Bounding a nonempty difference separately for each $j\in S$ and taking
+the geometric mean gives, for $0<\eta<1$,
+\[
+ |\Delta_S f|\le C_{n,\eta}|q|(1+K)^{2n|q|+\eta}
+ \prod_{j\in S}y_j^{\eta/|S|}.
+\]
+Here one uses the integral formula for a difference of exponentials
+and $\log(1+t)\le C_\eta t^\eta$.
+The coefficients involve only ratios of gamma variables and fixed factors of $x$.
+A sufficiently small positive power of $K$ is therefore integrable uniformly
+for gamma shapes near one, including fixed powers of $\log t_i$.
+
+Integrate the inactive densities to one first for positive $q$.
+For fixed $n,x$, take $\eta$ small and then $|q|$ so small that
+$n|q|<\eta/(2n)$ and the gamma moments above remain finite.
+The bound dominates the active integrals with complex $q$ in that disk,
+taking absolute values of the continued densities. They are holomorphic,
+including at zero, by dominated integration. Each active density supplies
+a factor $q$, so nonempty supports contribute $O(q^{|S|+1})$.
+Only single and double supports can enter through degree three.
+In particular the normalized integral continues analytically at zero.
+
+\paragraph{The two tables.}
+In both tables omit any entry whose weight is zero before evaluating
+its coefficient or its indices. In particular there is no $t_{n+1}$ term
+when $k=n$. For a singleton let $z=e^{-g/q}$ and write the logarithm as $\log(1+zR)$. The complete list is as follows. Each monomial has degree one in every gap it uses. The last two columns give sums of rates and sums of squared rates, before averaging.
+
+\begin{center}\small\begin{tabular}{@{}llll@{}}\toprule
+Type & coefficient $R$ & rates & squared rates\\\midrule
+$X$ & $xt_k/t_0$ & $X=k(1+d)$ & $X_2=kX$\\[2pt]
+$Y$ & $t_0/(xt_{k+1})$ & $Y=l(1-d)$ & $Y_2=lY$\\[2pt]
+$Z$ & $1$ & $Z=p(1-d)+r(1+d)$ & $Z_2=p^2(1-d)+r^2(1+d)$\\[2pt]
+$W$ & $t_{i-1}/t_i$, $k+2\le i\le p$ & $W=\sum_{j=r+1}^{l-1}j$ & $W_2=\sum_{j=r+1}^{l-1}j^2$\\[2pt]\bottomrule\end{tabular}\end{center}
+Each spacing appears as a singleton at most once. Empty sums vanish. For example, the two contributions to $Z$ come from $v_p$ in the mixed region and from reciprocal variables at $p+1$ in the positive region.
+
+For a pair use $a,b$ for the two spacing exponentials. Each entry denotes the integral of the logarithm of its polynomial with the two singleton logarithms subtracted, against $da\,db/(ab)$ on $(0,1)^2$, averaged over the $t_j$ at $q=0$. Write $\widehat X_j=xt_j/t_0$, $\widehat Y_j=t_0/(xt_j)$, $\widehat W_{ij}=t_j/t_i$. The table is grouped by the position $i$ of $H_i$.
+
+For example, at $n=1$ with $k=p=1$ both logarithmic coordinates
+are negative. Here $a=u_1$, $b=v_1$, and
+$H_1/D_1=1+(a+b+ab)\widehat X_1$. Thus the interaction
+attached to $F_3$ is
+\[
+ \log\frac{1+(a+b+ab)\widehat X_1}
+ {(1+a\widehat X_1)(1+b\widehat X_1)}.
+\]
+For $k=p=0$, use $a=1/u_1$, $b=1/v_1$ instead.
+Then $H_1/D_1=1+a+b+ab\widehat Y_1$, which gives the $F_{10}$ row.
+In both examples the two rates are one.
+
+\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule
+Region and site & Polynomial & Weight\\\midrule
+$i=k-1$ & $1+ab\widehat X_{k-1}$ & $F_1=k(k-1)(1+d)$\\[2pt]
+$i=k$ & $1+a\widehat X_k+ab\widehat X_{k-1}$ & $F_1$\\[2pt]
+$i=k$ & $1+ab\widehat X_k$ & $F_2=p(p-1)e$\\[2pt]
+$i=k$ & $1+(a+b+ab)\widehat X_k$ & $F_3=k^2d$\\[2pt]
+$i=k+1\le p$ & $1+a\widehat Y_i+ab\widehat W_{i,k}$ & $F_4=kl(1-d)$\\[2pt]
+$i=k+1=p$ & $1+a\widehat Y_i+b+ab$ & $F_5=lp e$\\[2pt]
+$i=k+2\le p$ & $1+a\widehat W_{i,i-1}+ab\widehat Y_i$ & $F_6=l(l-1)(1-d-e)$\\[2pt]
+$k+3\le i\le p$ & $1+a\widehat W_{i,i-1}+ab\widehat W_{i,i-2}$ & $F_7=\sum_{j=r+1}^{l-2}j(j+1)$\\[2pt]
+$i=p-1>k$ & $1+ab$ & $p(p-1)(1-d-e)$\\[2pt]
+$i=p>k+1$ & $1+a\widehat W_{i,i-1}+b$ & $F_9=p(r+1)(1-d-e)$\\[2pt]
+$i=p+1,p+2$ & $1+ab$ & $l(l-1)e+r(r-1)(1+d)$\\[2pt]
+$i=p+1$ & $1+a+b+ab\widehat Y_i$ & $F_{10}=r^2d$\\[2pt]
+$i=p+1$ & $1+a+ab\widehat W_{i,i-1}$ & $F_{11}=r^2(1-d)$\\[2pt]
+$p+2\le i\le n$ & $1+ab\widehat W_{i,i-1}$ & $F_{12}=\sum_{j=1}^{r-1}j^2$\\[2pt]\bottomrule\end{tabular}\end{center}
+The two $1+ab$ weights together are $F_8$. Each of the two
+rows marked $F_1$ carries the full weight $F_1$. For a direct check of completeness, put $A_i=\alpha_i^+$, $B_i'=\beta_i^+$ only in this paragraph. Before division, the logarithmic exponents of the four kinds of terms in $H_i$ are $0,\alpha_j,\beta_j,\alpha_j+\beta_j$, $j\le i$. Subtract each exponent from $A_i+B_i'$. The distances in the $\alpha$ array are either $A_i$ or $A_i-\alpha_j$. Their numbers of gaps are respectively $(i-k)^+$ and $(i-k)^++k-j+1$ if $j\le k$, or $(i-k)^+$ and $i-j$ if $j>k$. The $\beta$ rules replace $k$ by $p$. These counts add. Keep every monomial of count two and every pair of distinct singleton monomials in the same $H_i$. For example, in the mixed region the term $v_j/u_i$ has
+$(p-j+1)+(i-k)$ gaps, so exactly two occur only if $j=i=p=k+1$.
+This is the $ab$ term in the $F_5$ row. In the positive region
+$u_{i-1}v_{i-1}/(u_iv_i)$ has two gaps if $i-1>p$, giving $F_{12}$.
+The gap sets from the two lists are disjoint. This gives exactly the pair rows, including the cases of empty regions.
+
+\section{Scalar boundary integrals}
+We evaluate the integrals needed in the tables. The symbols $\xi,\eta,\rho$
+denote independent unit exponentials in this section. Write $\gamma=\gamma_E$
+and take $\Li_2(y)=-\int_0^y\log(1-u)\,du/u$ for real $y\le 1$.
+Set \(R=\xi /\eta \), \(L_t=\log(1+tR)\), \(f(t)=\mathbb E L_t=t\log t/(t-1)\), with the continuous value at one. For \(g\) integrable against the logarithmic measure at zero, write \(\mathcal I g(x)=\int_0^x g(t)dt/t\). The density of \(R\) is \((1+r)^{-2}\) on \(r>0\), giving \(f\) by integration by parts. Put
+\[\begin{gathered}
+ I=\mathcal I f=\zeta_2-\operatorname{Li}_2(1-x),\quad \mathcal T=\mathcal I I,\\
+ A=\mathcal I\mathbb E[(\log \xi +\gamma)L_t],\quad
+ \mathcal B=\mathcal I\mathbb E[(\log \eta +\gamma)L_t],\quad
+ K=\mathcal I\mathbb E L_t^2.
+\end{gathered}\]
+Write \(z=1/x\), \(L=\log x\). Then
+\[
+ I(x)+I(z)=2\zeta_2+L^2/2,\quad \mathcal T(1)=2\zeta_3,\quad
+ \mathcal T(x)-\mathcal T(z)-L(I(x)+I(z))=-L^3/3 .
+\]
+The second identity follows by integrating \((-\log t)^2/(1-t)\) over the unit interval. The first and third follow by differentiation and evaluation at one.
+
+For each fixed $x>0$, the integrals defining $I,\mathcal T,A,\mathcal B,K$
+are absolutely convergent. Indeed, $\log(1+tR)\le (tR)^\delta/\delta$
+for $0<\delta<1/2$, and the exponential law has finite moments of
+orders $\pm2\delta$ even with logarithmic factors. The same bound
+applied to the increment inside $J$ below controls both integrations
+near zero by a constant times $(st)^\delta$ after expectation.
+
+For the two independent exponential variables in \(\eta +t\xi \), the convolution density gives \(\mathbb E(\log(\eta +t\xi )+\gamma)^2=\zeta_2+\log(t)f(t)\). Expanding the square gives
+\[
+ K(x)=L I(x)-\mathcal T(x)-2\mathcal B(x).
+\]
+By swapping \(\xi,\eta\) in the second term, the derivative of \(A(x)+\mathcal B(z)\) in \(L\) is \(\E[(\log\xi+\gamma)(L+\log R)]=\zeta_2\). The value at \(L=0\) follows by symmetrizing the integrated log. In fact \(-\operatorname{Li}_2(-R)-\operatorname{Li}_2(-1/R)=\zeta_2+\tfrac12\log^2 R\) by differentiation. Thus
+\[
+ A(1)+\mathcal B(1)=\tfrac14\mathbb E[(\log \xi +\log \eta +2\gamma)(\log \xi -\log \eta )^2]=-\zeta_3,
+ \qquad A(x)+\mathcal B(z)=\zeta_2L-\zeta_3.
+\]
+The centered third moment of \(\log \xi \) is \(-2\zeta_3\) by expanding \(\log\Gamma(1+s)\).
+
+Define
+\[
+ J(a,b)=\int_0^1\int_0^1\mathbb E\log\frac{\eta +as\xi +bst\rho }{\eta +as\xi }\frac{ds\,dt}{st}.
+\]
+The Gamma score identity
+\[
+ \mathbb E[(\log \xi +\gamma)g(\xi )]=\int_0^1\mathbb E[g(\xi +t\rho )-g(\xi )]\frac{dt}{t}
+\]
+holds for the logarithmic tests here. Indeed, the convolution density of \(\xi +t\rho \) is \((e^{-u}-e^{-u/t})/(1-t)\). Subtracting \(e^{-u}\) and integrating with \(t=1/(1+r)\) gives \(e^{-u}\int_0^\infty((1+r)^{-1}-e^{-ur})dr/r=e^{-u}(\log u+\gamma)\) by averaging Frullani's formula over an exponential variable. The absolute integral is bounded by \(e^{-u}\mathbb E|\log u-\log \xi |\).
+
+Apply this identity to \(\xi \) in \(L_{ys}\) and integrate over \(s\) to get \(A(y)=J(y,y)\). For \(\eta \), split the square at \(s=t\). Substituting \(t=sv\) for \(t<s\), and \(s=tv\) for \(s<t\), gives
+\[
+ \mathcal B(y)=J(y,1)-\mathcal T(1)+J(1,y)-\mathcal T(y).
+\]
+Consequently \(J(1,1)=\zeta_3\), \(A(1)=\zeta_3\), \(\mathcal B(1)=-2\zeta_3\), and
+\[
+ J(x,x)+J(z,1)+J(1,z)=\zeta_2L+\zeta_3+\mathcal T(z).
+\]
+
+For the terms with no exponential ratio,
+\[
+ \int_0^1\log^2(1+t)\frac{dt}{t}=\zeta_3/4,\qquad
+ \int_0^1(-\log t)\log(1+t)\frac{dt}{t}=3\zeta_3/4.
+\]
+The latter follows by a series. For the first, add the analogous integral with the minus sign, equal to \(2\zeta_3\), and use the parallelogram law. The two integrals in twice the sum are \(\int_0^1\log^2(1-t^2)dt/t=\zeta_3\) and \(\int_0^1\log^2((1+t)/(1-t))dt/t=2\int_0^1\log^2(s)ds/(1-s^2)=7\zeta_3/2\). The integral of $\log(1+t)$ against $dt/t$ on $(0,1)$ is $\zeta_2/2$ by the alternating series. The combination of the paired terms with rates \(F_9,F_{11}\) equals
+\[
+ \int_0^1 [I(v/(1+v))+I(1/(1+v))-I(1)]\frac{dv}{v}=\zeta_3
+\]
+by the dilogarithm reflection formula and the two integrals above. Indeed, after integrating the gap at the random ratio first, the two terms have arguments $1/(1+v)$ and $v/(1+v)$. The bracket is
+$\log^2(1+v)-\log v\log(1+v)$, by differentiating the reflection identity and checking the constant at $v=0$.
+
+\section{The double boundary across zero}
+We will see from (4) that the mean weights of $F_3,F_5,F_{10}$
+are in the ratio $1:2:1$. At $q=0$ the shared random ratio
+may be coupled as $\lambda=R/x$, since $R$ and $1/R$ have the same law.
+
+Consider integration over \((s,t)\in(0,\infty)^2\) with measure \(ds\,dt/(st)\). For fixed \(\lambda>0\), let
+\[
+ G(\lambda)=\iint\left[\log\frac{st+s+t+\lambda}{(1+s)(1+t)}
+ -1_{s<1}\log\frac{t+\lambda}{1+t}
+ -1_{t<1}\log\frac{s+\lambda}{1+s}
+ +1_{s,t<1}\log\lambda\right]\frac{ds\,dt}{st}.
+\]
+Separating at \(s,t=1\) and inverting entries above one gives the sum of the three special interactions, with the mixed interaction counted twice. The parameter is \(\lambda=zR\). For instance, the quadrant with both variables below one yields the logarithm of \((1+(s+t+st)/\lambda)/[(1+s/\lambda)(1+t/\lambda)]\). The quadrant with both variables above one gives \((1+s'+t'+\lambda s't')/[(1+s')(1+t')]\) inside the logarithm, where primes denote reciprocals. The mixed quadrant \(s>1,t<1\) gives \((1+t+s't+\lambda s')/[(1+t)(1+\lambda s')]\).
+
+These subtractions ensure absolute convergence and local uniform convergence of the logarithmic derivative. For example, after inversion each log on the unit square vanishes on both axes and its mixed partial is bounded locally uniformly in \(\lambda\). Write $D_\lambda=\lambda\,d/d\lambda$. Differentiating and integrating
+in $s$, using $\int_0^\infty[(1+s/a)^{-1}-\mathbf{1}_{s<1}]\,ds/s=\log a$
+for $a>0$, gives
+\[
+ D_\lambda G(\lambda)=\int_0^\infty\left[\frac{\lambda}{\lambda+t}\log\frac{\lambda+t}{1+t}-1_{t<1}\log\lambda\right]\frac{dt}{t}=\log^2\lambda+\operatorname{Li}_2(1-\lambda).
+\]
+For the last identity set \(t=\lambda v\), separate \(\log\lambda\), and substitute \(w=v/(1+v)\) in the remainder. Since \(G(1)=0\), the inversion identity \(\operatorname{Li}_2(1-\lambda)+\operatorname{Li}_2(1-1/\lambda)=-\tfrac12\log^2\lambda\) yields
+\[
+ G(\lambda)=\tfrac16\log^3\lambda-\zeta_2\log\lambda+2\zeta_3-\mathcal T(1/\lambda).
+\]
+This exhibits polynomial growth in \(|\log\lambda|\), also for its derivative.
+
+The logarithmic integrand below is regular at $t=1$ by continuity.
+Averaging by the density \(dR/(1+R)^2\) and integrating by parts,
+\[
+ \mathbb E\operatorname{Li}_2(1-zR)=\zeta_2+\frac{z}{1+z}\int_0^\infty\log t\left(\frac1{1-t}+\frac1{z+t}\right)dt
+ =\zeta_2-\frac{z}{1+z}(3\zeta_2+\tfrac12\log^2 z).
+\]
+The derivative of the integral in \(z\) is \(-\log z/z\), and at one it is \(4\int_0^1\log t/(1-t^2)dt=-3\zeta_2\). Since \(\mathbb E\log^2 R=2\zeta_2\), the derivative in \(L=\log x\) of \(\mathbb E G(R/x)\) is
+\[
+ -L^2/2-\frac{x}{1+x}(3\zeta_2+L^2/2).
+\]
+At \(x\downarrow0\), the expression \(\mathbb E G(R/x)+L^3/6\) tends to \(2\zeta_3\). Indeed \(\mathbb E \mathcal T(x/R)\to0\) by domination with \(\mathcal T(1/R)\) and the odd log moments of \(R\) vanish. It follows that
+\[
+ \mathbb E G(R/x)=2\zeta_3-L^3/6-H_{-1,0,0}(x)-3\zeta_2H_{-1}(x).
+\]
+
+\section{Assembling the expansion}
+Let $\mathcal A$ and $\mathcal D$ be the two corrections defined by
+\[
+  \frac{q^{2n}B^{(n)}}{C_n}
+  =\av{G_k(q)}-2q^2\av{\mathcal A}-2q^3\av{\mathcal D}+O(q^4).
+\]
+Here the contributions are assigned at fixed $(k,p)$ before averaging.
+Taylor expansion on a single active gap gives the following rule.
+For each singleton of rate $\lambda$ put $\ell(s)=\log(1+sR_0)$,
+where $R_0$ is its table coefficient. Write
+\[
+ Q_1=\int_0^1 \E\ell(s)\,\frac{ds}{s},\quad
+ Q_2=\int_0^1 \E\ell(s)(-\log s)\,\frac{ds}{s},\quad
+ Q_{11}=\int_0^1 \E\ell(s)^2\,\frac{ds}{s}.
+\]
+All expectations here are at $q=0$. If $Q'_1$ denotes differentiation
+of the gamma shapes only, the additions to $\mathcal A,\mathcal D$ are
+\[
+ \lambda Q_1,\qquad
+ \lambda\big[BL Q_1+Q'_1-\lambda Q_2-Q_{11}\big],
+ \tag{5}
+\]
+respectively. Indeed $G_k$ gives $BL$, the density $s^{\lambda q-1}$
+gives $\lambda\log s$, and the quadratic term of $e^{-2qF}$ gives
+$-Q_{11}$ after dividing by $-2$. Each two-gap row adds its weight times
+the subtracted logarithmic integral to $\mathcal D$ only, since both
+density factors already supply $q$. There are no cross products of different
+sites from a two-gap square at this order.
+
+For $R_0=y\xi/\eta$, the triple $(Q_1,Q_2,Q_{11})$ equals
+$(I(y),\mathcal T(y),K(y))$. Differentiating the gamma densities gives
+$Q'_1=\sigma_\xi A(y)+\sigma_\eta\mathcal B(y)$, where
+the two shape derivatives are $(1,-2k)$ for $X$, $(-2k,-1)$ for $Y$,
+and $(-1,-1)$ for $W$. For $Z$ the triple is
+$(\zeta_2/2,3\zeta_3/4,\zeta_3/4)$ and the shape term vanishes.
+Consequently
+\[
+ \mathcal A=XI(x)+YI(z)+(Z/2+W)\zeta_2,\qquad z=1/x.
+\]
+By (4),
+\[\begin{gathered}
+ \av{X}=\av{Y}=\frac n2,\quad \av{Z}=n,\quad
+ \av{W}=\frac n2((n+1)T-1),\\
+ \av{B}=-nT,\quad \av{B^2}=n,\quad
+ \av{k^2}=\frac{n(n+1)}4-\frac{n^2T}2 .
+\end{gathered}\]
+Using $I(x)+I(z)=2\zeta_2+L^2/2$, the $q^2 L^2$ terms cancel.
+This proves (1) through degree two.
+
+\subsection*{Cubic terms}
+Set
+\[
+ M=n/2,\quad P=(n-1)U,\quad D_*=nU,\quad
+ J_*=\frac{n(n-1)}4-P .
+\]
+For transparency the needed averages from (4) are listed below.
+Use $s_2(t)=t(t+1)(2t+1)/6$, $s_{11}(t)=t(t+1)(t+2)/3$
+for the two sums of $j^2$ and $j(j+1)$ from $1$ to $t$.
+For example $W_2=s_2(l-1)-s_2(r)+r^2d$ and
+$F_7=[s_{11}(l-2)-s_{11}(r)](1-d-e)$.
+\begin{align*}
+ \av{kX}=\av{X_2}&=J_*+M,&
+ \av{kY}&=J_*,& \av{Y_2}&=J_*+M+2P,\\
+ \av{BX}&=M-2P,& \av{BY}&=-M-2P,& \av{Z_2}&=n(n+1)/2,\\
+ \av{F_1}=\av{F_4}=\av{F_6}&=J_*,&
+ \av{F_2}&=2P,& \av{F_8}&=n(n-1)/2,\\
+ \av{F_3}=\av{F_{10}}&=D_*,&
+ \av{F_5}&=2D_*,& \av{BZ}&=-4D_* .
+\end{align*}
+\begin{align*}
+ \av{BW}&=-J_*,\qquad
+ \av{F_9}=\av{F_{11}}=n(n+1)/4-(3n-1)U,\\
+ \av{W_2}&=(n+1)(3n^2+n-1)U/(3n)-n(n+1)/4,\\
+ \av{F_7}&=(3n^3+13n^2-4)U/(3n)-n(n+1)/2,\\
+ \av{F_{12}}&=n(n^2-1)/24-(n-1)(3n^2-2n+1)U/(6n).
+\end{align*}
+For instance, $\av{F_3}=T(n^2+n^2/(2n-1))/4=D_*$
+by conditioning on $h=0$. The same substitution of (4) gives all other
+entries.
+
+By (5), the averaged $X$ term in $\mathcal D$ is
+\[
+ (M-2P)LI(x)+M[A(x)-K(x)]-2(J_*+M)\mathcal B(x)-(J_*+M)\mathcal T(x).
+\]
+Using $K(x)=LI(x)-\mathcal T(x)-2\mathcal B(x)$, the $X$ and $Y$
+contributions respectively simplify to
+\begin{align*}
+ &M A(x)-2J_* \mathcal B(x)-J_* \mathcal T(x)-2P L I(x),\\
+ &-2J_* A(z)+M\mathcal B(z)-(J_*+2P)\mathcal T(z)-2P L I(z).
+\end{align*}
+The $F_1,F_2,F_4,F_6$ terms add
+\[
+ (J_*+2P)\mathcal T(x)+J_*\big[J(x,x)+J(z,1)+J(1,z)\big].
+\]
+Indeed the two-factor monomial integrates to $\mathcal T(x)$, and the
+three remaining polynomials use three independent exponentials in $J$.
+Applying the identities of Section 4 gives a total of
+\[
+ (M+3J_*)\zeta_2 L+(3J_*-M)\zeta_3-\frac{2P}3 L^3 .
+\]
+The $W$ terms with $F_7,F_{12}$ give
+\[
+  \av{F_7+2F_{12}-2W_2-W}\zeta_3+\av{BW}\zeta_2 L ,
+\]
+since $J(1,1)=\zeta_3$, $\mathcal T(1)=K(1)=2\zeta_3$.
+The $Z$ terms with $F_8,F_9,F_{11}$ give
+\[
+ (\av{F_9}-n)\zeta_3+\tfrac12\av{BZ}\zeta_2 L .
+\]
+Finally, the terms $F_3,F_5,F_{10}$ add
+$D_*[2\zeta_3-L^3/6-H(x)]$ by Section 5.
+This accounts for all of $\av{\mathcal D}$.
+
+The remaining three averages in $G_k$ follow from (4),
+\begin{align*}
+ \av{B^3}&=-2(5n-4)U,\\
+ \av{B(2k^2+n/2)}&=n^2-(2n^2+6n-5)U,\\
+ \av{8k^3+n-2k}&=n^2(n+3)-2(6n^3+2n^2-6n+1)U/n .
+\end{align*}
+For example the coefficient of $L^3$ in the full cubic term is
+$-(5n-4)U/3+4P/3+D_*/3=0$. Substitution yields
+\[
+ [q^3]\av{G_k(q)}-2\av{\mathcal D}
+ = 2D_* H(x)-(2n^2-2n-1)U\zeta_2 L
+ +\left[\frac{2(2n^2-1)}{n}U+\frac{n(n^2-6n+19)}6\right]\zeta_3 .
+\]
+This is (1). Returning to $\varepsilon=-q$ reverses the signs at relative orders one and three. The result holds for every fixed integer $n\ge1$
+and every real $x>0$. \hfill$\square$
+
+\section{The Bessel generating function}
+
+We now deduce the generating function in \cite[Eq.~(20)]{CKKMS}, including the
+normalizing factor under the square root. Take $B^{(0)}=1$ and write
+\[
+ r_\Gamma=e^{\gamma_E\varepsilon}
+ \frac{\Gamma(1+\varepsilon)\Gamma(1-\varepsilon)^2}{\Gamma(1-2\varepsilon)},
+ \qquad y=\frac{g r_\Gamma}{\varepsilon^2},\quad v=2\sqrt{y},
+ \quad I_j=I_j(v),\quad J_j=I_j(2v)
+\]
+where $I_j$ denotes the modified Bessel function. Coefficientwise in $y$,
+the result is
+\begin{align*}
+ \sum_{n\ge0}g^nB^{(n)}
+ &=J_0+\varepsilon v I_0 I_1 L+
+ \frac{\varepsilon^2\zeta_2}{2}
+ \big[v^2J_2-2\partial_v(v^2 I_0 I_1)\big]\\
+ &\quad-\frac{\varepsilon^3}{2}\bigg\{v^2 I_0^2 H(x)
+   -\zeta_2 v^2 I_1\big(v I_0+I_1\big)L\\
+ &\hspace{35mm}+\frac{\zeta_3}{3}
+ [v^3J_3-3v^2J_2+6v I_1\big(v I_1+I_0\big)]\bigg\}
+ +O(\varepsilon^4).
+\end{align*}
+Write $a_m=(2m)!/(m!)^4$ for $m\ge0$, in particular $a_0=1$.
+With $(n)_{\underline j}=n(n-1)\cdots(n-j+1)$, the Bessel series
+$I_j(v)=\sum_{m\ge0}(v/2)^{2m+j}/(m!(m+j)!)$ gives
+\[
+ [y^n]\,v^jJ_j=(n)_{\underline j}C_n,\quad
+ [y^n]I_0^2=a_n,\quad [y^n]\,vI_0 I_1=n a_n .
+\]
+The middle identity follows by summing the squares of binomial coefficients,
+and the last follows by differentiating $I_0^2$. For $n\ge1$, the same
+convolution and $v\partial_v=2y\partial_y$ give
+\[
+ [y^n]\,v^2I_1^2=\frac{4(n-1)}n a_{n-1},\qquad
+ [y^n]\,\partial_v(v^2 I_0 I_1)=(2n+1)n a_n.
+\]
+For the first equality the convolution is zero at $n=1$, and otherwise is
+$4\sum_{i=0}^{n-2}\binom{n-1}i\binom{n-1}{i+1}/((n-1)!)^2$.
+On the left of the generating function identity, the $y^n$ coefficient is
+\[
+ r_\Gamma^{-n}\varepsilon^{2n} B^{(n)},\qquad
+ r_\Gamma^{-n}=1+\frac{n\zeta_2}2\varepsilon^2+
+                         \frac{7n\zeta_3}3\varepsilon^3+O(\varepsilon^4).
+\]
+Substitute (1), with $q=-\varepsilon$, and use
+$a_n/a_{n-1}=2(2n-1)/n^3$. For instance the cubic $\zeta_2 L$ coefficient
+is $2(n^2-1)a_{n-1}/n$ on both sides. The cubic $\zeta_3$ coefficient is
+$-n(n-1)(n-5)C_n/6-2(2n^2-1)a_{n-1}/n^2$. The remaining terms agree
+directly, proving the stated formal identity. No convergence of a sum over
+loop orders is needed.
+
+\pdfbookmark[1]{Checks and scope of verification}{checks}
+\section*{Checks and scope of verification}
+At one loop, (1) gives
+\[
+ B^{(1)}(x)=\frac{4}{\varepsilon^2}+\frac{2L}{\varepsilon}-8\zeta_2
+ -\varepsilon\left(2H(x)+\zeta_2 L+\frac{34}{3}\zeta_3\right)
+ +O(\varepsilon^2).
+\]
+As a check on the normalization, all twelve coefficients at one, two
+and three loops were compared with Appendix B of \cite{BDS}. With
+the logarithm there set to $-L$ and the polylogarithm argument to $-x$,
+the conversion factors are respectively $x^\varepsilon$, $-x^{2\varepsilon}$
+and $1$. All twelve agree. The boundary tables were also reconstructed
+directly from the monomials for all $1\,770$ sorted sign-count sectors
+through twenty loops.
+
+\paragraph{Formal verification.}
+The \href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/main/problems/ladder-box/lean}{Lean 4 proof}
+starts from the positive Schwinger integral in Section~1. For every
+$n\geq 1$ and $x>0$, it proves (1) with remainder $q^4 g(q)$ for a function
+$g$ holomorphic at zero. It also proves the four formulas
+\cite[(A.3)--(A.6)]{CKKMS} in the original $\varepsilon$ convention
+and the generating function \cite[(20)]{CKKMS} coefficient by coefficient.
+The derivation of the Schwinger representation from a momentum integral
+in noninteger dimension lies outside this formalization.
+
+With Lean and mathlib 4.24.0 preloaded, the kernel rechecked all
+$3\,977$ project declarations in $153$ modules at trust level zero.
+The only axioms used were \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}. The
+\href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/problems/ladder-box/lean/statements.txt}{theorem statements}
+and \href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/problems/ladder-box/lean/replay.txt}{replay log}
+are available with the proof.
+
+\paragraph{Use of AI.} OpenAI Codex generated the mathematical derivation, manuscript and
+verification code, and performed the internal checks. This draft has
+not undergone independent human peer review.
+
+\pdfbookmark[1]{References}{refs}
+\begin{thebibliography}{9}
+\bibitem{AHM}
+N.~Arkani-Hamed, A.~Hillman and S.~Mizera,
+\emph{Feynman polytopes and the tropical geometry of UV and IR divergences},
+\href{https://doi.org/10.1103/PhysRevD.105.125013}{Phys.\ Rev.\ D \textbf{105} (2022), 125013},
+\href{https://arxiv.org/abs/2202.12296v2}{arXiv:2202.12296v2}.
+\bibitem{BDS}
+Z.~Bern, L.~J.~Dixon and V.~A.~Smirnov,
+\emph{Iteration of planar amplitudes in maximally supersymmetric Yang--Mills theory at three loops and beyond},
+\href{https://doi.org/10.1103/PhysRevD.72.085001}{Phys.\ Rev.\ D \textbf{72} (2005), 085001},
+\href{https://arxiv.org/abs/hep-th/0505205v3}{arXiv:hep-th/0505205v3}.
+\bibitem{CKKMS}
+L.~Cesinger, A.~Kardos, M.~Klann, S.~Moch and O.~Schnetz,
+\emph{Pushing Feynman integrals to higher loops via direct parametric integration},
+\href{https://arxiv.org/abs/2611.39615v1}{arXiv:2611.39615v1} (2026).
+\end{thebibliography}
+\end{document}

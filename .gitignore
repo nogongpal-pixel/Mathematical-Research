@@ -24,3 +24,9 @@ __pycache__/
 /problems/dousse-kim-7-2/paper/*.log
 /problems/dousse-kim-7-2/paper/*.out
 /problems/dousse-kim-7-2/checks/independent_box
+
+/problems/ladder-box/lean/.lake/
+/problems/ladder-box/ladder.aux
+/problems/ladder-box/ladder.log
+/problems/ladder-box/ladder.out
+/problems/ladder-box/ladder.synctex.gz

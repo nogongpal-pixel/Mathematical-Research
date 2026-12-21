@@ -3,6 +3,9 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 case "${1:-}" in
+    ladder-box)
+        if [[ $# != 1 ]]; then echo 'Expected one problem name.' >&2; exit 2; fi
+        exec bash "$here/ladder-box/check.sh" ;;
     dousse-kim-7-2)
         if [[ $# != 1 ]]; then echo 'Expected one problem name.' >&2; exit 2; fi
         exec bash "$here/dousse-kim-7-2/Lean/check.sh" ;;

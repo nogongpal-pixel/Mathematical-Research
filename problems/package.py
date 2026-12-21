@@ -8,6 +8,7 @@ does not run Lean or typeset the paper.
 import argparse
 import hashlib
 import re
+from io import BytesIO
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
@@ -134,6 +135,51 @@ def dk72_contents(folder):
     return lean, data
 
 
+def ladder_contents(folder):
+    # Import only the modules named by the library root, never the Lake cache.
+    files = ['README.md', 'ARXIV.md', 'check.sh', 'ladder.pdf', 'ladder.tex',
+             'ladder-arxiv.zip', 'checks/check_algebra.py', 'checks/check_bds.py',
+             'checks/check_supports.py', 'checks/moments.py', 'checks/requirements.txt',
+             'lean/LadderBox.lean', 'lean/README.md', 'lean/lake-manifest.json',
+             'lean/lakefile.toml', 'lean/lean-toolchain', 'lean/Replay.lean',
+             'lean/Statements.lean', 'lean/replay.txt', 'lean/statements.txt']
+    data = {name: read(folder / name) for name in files}
+    with ZipFile(BytesIO(data['ladder-arxiv.zip'])) as source:
+        if source.namelist() != ['ladder.tex'] or source.read('ladder.tex') != data['ladder.tex']:
+            raise ValueError('The ladder-box submission archive must contain only the current ladder.tex')
+
+    imports = re.findall(r'^import (LadderBox\.\w+)$', data['lean/LadderBox.lean'].decode(), re.M)
+    modules = ['LadderBox', *imports]
+    log = data['lean/replay.txt'].decode()
+    rows = re.findall(r'^(LadderBox(?:\.\w+)?)  (\d+) declarations$', log, re.M)
+    total = sum(int(count) for _, count in rows)
+    summary = f'Kernel replay passed for {total} declarations in {len(rows)} modules.'
+    if (not imports or len(set(modules)) != len(modules)
+            or sorted(modules) != sorted(mod for mod, _ in rows)
+            or not log.rstrip().endswith(summary) or 'error:' in log):
+        raise ValueError('Check the ladder-box imports and replay counts')
+    for mod in imports:
+        name = 'lean/' + mod.replace('.', '/') + '.lean'
+        data[name] = read(folder / name)
+
+    targets = ['Ordered.four_coefficients', 'Ordered.equation_one',
+               'Ordered.appendix_A3_A6', 'BesselFormal.all_loops']
+    audit = data['lean/Statements.lean'].decode()
+    types = data['lean/statements.txt'].decode()
+    printed = re.findall(r"^'LadderBox\.([\w.]+)' depends on axioms: \[([^\]]*)\]$", types, re.M)
+    axioms = re.findall(r'^Axioms used: #\[([^\]]*)\]$', log, re.M)
+    allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+    if (re.findall(r'^#check (\S+)$', audit, re.M) != targets
+            or re.findall(r'^#print axioms (\S+)$', audit, re.M) != targets
+            or re.findall(r'^LadderBox\.([\w.]+) ', types, re.M) != targets
+            or [name for name, _ in printed] != targets or 'error:' in types
+            or len(axioms) != 1 or set(axioms[0].split(', ')) != allowed
+            or any(set(names.split(', ')) != allowed for _, names in printed)):
+        raise ValueError('Check the ladder-box statements and axioms')
+    data['SHA256SUMS.txt'] = hashes(data)
+    return data
+
+
 def build_archive(archive, data, check):
     if not check:
         with ZipFile(archive, 'w') as z:
@@ -153,6 +199,8 @@ def build(folder, check):
     if folder.name == 'dousse-kim-7-2':
         lean, data = dk72_contents(folder)
         build_archive(folder / 'DK72-Lean.zip', lean, check)
+    elif folder.name == 'ladder-box':
+        data = ladder_contents(folder)
     else:
         data = contents(folder)
     build_archive(folder / (folder.name + '.zip'), data, check)
@@ -164,7 +212,7 @@ if __name__ == '__main__':
     parser.add_argument('problems', nargs='*')
     args = parser.parse_args()
     slugs = sorted(p.parent.name for p in HERE.glob('*/Audit.lean'))
-    slugs.append('dousse-kim-7-2')
+    slugs.extend(['dousse-kim-7-2', 'ladder-box'])
     for slug in args.problems or slugs:
         if slug not in slugs:
             parser.error(f'Unknown problem {slug}')

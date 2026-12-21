@@ -2,14 +2,15 @@
 
 [English](README.md) · [검증 방법](problems/README.md) · [원고별 다운로드](downloads/README.md)
 
-정수론, 분할론, 초기하급수, Lean 4 형식 증명
+정수론, 분할론, 초기하급수, 수리물리, Lean 4 형식 증명
 
 ## 문제별 목차
 
-문제 이름을 누르면 명제와 증명 방법, 출처, Lean 정리로 이동합니다. Dousse–Kim의 두 추측에는 각각 독립 논문을, 그 외 항목에는 원고 A와 B에서 해당 문제의 증명을 발췌한 PDF를 실었습니다. ZIP에는 PDF, LaTeX, 개별 Lean 프로젝트와 검증 기록이 들어 있습니다.
+문제 이름을 누르면 명제와 증명 방법, 출처, Lean 정리로 이동합니다. 래더 박스와 Dousse–Kim의 두 추측에는 각각 독립 논문을, 그 외 항목에는 원고 A와 B에서 해당 문제의 증명을 발췌한 PDF를 실었습니다. ZIP에는 PDF, LaTeX, 개별 Lean 프로젝트와 검증 기록이 들어 있습니다.
 
 | 문제 | 핵심 결과 | Lean 검증 | 자료 |
 | --- | --- | --- | --- |
+| [파인만 래더 박스 · (A.3)–(A.6)](problems/ladder-box/) | 슈윙거 적분에서 모든 양의 정수 루프 수에 대한 로랑 전개 첫 네 계수 유도 | [전체](problems/ladder-box/lean/statements.txt) | [PDF](problems/ladder-box/ladder.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/ladder-box/ladder-box.zip) |
 | [Dousse–Kim · 추측 7.2](problems/dousse-kim-7-2/) | 오버파티션 가우스 다항식의 계수열이 $t=1$에서 단봉임을 증명 | [전체](problems/dousse-kim-7-2/Lean/logs/replay.txt) | [PDF](problems/dousse-kim-7-2/paper/DK72.pdf) · [한국어 해설](problems/dousse-kim-7-2/paper/DK72-ko.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/dousse-kim-7-2/dousse-kim-7-2.zip) |
 | [Dousse–Kim · 추측 4.4](problems/dousse-kim-4-4/) | 모든 양의 정수 $n$에서 제한된 오버파티션 수의 단조성 | [전체](problems/dousse-kim-4-4/verification.txt) | [PDF](problems/dousse-kim-4-4/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/dousse-kim-4-4/dousse-kim-4-4.zip) |
 | [Jha 추측 9.5](problems/jha-9-5/) | 소수에 대한 유한합의 합동식 | [전체](problems/jha-9-5/verification.txt) | [PDF](problems/jha-9-5/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/jha-9-5/jha-9-5.zip) |
@@ -31,6 +32,7 @@ Guo–Schlosser의 두 항목은 서로 다른 인수를 다룹니다. 합성수
 - **B · 원분다항식 합동식, 소수 거듭제곱 절단합과 조화합** — [PDF](finite-congruences/paper/main.pdf) · [LaTeX](finite-congruences/paper/main.tex) · [Lean](finite-congruences/lean/) · [별도 검산](finite-congruences/check/)
 - **C · Dousse–Kim의 오버파티션 단조성 추측** — [PDF](problems/dousse-kim-4-4/proof.pdf) · [LaTeX](problems/dousse-kim-4-4/proof.tex) · [Lean](dousse-kim/lean/) · [검증 기록](problems/dousse-kim-4-4/verification.txt)
 - **D · 오버파티션 가우스 다항식의 단봉성** — [PDF](problems/dousse-kim-7-2/paper/DK72.pdf) · [한국어 해설](problems/dousse-kim-7-2/paper/DK72-ko.pdf) · [LaTeX](problems/dousse-kim-7-2/paper/DK72.tex) · [Lean](problems/dousse-kim-7-2/Lean/) · [커널 검증 기록](problems/dousse-kim-7-2/Lean/logs/replay.txt)
+- **E · 임의의 루프 수에서 질량 없는 온셸 래더 박스의 로랑 전개 첫 네 계수** — [PDF](problems/ladder-box/ladder.pdf) · [LaTeX](problems/ladder-box/ladder.tex) · [arXiv ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/ladder-box/ladder-arxiv.zip) · [Lean](problems/ladder-box/lean/) · [커널 검증 기록](problems/ladder-box/lean/replay.txt)
 
 ## 한 문제만 다시 검증하기
 
@@ -52,6 +54,6 @@ Lean 전용 ZIP은 이미 Lean 프로젝트 폴더이므로 위에서 `cd Lean`�
 bash check.sh
 ~~~
 
-저장소 전체를 복제한 경우 각 문제 페이지의 명령을 사용합니다. 네 프로젝트는 Lean과 Mathlib 4.24.0을 사용합니다.
+저장소 전체를 복제한 경우 각 문제 페이지의 명령을 사용합니다. 다섯 프로젝트는 Lean과 Mathlib 4.24.0을 사용합니다.
 
 저자의 요청으로 OpenAI Codex가 수학적 논증, 논문, Lean 증명과 검증 스크립트를 작성했습니다. 원고와 발췌본은 연구 초안입니다. 커널 검증이 독립적인 동료 심사나 우선권을 보증하지는 않습니다.

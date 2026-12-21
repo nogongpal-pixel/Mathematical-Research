@@ -2,14 +2,15 @@
 
 [한국어 안내](README.ko.md) · [Reproduction guide](problems/README.md) · [Downloads](downloads/README.md)
 
-Number theory, partitions, hypergeometric series and formal proofs in Lean 4
+Number theory, partitions, hypergeometric series, mathematical physics and formal proofs in Lean 4
 
 ## Problems
 
-Open a problem for the statement, proof method, source references and Lean entry points. Each Dousse–Kim entry contains a standalone manuscript. The other PDFs are reading editions of manuscripts A and B. Each ZIP includes the proof, LaTeX, Lean project and replay record for that entry.
+Open a problem for the statement, proof method, source references and Lean entry points. The ladder-box and Dousse–Kim entries contain standalone manuscripts. The remaining PDFs are reading editions of manuscripts A and B. Each ZIP includes the proof, LaTeX, Lean project and replay record for that entry.
 
 | Problem | Result | Lean | Files |
 | --- | --- | --- | --- |
+| [Feynman ladder box · (A.3)–(A.6)](problems/ladder-box/) | Four Laurent coefficients for every positive loop count, starting from the Schwinger integral | [Full](problems/ladder-box/lean/statements.txt) | [PDF](problems/ladder-box/ladder.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/ladder-box/ladder-box.zip) |
 | [Dousse–Kim · Conjecture 7.2](problems/dousse-kim-7-2/) | Unimodality of the overpartition Gaussian polynomial at $t=1$ | [Full](problems/dousse-kim-7-2/Lean/logs/replay.txt) | [PDF](problems/dousse-kim-7-2/paper/DK72.pdf) · [한국어 해설](problems/dousse-kim-7-2/paper/DK72-ko.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/dousse-kim-7-2/dousse-kim-7-2.zip) |
 | [Dousse–Kim · Conjecture 4.4](problems/dousse-kim-4-4/) | Monotonicity of overpartitions with parts in $[n,2n-1]$ | [Full](problems/dousse-kim-4-4/verification.txt) | [PDF](problems/dousse-kim-4-4/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/dousse-kim-4-4/dousse-kim-4-4.zip) |
 | [Jha · Conjecture 9.5](problems/jha-9-5/) | Half-length sum modulo a prime | [Full](problems/jha-9-5/verification.txt) | [PDF](problems/jha-9-5/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/jha-9-5/jha-9-5.zip) |
@@ -39,6 +40,9 @@ The two Guo–Schlosser entries concern different factors. At composite $n$, div
 **D · Unimodality of the overpartition Gaussian polynomial**
 [PDF](problems/dousse-kim-7-2/paper/DK72.pdf) · [한국어 해설](problems/dousse-kim-7-2/paper/DK72-ko.pdf) · [LaTeX](problems/dousse-kim-7-2/paper/DK72.tex) · [Lean](problems/dousse-kim-7-2/Lean/) · [Kernel replay](problems/dousse-kim-7-2/Lean/logs/replay.txt)
 
+**E · Four leading Laurent coefficients of the massless on-shell ladder box at arbitrary loop order**
+[PDF](problems/ladder-box/ladder.pdf) · [LaTeX](problems/ladder-box/ladder.tex) · [arXiv ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/ladder-box/ladder-arxiv.zip) · [Lean](problems/ladder-box/lean/) · [Kernel replay](problems/ladder-box/lean/replay.txt)
+
 ## Verify one result
 
 With Git, Bash and [elan](https://github.com/leanprover/elan) installed, run the following from the repository root to check Ni’s Conjecture 3.1.
@@ -48,7 +52,7 @@ With Git, Bash and [elan](https://github.com/leanprover/elan) installed, run the
 bash problems/check.sh ni-3-1
 ~~~
 
-All four projects use Lean and Mathlib 4.24.0. The [verification guide](problems/README.md) explains the kernel replay, local builds and checksums.
+All five projects use Lean and Mathlib 4.24.0. The [verification guide](problems/README.md) explains the kernel replay, local builds and checksums.
 
 ## Authorship and review
 

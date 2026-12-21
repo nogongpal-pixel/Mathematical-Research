@@ -1,0 +1,45 @@
+LadderBox.Ordered.four_coefficients {x : ℝ} (n : ℕ) (hx : 0 < x) :
+  Ordered.cubicEstimate n x (Ordered.fourthClosed (n + 1) x)
+'LadderBox.Ordered.four_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+LadderBox.Ordered.equation_one {x : ℝ} (n : ℕ) (hx : 0 < x) :
+  have N := n + 1;
+  have C := ↑(besselC N);
+  have m := ↑N;
+  have U := Rates.U N;
+  have L := Real.log x;
+  have Z₂ := Sector.zetaNat 2;
+  have Z₃ := Sector.zetaNat 3;
+  ∃ g,
+    AnalyticAt ℂ g 0 ∧
+      ∀ᶠ (z : ℂ) in nhdsWithin 0 {z | 0 < z.re},
+        z ^ (2 * N) * Ordered.complexBox n x z / C =
+          1 - z * ↑N * ↑(tieMass N) * ↑L + z ^ 2 * ↑((m * (m - 2) / 2 - (2 * m + 1) * m * tieMass N) * Z₂) +
+              z ^ 3 *
+                ↑(m * U * (2 * Double.H x - (2 * m ^ 2 - 2 * m - 1) / m * Z₂ * L + 2 * (2 * m ^ 2 - 1) / m ^ 2 * Z₃) +
+                    m * (m ^ 2 - 6 * m + 19) / 6 * Z₃) +
+            z ^ 4 * g z
+'LadderBox.Ordered.equation_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+LadderBox.Ordered.appendix_A3_A6 {x : ℝ} (n : ℕ) (hx : 0 < x) :
+  have N := n + 1;
+  have m := ↑N;
+  have C := 4 ^ N / ↑N.factorial ^ 2;
+  have a := ↑(2 * N).factorial / ↑N.factorial ^ 4;
+  have b := ↑(2 * n).factorial / ↑n.factorial ^ 4;
+  (fun ε =>
+      ε ^ (2 * N) * Ordered.box n x (-ε) -
+        (C + ε * (m * a * Real.log x) + ε ^ 2 * ((m * (m - 2) / 2 * C - (2 * m + 1) * m * a) * Sector.zetaNat 2) +
+          ε ^ 3 *
+            (-b *
+                (2 * Double.Hm00 x + 6 * Sector.zetaNat 2 * Real.log (1 + x) -
+                    (2 * m ^ 2 - 2 * m - 1) / m * Sector.zetaNat 2 * Real.log x +
+                  2 * (2 * m ^ 2 - 1) / m ^ 2 * Sector.zetaNat 3) -
+              m * (m ^ 2 - 6 * m + 19) / 6 * C * Sector.zetaNat 3))) =O[nhdsWithin 0 (Set.Iio 0)]
+    fun ε => ε ^ 4
+'LadderBox.Ordered.appendix_A3_A6' depends on axioms: [propext, Classical.choice, Quot.sound]
+LadderBox.BesselFormal.all_loops {x : ℝ} (N : ℕ) (hx : 0 < x) :
+  (fun ε =>
+      (PowerSeries.coeff N)
+        ((PowerSeries.rescale (ε ^ 2 / Sector.rGamma ε)) (BesselFormal.schwingerSeries x ε) -
+          BesselFormal.expansion x ε)) =O[nhdsWithin 0 (Set.Iio 0)]
+    fun ε => ε ^ 4
+'LadderBox.BesselFormal.all_loops' depends on axioms: [propext, Classical.choice, Quot.sound]
