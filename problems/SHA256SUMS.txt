@@ -31,3 +31,7 @@ b0cd50dcc7333b0f2c7cfd57c45d93f803ee41d96d2315f387725cc1543d4a51  hook-bias/hook
 85be27f74a5bb34dbbcaa776447455b1d5570aae97a75ff5c865d74dbf716382  a3-symbols/a3-arxiv.zip
 22b89a8578ec0732e4e4868f8822f8cbd7c8f78d8ca3cc5e319b8829633c0fa7  a3-symbols/a3-lean.zip
 a1151b1ae7d5cbe6f6c513f2aee590eeb5d98de881c2c15415cb2653bcf9af57  a3-symbols/a3-symbols.zip
+67704c2b3dc9d624dec71f0881df0ef87b26bd38ef2b3d1af0a8035daf3ca0df  lang-conjecture-vi/lang-vi.pdf
+6d793c2ba790ba3253ec7f28a3fcb59e1769d5e0d2b9bc9ac270fd76d2e4921d  lang-conjecture-vi/lang-vi-arxiv.zip
+7805b39073091f6c9113506b8cfd5bf5c3e0dc9d4d07511159ce640c44932001  lang-conjecture-vi/lang-vi-bundle.zip
+6a41419aceec490418a5d32f9f9f709022d7d6b315d496e1c1d7afa361751d29  lang-conjecture-vi/lang-conjecture-vi.zip

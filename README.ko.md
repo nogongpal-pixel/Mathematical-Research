@@ -6,10 +6,11 @@
 
 ## 문제별 목차
 
-문제 이름을 누르면 명제와 증명 방법, 출처, Lean 정리로 이동합니다. 갈고리 부등식 두 문제는 원고 F에 함께 실었습니다. A₃ 심벌, 래더 박스와 Dousse–Kim의 두 추측에는 각각 독립 논문을, 나머지 항목에는 원고 A와 B의 발췌본을 실었습니다. ZIP에는 PDF, LaTeX, 개별 Lean 프로젝트와 검증 기록이 들어 있습니다.
+문제 이름을 누르면 명제와 증명 방법, 출처, Lean 정리로 이동합니다. 갈고리 부등식 두 문제는 원고 F에 함께 실었습니다. Lang 추측 VI, A₃ 심벌, 래더 박스와 Dousse–Kim의 두 추측에는 각각 독립 논문을, 나머지 항목에는 원고 A와 B의 발췌본을 실었습니다. ZIP에는 PDF, LaTeX, 개별 Lean 프로젝트와 검증 기록이 들어 있습니다.
 
 | 문제 | 핵심 결과 | Lean 검증 | 자료 |
 | --- | --- | --- | --- |
+| [Guillaume Lang · 추측 VI](problems/lang-conjecture-vi/README.ko.md) | Lieb–Liniger 압력 다항식의 교대부호 조건을 $n=12$에서 반증 | [유리수 계산 검증](problems/lang-conjecture-vi/lean/) | [PDF](problems/lang-conjecture-vi/lang-vi.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/lang-conjecture-vi/lang-conjecture-vi.zip) |
 | [He–Li–Yang · A₃ 심벌](problems/a3-symbols/README.ko.md) | 첫 글자를 제한한 적분 가능 심벌의 모든 무게별 차원 | [전체](problems/a3-symbols/lean/replay.txt) | [PDF](problems/a3-symbols/a3.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/a3-symbols/a3-symbols.zip) |
 | [Rogers–Ramanujan · 갈고리 부등식](problems/hook-bias/#rogers-ramanujan) | $t\ge 3$을 고정하면 충분히 큰 $n$에서 $r_{1,t}(n)<r_{2,t}(n)$ | [1-갈고리 극한 가정](problems/hook-bias/lean/replay.txt) | [PDF](problems/hook-bias/paper/HookBias.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/hook-bias/hook-bias.zip) |
 | [Little Göllnitz · 갈고리 부등식](problems/hook-bias/#little-göllnitz) | $t\ge 3$을 고정하면 충분히 큰 $n$에서 $g_{1,t}(n)<g_{2,t}(n)$ | [1-갈고리 극한 가정](problems/hook-bias/lean/replay.txt) | [PDF](problems/hook-bias/paper/HookBias.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/hook-bias/hook-bias.zip) |
@@ -38,6 +39,7 @@ $n$이 소수이면 Guo–Schlosser 추측 3의 법은 $[n]\Phi_n(q)^3=\Phi_n(q)
 - **E · 임의의 루프 수에서 질량 없는 온셸 래더 박스의 로랑 전개 첫 네 계수** — [PDF](problems/ladder-box/ladder.pdf) · [LaTeX](problems/ladder-box/ladder.tex) · [arXiv ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/ladder-box/ladder-arxiv.zip) · [Lean](problems/ladder-box/lean/) · [커널 검증 기록](problems/ladder-box/lean/replay.txt)
 - **F · 로저스–라마누잔과 작은 괼니츠 항등식의 갈고리 부등식** — [PDF](problems/hook-bias/paper/HookBias.pdf) · [LaTeX](problems/hook-bias/paper/main.tex) · [arXiv ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/hook-bias/hook-bias-arxiv.zip) · [Lean](problems/hook-bias/lean/) · [검증 기록](problems/hook-bias/lean/replay.txt) · [한국어 감수 보고서](problems/hook-bias/audit/review-ko.md)
 - **G · 펜타 래더의 첫 글자 조건을 만족하는 적분 가능 A₃ 심벌의 차원** — [PDF](problems/a3-symbols/a3.pdf) · [LaTeX](problems/a3-symbols/a3.tex) · [arXiv ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/a3-symbols/a3-arxiv.zip) · [Lean](problems/a3-symbols/lean/) · [커널 검증 기록](problems/a3-symbols/lean/replay.txt) · [한국어 해설](problems/a3-symbols/README.ko.md)
+- **H · Lang의 압력 다항식 추측 중 교대부호 조건의 반례** — [PDF](problems/lang-conjecture-vi/lang-vi.pdf) · [LaTeX](problems/lang-conjecture-vi/lang-vi.tex) · [arXiv ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/lang-conjecture-vi/lang-vi-arxiv.zip) · [Lean](problems/lang-conjecture-vi/lean/) · [계수 목록](problems/lang-conjecture-vi/checks/results.txt) · [커널 검증 기록](problems/lang-conjecture-vi/lean/replay.txt) · [한국어 해설](problems/lang-conjecture-vi/README.ko.md)
 
 ## 한 문제만 다시 검증하기
 
@@ -68,6 +70,6 @@ lake env bash check.sh
 bash check.sh
 ~~~
 
-저장소 전체를 복제한 경우 각 문제 페이지의 명령을 사용합니다. 논문 7편의 Lean 프로젝트 8개 모두 Lean과 Mathlib 4.24.0을 사용합니다. [소수 거듭제곱의 증명과 검증 기록](problems/jha-prime-powers/)은 별도 프로젝트에 있습니다.
+저장소 전체를 복제한 경우 각 문제 페이지의 명령을 사용합니다. 논문 8편의 Lean 프로젝트 9개 모두 Lean과 Mathlib 4.24.0을 사용합니다. [소수 거듭제곱의 증명과 검증 기록](problems/jha-prime-powers/)은 별도 프로젝트에 있습니다.
 
 저자의 요청으로 OpenAI Codex가 수학적 논증, 논문, Lean 증명과 검증 스크립트를 작성했습니다. 원고와 발췌본은 연구 초안입니다. 커널 검증이 독립적인 동료 심사나 우선권을 보증하지는 않습니다.

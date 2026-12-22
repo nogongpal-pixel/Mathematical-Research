@@ -1,0 +1,245 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{19,64,120}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={A counterexample to the sign assertion in Lang's pressure conjecture}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\dd}{\mathrm d}
+\newtheorem*{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{A counterexample to the sign assertion in\\Lang's pressure conjecture\thanks{Research draft. The final paragraph describes the role of AI.}}
+\author{}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the strong-coupling pressure polynomials of the repulsive
+Lieb--Liniger gas by a triangular recurrence. This proves the rational
+polynomial form, the degrees and the proposed leading coefficients in
+Guillaume Lang's Conjecture VI. The alternating-sign assertion fails.
+The constant and linear coefficients of the twelfth polynomial are both
+negative. A finite calculation with rational numbers suffices to decide
+both signs.
+\end{abstract}
+
+\section{Statement}
+Let $p$ denote the dimensionless pressure in \cite[Sec.~5]{Lang}.
+Writing $h=\gamma+2$, Conjecture VI in that paper proposes
+\begin{equation}\label{eq:lang}
+ \frac{p(\gamma)}{\pi^2/3}
+ =\left(\frac{\gamma}{h}\right)^3
+ \sum_{n\ge0} \frac{\pi^{2n}}{h^{3n}}\,\Pp_n(\gamma),
+\end{equation}
+where $\Pp_n\in\Q[\gamma]$ has degree $\max(n-1,0)$ and alternating
+coefficients. The first six polynomials appear in \cite[Eq.~(31)]{Lang}.
+
+\begin{theorem}
+Equation \eqref{eq:lang} holds for sufficiently large positive $\gamma$
+with unique rational polynomials of the stated degrees.
+One has $\Pp_0=1$, and for $n\ge1$,
+\begin{equation}\label{eq:lead}
+ [\gamma^{n-1}]\Pp_n=\frac{3(-4)^{n+1}}{(2n+1)(n+2)} .
+\end{equation}
+However, the first two coefficients of $\Pp_{12}$ are
+\begin{equation}\label{eq:bad}
+\begin{aligned}
+ \Pp_{12}(0)&=-\frac{4630710107386629062656}{432684797065192546875},\\[2pt]
+ \Pp'_{12}(0)&=-\frac{849982704774990440431616}{112177539979864734375}.
+\end{aligned}
+\end{equation}
+\end{theorem}
+Here $0$ is the argument of a polynomial. No evaluation of the physical
+pressure at zero coupling is involved. The leading coefficient
+\eqref{eq:lead} agrees with \cite[Eq.~(33)]{Lang}. In particular it is
+$-100663296/175$ at $n=12$. The leading and constant terms alone already
+contradict strict alternation in degree eleven.
+
+\newpage
+\section{Removing the constant kernel}
+Use $x$ for the coordinate on $[-1,1]$ and
+$\av{q}=\tfrac12\int_{-1}^1q(x)\,\dd x$. Set
+\[
+ z=\alpha^{-2},\qquad a=2/(\pi\alpha),\qquad
+ K_z q(x)=\left\langle\frac{q(y)}{1+z(x-y)^2}\right\rangle_y,\qquad
+ D_z=K_z-K_0 .
+\]
+With $G=2\pi g$ and $F=f$ in the notation of \cite{Lang},
+equations (3), (4), (28) and the pressure definition preceding (28) there give
+\begin{equation}\label{eq:physical}
+ G=1+aK_zG,\quad F=x+aK_z F,\quad
+ \gamma=\frac{2}{a\av{G}},\qquad
+ \frac{p}{\pi^2/3}=\frac{3\av{xF}}{\av{G}^3}.
+\end{equation}
+For small $a,z$ the inverse operators exist by the Neumann series.
+Reflection makes $G$ even and $F$ odd. Put
+\[
+ \phi=(I-aD_z)^{-1}1,\qquad B=\av{\phi},\qquad C=\av{xF}.
+\]
+Since $K_0G=\av{G}$ and $K_0F=0$, we obtain
+$G=(1+a\av{G})\phi$, $\av{G}=B/(1-aB)$ and $F=x+aD_zF$.
+The two variables
+\[
+ v=aB=\frac2h,\qquad u=zB^2=\frac{\pi^2}{h^2}
+\]
+therefore give the reduced pressure
+\begin{equation}\label{eq:map}
+ \frac{p}{\pi^2/3}=(1-v)^3Q(u,v),\qquad
+ Q(u,v)=\frac{3C}{B^3}.
+\end{equation}
+
+\paragraph{Analytic domain.}
+Temporarily regard $a,z$ as independent complex variables.
+The expansion
+\[
+ D_z q(x)=\sum_{i\ge1}(-z)^i
+ \av{(x-y)^{2i}q(y)}_y
+\]
+converges in operator norm on continuous functions for $|z|<1/4$.
+The analytic change $(a,z)\mapsto(v,u)$ has identity derivative at
+the origin since $B(0,0)=1$. Its local inverse yields a convergent series
+$Q=\sum_{n\ge0}Q_n(v)u^n$. On the physical curve $u=\pi^2 v^2/4$ it
+satisfies $z=\pi^2a^2/4$, and the inverse gives the positive
+strong-coupling branch by \eqref{eq:physical}.
+
+\paragraph{Polynomial structure.}
+First keep $v$ fixed and expand in $z$. The identities
+\begin{equation}\label{eq:tri}
+ B(\phi-1)=vD_z\phi,\qquad B(F-x)=vD_z F
+\end{equation}
+determine each order from lower orders since $B(0,v)=1$.
+At order $n$, induction gives polynomials of degree at most $n$ in $v$,
+with rational polynomial coefficients in $x$. Positive orders vanish
+at $v=0$. The same bounds hold for $B$ and $C$ after integration.
+
+\newpage
+\section{Coefficient extraction and uniqueness}
+With $B,C$ viewed as functions of $(z,v)$, change variables
+$u=zB^2$ in the residue for $[u^n]Q$. For $m=2n+3$ this gives
+\begin{align}
+ Q_n(v)
+ &=3[z^n]C B^{-m}(1+2z B'/B) \notag\\
+ &=\frac3m[z^n](3C+2zC')B^{-m}, \label{eq:extract}
+\end{align}
+where primes here denote $z$-derivatives at fixed $v$. The last step uses
+$[z^n]z(CB^{-m})'=n[z^n]CB^{-m}$. Thus $Q_0=1$ and
+$Q_n(v)\in v\Q[v]$ has degree at most $n$ for $n>0$. Now set
+\begin{equation}\label{eq:poly}
+ \Pp_n(\gamma)=h^n Q_n(2/h).
+\end{equation}
+This proves \eqref{eq:lang} with $\deg\Pp_n\le n-1$ for $n\ge1$.
+
+\paragraph{Leading term.}
+At $v=0$ we have $\phi=1$, $F=x$ and $B=1$ identically in $z$.
+The zeroth-order pressure is constant, so the change of $z$ at fixed
+$u$ contributes nothing to the term linear in $v$. Equations
+\eqref{eq:map} and \eqref{eq:tri} give, for $n\ge1$,
+\[
+ [v]Q_n=3(-1)^{n+1}\av{(1-xy)(x-y)^{2n}}_{x,y}.
+\]
+For $s=x-y\ge0$ the integral of $1-y(y+s)$ over $-1\le y\le1-s$
+equals $(8-s^3)/6$. Hence the double average is
+\[
+ \frac1{12}\int_0^2 s^{2n}(8-s^3)\,\dd s
+ =\frac{2\cdot4^n}{(2n+1)(n+2)}.
+\]
+Multiplying by $2$ in \eqref{eq:poly} proves \eqref{eq:lead}
+and gives the exact degree.
+
+\paragraph{Uniqueness.}
+Put $t=1/h$. In the reduced series the term with index $n>0$ is
+$\pi^{2n}t^{3n}\Pp_n(t^{-1}-2)$, supported in degrees $2n+1$ through
+$3n$. At each fixed power of $t$ only finitely many terms contribute.
+Transcendence of $\pi^2$ separates their rational coefficients.
+Thus matching the strong-coupling expansion forces every polynomial.
+
+Suppose instead that an alternative series agrees pointwise with the pressure
+for every $\gamma>\Gamma$. On a compact subinterval of this tail the summands are
+pointwise bounded. By the Baire category theorem they are uniformly
+bounded on some $[a_0,b_0]$ of positive length. Hence
+$|\Pp_n(\gamma)|\le M R^n$ there. Interpolating at $n+1$ equally spaced
+points bounds the sum of the absolute coefficients by
+\[
+ MR^n(1+\max(|a_0|,|b_0|))^n
+ \left(\frac{n}{b_0-a_0}\right)^n\frac{2^n}{n!}
+\]
+for $n\ge1$, by the Lagrange basis formula. This grows at most
+exponentially, giving normal convergence near $t=0$ and the same
+coefficient comparison for an identity valid for all sufficiently large $\gamma$.
+
+\newpage
+\section{A finite certificate for the two signs}
+Put $N=12$. For $n+j\le N$ define
+\[
+ g_{n,j}=[z^n]\av{x^{2j}\phi},\qquad
+ f_{n,j}=[z^n]\av{x^{2j+1}F},\qquad
+ B_i=g_{i,0},\quad C_i=f_{i,0}.
+\]
+The initial values are $g_{0,j}=1/(2j+1)$ and $f_{0,j}=1/(2j+3)$.
+Expanding $(x-y)^{2i}$ in \eqref{eq:tri} and using parity gives
+\begin{align}
+ g_{n,j}
+ &=v\sum_{i=1}^n(-1)^i\sum_{\ell=0}^i
+ \binom{2i}{2\ell}\frac{g_{n-i,i-\ell}}{2j+2\ell+1}
+ -\sum_{i=1}^{n-1}B_i g_{n-i,j},\label{eq:g}\\
+ f_{n,j}
+ &=v\sum_{i=1}^n(-1)^{i+1}\sum_{\ell=0}^{i-1}
+ \binom{2i}{2\ell+1}\frac{f_{n-i,i-\ell-1}}{2j+2\ell+3}
+ -\sum_{i=1}^{n-1}B_i f_{n-i,j}.\label{eq:f}
+\end{align}
+In the even equation only even kernel powers of $y$ survive integration.
+In the odd equation only odd kernel powers survive. Every entry on the right is in an earlier row and
+within the specified triangle.
+
+Write $B^{-27}=\sum b_k z^k$. Differentiation in $z$ gives
+\begin{equation}\label{eq:b}
+ b_0=1,\qquad
+ k b_k=-\sum_{i=1}^{k}(k+26i) B_i b_{k-i}\quad (1\le k\le12).
+\end{equation}
+For a short reproducible calculation perform \eqref{eq:g}--\eqref{eq:b}
+over $\Q[\epsilon]/(\epsilon^2)$ at $v=1+\epsilon$. Only the polynomial coefficients are specialized.
+Equivalently, use pairs of rationals with componentwise addition and
+$(a,b)(c,d)=(ac,ad+bc)$. Set
+\[
+ S_0+\epsilon S_1=\sum_{i=0}^{12}(3+2i) C_i b_{12-i}.
+\]
+By \eqref{eq:extract}--\eqref{eq:poly}, since $v'(0)=-1/2$ as a function
+of $\gamma$,
+\[
+ \Pp_{12}(0)=\frac{4096}{9}S_0,\qquad
+ \Pp'_{12}(0)=\frac{4096}{9}(6S_0-S_1/2).
+\]
+These finite sums give \eqref{eq:bad}. The same calculation to each
+order $n\le12$, with $27$ replaced by $2n+3$ and polynomial arithmetic
+in $v$, gives alternating signs through $n=11$. At $n=12$ the signs
+in ascending order are $-,-,+,-,+,-,+,-,+,-,+,-$.
+
+\paragraph{Verification.}
+The accompanying Lean certificate checks the $91+91+13$ rational
+entries for each of the two components, the final sums and their signs.
+The analytic derivation of the recurrences is given above.
+Separate rational calculations using the ground-state energy and the
+inverse counting function agree with the pressure calculation through
+order twelve.
+
+\paragraph{Use of AI.}
+The author requested this investigation. OpenAI Codex generated
+the derivations, manuscript, verification code and internal checks.
+The draft has not undergone independent human review.
+
+\begin{thebibliography}{1}
+\small
+\bibitem{Lang}
+G.~Lang, \emph{Conjectures about the structure of strong- and weak-coupling
+expansions of a few ground-state observables in the Lieb--Liniger and
+Yang--Gaudin models}, SciPost Phys.\ \textbf{7}, 055 (2019),
+\href{https://doi.org/10.21468/SciPostPhys.7.4.055}{doi:10.21468/SciPostPhys.7.4.055},
+\href{https://arxiv.org/abs/1907.04410v4}{arXiv:1907.04410v4}.
+\end{thebibliography}
+\end{document}

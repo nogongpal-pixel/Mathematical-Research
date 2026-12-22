@@ -327,6 +327,37 @@ def a3_contents(folder):
     return data
 
 
+def lang_contents(folder):
+    """Verify the original research bundle and prepare the bilingual edition."""
+    files = (
+        'lang-vi.tex', 'lang-vi.pdf', 'lang-vi-arxiv.zip',
+        'checks/fredholm.py', 'checks/pressure.py', 'checks/rapidity.py',
+        'checks/results.txt', 'checks/verify_lang.py',
+        'lean/Lang12.lean', 'lean/Lang12/Value.lean', 'lean/Lang12/Slope.lean',
+        'lean/README.md', 'lean/Replay.lean', 'lean/Statements.lean',
+        'lean/lake-manifest.json', 'lean/lakefile.toml', 'lean/lean-toolchain',
+        'lean/replay.txt', 'lean/verify.sh', 'lean/verify.txt',
+    )
+    data = {name: read(folder / name) for name in files}
+    log = data['lean/replay.txt'].decode()
+    targets = re.findall(r'^#check (Lang12\.\w+)$', data['lean/Statements.lean'].decode(), re.M)
+    if (len(targets) != 12 or set(targets) != set(re.findall(r'^Verified (\S+)$', log, re.M))
+            or not {'Lang12.value_checked', 'Lang12.slope_checked', 'Lang12.not_alternating'} <= set(targets)
+            or not log.rstrip().endswith('Kernel replay passed for 51 declarations in 3 modules.')
+            or not data['lean/verify.txt'].endswith(data['lean/replay.txt'])):
+        raise ValueError('Check the Lang rational certificate and replay log')
+    build_archive(folder / 'lang-vi-arxiv.zip', {'lang-vi.tex': data['lang-vi.tex']}, True)
+    original = read(folder / 'README.ko.md')
+    build_archive(folder / 'lang-vi-bundle.zip', {**data, 'README.md': original}, True)
+    data['README.md'] = read(folder / 'README.md')
+    data['README.ko.md'] = original.replace(b'(lang-vi-bundle.zip)', (
+        b'(https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/'
+        b'problems/lang-conjecture-vi/lang-conjecture-vi.zip)'))
+    data['check.sh'] = read(folder / 'check.sh')
+    data['SHA256SUMS.txt'] = hashes(data)
+    return data
+
+
 def build_archive(archive, data, check):
     if not check:
         with ZipFile(archive, 'w') as z:
@@ -350,6 +381,8 @@ def build(folder, check):
         lean, data = hook_contents(folder)
         build_archive(folder / 'hook-bias-lean.zip', lean, check)
         build_archive(folder / 'hook-bias-arxiv.zip', {'main.tex': data['paper/main.tex']}, check)
+    elif folder.name == 'lang-conjecture-vi':
+        data = lang_contents(folder)
     elif folder.name == 'a3-symbols':
         data = a3_contents(folder)
     elif folder.name == 'ladder-box':
@@ -367,7 +400,7 @@ if __name__ == '__main__':
     parser.add_argument('problems', nargs='*')
     args = parser.parse_args()
     slugs = sorted({p.parent.name for p in HERE.glob('*/Audit.lean')} |
-                   {'dousse-kim-7-2', 'jha-prime-powers', 'ladder-box', 'hook-bias', 'a3-symbols'})
+                   {'dousse-kim-7-2', 'jha-prime-powers', 'ladder-box', 'hook-bias', 'a3-symbols', 'lang-conjecture-vi'})
     for slug in args.problems or slugs:
         if slug not in slugs:
             parser.error(f'Unknown problem {slug}')

@@ -10,9 +10,9 @@ case "${1:-}" in
         if [[ $# != 1 ]]; then echo 'Expected one problem name.' >&2; exit 2; fi
         cd "$here/hook-bias/lean"
         exec lake env bash check.sh ;;
-    a3-symbols)
+    a3-symbols|lang-conjecture-vi)
         if [[ $# != 1 ]]; then echo 'Expected one problem name.' >&2; exit 2; fi
-        exec bash "$here/a3-symbols/check.sh" ;;
+        exec bash "$here/$1/check.sh" ;;
     ladder-box)
         if [[ $# != 1 ]]; then echo 'Expected one problem name.' >&2; exit 2; fi
         exec bash "$here/ladder-box/check.sh" ;;

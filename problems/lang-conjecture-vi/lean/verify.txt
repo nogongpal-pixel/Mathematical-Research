@@ -1,0 +1,101 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+def Lang12.gRhs : ℕ → ℕ → ℚ :=
+fun n j =>
+  if (n == 0) = true then 1 / ↑(2 * j + 1)
+  else
+    (sumTo n fun r =>
+        have i := r + 1;
+        (-1) ^ i * sumTo (i + 1) fun l => ↑(binom (2 * i) (2 * l)) * g (n - i) (i - l) / ↑(2 * j + 2 * l + 1)) -
+      bilinear g n j
+def Lang12.fRhs : ℕ → ℕ → ℚ :=
+fun n j =>
+  if (n == 0) = true then 1 / ↑(2 * j + 3)
+  else
+    (sumTo n fun r =>
+        have i := r + 1;
+        (-1) ^ (i + 1) * sumTo i fun l => ↑(binom (2 * i) (2 * l + 1)) * f (n - i) (i - l - 1) / ↑(2 * j + 2 * l + 3)) -
+      bilinear f n j
+def Lang12.bRhs : ℕ → ℚ :=
+fun n =>
+  if (n == 0) = true then 1
+  else
+    (-sumTo n fun r =>
+          have i := r + 1;
+          ↑(n + 26 * i) * B i * b (n - i)) /
+      ↑n
+def Lang12.result : ℚ :=
+4096 / 9 * sumTo 13 fun i => ↑(3 + 2 * i) * C i * b (12 - i)
+def Lang12.dgRhs : ℕ → ℕ → ℚ :=
+fun n j =>
+  if (n == 0) = true then 0
+  else
+    (sumTo n fun r =>
+        have i := r + 1;
+        (-1) ^ i *
+          sumTo (i + 1) fun l =>
+            ↑(binom (2 * i) (2 * l)) * (g (n - i) (i - l) + dg (n - i) (i - l)) / ↑(2 * j + 2 * l + 1)) -
+      dBilinear g dg n j
+def Lang12.dfRhs : ℕ → ℕ → ℚ :=
+fun n j =>
+  if (n == 0) = true then 0
+  else
+    (sumTo n fun r =>
+        have i := r + 1;
+        (-1) ^ (i + 1) *
+          sumTo i fun l =>
+            ↑(binom (2 * i) (2 * l + 1)) * (f (n - i) (i - l - 1) + df (n - i) (i - l - 1)) / ↑(2 * j + 2 * l + 3)) -
+      dBilinear f df n j
+def Lang12.dbRhs : ℕ → ℚ :=
+fun n =>
+  if (n == 0) = true then 0
+  else
+    (-sumTo n fun r =>
+          have i := r + 1;
+          ↑(n + 26 * i) * (dB i * b (n - i) + B i * db (n - i))) /
+      ↑n
+def Lang12.slope : ℚ :=
+6 * result - 4096 / 18 * sumTo 13 fun i => ↑(3 + 2 * i) * (C i * db (12 - i) + dC i * b (12 - i))
+def Lang12.opposite : ℚ → ℚ → Prop :=
+fun x y => x < 0 ∧ 0 < y ∨ 0 < x ∧ y < 0
+Lang12.g_checked (n : Fin 13) (j : Fin (13 - ↑n)) : g ↑n ↑j = gRhs ↑n ↑j
+'Lang12.g_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lang12.f_checked (n : Fin 13) (j : Fin (13 - ↑n)) : f ↑n ↑j = fRhs ↑n ↑j
+'Lang12.f_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lang12.b_checked (n : Fin 13) : b ↑n = bRhs ↑n
+'Lang12.b_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lang12.value_checked : result = -4630710107386629062656 / 432684797065192546875
+'Lang12.value_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lang12.negative : result < 0
+'Lang12.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lang12.dg_checked (n : Fin 13) (j : Fin (13 - ↑n)) : dg ↑n ↑j = dgRhs ↑n ↑j
+'Lang12.dg_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lang12.df_checked (n : Fin 13) (j : Fin (13 - ↑n)) : df ↑n ↑j = dfRhs ↑n ↑j
+'Lang12.df_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lang12.db_checked (n : Fin 13) : db ↑n = dbRhs ↑n
+'Lang12.db_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lang12.slope_checked : slope = -849982704774990440431616 / 112177539979864734375
+'Lang12.slope_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lang12.slope_negative : slope < 0
+'Lang12.slope_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lang12.both_negative : result < 0 ∧ slope < 0
+'Lang12.both_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lang12.not_alternating : ¬opposite result slope
+'Lang12.not_alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying Lang12 declarations over 2291 imported dependency modules.
+Lang12.Value  25 declarations
+Lang12.Slope  24 declarations
+Lang12  2 declarations
+Verified Lang12.g_checked
+Verified Lang12.f_checked
+Verified Lang12.b_checked
+Verified Lang12.value_checked
+Verified Lang12.negative
+Verified Lang12.dg_checked
+Verified Lang12.df_checked
+Verified Lang12.db_checked
+Verified Lang12.slope_checked
+Verified Lang12.slope_negative
+Verified Lang12.both_negative
+Verified Lang12.not_alternating
+Axioms used: #[propext, Classical.choice, Quot.sound]
+Kernel replay passed for 51 declarations in 3 modules.

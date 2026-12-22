@@ -1,0 +1,18 @@
+Replaying Lang12 declarations over 2291 imported dependency modules.
+Lang12.Value  25 declarations
+Lang12.Slope  24 declarations
+Lang12  2 declarations
+Verified Lang12.g_checked
+Verified Lang12.f_checked
+Verified Lang12.b_checked
+Verified Lang12.value_checked
+Verified Lang12.negative
+Verified Lang12.dg_checked
+Verified Lang12.df_checked
+Verified Lang12.db_checked
+Verified Lang12.slope_checked
+Verified Lang12.slope_negative
+Verified Lang12.both_negative
+Verified Lang12.not_alternating
+Axioms used: #[propext, Classical.choice, Quot.sound]
+Kernel replay passed for 51 declarations in 3 modules.
