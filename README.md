@@ -6,10 +6,12 @@ Number theory, partitions, hypergeometric series, mathematical physics and forma
 
 ## Problems
 
-Open a problem for the statement, proof method, source references and Lean entry points. The ladder-box and Dousse–Kim entries contain standalone manuscripts. The remaining PDFs are reading editions of manuscripts A and B. Each ZIP includes the proof, LaTeX, Lean project and replay record for that entry.
+Open a problem for the statement, proof method, source references and Lean entry points. The two hook inequalities share manuscript F. The ladder-box and Dousse–Kim entries contain standalone manuscripts. The remaining PDFs are reading editions of manuscripts A and B. Each ZIP includes the proof, LaTeX, Lean project and replay record for that entry.
 
 | Problem | Result | Lean | Files |
 | --- | --- | --- | --- |
+| [Rogers–Ramanujan · Hook bias](problems/hook-bias/#rogers-ramanujan) | For fixed $t\ge 3$ and all large $n$, $r_{1,t}(n)<r_{2,t}(n)$ | [Assumes one-hook limit](problems/hook-bias/lean/replay.txt) | [PDF](problems/hook-bias/paper/HookBias.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/hook-bias/hook-bias.zip) |
+| [Little Göllnitz · Hook bias](problems/hook-bias/#little-göllnitz) | For fixed $t\ge 3$ and all large $n$, $g_{1,t}(n)<g_{2,t}(n)$ | [Assumes one-hook limit](problems/hook-bias/lean/replay.txt) | [PDF](problems/hook-bias/paper/HookBias.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/hook-bias/hook-bias.zip) |
 | [Feynman ladder box · (A.3)–(A.6)](problems/ladder-box/) | Four Laurent coefficients for every positive loop count, starting from the Schwinger integral | [Full](problems/ladder-box/lean/statements.txt) | [PDF](problems/ladder-box/ladder.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/ladder-box/ladder-box.zip) |
 | [Dousse–Kim · Conjecture 7.2](problems/dousse-kim-7-2/) | Unimodality of the overpartition Gaussian polynomial at $t=1$ | [Full](problems/dousse-kim-7-2/Lean/logs/replay.txt) | [PDF](problems/dousse-kim-7-2/paper/DK72.pdf) · [한국어 해설](problems/dousse-kim-7-2/paper/DK72-ko.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/dousse-kim-7-2/dousse-kim-7-2.zip) |
 | [Dousse–Kim · Conjecture 4.4](problems/dousse-kim-4-4/) | Monotonicity of overpartitions with parts in $[n,2n-1]$ | [Full](problems/dousse-kim-4-4/verification.txt) | [PDF](problems/dousse-kim-4-4/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/dousse-kim-4-4/dousse-kim-4-4.zip) |
@@ -43,6 +45,9 @@ For prime $n$, the Guo–Schlosser modulus $[n]\Phi_n(q)^3$ equals $\Phi_n(q)^4$
 **E · Four leading Laurent coefficients of the massless on-shell ladder box at arbitrary loop order**
 [PDF](problems/ladder-box/ladder.pdf) · [LaTeX](problems/ladder-box/ladder.tex) · [arXiv ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/ladder-box/ladder-arxiv.zip) · [Lean](problems/ladder-box/lean/) · [Kernel replay](problems/ladder-box/lean/replay.txt)
 
+**F · Fixed-length hook biases for the first Rogers–Ramanujan and little Göllnitz identities**
+[PDF](problems/hook-bias/paper/HookBias.pdf) · [LaTeX](problems/hook-bias/paper/main.tex) · [arXiv ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/hook-bias/hook-bias-arxiv.zip) · [Lean](problems/hook-bias/lean/) · [Kernel replay](problems/hook-bias/lean/replay.txt) · [Verification scope](problems/hook-bias/#proof-and-verification)
+
 ## Verify one result
 
 With Git, Bash and [elan](https://github.com/leanprover/elan) installed, run the following from the repository root to check Ni’s Conjecture 3.1.
@@ -52,7 +57,7 @@ With Git, Bash and [elan](https://github.com/leanprover/elan) installed, run the
 bash problems/check.sh ni-3-1
 ~~~
 
-The five manuscripts use six Lean projects, all pinned to Lean and Mathlib 4.24.0. The prime-power proof has a dedicated [project and replay](problems/jha-prime-powers/lean/). The [verification guide](problems/README.md) explains the kernel replay, local builds and checksums.
+The six manuscripts use seven Lean projects, all pinned to Lean and Mathlib 4.24.0. The prime-power proof has a dedicated [project and replay](problems/jha-prime-powers/lean/). The [verification guide](problems/README.md) explains the kernel replay, local builds and checksums.
 
 ## Authorship and review
 

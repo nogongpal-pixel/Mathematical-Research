@@ -6,10 +6,12 @@
 
 ## 문제별 목차
 
-문제 이름을 누르면 명제와 증명 방법, 출처, Lean 정리로 이동합니다. 래더 박스와 Dousse–Kim의 두 추측에는 각각 독립 논문을, 그 외 항목에는 원고 A와 B에서 해당 문제의 증명을 발췌한 PDF를 실었습니다. ZIP에는 PDF, LaTeX, 개별 Lean 프로젝트와 검증 기록이 들어 있습니다.
+문제 이름을 누르면 명제와 증명 방법, 출처, Lean 정리로 이동합니다. 갈고리 부등식 두 문제는 원고 F에 함께 실었습니다. 래더 박스와 Dousse–Kim의 두 추측에는 각각 독립 논문을, 나머지 항목에는 원고 A와 B의 발췌본을 실었습니다. ZIP에는 PDF, LaTeX, 개별 Lean 프로젝트와 검증 기록이 들어 있습니다.
 
 | 문제 | 핵심 결과 | Lean 검증 | 자료 |
 | --- | --- | --- | --- |
+| [Rogers–Ramanujan · 갈고리 부등식](problems/hook-bias/#rogers-ramanujan) | $t\ge 3$을 고정하면 충분히 큰 $n$에서 $r_{1,t}(n)<r_{2,t}(n)$ | [1-갈고리 극한 가정](problems/hook-bias/lean/replay.txt) | [PDF](problems/hook-bias/paper/HookBias.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/hook-bias/hook-bias.zip) |
+| [Little Göllnitz · 갈고리 부등식](problems/hook-bias/#little-göllnitz) | $t\ge 3$을 고정하면 충분히 큰 $n$에서 $g_{1,t}(n)<g_{2,t}(n)$ | [1-갈고리 극한 가정](problems/hook-bias/lean/replay.txt) | [PDF](problems/hook-bias/paper/HookBias.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/hook-bias/hook-bias.zip) |
 | [파인만 래더 박스 · (A.3)–(A.6)](problems/ladder-box/) | 슈윙거 적분에서 모든 양의 정수 루프 수에 대한 로랑 전개 첫 네 계수 유도 | [전체](problems/ladder-box/lean/statements.txt) | [PDF](problems/ladder-box/ladder.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/ladder-box/ladder-box.zip) |
 | [Dousse–Kim · 추측 7.2](problems/dousse-kim-7-2/) | 오버파티션 가우스 다항식의 계수열이 $t=1$에서 단봉임을 증명 | [전체](problems/dousse-kim-7-2/Lean/logs/replay.txt) | [PDF](problems/dousse-kim-7-2/paper/DK72.pdf) · [한국어 해설](problems/dousse-kim-7-2/paper/DK72-ko.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/dousse-kim-7-2/dousse-kim-7-2.zip) |
 | [Dousse–Kim · 추측 4.4](problems/dousse-kim-4-4/) | 모든 양의 정수 $n$에서 제한된 오버파티션 수의 단조성 | [전체](problems/dousse-kim-4-4/verification.txt) | [PDF](problems/dousse-kim-4-4/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/dousse-kim-4-4/dousse-kim-4-4.zip) |
@@ -33,6 +35,7 @@ $n$이 소수이면 Guo–Schlosser 추측 3의 법은 $[n]\Phi_n(q)^3=\Phi_n(q)
 - **C · Dousse–Kim의 오버파티션 단조성 추측** — [PDF](problems/dousse-kim-4-4/proof.pdf) · [LaTeX](problems/dousse-kim-4-4/proof.tex) · [Lean](dousse-kim/lean/) · [검증 기록](problems/dousse-kim-4-4/verification.txt)
 - **D · 오버파티션 가우스 다항식의 단봉성** — [PDF](problems/dousse-kim-7-2/paper/DK72.pdf) · [한국어 해설](problems/dousse-kim-7-2/paper/DK72-ko.pdf) · [LaTeX](problems/dousse-kim-7-2/paper/DK72.tex) · [Lean](problems/dousse-kim-7-2/Lean/) · [커널 검증 기록](problems/dousse-kim-7-2/Lean/logs/replay.txt)
 - **E · 임의의 루프 수에서 질량 없는 온셸 래더 박스의 로랑 전개 첫 네 계수** — [PDF](problems/ladder-box/ladder.pdf) · [LaTeX](problems/ladder-box/ladder.tex) · [arXiv ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/ladder-box/ladder-arxiv.zip) · [Lean](problems/ladder-box/lean/) · [커널 검증 기록](problems/ladder-box/lean/replay.txt)
+- **F · 로저스–라마누잔과 작은 괼니츠 항등식의 갈고리 부등식** — [PDF](problems/hook-bias/paper/HookBias.pdf) · [LaTeX](problems/hook-bias/paper/main.tex) · [arXiv ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/hook-bias/hook-bias-arxiv.zip) · [Lean](problems/hook-bias/lean/) · [검증 기록](problems/hook-bias/lean/replay.txt) · [한국어 감수 보고서](problems/hook-bias/audit/review-ko.md)
 
 ## 한 문제만 다시 검증하기
 
@@ -47,6 +50,15 @@ bash check.sh
 
 Lean 전용 ZIP은 이미 Lean 프로젝트 폴더이므로 위에서 `cd Lean`을 생략합니다. [한국어 안내](problems/dousse-kim-7-2/README-ko.md)에서 증명과 검증 범위를 확인할 수 있습니다.
 
+**갈고리 부등식 두 문제**의 전체 ZIP을 풀고 아래 명령을 실행합니다. 합동 조건 쪽 일반 극한은 외부 점근식 없이 증명했습니다. 두 최종 부등식과 상극한은 각각 원 논문의 1-갈고리 극한을 가정합니다.
+
+~~~sh
+sha256sum -c SHA256SUMS
+cd lean
+lake exe cache get
+lake env bash check.sh
+~~~
+
 다른 문제의 ZIP을 푼 폴더에서는 아래 명령을 실행합니다.
 
 ~~~sh
@@ -54,6 +66,6 @@ Lean 전용 ZIP은 이미 Lean 프로젝트 폴더이므로 위에서 `cd Lean`�
 bash check.sh
 ~~~
 
-저장소 전체를 복제한 경우 각 문제 페이지의 명령을 사용합니다. 논문 5편의 Lean 프로젝트 6개 모두 Lean과 Mathlib 4.24.0을 사용합니다. [소수 거듭제곱의 증명과 검증 기록](problems/jha-prime-powers/)은 별도 프로젝트에 있습니다.
+저장소 전체를 복제한 경우 각 문제 페이지의 명령을 사용합니다. 논문 6편의 Lean 프로젝트 7개 모두 Lean과 Mathlib 4.24.0을 사용합니다. [소수 거듭제곱의 증명과 검증 기록](problems/jha-prime-powers/)은 별도 프로젝트에 있습니다.
 
 저자의 요청으로 OpenAI Codex가 수학적 논증, 논문, Lean 증명과 검증 스크립트를 작성했습니다. 원고와 발췌본은 연구 초안입니다. 커널 검증이 독립적인 동료 심사나 우선권을 보증하지는 않습니다.

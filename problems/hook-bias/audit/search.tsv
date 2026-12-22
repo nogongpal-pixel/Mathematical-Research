@@ -1,0 +1,50 @@
+Database or ID	Query or URL	Returned	Total
+GitHub	"2603.01112" "hook"	7	N/A
+GitHub	"little Göllnitz" "hook"	0	N/A
+GitHub	"Rogers-Ramanujan" "t-hooks"	0	N/A
+GitHub	"2603.01112" language:Lean	0	N/A
+oaC	https://api.openalex.org/works?filter=cites:W7133345579&per_page=100	oaC ERR HTTP Error 429: Too Many Requests	N/A
+orig	https://arxiv.org/abs/2603.01112	1	N/A
+s2	https://api.semanticscholar.org/graph/v1/paper/ARXIV:2603.01112?fields=title,citations.title,citations.externalIds	s2 ERR HTTP Error 429: Too Many Requests	N/A
+dc0	https://api.datacite.org/dois?query=descriptions.description%3A2603.01112%2A&page%5Bsize%5D=70	0	0
+dc1	https://api.datacite.org/dois?query=%222603.01112%22&page%5Bsize%5D=70	0	0
+dc2	https://api.datacite.org/dois?query=descriptions.description%3A%28%22Rogers-Ramanujan%22+AND+%22hooks%22%29&page%5Bsize%5D=70	1	1
+dc3	https://api.datacite.org/dois?query=descriptions.description%3A%28%22G%C3%B6llnitz%22+AND+%22hook%22%29&page%5Bsize%5D=70	0	0
+dc4	https://api.datacite.org/dois?query=descriptions.description%3A%28%22hook%22+AND+%22partitions%22+AND+%22residue%22%29&page%5Bsize%5D=70	dc4 ERR The read operation timed out	N/A
+dc5	https://api.datacite.org/dois?query=titles.title%3A%28%22bias%22+AND+%22hook%22%29+AND+publicationYear%3A2026&page%5Bsize%5D=70	2	2
+dc6	https://api.datacite.org/dois?query=titles.title%3A%28%22partition%22+AND+%22hooks%22%29+AND+publicationYear%3A2026&page%5Bsize%5D=70	4	4
+zen0	https://zenodo.org/api/records?q=%222603.01112%22&size=45	zen0 ERR HTTP Error 400: Bad Request	N/A
+zen1	https://zenodo.org/api/records?q=%22hook+bias%22&size=45	zen1 ERR HTTP Error 400: Bad Request	N/A
+zen2	https://zenodo.org/api/records?q=%22G%C3%B6llnitz%22+AND+%22hooks%22&size=45	zen2 ERR HTTP Error 400: Bad Request	N/A
+zen3	https://zenodo.org/api/records?q=%22t-hooks%22+AND+%22partition%22&size=45	zen3 ERR HTTP Error 400: Bad Request	N/A
+ax0	https://export.arxiv.org/api/query?search_query=all%3A%222603.01112%22+OR+all%3A%22G%C3%B6llnitz%22+AND+all%3A%22hook%22&max_results=90&sortBy=submittedDate&sortOrder=descending	0	0
+ax1	https://export.arxiv.org/api/query?search_query=%28abs%3Ahooks+OR+abs%3A%22hook+length%22+OR+abs%3A%22hook+lengths%22+OR+abs%3A%22t-hook%22%29+AND+%28cat%3Amath.NT+OR+cat%3Amath.CO%29+AND+submittedDate%3A%5B202603010000+TO+202612312359%5D&max_results=90&sortBy=submittedDate&sortOrder=descending	66	66
+ax2	https://export.arxiv.org/api/query?search_query=%28au%3A%22Aritram+Dhar%22+OR+au%3A%22Byungchan+Kim%22+OR+au%3A%22Eunmi+Kim%22+OR+au%3A%22Ae+Ja+Yee%22%29+AND+submittedDate%3A%5B202603010000+TO+202612312359%5D&max_results=90&sortBy=submittedDate&sortOrder=descending	13	13
+hex0	https://hexagonmath.org/api/v1/works?q=2603.01112&limit=100	0	N/A
+hex1	https://hexagonmath.org/api/v1/works?q=G%C3%B6llnitz&limit=100	0	N/A
+hex2	https://hexagonmath.org/api/v1/works?q=hook+bias&limit=100	0	N/A
+hex3	https://hexagonmath.org/api/v1/works?q=partition+hooks&limit=100	0	N/A
+hex4	https://hexagonmath.org/api/v1/works?q=Rogers-Ramanujan&limit=100	1	N/A
+oa0	https://api.openalex.org/works?search=%22G%C3%B6llnitz%22+AND+%22hooks%22&filter=from_publication_date%3A2026-03-01&per_page=100&select=id%2Ctitle%2Cpublication_date%2Cdoi%2Ccited_by_count	oa0 ERR HTTP Error 429: Too Many Requests	N/A
+oa1	https://api.openalex.org/works?search=%22sum-product+identities%22+AND+%22hooks%22&filter=from_publication_date%3A2026-03-01&per_page=100&select=id%2Ctitle%2Cpublication_date%2Cdoi%2Ccited_by_count	oa1 ERR HTTP Error 429: Too Many Requests	N/A
+oa2	https://api.openalex.org/works?search=%22hook+numbers%22+AND+%22partitions%22&filter=from_publication_date%3A2026-03-01&per_page=100&select=id%2Ctitle%2Cpublication_date%2Cdoi%2Ccited_by_count	oa2 ERR HTTP Error 429: Too Many Requests	N/A
+oa3	https://api.openalex.org/works?search=%22Rogers-Ramanujan%22+AND+%22hooks%22&filter=from_publication_date%3A2026-03-01&per_page=100&select=id%2Ctitle%2Cpublication_date%2Cdoi%2Ccited_by_count	25	25
+oa4	https://api.openalex.org/works?search=%22Dhar%22+AND+%22Yee%22+AND+%22hooks%22&filter=from_publication_date%3A2026-03-01&per_page=100&select=id%2Ctitle%2Cpublication_date%2Cdoi%2Ccited_by_count	19	19
+cr0	https://api.crossref.org/works?filter=from-pub-date%3A2026-03-01&rows=25&query.bibliographic=Rogers+Ramanujan+hooks+partitions&select=title%2CDOI	25	4827
+cr1	https://api.crossref.org/works?filter=from-pub-date%3A2026-03-01&rows=25&query.bibliographic=G%C3%B6llnitz+t-hook+number+partitions&select=title%2CDOI	25	12744
+cr2	https://api.crossref.org/works?filter=from-pub-date%3A2026-03-01&rows=25&query.bibliographic=2603.01112&select=title%2CDOI	25	2130
+oaC2	https://api.openalex.org/works?filter=cites:W7133345579&per_page=70	oaC2 ERR HTTP Error 429: Too Many Requests	N/A
+oaW	https://api.openalex.org/works/W7133345579	1	N/A
+crw	https://api.crossref.org/works/10.1016/j.jcta.2026.106176	1	N/A
+crw2	https://api.crossref.org/works/10.1016/j.ejc.2026.104390	1	N/A
+zenx0	https://zenodo.org/api/records?q=%222603.01112%22&size=25	0	0
+zenx1	https://zenodo.org/api/records?q=%22hook+bias%22&size=25	0	0
+zenx2	https://zenodo.org/api/records?q=%22G%C3%B6llnitz%22+AND+%22hooks%22&size=25	0	0
+zenx3	https://zenodo.org/api/records?q=%22t-hooks%22+AND+%22partition%22&size=25	0	0
+zenx4	https://zenodo.org/api/records?q=%22Rogers-Ramanujan%22+AND+%22hook%22&size=25	0	0
+zenx5	https://zenodo.org/api/records?q=%22Gollnitz%22+AND+%22t-hooks%22&size=25	0	0
+oax0	https://api.openalex.org/works?search=%22G%C3%B6llnitz%22+AND+%22hooks%22&filter=from_publication_date%3A2026-03-01&per_page=50&select=id%2Ctitle%2Cpublication_date%2Cdoi%2Ccited_by_count	oax0 ERR HTTP Error 429: Too Many Requests	N/A
+oax1	https://api.openalex.org/works?search=%22sum-product+identities%22+AND+%22hooks%22&filter=from_publication_date%3A2026-03-01&per_page=50&select=id%2Ctitle%2Cpublication_date%2Cdoi%2Ccited_by_count	oax1 ERR HTTP Error 429: Too Many Requests	N/A
+oax2	https://api.openalex.org/works?search=%22hook+numbers%22+AND+%22partitions%22&filter=from_publication_date%3A2026-03-01&per_page=50&select=id%2Ctitle%2Cpublication_date%2Cdoi%2Ccited_by_count	18	18
+axx0	https://export.arxiv.org/api/query?search_query=%28all%3A%22G%C3%B6llnitz%22+OR+all%3A%22Gollnitz%22+OR+all%3A%22Goellnitz%22%29+AND+submittedDate%3A%5B202603010000+TO+202612222359%5D&max_results=100&sortBy=submittedDate&sortOrder=descending	4	4
+axx1	https://export.arxiv.org/api/query?search_query=%28all%3A%22t-hooks%22+OR+all%3A%22hook+numbers%22+OR+ti%3A%22hook%22+OR+ti%3A%22hooks%22%29+AND+submittedDate%3A%5B202603010000+TO+202612222359%5D&max_results=100&sortBy=submittedDate&sortOrder=descending	42	42

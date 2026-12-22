@@ -209,6 +209,39 @@ def dk72_contents(folder):
     return lean, data
 
 
+def hook_contents(folder):
+    """Keep the joint manuscript, sources and two replay logs together."""
+    names = ['README.md', 'paper/main.tex', 'paper/HookBias.pdf',
+             'audit/generating.txt', 'audit/generating_check.py',
+             'audit/recurrence.txt', 'audit/recurrence_check.py',
+             'audit/report.md', 'audit/review-ko.md', 'audit/search.tsv']
+    lean_names = ['README.md', 'check.sh', 'lean-toolchain', 'lakefile.toml',
+                  'lake-manifest.json', 'replay.txt', 'replay-repeat.txt',
+                  'Audit.lean', 'Replay.lean']
+    script = read(folder / 'lean/check.sh').decode()
+    modules, = re.findall(r'^for m in ([A-Za-z0-9_ ]+); do$', script, re.M)
+    lean_names.extend(f'{mod}.lean' for mod in modules.split())
+    lean = {name: read(folder / 'lean' / name) for name in lean_names}
+    targets = re.findall(r'^#print axioms (Hook\.\w+)$', lean['Audit.lean'].decode(), re.M)
+    for run in ('replay.txt', 'replay-repeat.txt'):
+        log = lean[run].decode()
+        passed = re.findall(r'^PASS: (Hook\.\w+) and its dependencies replayed at trust level zero\.$',
+                            log, re.M)
+        printed = re.findall(r"^'(Hook\.\w+)' depends on axioms: \[([^\]]*)\]$", log, re.M)
+        if (len(set(targets)) != 8 or passed != targets or 'error:' in log
+                or [name for name, _ in printed] != targets
+                or 'Transitive closure: 17371 declarations' not in log
+                or any(set(a.split(', ')) != {'propext', 'Classical.choice', 'Quot.sound'}
+                       for _, a in printed)):
+            raise ValueError(f'Check the hook-bias targets and {run}')
+    data = {name: read(folder / name) for name in names}
+    data.update({f'lean/{key}': value for key, value in lean.items()})
+    data['SHA256SUMS'] = hashes(data)
+    if read(folder / 'SHA256SUMS') != data['SHA256SUMS']:
+        raise ValueError('Check the hook-bias manifest')
+    return lean, data
+
+
 def ladder_contents(folder):
     # Import only the modules named by the library root, never the Lake cache.
     files = ['README.md', 'ARXIV.md', 'check.sh', 'ladder.pdf', 'ladder.tex',
@@ -273,6 +306,10 @@ def build(folder, check):
     if folder.name == 'dousse-kim-7-2':
         lean, data = dk72_contents(folder)
         build_archive(folder / 'DK72-Lean.zip', lean, check)
+    elif folder.name == 'hook-bias':
+        lean, data = hook_contents(folder)
+        build_archive(folder / 'hook-bias-lean.zip', lean, check)
+        build_archive(folder / 'hook-bias-arxiv.zip', {'main.tex': data['paper/main.tex']}, check)
     elif folder.name == 'ladder-box':
         data = ladder_contents(folder)
     elif folder.name == 'jha-prime-powers':
@@ -288,7 +325,7 @@ if __name__ == '__main__':
     parser.add_argument('problems', nargs='*')
     args = parser.parse_args()
     slugs = sorted({p.parent.name for p in HERE.glob('*/Audit.lean')} |
-                   {'dousse-kim-7-2', 'jha-prime-powers', 'ladder-box'})
+                   {'dousse-kim-7-2', 'jha-prime-powers', 'ladder-box', 'hook-bias'})
     for slug in args.problems or slugs:
         if slug not in slugs:
             parser.error(f'Unknown problem {slug}')

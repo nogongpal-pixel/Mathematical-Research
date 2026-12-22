@@ -2,10 +2,11 @@
 
 [Problem index](../README.md) · [한국어 목차](../README.ko.md) · [Full manuscripts](../downloads/README.md)
 
-Each folder contains a PDF, LaTeX source, a statement audit, recorded Lean output and a ZIP with the Lean sources needed to run that audit. The ladder-box and Dousse–Kim entries each contain a complete paper. Other editions retain the numbering in their parent manuscripts. Sections or theorem numbers may skip ahead.
+Each folder contains a PDF, LaTeX source, a statement audit, recorded Lean output and a ZIP with the Lean sources needed to run that audit. The two hook inequalities share one paper and one checker. The ladder-box and Dousse–Kim entries each contain a complete paper. Other editions retain the numbering in their parent manuscripts. Sections or theorem numbers may skip ahead.
 
 | Problem | Main statement or limitation | Selected statements |
 | --- | --- | ---: |
+| [Rogers–Ramanujan and little Göllnitz hooks](hook-bias/) | Both eventual inequalities for $t\ge 3$ use the respective one-hook limit | [8](hook-bias/lean/Audit.lean) |
 | [Feynman ladder box](ladder-box/) | Four coefficients from the positive Schwinger definition and the formal generating function | [4](ladder-box/lean/Statements.lean) |
 | [Dousse–Kim 7.2](dousse-kim-7-2/) | Weak unimodality for all nonnegative dimensions at $t=1$ | [16](dousse-kim-7-2/Lean/Audit.lean) |
 | [Dousse–Kim 4.4](dousse-kim-4-4/) | All coefficients, for every positive integer $n$ | [1](dousse-kim-4-4/Audit.lean) |
@@ -28,6 +29,15 @@ cd Lean
 lake exe cache get
 bash check.sh
 ```
+
+For **hook bias**, run the following in the extracted full package. The Lean-only ZIP starts in the Lean directory, so skip the first two commands there.
+
+~~~sh
+sha256sum -c SHA256SUMS
+cd lean
+lake exe cache get
+lake env bash check.sh
+~~~
 
 For the other problem ZIPs, run
 
@@ -67,17 +77,21 @@ bash problems/check.sh dousse-kim-7-2
 # Manuscript E, Feynman ladder box
 (cd problems/ladder-box/lean && lake exe cache get)
 bash problems/check.sh ladder-box
+
+# Manuscript F, the two fixed-length hook inequalities
+(cd problems/hook-bias/lean && lake exe cache get)
+bash problems/check.sh hook-bias
 ```
 
-[check.sh](check.sh) routes each problem to its checker for [A and B](check-ab.sh), [the full prime-power proof](jha-prime-powers/lean/check.sh), [C](check-c.sh), [D](dousse-kim-7-2/Lean/check.sh) or [E](ladder-box/check.sh). The projects recheck proofs at trust level zero, allowing only `propext`, `Classical.choice` and `Quot.sound`. The printed types show which mathematical hypotheses remain.
+[check.sh](check.sh) routes each problem to its checker for [A and B](check-ab.sh), [the full prime-power proof](jha-prime-powers/lean/check.sh), [C](check-c.sh), [D](dousse-kim-7-2/Lean/check.sh), [E](ladder-box/check.sh) or [F](hook-bias/lean/check.sh). The projects recheck proofs at trust level zero, allowing only `propext`, `Classical.choice` and `Quot.sound`. The printed types show which mathematical hypotheses remain.
 
-The individual problem audits for manuscripts A–D select 54 statements, including intermediate lemmas. Manuscript E prints four main statements and [replays all 3,977 project declarations](ladder-box/lean/replay.txt) with Lean and mathlib preloaded. These counts include auxiliary results. The dependency sets overlap, so their sizes must not be added together.
+The individual problem audits for manuscripts A–D select 54 statements, including intermediate lemmas. Manuscript E prints four main statements and [replays all 3,977 project declarations](ladder-box/lean/replay.txt) with Lean and mathlib preloaded. Manuscript F replays eight targets and their dependencies from an empty kernel environment. The comparison theorems assume the two one-hook ratios as described in the [scope note](hook-bias/#proof-and-verification). These counts include auxiliary results. The dependency sets overlap, so their sizes must not be added together.
 
 The [A](../lean/README.md) and [B](../finite-congruences/lean/README.md) project guides describe the joint audits. The six B problem editions select 35 statements, including the [six prime-power targets](jha-prime-powers/lean/targets.txt).
 
 ## Rebuild and verify the files
 
-For manuscript D, follow the [typesetting instructions](dousse-kim-7-2/README.md) for the English proof and Korean guide. For manuscript E, see the [ladder-box build instructions](ladder-box/README.md#reproduce). For the other entries, run pdfLaTeX three times on the chosen reading edition, for example
+For manuscript D, follow the [typesetting instructions](dousse-kim-7-2/README.md) for the English proof and Korean guide. For manuscript E, see the [ladder-box build instructions](ladder-box/README.md#reproduce). For manuscript F, use the [hook-bias build instructions](hook-bias/#reproduce). For the other entries, run pdfLaTeX three times on the chosen reading edition, for example
 
 ```sh
 cd problems/ni-3-1
@@ -94,4 +108,4 @@ python3 problems/package.py --check
 (cd problems && sha256sum -c SHA256SUMS.txt)
 ```
 
-To refresh an archive after updating the proof, rerunning the audit and saving its output as `verification.txt`, use `python3 problems/package.py ni-3-1`. For 7.2, the [full manifest](dousse-kim-7-2/SHA256SUMS) and [Lean manifest](dousse-kim-7-2/Lean/SHA256SUMS) must match the sources and the logs in `Lean/logs/` before repacking. For the ladder box, use `python3 problems/package.py ladder-box` after updating its logs and paper. This checks the submission ZIP against the LaTeX source and validates the audit, local module list and replay summary. It uses the existing logs and PDFs. Neither packaging nor a checksum test runs a proof.
+To refresh an archive after updating the proof, rerunning the audit and saving its output as `verification.txt`, use `python3 problems/package.py ni-3-1`. For 7.2, the [full manifest](dousse-kim-7-2/SHA256SUMS) and [Lean manifest](dousse-kim-7-2/Lean/SHA256SUMS) must match the sources and the logs in `Lean/logs/` before repacking. For the ladder box, use `python3 problems/package.py ladder-box` after updating its logs and paper. This checks the submission ZIP against the LaTeX source and validates the audit, local module list and replay summary. It uses the existing logs and PDFs. For manuscript F, verify its [manifest](hook-bias/SHA256SUMS) and run `python3 problems/package.py hook-bias` to rebuild the three ZIPs. Neither packaging nor a checksum test runs a proof.

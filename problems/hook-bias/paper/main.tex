@@ -1,0 +1,390 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.9in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Fixed-length hook biases for the first Rogers--Ramanujan and little Gollnitz identities},
+ pdfkeywords={integer partitions, hook length, Rogers--Ramanujan, little Gollnitz}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\RR}{\mathrm{R}}
+\newcommand{\LG}{\mathrm{G}}
+\newcommand{\rising}[2]{(#1)_{#2}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\begin{document}
+\title[Fixed-length hook biases in two partition identities]{Fixed-length hook biases for the first
+Rogers--Ramanujan and little G\"ollnitz identities}
+\date{}
+\subjclass[2020]{Primary 05A17, Secondary 05A16, 11P81}
+\keywords{Integer partitions, hook lengths, Rogers--Ramanujan identities, little G\"ollnitz identities}
+\begin{abstract}
+For each fixed integer $t\ge3$, we prove the two eventual hook inequalities
+proposed by Dhar, Kim, Kim and Yee for the first Rogers--Ramanujan and
+first little G\"ollnitz identities. For partitions into parts from a periodic
+set containing $1$, we express the total number of $t$-hooks as an explicit
+constant times the cumulative partition count, with error bounded by a
+constant times the partition count at the given weight. The proof uses a
+recursion that deletes one shorter part at a time. A counting argument
+makes the error negligible. On the gap side, the one-hook estimates of
+Dhar, Kim, Kim and Yee suffice for every fixed length.
+\end{abstract}
+\maketitle
+
+\section{Two hook inequalities}\label{sec:intro}
+A cell of a partition has hook length equal to one plus the number of
+cells to its right in the same row and the number below it in the same
+column. We count all cells with a given hook length across all partitions
+in a specified class. Hook counts can distinguish classes of partitions
+that have the same cardinality at every weight. For instance, Craig,
+Dawsey and Han \cite{CDH} proved an eventual bias for fixed hook lengths
+at least two in the comparison of odd and distinct parts.
+
+For the first Rogers--Ramanujan identity let $r_{1,t}(n)$ count hooks of
+length $t$ in partitions of $n$ with successive parts differing by at
+least two, and let $r_{2,t}(n)$ count them in partitions into parts
+congruent to $1,4\pmod 5$. For the first little G\"ollnitz identity define
+$g_{1,t}(n)$ by imposing the further restriction on the gap class that
+two odd parts cannot differ by two. Define $g_{2,t}(n)$ using parts
+congruent to $1,5,6\pmod 8$.
+
+Dhar, Kim, Kim and Yee \cite[Theorems 1.2 and 1.5]{DKKY} proved that for
+large $n$ the gap class has more one-hooks and fewer two-hooks in each
+pair. The two questions in the last paragraph of \cite[\S7, p.~26]{DKKY}
+ask whether the latter direction persists. Write
+$\varphi=(1+\sqrt5)/2$.
+
+\begin{theorem}\label{thm:main}
+For every fixed integer $t\ge3$ there is an $N(t)$ such that for all
+$n\ge N(t)$,
+\[
+ r_{1,t}(n)<r_{2,t}(n)\qquad\text{and}\qquad
+ g_{1,t}(n)<g_{2,t}(n).
+\]
+More precisely,
+\begin{align*}
+ \limsup_{n\to\infty}\frac{r_{1,t}(n)}{r_{2,t}(n)}
+ &\le 2\log\varphi < 1,\\
+ \limsup_{n\to\infty}\frac{g_{1,t}(n)}{g_{2,t}(n)}
+ &\le \frac{19}{18}\log(1+\sqrt2)<1.
+\end{align*}
+\end{theorem}
+
+The bounds on the right do not depend on $t$. The threshold may depend
+on $t$ throughout. We obtain the theorem by computing the leading term
+for all fixed hook lengths on the congruence side. On the gap side we
+use only the fact that each row ends in a one-hook, together with two
+known limits.
+
+\section{Periodic sets of parts}\label{sec:periodic}
+Fix an integer $M\ge2$ and a set $S\subseteq\{0,\ldots,M-1\}$ with
+$1\in S$. Put
+\[
+ A=\{k\ge1:k\bmod M\in S\},\qquad m=|S|,\qquad \rho=m/M.
+\]
+Write $p(n)$ for the number of partitions of $n$ into parts from $A$,
+with $p(0)=1$ and $p(n)=0$ for $n<0$. Set $U(n)=\sum_{v=0}^n p(v)$.
+Let $B_t(n)$ be the number of $t$-hooks in these partitions. For $s\in S$
+and an integer $a\ge0$ put
+\[
+ d_s(a)=\#\{j:1\le j\le a,\ (s-j)\bmod M\in S\}.
+\]
+Our main counting result is the following.
+
+\begin{theorem}\label{thm:periodic}
+For each fixed integer $t\ge1$, define
+\begin{equation}\label{eq:C}
+ C_t=\frac1M\sum_{a=0}^{t-1}\sum_{s\in S}\frac{1}{t-a+d_s(a)}.
+\end{equation}
+Then
+\begin{equation}\label{eq:mean}
+ B_t(n)=C_t U(n)+O_{M,S,t}(p(n)).
+\end{equation}
+In particular, $B_t(n)/U(n)\to C_t$ and
+$B_t(n)/B_1(n)\to C_t/\rho$ as $n\to\infty$.
+\end{theorem}
+
+Adding a part of size one shows that $p$ is nondecreasing on the
+integers. The next lemma transfers this monotonicity to sums along one
+arithmetic progression.
+
+\begin{lemma}\label{lem:progression}
+For fixed integers $b\ge0$ and $D\ge1$,
+\[
+ \left|\sum_{i=0}^{n}p(n-b-Di)-\frac{U(n)}D\right|
+ \le \frac{b+D}{D}\,p(n).
+\]
+\end{lemma}
+\begin{proof}
+Put $f(j)=p(n-j)$ for $j\ge0$. This sequence decreases weakly and
+vanishes for $j>n$. On the block from $b+Di$ to $b+Di+D-1$, its sum
+lies between $D f(b+D(i+1))$ and $D f(b+Di)$. Summing over $i\ge0$
+shows that replacing the tail from $b$ onward by $D\sum_{i\ge0} f(b+Di)$
+costs at most $Df(b)$. The first $b$ terms have sum at most $bp(n)$.
+\end{proof}
+
+\subsection{Deleting a part}
+In a partition $\lambda$, let $m_j(\lambda)$ denote the multiplicity
+of $j$. Consider a cell of arm length $a$ in a row of length $k>a$.
+Its column is $k-a$. Put
+\[
+ J= A\cap [k-a,k-1],\qquad L_J(\lambda)=\sum_{j\in J} m_j(\lambda).
+\]
+Number the rows of length $k$ from the bottom of their block, starting
+with rank zero. At rank $r$ the hook length is $a+L_J(\lambda)+r+1$.
+Thus for $h=t-a$ there is exactly one qualifying cell in the block
+if
+\begin{equation}\label{eq:event}
+ L_J(\lambda)<h\le L_J(\lambda)+m_k(\lambda),
+\end{equation}
+and none otherwise. In particular, there is no multiplicity factor
+for the equal rows.
+
+For any finite $J\subseteq A\cap[1,k-1]$ and $k\in A$, let
+$R(k,J,h;z)$ count partitions of weight $z$ into parts from $A$ satisfying
+\eqref{eq:event}. It is zero when $z<0$ or $h=0$. For $h\ge1$,
+\begin{equation}\label{eq:empty}
+ R(k,\varnothing,h;z)=p(z-hk),
+\end{equation}
+by deleting $h$ copies of $k$. If $j\in J$ and $J'=J\setminus\{j\}$,
+then
+\begin{align}\label{eq:rec}
+ R(k,J,h;z)
+ &=R(k,J',h;z)-R(k,J',h;z-j)\notag\\
+ &\quad+R(k,J,h-1;z-j).
+\end{align}
+Indeed, the difference counts the partitions with $m_j=0$. Among
+partitions with $m_j>0$, deleting a single $j$ decreases $L_J$ by one
+and leaves $m_k$ unchanged. This gives the last term.
+
+\subsection{Summing a block over its possible row sizes}
+Fix $k\in A$ and $J\subseteq A\cap[1,k-1]$. Write $d=|J|$ and
+$J+Mi=\{j+Mi:j\in J\}$. For nonnegative integers $h,\ell,b$ set
+\[
+ T_{k,J}(h,\ell,b;n)=\sum_{i=0}^{n}
+ R(k+Mi,J+Mi,h;n-b-\ell Mi).
+\]
+The additional shift $\ell Mi$ records the copies deleted in earlier
+steps of \eqref{eq:rec}. For $x>0$ use the rising factorial
+$\rising{x}{d}=\prod_{v=0}^{d-1}(x+v)$, with the empty product equal to one.
+
+\begin{lemma}\label{lem:transfer}
+With the parameters fixed,
+\begin{align*}
+ T_{k,J}(h,\ell,b;n)&=W(h,d,\ell)U(n)+O(p(n)),\\
+ W(h,d,\ell)&=
+ \begin{cases}
+ 0,&h=0,\\[2pt]
+ \displaystyle\frac{\rising{h}{d}}{M\rising{h+\ell}{d+1}},&h\ge1.
+ \end{cases}
+\end{align*}
+\end{lemma}
+\begin{proof}
+Induct on $h+d$. The case $h=0$ is immediate. If $h\ge1$ and $d=0$,
+\eqref{eq:empty} gives the progression in Lemma~\ref{lem:progression}
+with initial shift $b+hk$ and step $M(h+\ell)$.
+
+For $h,d\ge1$ choose $j\in J$. Apply \eqref{eq:rec} to $j+Mi$ and
+sum over $i$. Suppressing $n$, we get
+\begin{align*}
+ T_{k,J}(h,\ell,b)
+ &=T_{k,J'}(h,\ell,b)-T_{k,J'}(h,\ell+1,b+j)\\
+ &\quad+T_{k,J}(h-1,\ell+1,b+j).
+\end{align*}
+The three terms are covered by the induction hypothesis. Their leading
+coefficients give
+\begin{equation}\label{eq:W}
+ W(h,d-1,\ell)-W(h,d-1,\ell+1)+W(h-1,d,\ell+1)=W(h,d,\ell).
+\end{equation}
+To see this, put the left side over the denominator
+$M\rising{h+\ell}{d+1}$. Its numerator is
+\[
+ \rising{h}{d-1}\big((h+\ell+d)-(h+\ell)+(h-1)\big)
+ =\rising{h}{d}.
+\]
+For $h=1$ the final summand contributes zero as required.
+\end{proof}
+
+For fixed $a<t$ and $s\in S$, take $k$ to be the least integer greater
+than $a$ with residue $s$, and $J=A\cap[k-a,k-1]$. The row lengths
+are precisely $k+Mi$ for $i\ge0$. The corresponding shorter parts are
+$J+Mi$ and $|J|=d_s(a)$. Terms with $i>n$ give no cells. Hence the
+contribution is $T_{k,J}(t-a,0,0;n)$. Since
+$W(h,d,0)=1/(M(h+d))$ for $h>0$, the sum over $a,s$ proves
+\eqref{eq:mean}.
+
+\subsection{The error term}
+The following argument works for any set of positive integers containing
+one. It avoids asymptotic estimates for $p$.
+
+\begin{lemma}\label{lem:small}
+For each integer $L\ge1$, we have $Lp(n)\le 3U(n)$ for all sufficiently
+large $n$. Consequently $p(n)=o(U(n))$.
+\end{lemma}
+\begin{proof}
+Write $K=L^2$, $H=LK$, and let $\mathcal U_n$ consist of all admissible
+partitions of weights at most $n$. We cover the partitions of $n$ by
+three families.
+
+For any fixed part size $j\ge1$ and integer $v\ge1$, at most $U(n)/v$
+partitions have $m_j\ge v$. Indeed, from such a partition delete $i$
+copies of $j$, where $0\le i<v$. The resulting weight $n-ij$ determines
+$i$, so this is an injection of pairs into $\mathcal U_n$. Taking
+$j=1$ and $v=L$ bounds the first family, those with at least $L$ ones.
+
+For the second family suppose that $m_1<L$ and some part exceeds $K$.
+Remove the largest part $k$ and add $i$ ones, where $0\le i<K$.
+Record the new partition $\mu$ together with $c=m_1$ of the original
+partition. Since $k>K\ge1$, we recover $i=m_1(\mu)-c$ and then
+$k=n+i-|\mu|$. Thus the number of pairs consisting of a partition
+and a choice of $i$ is at most $LU(n)$. This family has size at most
+$LU(n)/K=U(n)/L$.
+
+For the remaining partitions all parts are at most $K$. If every
+multiplicity were less than $H$, the weight would be at most $K^2H$.
+For $n>(K+1)KH$ some $j\le K$ has $m_j\ge H$. Summing the first bound
+with $v=H$ over these $K$ sizes gives at most $KU(n)/H=U(n)/L$.
+Adding the three estimates and letting $L$ grow proves the claim.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:periodic}]
+Divide \eqref{eq:mean} by $U(n)$ and apply Lemma~\ref{lem:small}.
+At $t=1$, \eqref{eq:C} gives $C_1=m/M=\rho>0$. Division by the
+corresponding limit for $B_1(n)/U(n)$ proves the ratio formula.
+\end{proof}
+
+\section{The two residue sets}\label{sec:bounds}
+We use the subscripts $\RR$ and $\LG$ for $(M,S)=(5,\{1,4\})$ and
+$(8,\{1,5,6\})$, respectively. Put $b(a)=\sum_{s\in S}d_s(a)$.
+Every complete period adds $m$ offsets for each $s$, so
+$b(a+M)=b(a)+m^2$. The initial values are
+\[
+\begin{array}{c|rrrrrrrr}
+ a&0&1&2&3&4&5&6&7\\ \hline
+ b_{\RR}(a)&0&0&1&2&2&&&\\
+ b_{\LG}(a)&0&1&1&2&4&5&5&6
+\end{array}
+\]
+In both cases $b(a)\le m\rho a$ on the first period. The recurrence
+extends this inequality to all $a\ge0$.
+
+\begin{proposition}\label{prop:lower}
+For $t\ge3$ the constants in \eqref{eq:C} satisfy
+$C_{t,\RR}\ge1/2$ and $C_{t,\LG}\ge9/19$.
+\end{proposition}
+\begin{proof}
+The arithmetic mean of $t-a+d_s(a)$ over the $mt$ pairs $(a,s)$
+is at most
+\[
+ \frac1{mt}\sum_{a=0}^{t-1}\big(m(t-a)+m\rho a\big)
+ =\frac{(1+\rho)t+1-\rho}{2}.
+\]
+All denominators are positive. The arithmetic--harmonic mean inequality
+therefore gives
+\[
+ C_t\ge \frac{2\rho}{1+\rho+(1-\rho)/t}.
+\]
+The right side is increasing in $t$ for $0<\rho<1$. At $t=3$ it gives
+the stated bounds for $\rho=2/5$ and $3/8$.
+\end{proof}
+
+\begin{example}
+The first few constants obtained directly from \eqref{eq:C} are
+\[
+\begin{array}{c|rrrrrrr}
+ t&1&2&3&4&5&6&7\\ \hline
+ C_{t,\RR}&2/5&3/5&19/30&3/5&63/100&181/300&641/1050\\
+ C_{t,\LG}&3/8&1/2&29/48&5/8&283/480&281/480&135/224
+\end{array}
+\]
+In particular the ratios $C_2/C_1$ are $3/2$ and $4/3$, in agreement
+with \cite[Theorems 1.4 and 1.7]{DKKY}.
+\end{example}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Write $D_t(n)$ for the count on the gap side and $B_t(n)$ for its
+congruence counterpart in either pair. Along a row the arm decreases
+strictly and the leg cannot increase as one moves right. Each row
+therefore contains at most one $t$-hook. Since the parts in either gap
+class are distinct, every row ends in a one-hook. It follows that
+\begin{equation}\label{eq:gap}
+ D_t(n)\le D_1(n).
+\end{equation}
+The only external asymptotic inputs are
+\begin{equation}\label{eq:input}
+ \frac{r_{1,1}(n)}{r_{2,1}(n)}\longrightarrow
+ \frac{\log\varphi}{2/5},
+ \qquad
+ \frac{g_{1,1}(n)}{g_{2,1}(n)}\longrightarrow
+ \frac{\tfrac12\log(1+\sqrt2)}{3/8}.
+\end{equation}
+These follow by dividing the one-hook equivalents in
+\cite[Theorems 1.3 and 1.4]{DKKY} and
+\cite[Theorems 1.6 and 1.7]{DKKY}, respectively.
+Let $u$ be $\log\varphi$ or $\tfrac12\log(1+\sqrt2)$ in the indicated
+order. Theorem~\ref{thm:periodic} gives $B_t(n)/B_1(n)\to C_t/\rho>0$.
+The denominators are positive for all sufficiently large $n$. Thus
+\[
+ \limsup_{n\to\infty}\frac{D_t(n)}{B_t(n)}
+ \le\lim_{n\to\infty}\frac{D_1(n)/B_1(n)}{B_t(n)/B_1(n)}
+ =\frac{u}{C_t}.
+\]
+Proposition~\ref{prop:lower} gives the two bounds in the theorem.
+For strictness, $e^{1/2}\ge 13/8>\varphi$ and
+\[
+ e^{18/19}\ge
+ \left(1+\frac9{19}+\frac12\left(\frac9{19}\right)^2\right)^2
+ >\frac52>1+\sqrt2.
+\]
+Both follow from $e^x\ge1+x+x^2/2$ for $x\ge0$. This proves both
+eventual inequalities, taking the larger of the two thresholds.
+\end{proof}
+
+\section*{Scope of the formal verification}
+The accompanying code uses Lean and Mathlib v4.24.0, with multisets for
+the congruence classes and decreasing lists for the gap classes. The
+proof of Theorem~\ref{thm:periodic} has no external analytic input.
+The formal proof of Theorem~\ref{thm:main} takes the two limits
+in \eqref{eq:input} as explicit hypotheses, one for each pair. The
+analytic proofs of those limits in \cite{DKKY} are outside its scope.
+The following declarations are in the \code{Hook} namespace.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Lean declarations\\
+\midrule
+Estimate and error control & \code{congr\_mean}, \code{growth}\\
+Limits in Theorem~\ref{thm:periodic} & \code{congr\_limit}, \code{congr\_ratio}\\
+Eventual inequalities & \code{rogers\_ramanujan}, \code{little\_gollnitz}\\
+Upper bounds for the limsups & \code{rr\_limsup}, \code{lg\_limsup}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The dependencies of all eight declarations were replayed in an
+initially empty Lean kernel environment at trust level zero, allowing
+only propositional extensionality, classical choice and quotient soundness.
+
+\section*{Use of artificial intelligence}
+The author selected the questions and requested the investigation.
+OpenAI's Codex developed the arguments, conducted the literature search
+and computational checks, wrote the Lean code and drafted this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{CDH}
+W.~Craig, M.~Locus Dawsey and G.-N.~Han,
+\emph{Inequalities and asymptotics for hook numbers in restricted partitions},
+\href{https://arxiv.org/abs/2311.15013v2}{arXiv:2311.15013v2}.
+
+\bibitem{DKKY}
+A.~Dhar, B.~Kim, E.~Kim and A.~J.~Yee,
+\emph{Inequalities for the number of $t$-hooks in two partition classes
+arising from sum-product identities},
+\href{https://arxiv.org/abs/2603.01112v1}{arXiv:2603.01112v1} (2026).
+\end{thebibliography}
+\end{document}

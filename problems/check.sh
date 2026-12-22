@@ -6,6 +6,10 @@ case "${1:-}" in
     jha-prime-powers)
         if [[ $# != 1 ]]; then echo 'Expected one problem name.' >&2; exit 2; fi
         exec bash "$here/jha-prime-powers/lean/check.sh" ;;
+    hook-bias)
+        if [[ $# != 1 ]]; then echo 'Expected one problem name.' >&2; exit 2; fi
+        cd "$here/hook-bias/lean"
+        exec lake env bash check.sh ;;
     ladder-box)
         if [[ $# != 1 ]]; then echo 'Expected one problem name.' >&2; exit 2; fi
         exec bash "$here/ladder-box/check.sh" ;;

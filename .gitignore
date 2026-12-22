@@ -30,3 +30,10 @@ __pycache__/
 /problems/ladder-box/ladder.log
 /problems/ladder-box/ladder.out
 /problems/ladder-box/ladder.synctex.gz
+
+/problems/hook-bias/lean/.lake/
+/problems/hook-bias/paper/main.aux
+/problems/hook-bias/paper/main.log
+/problems/hook-bias/paper/main.out
+/problems/hook-bias/paper/main.pdf
+/problems/hook-bias/paper/main.synctex.gz

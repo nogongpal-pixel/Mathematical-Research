@@ -1,0 +1,72 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Building Base
+Building Counts
+Building Cells
+Building Progression
+Building Comb
+Building Constants
+Building Gap
+Building Indexing
+Building Transfer
+Building Bridge
+Building Reservoir
+Building Many
+Building Large
+Building Normal
+Building Growth
+Building Ratio
+Building LogBounds
+Building MainResult
+Building Quantitative
+def Hook.RR_one : Prop :=
+Filter.Tendsto (fun n => Hook.gapHooks false 1 n / Hook.congrHooks 5 {1, 4} 1 n) Filter.atTop
+  (nhds (Real.log ((1 + √5) / 2) / (2 / 5)))
+def Hook.LG_one : Prop :=
+Filter.Tendsto (fun n => Hook.gapHooks true 1 n / Hook.congrHooks 8 {1, 5, 6} 1 n) Filter.atTop
+  (nhds (Real.log (1 + √2) / 2 / (3 / 8)))
+def Hook.Mean : (ℤ → ℝ) → (ℕ → ℝ) → ℝ → Prop :=
+fun p f c => ∃ K, ∀ (n : ℕ), |f n - c * Hook.partSum p n| ≤ K * p ↑n
+Hook.congr_mean {M : ℕ} {S : Finset ℕ} (hM : 1 < M) (hS : ∀ s ∈ S, s < M) (hs : 1 ∈ S) (t : ℕ) :
+  Hook.Mean (Hook.pCount M S) (Hook.congrHooks M S t) (Hook.coeff M S t)
+Hook.growth {M : ℕ} {S : Finset ℕ} (h1 : Hook.allowed M S 1) :
+  Filter.Tendsto (fun n => Hook.pCount M S ↑n / Hook.partSum (Hook.pCount M S) n) Filter.atTop (nhds 0)
+Hook.congr_limit {M : ℕ} {S : Finset ℕ} (hM : 1 < M) (hS : ∀ s ∈ S, s < M) (hs : 1 ∈ S) (t : ℕ) :
+  Filter.Tendsto (fun n => Hook.congrHooks M S t n / Hook.partSum (Hook.pCount M S) n) Filter.atTop
+    (nhds (Hook.coeff M S t))
+Hook.congr_ratio {M : ℕ} {S : Finset ℕ} (hM : 1 < M) (hS : ∀ s ∈ S, s < M) (hs : 1 ∈ S) (t : ℕ) :
+  Filter.Tendsto (fun n => Hook.congrHooks M S t n / Hook.congrHooks M S 1 n) Filter.atTop
+    (nhds (Hook.coeff M S t / (↑S.card / ↑M)))
+Hook.rogers_ramanujan (data : Hook.RR_one) (t : ℕ) (ht : 3 ≤ t) :
+  ∃ N, ∀ n ≥ N, Hook.gapHooks false t n < Hook.congrHooks 5 {1, 4} t n
+Hook.little_gollnitz (data : Hook.LG_one) (t : ℕ) (ht : 3 ≤ t) :
+  ∃ N, ∀ n ≥ N, Hook.gapHooks true t n < Hook.congrHooks 8 {1, 5, 6} t n
+Hook.rr_limsup (data : Hook.RR_one) (t : ℕ) (ht : 3 ≤ t) :
+  Filter.limsup (fun n => Hook.gapHooks false t n / Hook.congrHooks 5 {1, 4} t n) Filter.atTop ≤
+      2 * Real.log ((1 + √5) / 2) ∧
+    2 * Real.log ((1 + √5) / 2) < 1
+Hook.lg_limsup (data : Hook.LG_one) (t : ℕ) (ht : 3 ≤ t) :
+  Filter.limsup (fun n => Hook.gapHooks true t n / Hook.congrHooks 8 {1, 5, 6} t n) Filter.atTop ≤
+      19 / 18 * Real.log (1 + √2) ∧
+    19 / 18 * Real.log (1 + √2) < 1
+'Hook.congr_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hook.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hook.congr_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hook.congr_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hook.rogers_ramanujan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hook.little_gollnitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hook.rr_limsup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hook.lg_limsup' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom: propext
+Axiom: Classical.choice
+Axiom: Quot.sound
+Transitive closure: 17371 declarations
+Rechecked 250 nonempty modules
+Rechecked 500 nonempty modules
+PASS: Hook.congr_mean and its dependencies replayed at trust level zero.
+PASS: Hook.growth and its dependencies replayed at trust level zero.
+PASS: Hook.congr_limit and its dependencies replayed at trust level zero.
+PASS: Hook.congr_ratio and its dependencies replayed at trust level zero.
+PASS: Hook.rogers_ramanujan and its dependencies replayed at trust level zero.
+PASS: Hook.little_gollnitz and its dependencies replayed at trust level zero.
+PASS: Hook.rr_limsup and its dependencies replayed at trust level zero.
+PASS: Hook.lg_limsup and its dependencies replayed at trust level zero.
