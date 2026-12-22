@@ -21,7 +21,7 @@ The complete and Lean-only packages for B include the separate prime-power proje
 
 [Prior work for all 15 entries](../PRIOR-WORK.md#english) · [한국어](../PRIOR-WORK.md)
 
-Manuscript B includes the [Singer–Zhao comparison](../finite-congruences/paper/main.pdf#page=14) in §5.3. Run the [certificate](../finite-congruences/check/singer_jha.py) with Python 3. The complete ZIP and the weight-three ZIP include the script at `check/singer_jha.py`. In the arXiv source ZIP the same file is under `anc/check/singer_jha.py`. The check is independent of the Lean replay.
+Manuscript B includes the [Singer–Zhao comparison](../finite-congruences/paper/main.pdf#page=14) in §5.3. Run the [certificate](../finite-congruences/check/singer_jha.py) with Python 3. The complete ZIP and the weight-three ZIP include the script at `check/singer_jha.py`. In the arXiv source ZIP the same file is under `anc/check/singer_jha.py`. The [Lean proof](../finite-congruences/lean/Four/SZMain.lean) checks the comparison from the sums, and [SZField](../finite-congruences/lean/Four/SZField.lean) proves existence of a primitive root. The complete ZIP and weight-three ZIP also include the generator. Run `python3 -B check/export_singer.py --check` to compare its output with the Lean tables.
 
 ## Archived editions
 

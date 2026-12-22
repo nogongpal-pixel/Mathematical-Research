@@ -1,0 +1,120 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+def A3.Alphabet.polyLetter : Fin 9 → Poly :=
+fun x =>
+  match x with
+  | 0 => MvPolynomial.X 0
+  | 1 => MvPolynomial.X 1
+  | 2 => MvPolynomial.X 2
+  | 3 => 1 - MvPolynomial.X 0
+  | 4 => 1 - MvPolynomial.X 1
+  | 5 => 1 - MvPolynomial.X 2
+  | 6 => 1 - MvPolynomial.X 0 * MvPolynomial.X 2
+  | 7 => 1 - MvPolynomial.X 1 * MvPolynomial.X 2
+  | 8 => 1 - MvPolynomial.X 0 - MvPolynomial.X 1 + MvPolynomial.X 0 * MvPolynomial.X 1 * MvPolynomial.X 2
+def A3.Alphabet.rationalDlog : Fin 9 → Fin 3 → K :=
+fun i r => (algebraMap Poly K) ((MvPolynomial.pderiv r) (polyLetter i)) / (algebraMap Poly K) (polyLetter i)
+def A3.Alphabet.rationalMinor : Plane → Fin 9 → Fin 9 → K :=
+fun p i j => rationalDlog i p.left * rationalDlog j p.right - rationalDlog i p.right * rationalDlog j p.left
+def A3.Alphabet.RationalWedge : Mat → Prop :=
+fun x => ∀ (p : Plane), ∑ i, ∑ j, rationalMinor p i j * (algebraMap Poly K) (MvPolynomial.C (x i j)) = 0
+A3.Alphabet.rational_iff (x : Mat) : RationalWedge x ↔ Wedge x
+A3.Alphabet.logWedge_iff (x : Mat) : LogWedge x ↔ Wedge x
+A3.Alphabet.dlog_independent (c : Fin 9 → ℚ)
+  (h : ∀ (a : Fin 3 → ℚ), Regular a → ∀ (r : Fin 3), ∑ i, dlog a i r * c i = 0) : c = 0
+A3.Alphabet.rationalDlog_linearIndependent : LinearIndependent ℚ rationalDlog
+A3.mem_symbolSpace (k : ℕ) (f : SeqQ) :
+  f ∈ symbolSpace k ↔
+    ((∀ (u v : Word), RationalWedge fun i j => f (u ++ i :: j :: v)) ∧
+        ∀ (i : Letter), 3 ≤ ↑i → ∀ (v : Word), f (i :: v) = 0) ∧
+      ∀ (w : Word), List.length w ≠ k → f w = 0
+A3.finite_symbolSpace (k : ℕ) : Module.Finite ℚ ↥(symbolSpace k)
+A3.symbolEquiv (k : ℕ) : ↥(symbolSpace k) ≃ₗ[ℚ] NormalWords Normal k → ℚ
+A3.unique_normal (f : SeqQ) : f ∈ space → (∀ (w : Word), Normal w → f w = 0) → f = 0
+A3.extend_homogeneous (n : ℕ) (g : SeqQ) (hg : supported n g) :
+  ∃ f ∈ space, (∀ (w : Word), Normal w → f w = g w) ∧ supported n f
+A3.symbolSpace_eq (k : ℕ) : symbolSpace k = symbols k
+A3.count_Normal (n : ℕ) : 2 * normalCount Normal (n + 1) + 2 ^ n = 3 * 4 ^ n + 4 * 3 ^ n
+A3.weight_zero : Module.finrank ℚ ↥(symbols 0) = 1
+A3.conjecture (k : ℕ) (hk : 1 ≤ k) :
+  ↑(Module.finrank ℚ ↥(symbolSpace k)) = 3 / 2 * 4 ^ (k - 1) + 2 * 3 ^ (k - 1) - 2 ^ (↑k - 2)
+A3.dimension (n : ℕ) : 2 * Module.finrank ℚ ↥(symbols (n + 1)) + 2 ^ n = 3 * 4 ^ n + 4 * 3 ^ n
+A3.generating_function :
+  (1 - 2 * PowerSeries.X) * (1 - 3 * PowerSeries.X) * (1 - 4 * PowerSeries.X) * symbolSeries =
+    (1 - PowerSeries.X) * (1 - 5 * PowerSeries.X + 5 * PowerSeries.X ^ 2)
+'A3.conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A3.symbolEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A3.generating_function' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A3.Alphabet.dlog_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A3.Alphabet.rationalDlog_linearIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying A3 declarations over 3116 imported dependency modules.
+A3.Basic  8 declarations
+A3.Change  34 declarations
+A3.AlphabetRows  149 declarations
+A3.Alphabet  5 declarations
+A3.Linear  8 declarations
+A3.Dimension  63 declarations
+A3.Space  14 declarations
+A3.Transport  58 declarations
+A3.Unique  44 declarations
+A3.Action  48 declarations
+A3.Ops  10 declarations
+A3.Upper  33 declarations
+A3.Clean  15 declarations
+A3.Propagate  10 declarations
+A3.Lower  22 declarations
+A3.Seed  27 declarations
+A3.Extension  4 declarations
+A3.Core  7 declarations
+A3.Polynomial  52 declarations
+A3.LogForms  35 declarations
+A3.Rational  32 declarations
+A3.Main  13 declarations
+A3.Series  9 declarations
+A3.Independent  19 declarations
+A3.FieldIndependent  11 declarations
+A3  0 declarations
+Verified A3.Alphabet.wedge_iff
+Verified A3.finrank_transport
+Verified A3.unique_normal
+Verified A3.extend_admissible
+Verified A3.extend_normal
+Verified A3.extend_homogeneous
+Verified A3.count_Normal
+Verified A3.mem_symbols
+Verified A3.symbols_finite
+Verified A3.dimension
+Verified A3.he_li_yang
+Verified A3.Alphabet.dlog_independent
+Verified A3.Alphabet.rationalDlog_linearIndependent
+Verified A3.Alphabet.polynomial_iff
+Verified A3.Alphabet.logWedge_iff
+Verified A3.Alphabet.rational_iff
+Verified A3.mem_symbolSpace
+Verified A3.finite_symbolSpace
+Verified A3.symbolSpace_eq
+Verified A3.weight_zero
+Verified A3.generating_function
+Verified A3.conjecture
+Axioms used: #[propext, Classical.choice, Quot.sound]
+Kernel replay passed for 730 declarations in 26 modules.
+Axiom: propext
+Axiom: Quot.sound
+Axiom: Classical.choice
+Transitive closure: 16457 declarations
+Rechecked 250 nonempty modules
+Rechecked 500 nonempty modules
+PASS: A3.Alphabet.rational_iff and its dependencies replayed at trust level zero.
+PASS: A3.Alphabet.logWedge_iff and its dependencies replayed at trust level zero.
+PASS: A3.Alphabet.dlog_independent and its dependencies replayed at trust level zero.
+PASS: A3.Alphabet.rationalDlog_linearIndependent and its dependencies replayed at trust level zero.
+PASS: A3.mem_symbolSpace and its dependencies replayed at trust level zero.
+PASS: A3.finite_symbolSpace and its dependencies replayed at trust level zero.
+PASS: A3.symbolEquiv and its dependencies replayed at trust level zero.
+PASS: A3.unique_normal and its dependencies replayed at trust level zero.
+PASS: A3.extend_homogeneous and its dependencies replayed at trust level zero.
+PASS: A3.symbolSpace_eq and its dependencies replayed at trust level zero.
+PASS: A3.count_Normal and its dependencies replayed at trust level zero.
+PASS: A3.weight_zero and its dependencies replayed at trust level zero.
+PASS: A3.conjecture and its dependencies replayed at trust level zero.
+PASS: A3.dimension and its dependencies replayed at trust level zero.
+PASS: A3.generating_function and its dependencies replayed at trust level zero.

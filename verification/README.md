@@ -1,0 +1,57 @@
+# Lean kernel replay for all nine projects
+
+[문제별 목록](../README.ko.md) · [Problem index](../README.md) · [Audits by problem](../problems/)
+
+원고 8편의 문제별 검증 목록에 있는 **선언 99개**와 원고 B의 추가 선언 20개를 신뢰 수준 0의 빈 커널에서 재검증했습니다. 이 수에는 보조정리와 정의가 포함됩니다. 가중치 3의 [검증 기록](../problems/jha-weight-three/verification.txt)은 8개 정리와 그 의존 선언을 다룹니다. 갈고리 부등식은 두 극한을 각각 가정하며, Lang VI에서 검증한 범위는 유한 유리수 계산입니다.
+
+The 15 results in eight manuscripts have **99 distinct problem targets**. The joint finite-congruence audit adds 20 other targets, for 119 distinct declarations including auxiliary statements and a definition. These counts describe the selected declarations, not a count of solved problems. All use Lean 4.24.0 (commit `797c613eb9b6d4ec95db23e3e00af9ac6657f24b`) and Mathlib `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`.
+
+## Scope and counts
+
+The **closure** counts declarations needed for the selected targets, including imported mathematics. Each closure starts with `mkEmptyEnvironment 0`. The checker reconstructs equality, installs Lean's primitive quotients and replays the declarations in module order. It checks types and level parameters across the closure and compares each target's type and proof or definition to its input. The only axioms permitted are `propext`, `Classical.choice` and `Quot.sound`. Closures overlap.
+
+| Project | Targets | Closure | Record |
+| --- | ---: | ---: | --- |
+| Jha (9) and 9.5 | 1 + 1 | 47,435 and 14,662 | [jha](records/jha.txt) |
+| Finite congruences | 55 | 34,804 | [four](../finite-congruences/lean/verification.txt) |
+| Jha prime powers | 6 | 22,054 | [powers](records/powers.txt) |
+| Dousse–Kim 4.4 | 1 | 7,928 | [dk44](records/dk44.txt) |
+| Dousse–Kim 7.2 | 16 | 41,260 | [dk72](records/dk72.txt) |
+| Hook bias | 8 | 17,371 | [hook](records/hook.txt) |
+| Lang VI | 12 | 2,511 | [lang](records/lang.txt) |
+| A₃ symbols | 15 | 16,457 | [a3](records/a3.txt) |
+| Ladder box | 4 | 55,697 | [ladder](records/ladder.txt) |
+
+The 55 [joint targets](../finite-congruences/lean/targets.txt) include 35 from five problem editions and 20 further statements. The six prime-power targets are in their own project. Within the 35, the [weight-three audit](../problems/jha-weight-three/verification.txt) covers eight statements and a closure of 22,989 declarations. The [comparison](../finite-congruences/lean/Four/SZMain.lean) uses two kernel-checked integer combinations and 108 finite-sum relations. The [finite-field theorem](../finite-congruences/lean/Four/SZField.lean) proves existence of a primitive fourth root satisfying the identity. The supplementary Python minor computation is outside Lean.
+
+Lang, A₃ and Ladder Box each include two checks. Their project checkers replay all local declarations over the imported dependencies, respectively 51 in 3 modules, 730 in 26 modules and 3,977 in 153 modules. [TrustZero.lean](TrustZero.lean) also replays the selected [Lang](lang.targets), [A₃](a3.targets) and [Ladder Box](ladder.targets) closures from an empty kernel. This checker adapts the Dousse–Kim 7.2 replay to support definitions as well as theorems. `A3.symbolEquiv` is a definition.
+
+## Reading the statements
+
+* Hook bias uses the hypotheses `RR_one` and `LG_one` in the last four results. The analytic proofs of the one-hook inputs are outside these Lean statements.
+* Lang checks the finite rational certificate at order 12. The analytic derivation connecting the recurrences to the model remains in the paper.
+* A₃ uses the normal-word proof. The paper's separate PBW argument is outside this replay.
+* Ladder box starts with the positive Schwinger integral. The momentum-space derivation is outside this replay.
+* Jha (9) checks the direct series proof. Jha 9.5 assumes a prime greater than five and proves the rational congruence modulo that prime. The stronger analytic corollary in the paper also uses an external reduction.
+
+## Reproduction
+
+The [source manifest](source.sha256) binds the project Lean sources, toolchains, Lake files, target lists and the two weight-three certificate scripts. The [record manifest](checksums.sha256) covers this directory. All runs used cached library dependencies. The finite-congruence project was rebuilt incrementally, and the weight-three ZIP was tested in a fresh project directory. For the other eight projects, source hashes and pinned dependency revisions were checked before reusing compiled imports and rerunning type checks and kernel replay. Records include the version, selected types and replay output. Timing and progress lines can vary.
+
+From the repository root, the following commands check the files and compare the names and axiom lists in recorded output with the selected targets. They require Python 3 and GNU sha256sum. They do not run Lean.
+
+```sh
+sha256sum -c --quiet verification/source.sha256
+(cd verification && sha256sum -c --quiet checksums.sha256)
+python3 -B verification/check_records.py
+```
+
+To run the proofs, install Bash 4 or later, Git, elan and the pinned dependencies for each selected project. Run `lake exe cache get` in each project directory before the first build. The first command below selects all nine projects. The second selects just the finite congruences, and the third runs their weight-three subset.
+
+```sh
+bash verification/reproduce.sh "$PWD"
+bash verification/reproduce.sh "$PWD" four
+bash problems/check.sh jha-weight-three
+```
+
+Use the short record names in the table to select any combination of projects. The [script](reproduce.sh) builds project sources and replays the selected proofs. A fresh checkout avoids reusing project artifacts. Large builds and replays can require over 12 GB of RAM.

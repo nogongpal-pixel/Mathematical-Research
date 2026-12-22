@@ -48,12 +48,23 @@ translation of a conjecture is the only possible reading.
 | Theorem 3.1 | GS.fourth_power, GS.prime_specialization | Complete for both upper bounds. Lean proves divisibility of the reduced polynomial numerator by $\Phi_n(q)^4$ and, for $n=p$ prime at $q=1$, of the reduced integer numerator by $p^4$. |
 | Lemma 4.2 | Tower.finite_rows | Complete finite identities for all N. Tower.centered_quotients and Tower.entries_nonzero check the neighboring quotients and nonvanishing. |
 | Theorem 4.1 | Tower.PrimePower.jha_prime_powers | Complete in the separate prime-power project. All three rational congruences hold for primes $p>5$ and $r\ge1$. The project proves the prime-level evaluations, including the Bernoulli coefficient, and lifts them to every exponent. |
-| Theorem 5.1 | Weight.weight_three_zmod | Complete for primes p>7 with p ≡ 3 mod 4 under the displayed residue convention. The separate p=7 reformulation is in the written proof. |
+| Theorem 5.1 | Weight.weight_three_zmod | Complete for primes p>7 with p ≡ 3 mod 4 under the displayed residue convention. [SZ.weight_three_seven](Four/SZDelta.lean) checks the regular formula at $p=7$. |
+| Proposition 5.3 | SZ.delta_eq, SZ.comparison, SZ.comparison_iff, SZ.singer_zhao, SZ.finite_field | The residual identity and equivalence hold at $i^2=-1$ for the same primes as Theorem 5.1. The colored identity holds at any such root, and a primitive root exists in the field of order $p^2$. |
 | Theorem 6.1 | WeightFour.jha_weight_four, WeightFour.weight_four, WeightFour.weight_four_original | Complete for every prime p>5. Includes the input proofs, both residue conventions and the projected ranks. |
 
 `targets.txt` is the replay list. The full archive also provides
 the exact integer elimination scripts and a check of all 373 column
 definitions against the generating code.
+
+## Weight three and the Singer–Zhao comparison
+
+[The double and triple sums](Four/SZBridge.lean) use increasing indices. The first color acts on the largest index. [SZDelta](Four/SZDelta.lean) identifies the residual with the formula in ordinary residue classes. [SZData](Four/SZData.lean) and [SZRows](Four/SZRows.lean) check two integer certificates and the 108 distinct relations they use. [SZFourier](Four/SZFourier.lean) reconstructs the colored expression coefficient by coefficient.
+
+[SZMain](Four/SZMain.lean) proves $S=576(1-i)\Delta$ directly, cancels the nonzero factor and applies the weight-three theorem to obtain the identity. [SZField](Four/SZField.lean) proves existence in the field of order $p^2$. This comparison concerns only the primitive component. The Python computation of the minor is supplementary. In the complete archive, run the following from its root to check both generated Lean files.
+
+~~~sh
+python3 -B check/export_singer.py --check
+~~~
 
 ## Guo–Schlosser fourth powers
 

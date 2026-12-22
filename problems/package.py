@@ -18,7 +18,7 @@ SUPPLEMENTS = {
     'jha-equation-9': ['secondary/README.md', 'secondary/verify_from_source.py',
                        'secondary/checked.log'],
     'ni-3-1': ['check/ni.py'],
-    'jha-weight-three': ['check/weight3.py', 'check/singer_jha.py'],
+    'jha-weight-three': ['check/weight3.py', 'check/singer_jha.py', 'check/export_singer.py'],
     'jha-weight-four': ['check/weight4/' + f for f in (
         'README.md', 'check.py', 'checked.txt', 'combinations.py', 'relations.py',
         'samples.py', 'w4cert.json', 'export_lean.py', 'export_semantic.py',

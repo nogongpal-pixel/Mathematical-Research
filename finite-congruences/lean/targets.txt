@@ -47,3 +47,9 @@ Four.GS.fourth_power
 Four.GS.prime_specialization
 Four.GS.conjecture_one_fourth
 Four.GS.conjecture_two_fourth
+Four.SZ.weight_three_seven
+Four.SZ.delta_eq
+Four.SZ.comparison
+Four.SZ.comparison_iff
+Four.SZ.singer_zhao
+Four.SZ.finite_field

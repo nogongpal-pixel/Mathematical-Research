@@ -315,8 +315,8 @@ the assertion follows.
 
 Theorem~\ref{w3:theorem} therefore proves the indicated numerical
 identity at a primitive fourth root for all primes in this range.
-The integer check of the comparison is separate from
-the Lean proof of Theorem~\ref{w3:theorem}.
+Lean proves the comparison directly from the finite sums.
+The integer calculation also checks the minor used above.
 
 \section*{Scope of the formal verification}
 The Lean theorem
@@ -325,10 +325,20 @@ proves Theorem~\ref{w3:theorem} directly for the sums over $1\le j<k<p$.
 Its hypotheses are primality, $p>7$ and $p\equiv3\pmod4$.
 Both single sums use residue $1$. The companion theorem
 \texttt{weight\_three} proves the identity over any field of
-characteristic $p$ under the same hypotheses. The separate formula for
-$p=7$ is proved above. The
-\href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/problems/jha-weight-three/verification.txt}{kernel record}
-lists both statements and the replay of their dependencies from an
+characteristic $p$ under the same hypotheses. In \texttt{Four.SZ},
+\texttt{weight\_three\_seven} checks the regular formula at $p=7$.
+For the comparison, \texttt{delta\_eq} expresses $\Delta$ using the
+original sums. The theorem
+\href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/finite-congruences/lean/Four/SZMain.lean}{\texttt{comparison}}
+proves $S=576(1-\iota)\Delta$ in any extension field containing
+$\iota$ with $\iota^2=-1$. Lean verifies both integer combinations
+and all $108$ rows with a nonzero coefficient in either. The theorem
+\texttt{comparison\_iff} proves equivalence, and \texttt{singer\_zhao}
+deduces the colored identity. The theorem \texttt{finite\_field} supplies a
+primitive fourth root in $\mathbb F_{p^2}$ satisfying the identity.
+Python checks the minor separately.
+The \href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/problems/jha-weight-three/verification.txt}{kernel record}
+lists all eight statements and the replay of their dependencies from an
 empty environment in Lean~4.24.0 with Mathlib~v4.24.0.
 
 \paragraph{Use of artificial intelligence.}

@@ -1106,8 +1106,8 @@ the assertion follows.
 
 Theorem~\ref{w3:theorem} therefore proves the indicated numerical
 identity at a primitive fourth root for all primes in this range.
-The integer check of the comparison is separate from
-the Lean proof of Theorem~\ref{w3:theorem}.
+Lean proves the comparison directly from the finite sums.
+The integer calculation also checks the minor used above.
 
 \section{Three weight-four relations at level four}\label{w4:section}
 
@@ -1393,7 +1393,7 @@ the remaining sums as functions of $p$.
 The \href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/main/problems}{companion repository}
 contains the Lean sources, the types of the checked statements and
 the kernel records. The six problem audits for this paper select
-$35$ statements, including intermediate results. Each audit replays
+$41$ statements, including intermediate results. Each audit replays
 its selected proofs and their dependencies in an empty Lean~4.24.0
 kernel at trust level zero, with Mathlib~v4.24.0 as the library.
 The three permitted axioms are propositional extensionality,
@@ -1442,8 +1442,16 @@ Section~\ref{tw:section} is a comparison in the text only.
 \paragraph{\auditrecord{jha-weight-three}{Weight three.}}
 In \texttt{Four.Weight}, the theorem \texttt{weight\_three\_zmod}
 proves Theorem~\ref{w3:theorem} with residue $1$ in both single sums.
-The variant at $p=7$ and the comparison in Section~\ref{w3:sz}
-lie outside this Lean theorem. The latter has its own integer certificate.
+In \texttt{Four.SZ}, \texttt{weight\_three\_seven} checks the regular
+formula at $p=7$. For Section~\ref{w3:sz}, \texttt{comparison} proves
+$S=576(1-\iota)\Delta$ over any field extension of $\mathbb F_p$
+containing $\iota$ with $\iota^2=-1$. Lean verifies both integer
+combinations and all $108$ rows with a nonzero coefficient in either.
+The theorem \texttt{comparison\_iff} proves equivalence, and
+\texttt{singer\_zhao} deduces the colored identity from
+Theorem~\ref{w3:theorem}. The theorem \texttt{finite\_field} supplies a
+primitive fourth root in $\mathbb F_{p^2}$ satisfying the identity.
+Python checks the minor separately.
 
 \paragraph{\auditrecord{jha-weight-four}{Weight four.}}
 For Theorem~\ref{w4:theorem}, \texttt{Four.WeightFour.certificate\_rows}

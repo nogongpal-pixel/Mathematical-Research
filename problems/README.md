@@ -14,12 +14,14 @@ Each folder contains a PDF, LaTeX source, a statement audit, recorded Lean outpu
 | [Dousse–Kim 4.4](dousse-kim-4-4/) | All coefficients, for every positive integer $n$ | [1](dousse-kim-4-4/Audit.lean) |
 | [Jha 9.5](jha-9-5/) | Divisibility of the rational sum after cancellation | [1](jha-9-5/Audit.lean) |
 | [Jha (9)](jha-equation-9/) | Convergence and value via the Wilf–Zeilberger proof | [1](jha-equation-9/Audit.lean) |
-| [Weight three](jha-weight-three/) | Residue 1 in both depth-one sums. The [Singer–Zhao comparison](../finite-congruences/check/singer_jha.py) is a separate integer calculation. | [2](jha-weight-three/Audit.lean) |
+| [Weight three](jha-weight-three/) | Residue 1 in both depth-one sums. Includes the regular formula at 7, the [Singer–Zhao comparison](../finite-congruences/lean/Four/SZMain.lean) and a [finite-field witness](../finite-congruences/lean/Four/SZField.lean). | [8](jha-weight-three/Audit.lean) |
 | [Weight four](jha-weight-four/) | Three identities and the projected ranks for every prime $p>5$ | [14](jha-weight-four/Audit.lean) |
 | [Prime powers](jha-prime-powers/) | Three rational congruences for every prime $p>5$ and exponent $r\ge1$ | [6](jha-prime-powers/lean/Audit.lean) |
 | [Ni 3.1](ni-3-1/) | Both odd residue classes | [6](ni-3-1/Audit.lean) |
 | [Guo–Schlosser 3](guo-schlosser-3/) | Reduced-numerator counterexamples for both truncations | [3](guo-schlosser-3/Audit.lean) |
 | [Guo–Schlosser fourth power](guo-schlosser-fourth-power/) | Both truncations modulo $\Phi_n(q)^4$, the two signed cases and the prime specialization | [4](guo-schlosser-fourth-power/Audit.lean) |
+
+The [combined replay guide](../verification/) includes a source manifest and additional checks of the dependencies of Lang, A₃ and the ladder box in an empty kernel.
 
 ## Recheck a single ZIP
 
@@ -96,9 +98,9 @@ bash problems/check.sh lang-conjecture-vi
 
 [check.sh](check.sh) routes each problem to its checker for [A and B](check-ab.sh), [the full prime-power proof](jha-prime-powers/lean/check.sh), [C](check-c.sh), [D](dousse-kim-7-2/Lean/check.sh), [E](ladder-box/check.sh), [F](hook-bias/lean/check.sh), [G](a3-symbols/check.sh) or [H](lang-conjecture-vi/check.sh). The projects recheck proofs at trust level zero, allowing only `propext`, `Classical.choice` and `Quot.sound`. The printed types show which mathematical hypotheses remain.
 
-The individual problem audits for manuscripts A–D select 54 statements, including intermediate lemmas. Manuscript E prints four main statements and [replays all 3,977 project declarations](ladder-box/lean/replay.txt) with Lean and mathlib preloaded. Manuscript F replays eight targets and their dependencies from an empty kernel environment. The comparison theorems assume the two one-hook ratios as described in the [scope note](hook-bias/#proof-and-verification). Manuscript G [replays 730 local declarations](a3-symbols/lean/replay.txt) over the imported dependencies. Its [15 printed statements](a3-symbols/lean/statements.txt) include the all-weight dimension and generating function. Manuscript H [replays 51 local declarations](lang-conjecture-vi/lean/replay.txt) covering the rational recurrence, its first derivative and the two signs. The analytic reduction is given in the [paper](lang-conjecture-vi/lang-vi.pdf). These counts include auxiliary results. The dependency sets overlap, so their sizes must not be added together.
+The individual problem audits for manuscripts A–D select 60 statements, including intermediate lemmas. Manuscript E prints four main statements and [replays all 3,977 project declarations](ladder-box/lean/replay.txt) with Lean and mathlib preloaded. Manuscript F replays eight targets and their dependencies from an empty kernel environment. The comparison theorems assume the two one-hook ratios as described in the [scope note](hook-bias/#proof-and-verification). Manuscript G [replays 730 local declarations](a3-symbols/lean/replay.txt) over the imported dependencies. Its [15 printed statements](a3-symbols/lean/statements.txt) include the all-weight dimension and generating function. Manuscript H [replays 51 local declarations](lang-conjecture-vi/lean/replay.txt) covering the rational recurrence, its first derivative and the two signs. The analytic reduction is given in the [paper](lang-conjecture-vi/lang-vi.pdf). These counts include auxiliary results. The dependency sets overlap, so their sizes must not be added together.
 
-The [A](../lean/README.md) and [B](../finite-congruences/lean/README.md) project guides describe the joint audits. The six B problem editions select 35 statements, including the [six prime-power targets](jha-prime-powers/lean/targets.txt).
+The [A](../lean/README.md) and [B](../finite-congruences/lean/README.md) project guides describe the joint audits. The six B problem editions select 41 statements, including the [six prime-power targets](jha-prime-powers/lean/targets.txt).
 
 ## Rebuild and verify the files
 
@@ -124,6 +126,6 @@ To rebuild a single archive, pass its folder name, for example `python3 problems
 - Compile the PDFs first. If a formal statement or proof has changed, rerun the corresponding audit and save the new kernel record before packaging.
 - Dousse–Kim 7.2 checks its [full](dousse-kim-7-2/SHA256SUMS) and [Lean](dousse-kim-7-2/Lean/SHA256SUMS) manifests. The joint hook paper checks its [manifest](hook-bias/SHA256SUMS).
 - For E–H the script packages the submission sources as well as the full ZIPs. It rebuilds the A₃ paper-and-Lean ZIP and the Korean Lang bundle from the same files.
-- The weight-three ZIP contains an independent integer check. After extraction, run `python3 -B check/singer_jha.py`.
+- After extracting the weight-three ZIP, run `python3 -B check/singer_jha.py` to verify the integer calculation and `python3 -B check/export_singer.py --check` to compare both generated Lean files with the certificate data.
 
 The packaging commands compare files to recorded Lean output. They do not run the Lean kernel.

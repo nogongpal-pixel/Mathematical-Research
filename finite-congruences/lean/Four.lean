@@ -6,3 +6,4 @@ import Four.TowerExtra
 import Four.WeightMain
 import Four.W4Complete
 import Four.GSMain
+import Four.SZField

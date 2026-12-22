@@ -26,7 +26,7 @@
 | [Guo–Schlosser 추측 3](problems/guo-schlosser-3/) | 두 상한에 대한 반례 ($n=12,27$) | [반례 검증](problems/guo-schlosser-3/verification.txt) | [PDF](problems/guo-schlosser-3/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/guo-schlosser-3/guo-schlosser-3.zip) |
 | [Guo–Schlosser 원시근 정리](problems/guo-schlosser-fourth-power/) | 두 상한에 대한 $\Phi_n(q)^4$ 합동식과 소수에서의 $p^4$ 합동식 | [전체](problems/guo-schlosser-fourth-power/verification.txt) | [PDF](problems/guo-schlosser-fourth-power/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/guo-schlosser-fourth-power/guo-schlosser-fourth-power.zip) |
 
-[원고 B 명제 5.3](finite-congruences/paper/main.pdf#page=14)에서 가중치 3 식을 Singer–Zhao가 수치로 관찰한 식의 원시 4차 단위근 성분과 비교합니다. [정수 증명서](finite-congruences/check/singer_jha.py)는 정리 5.1의 Lean 증명과 별개로 두 식의 동치를 확인합니다.
+[원고 B 명제 5.3](finite-congruences/paper/main.pdf#page=14)에서 가중치 3 식을 Singer–Zhao가 수치로 관찰한 식의 원시 4차 단위근 성분과 비교합니다. [두 식의 동치와 해당 성분의 등식](finite-congruences/lean/Four/SZMain.lean), [유한체에서의 원시근 존재](finite-congruences/lean/Four/SZField.lean), [$p=7$의 별도 식](finite-congruences/lean/Four/SZDelta.lean)을 모두 Lean으로 검증했습니다. [정수 증명서](finite-congruences/check/singer_jha.py)로 소행렬식도 검산할 수 있습니다.
 
 **전체**는 명시된 조건에서 핵심 명제를 검증했다는 뜻입니다. 검증 열을 누르면 정리의 정확한 타입과 가정을 볼 수 있습니다.
 
@@ -44,6 +44,8 @@ $n$이 소수이면 Guo–Schlosser 추측 3의 법은 $[n]\Phi_n(q)^3=\Phi_n(q)
 - **H · Lang의 압력 다항식 추측 중 교대부호 조건의 반례** — [PDF](problems/lang-conjecture-vi/lang-vi.pdf) · [LaTeX](problems/lang-conjecture-vi/lang-vi.tex) · [arXiv ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/lang-conjecture-vi/lang-vi-arxiv.zip) · [Lean](problems/lang-conjecture-vi/lean/) · [계수 목록](problems/lang-conjecture-vi/checks/results.txt) · [커널 검증 기록](problems/lang-conjecture-vi/lean/replay.txt) · [한국어 해설](problems/lang-conjecture-vi/README.ko.md)
 
 ## 한 문제만 다시 검증하기
+
+[전체 커널 검증 기록](verification/)에서 9개 프로젝트의 검증 범위, 소스 해시, 재현 명령 및 남은 가정을 확인할 수 있습니다.
 
 Git, Bash, [elan](https://github.com/leanprover/elan)을 설치합니다. **Dousse–Kim 7.2** 전체 ZIP을 푼 폴더에서는 다음 명령을 실행합니다.
 

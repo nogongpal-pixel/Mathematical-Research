@@ -26,7 +26,7 @@ Open a problem for the statement, proof method, source references and Lean entry
 | [Guo–Schlosser · Conjecture 3](problems/guo-schlosser-3/) | Counterexamples at $n=12$ and $27$ for both bounds | [Counterexamples](problems/guo-schlosser-3/verification.txt) | [PDF](problems/guo-schlosser-3/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/guo-schlosser-3/guo-schlosser-3.zip) |
 | [Guo–Schlosser · Fourth power](problems/guo-schlosser-fourth-power/) | Both truncations modulo $\Phi_n(q)^4$ and the prime specialization modulo $p^4$ | [Full](problems/guo-schlosser-fourth-power/verification.txt) | [PDF](problems/guo-schlosser-fourth-power/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/guo-schlosser-fourth-power/guo-schlosser-fourth-power.zip) |
 
-[Proposition 5.3 of manuscript B](finite-congruences/paper/main.pdf#page=14) compares the weight-three identity with the primitive fourth-root component of a numerical relation reported by Singer and Zhao. The [integer certificate](finite-congruences/check/singer_jha.py) checks that comparison separately from the Lean proof of Theorem 5.1.
+[Proposition 5.3 of manuscript B](finite-congruences/paper/main.pdf#page=14) compares the weight-three identity with the primitive fourth-root component of a numerical relation reported by Singer and Zhao. [Lean proves the comparison](finite-congruences/lean/Four/SZMain.lean), the identity in the primitive component, [existence of a root](finite-congruences/lean/Four/SZField.lean) and the [regular formula at 7](finite-congruences/lean/Four/SZDelta.lean). The [integer certificate](finite-congruences/check/singer_jha.py) also checks the minor.
 
 **Full** covers the main statement under its stated hypotheses. The log links show the exact types and assumptions.
 
@@ -59,6 +59,8 @@ For prime $n$, the Guo–Schlosser modulus $[n]\Phi_n(q)^3$ equals $\Phi_n(q)^4$
 [PDF](problems/lang-conjecture-vi/lang-vi.pdf) · [LaTeX](problems/lang-conjecture-vi/lang-vi.tex) · [arXiv ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/lang-conjecture-vi/lang-vi-arxiv.zip) · [Lean](problems/lang-conjecture-vi/lean/) · [Exact coefficients](problems/lang-conjecture-vi/checks/results.txt) · [Kernel replay](problems/lang-conjecture-vi/lean/replay.txt) · [한국어 해설](problems/lang-conjecture-vi/README.ko.md)
 
 ## Verify one result
+
+The [combined kernel report](verification/) covers all nine Lean projects. It includes the checked statements, source hashes, replay commands and remaining mathematical hypotheses.
 
 With Git, Bash and [elan](https://github.com/leanprover/elan) installed, run the following from the repository root to check Ni’s Conjecture 3.1.
 

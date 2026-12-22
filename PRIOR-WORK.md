@@ -26,10 +26,11 @@
 
 **소수 특수화.** $q=1$이고 상한이 $p-1$인 경우 $d=5$의 허용되는 모든 $r$에 대해 [Guo–Liu–Schlosser 정리 1](https://arxiv.org/pdf/2012.13672v1#page=2)이 $p^4$ 합동식을 증명했다. [Wang 정리 1.2](https://arxiv.org/pdf/2306.02635v1#page=3)는 홀수 소수에서 $p^5$ 정밀도의 보정항을 구했다. $d=7,r=1$에는 [Jha 정리 1.1](https://doi.org/10.5281/zenodo.22761347)이 있다. [원고 B §3](finite-congruences/paper/main.pdf#page=6)에서 짧은 상한으로 옮기는 이유도 설명한다.
 
-**가중치 3.** $p>7$, $p\equiv3\pmod4$에서 $i^2=-1$이라 하자. Singer–Zhao의 식을 이 성분에서 평가한 차이를 $S$, 정리 5.1의 차이를 $\Delta$라 하면 $S=576(1-i)\Delta$이다. 두 차이 모두 좌변에서 우변을 뺀 값이다. $X=\pm1$인 다른 두 성분은 이 비교의 범위 밖이다. [원고 B §5.3](finite-congruences/paper/main.pdf#page=14)의 [정수 증명서](finite-congruences/check/singer_jha.py)는 Lean 증명과 별개로 다음 명령으로 확인할 수 있다.
+**가중치 3.** $p>7$, $p\equiv3\pmod4$에서 $i^2=-1$이라 하자. Singer–Zhao의 식을 이 성분에서 평가한 차이를 $S$, 정리 5.1의 차이를 $\Delta$라 하면 $S=576(1-i)\Delta$이다. 두 차이 모두 좌변에서 우변을 뺀 값이다. $X=\pm1$인 다른 두 성분은 이 비교의 범위 밖이다. [원고 B §5.3](finite-congruences/paper/main.pdf#page=14)의 [Lean 증명](finite-congruences/lean/Four/SZMain.lean)은 유한합에서 두 식의 동치를 보이고 [유한체에서의 원시근 존재](finite-congruences/lean/Four/SZField.lean)도 검증한다. 아래 두 명령은 정수 증명서와 생성한 Lean 소스를 확인한다.
 
 ~~~sh
 python3 -B finite-congruences/check/singer_jha.py
+python3 -B finite-congruences/check/export_singer.py --check
 ~~~
 
 ## English
@@ -46,7 +47,7 @@ This comparison of eight manuscripts and fifteen results is dated 22 December 20
 | [B · Guo–Schlosser 3](problems/guo-schlosser-3/) | For reduced numerators the examples at $n=12,27$ obstruct the factor $[n]$ at a cube root in [Conjecture 3, Lemma 3 and Theorem 2](https://arxiv.org/abs/2101.09753v1). |
 | [B · Fourth power](problems/guo-schlosser-fourth-power/) | Theorem 3.1 raises the [third power](https://doi.org/10.1017/S0004972721000630) to the fourth at primitive roots, including [Guo–Liu–Schlosser (4.1)](https://arxiv.org/pdf/2012.13672v1#page=8). The ordinary $d=5$ congruence and its refinement for odd primes appear in [Theorem 1](https://arxiv.org/pdf/2012.13672v1#page=2) and [Wang, Theorem 1.2](https://arxiv.org/pdf/2306.02635v1#page=3). [Jha](https://doi.org/10.5281/zenodo.22761347) treats $d=7,r=1$. |
 | [B · Prime powers](problems/jha-prime-powers/) | [Jha](https://doi.org/10.5281/zenodo.24769400) proves the three prime cases and asks about VII. His [follow-up, Theorem B](https://doi.org/10.5281/zenodo.24817103), gives precision $p^{2r+3}$ for VII upon specialization. Theorem 4.1 determines the next digit for VII, VIII and IX. |
-| [B · Weight three](problems/jha-weight-three/) | [Singer and Zhao, p. 16](https://arxiv.org/pdf/1512.03691v1#page=16), report numerical evidence. [Proposition 5.3](finite-congruences/paper/main.pdf#page=14) proves equivalence at a primitive fourth root for the primes in Theorem 5.1. The [integer check](finite-congruences/check/singer_jha.py) is separate from the Lean proof of that theorem. |
+| [B · Weight three](problems/jha-weight-three/) | [Singer and Zhao, p. 16](https://arxiv.org/pdf/1512.03691v1#page=16), report numerical evidence. [Proposition 5.3](finite-congruences/paper/main.pdf#page=14) proves equivalence at a primitive fourth root for the primes in Theorem 5.1. [Lean](finite-congruences/lean/Four/SZMain.lean) checks the equivalence and the colored identity. The [integer check](finite-congruences/check/singer_jha.py) also verifies the minor. |
 | [B · Weight four](problems/jha-weight-four/) | [Jha, §8.3](https://doi.org/10.5281/zenodo.24769400), gives rank gaps. The explicit rows produce the indicated gains in the specified projection. Individual unpublished rows cannot be compared. |
 | [C · Dousse–Kim 4.4](problems/dousse-kim-4-4/) | [Munagi and Ngubane, Conjecture 1.3](https://doi.org/10.33039/ami.2023.10.001), revisit the overpartition question. The paper proves monotonicity in positive degree for both parities. |
 | [D · Dousse–Kim 7.2](problems/dousse-kim-7-2/) | All overline counts are summed at $t=1$. [Remark 2](https://arxiv.org/pdf/1701.07915v2#page=18) explains the distinct peaks. The [three-color counterexample](https://doi.org/10.5281/zenodo.23718211) concerns a different array. |

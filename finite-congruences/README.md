@@ -7,7 +7,7 @@
 ## 읽는 순서
 
 1. `paper/main.pdf`의 정리와 7절을 함께 읽어 주세요. 절마다 기호를 새로 정의합니다.
-2. `lean/README.md`에 정리별 가정과 명령어가 있습니다. `lean/verification.txt`는 검사한 타입, 사용 공리, 커널 재검사 결과와 소스 해시를 담습니다.
+2. `lean/README.md`에 정리별 가정과 명령어가 있습니다. `lean/verification.txt`는 검사한 타입, 사용 공리, 커널 재검사 결과를 담습니다. 소스 해시는 별도 파일 `SHA256SUMS.txt`에 있습니다.
 3. `check/checks.txt`에 별도 검산 기록이 있습니다. `check/weight4/w4cert.json`은 가중치 4의 세 정수 선형결합을 지정합니다.
 
 | 대상 | 결과와 한계 |
@@ -23,7 +23,7 @@
 - **§2** · [Liu의 소수 합동식](https://doi.org/10.4064/cm7462-11-2018)과 [Ni의 추측 3.1](https://arxiv.org/pdf/2607.04583v2#page=13)을 구분합니다. 추측의 대상은 $n\equiv3\pmod4$이며 정리 2.1은 다른 홀수 잉여류도 포함합니다.
 - **§3** · 소수의 경우 $d=5$는 [Guo–Liu–Schlosser](https://arxiv.org/pdf/2012.13672v1#page=2)와 [Wang](https://arxiv.org/pdf/2306.02635v1#page=3), $d=7,r=1$은 [Jha](https://doi.org/10.5281/zenodo.22761347)의 결과와 비교합니다. 원시근 가분성과 합성수의 추가 인수는 서로 다른 조건입니다.
 - **§4** · VII에 대한 [Jha의 후속 정리 B](https://doi.org/10.5281/zenodo.24817103)를 $N=p^r$에서 특수화하여 얻는 $p^{2r+3}$과 세 급수의 $p^{2r+4}$ 결과를 비교합니다.
-- **§5.3** · [Singer–Zhao의 2015년 공개본 16쪽](https://arxiv.org/pdf/1512.03691v1#page=16)에 수치로 제시된 식을 $i^2=-1$인 성분에서 평가합니다. 정리 5.1의 좌변과 우변의 차를 $\Delta$라 하면 원문의 차는 $576(1-i)\Delta$입니다. [검산 코드](check/singer_jha.py)는 304개 행 중 독립인 110개를 선택하고, 두 정수 선형결합을 115개 열 전체에서 대조합니다. 이 비교는 정리 5.1의 Lean 검증과 별개입니다.
+- **§5.3** · [Singer–Zhao의 2015년 공개본 16쪽](https://arxiv.org/pdf/1512.03691v1#page=16)에 수치로 제시된 식을 $i^2=-1$인 성분에서 평가합니다. 정리 5.1의 좌변과 우변의 차를 $\Delta$라 하면 원문의 차는 $576(1-i)\Delta$입니다. [검산 코드](check/singer_jha.py)는 304개 행 중 독립인 110개를 선택하고, 두 정수 선형결합을 115개 열 전체에서 대조합니다. [Lean](lean/Four/SZMain.lean)은 두 결합에 실제로 쓰인 108개 관계식을 유한합에서 증명하고, 두 식의 동치와 원시 성분의 등식을 검증합니다. [유한체에서의 존재 증명](lean/Four/SZField.lean)과 [$p=7$의 별도 식](lean/Four/SZDelta.lean)도 포함합니다. 소행렬식은 Python에서 검산합니다.
 - **§6** · 명시한 240열 행렬에서 랭크 증가를 보입니다. 원문이 개별적으로 명시하지 않은 세 식과의 동일성은 주장하지 않습니다.
 
 ## 재현
@@ -61,12 +61,12 @@ bash check.sh
 cd ../..
 ~~~
 
-GitHub 저장소를 복제했다면 저장소 루트의 [문제별 재현 안내](https://github.com/nogongpal-pixel/Mathematical-Research/tree/main/problems/jha-prime-powers#kernel-verification)를 따르세요. 논문 B의 문제별 검증 목록 여섯 개에서 총 35개의 정리와 보조정리를 확인할 수 있습니다.
+GitHub 저장소를 복제했다면 저장소 루트의 [문제별 재현 안내](https://github.com/nogongpal-pixel/Mathematical-Research/tree/main/problems/jha-prime-powers#kernel-verification)를 따르세요. 논문 B의 문제별 검증 목록 여섯 개에서 총 41개의 정리와 보조정리를 확인할 수 있습니다.
 
 추가 검산에는 Python 3.10 이상과 SymPy 1.14.0을 권장합니다. 가중치 4의 유리수 소거 자체에는 Python 표준 라이브러리만 사용합니다.
 
 ```sh
-python3 -B check/singer_jha.py
+python3 -B check/export_singer.py --check
 bash check/run.sh
 python3 -B check/weight4/export_semantic.py --check
 ```
