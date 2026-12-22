@@ -6,10 +6,11 @@ Number theory, partitions, hypergeometric series, mathematical physics and forma
 
 ## Problems
 
-Open a problem for the statement, proof method, source references and Lean entry points. The two hook inequalities share manuscript F. The ladder-box and Dousse–Kim entries contain standalone manuscripts. The remaining PDFs are reading editions of manuscripts A and B. Each ZIP includes the proof, LaTeX, Lean project and replay record for that entry.
+Open a problem for the statement, proof method, source references and Lean entry points. The two hook inequalities share manuscript F. The A₃, ladder-box and Dousse–Kim entries contain standalone manuscripts. The remaining PDFs are reading editions of manuscripts A and B. Each ZIP includes the proof, LaTeX, Lean project and replay record for that entry.
 
 | Problem | Result | Lean | Files |
 | --- | --- | --- | --- |
+| [He–Li–Yang · A₃ symbols](problems/a3-symbols/) | Dimension in every weight with physical first entries | [Full](problems/a3-symbols/lean/replay.txt) | [PDF](problems/a3-symbols/a3.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/a3-symbols/a3-symbols.zip) |
 | [Rogers–Ramanujan · Hook bias](problems/hook-bias/#rogers-ramanujan) | For fixed $t\ge 3$ and all large $n$, $r_{1,t}(n)<r_{2,t}(n)$ | [Assumes one-hook limit](problems/hook-bias/lean/replay.txt) | [PDF](problems/hook-bias/paper/HookBias.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/hook-bias/hook-bias.zip) |
 | [Little Göllnitz · Hook bias](problems/hook-bias/#little-göllnitz) | For fixed $t\ge 3$ and all large $n$, $g_{1,t}(n)<g_{2,t}(n)$ | [Assumes one-hook limit](problems/hook-bias/lean/replay.txt) | [PDF](problems/hook-bias/paper/HookBias.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/hook-bias/hook-bias.zip) |
 | [Feynman ladder box · (A.3)–(A.6)](problems/ladder-box/) | Four Laurent coefficients for every positive loop count, starting from the Schwinger integral | [Full](problems/ladder-box/lean/statements.txt) | [PDF](problems/ladder-box/ladder.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/ladder-box/ladder-box.zip) |
@@ -48,6 +49,9 @@ For prime $n$, the Guo–Schlosser modulus $[n]\Phi_n(q)^3$ equals $\Phi_n(q)^4$
 **F · Fixed-length hook biases for the first Rogers–Ramanujan and little Göllnitz identities**
 [PDF](problems/hook-bias/paper/HookBias.pdf) · [LaTeX](problems/hook-bias/paper/main.tex) · [arXiv ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/hook-bias/hook-bias-arxiv.zip) · [Lean](problems/hook-bias/lean/) · [Kernel replay](problems/hook-bias/lean/replay.txt) · [Verification scope](problems/hook-bias/#proof-and-verification)
 
+**G · Counting integrable A₃ symbols with the penta-ladder first entries**
+[PDF](problems/a3-symbols/a3.pdf) · [LaTeX](problems/a3-symbols/a3.tex) · [arXiv ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/a3-symbols/a3-arxiv.zip) · [Lean](problems/a3-symbols/lean/) · [Kernel replay](problems/a3-symbols/lean/replay.txt) · [한국어 해설](problems/a3-symbols/README.ko.md)
+
 ## Verify one result
 
 With Git, Bash and [elan](https://github.com/leanprover/elan) installed, run the following from the repository root to check Ni’s Conjecture 3.1.
@@ -57,7 +61,7 @@ With Git, Bash and [elan](https://github.com/leanprover/elan) installed, run the
 bash problems/check.sh ni-3-1
 ~~~
 
-The six manuscripts use seven Lean projects, all pinned to Lean and Mathlib 4.24.0. The prime-power proof has a dedicated [project and replay](problems/jha-prime-powers/lean/). The [verification guide](problems/README.md) explains the kernel replay, local builds and checksums.
+The seven manuscripts use eight Lean projects, all pinned to Lean and Mathlib 4.24.0. The prime-power proof has a dedicated [project and replay](problems/jha-prime-powers/lean/). The [verification guide](problems/README.md) explains the kernel replay, local builds and checksums.
 
 ## Authorship and review
 

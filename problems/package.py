@@ -287,6 +287,46 @@ def ladder_contents(folder):
     return data
 
 
+def a3_contents(folder):
+    """Check the A3 project, its recorded replay and both smaller archives."""
+    files = ['README.md', 'README.ko.md', 'PROBLEM.md', 'check.sh', 'a3.pdf',
+             'a3.tex', 'a3-arxiv.zip', 'a3-lean.zip', 'checks/README.md',
+             'checks/check_symbols.py', 'checks/results.txt', 'checks/results7.txt',
+             'lean/A3.lean', 'lean/README.md', 'lean/Statements.lean', 'lean/Replay.lean',
+             'lean/lakefile.toml', 'lean/lake-manifest.json', 'lean/lean-toolchain',
+             'lean/verify.sh', 'lean/verify.txt', 'lean/statements.txt', 'lean/replay.txt']
+    data = {name: read(folder / name) for name in files}
+    # Follow the local imports rather than copying generated Lean artifacts.
+    pending, modules = ['A3'], set()
+    while pending:
+        mod = pending.pop()
+        if mod in modules:
+            continue
+        modules.add(mod)
+        name = 'lean/' + mod.replace('.', '/') + '.lean'
+        data[name] = read(folder / name)
+        pending.extend(re.findall(r'^import (A3(?:\.\w+)+)$', data[name].decode(), re.M))
+
+    log = data['lean/replay.txt'].decode()
+    rows = re.findall(r'^(A3(?:\.\w+)*)  (\d+) declarations$', log, re.M)
+    total = sum(int(count) for _, count in rows)
+    summary = f'Kernel replay passed for {total} declarations in {len(rows)} modules.'
+    if (sorted(modules) != sorted(name for name, _ in rows)
+            or not log.rstrip().endswith(summary)
+            or not data['lean/verify.txt'].endswith(data['lean/statements.txt'] + data['lean/replay.txt'])
+            or 'Axioms used: #[propext, Classical.choice, Quot.sound]' not in log
+            or not all(f'Verified A3.{name}\n' in log for name in
+                       ('conjecture', 'generating_function', 'Alphabet.rationalDlog_linearIndependent'))):
+        raise ValueError('Check the A3 module list, verification logs and replay counts')
+
+    build_archive(folder / 'a3-arxiv.zip', {'a3.tex': data['a3.tex']}, True)
+    lean = {f'{folder.name}/{name}': body for name, body in data.items()
+            if name.startswith('lean/') or name in ('PROBLEM.md', 'a3.pdf', 'a3.tex')}
+    build_archive(folder / 'a3-lean.zip', lean, True)
+    data['SHA256SUMS.txt'] = hashes(data)
+    return data
+
+
 def build_archive(archive, data, check):
     if not check:
         with ZipFile(archive, 'w') as z:
@@ -310,6 +350,8 @@ def build(folder, check):
         lean, data = hook_contents(folder)
         build_archive(folder / 'hook-bias-lean.zip', lean, check)
         build_archive(folder / 'hook-bias-arxiv.zip', {'main.tex': data['paper/main.tex']}, check)
+    elif folder.name == 'a3-symbols':
+        data = a3_contents(folder)
     elif folder.name == 'ladder-box':
         data = ladder_contents(folder)
     elif folder.name == 'jha-prime-powers':
@@ -325,7 +367,7 @@ if __name__ == '__main__':
     parser.add_argument('problems', nargs='*')
     args = parser.parse_args()
     slugs = sorted({p.parent.name for p in HERE.glob('*/Audit.lean')} |
-                   {'dousse-kim-7-2', 'jha-prime-powers', 'ladder-box', 'hook-bias'})
+                   {'dousse-kim-7-2', 'jha-prime-powers', 'ladder-box', 'hook-bias', 'a3-symbols'})
     for slug in args.problems or slugs:
         if slug not in slugs:
             parser.error(f'Unknown problem {slug}')

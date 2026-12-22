@@ -37,3 +37,9 @@ __pycache__/
 /problems/hook-bias/paper/main.out
 /problems/hook-bias/paper/main.pdf
 /problems/hook-bias/paper/main.synctex.gz
+
+/problems/a3-symbols/lean/.lake/
+/problems/a3-symbols/a3.aux
+/problems/a3-symbols/a3.log
+/problems/a3-symbols/a3.out
+/problems/a3-symbols/a3.synctex.gz

@@ -1,0 +1,47 @@
+def A3.Alphabet.polyLetter : Fin 9 → Poly :=
+fun x =>
+  match x with
+  | 0 => MvPolynomial.X 0
+  | 1 => MvPolynomial.X 1
+  | 2 => MvPolynomial.X 2
+  | 3 => 1 - MvPolynomial.X 0
+  | 4 => 1 - MvPolynomial.X 1
+  | 5 => 1 - MvPolynomial.X 2
+  | 6 => 1 - MvPolynomial.X 0 * MvPolynomial.X 2
+  | 7 => 1 - MvPolynomial.X 1 * MvPolynomial.X 2
+  | 8 => 1 - MvPolynomial.X 0 - MvPolynomial.X 1 + MvPolynomial.X 0 * MvPolynomial.X 1 * MvPolynomial.X 2
+def A3.Alphabet.rationalDlog : Fin 9 → Fin 3 → K :=
+fun i r => (algebraMap Poly K) ((MvPolynomial.pderiv r) (polyLetter i)) / (algebraMap Poly K) (polyLetter i)
+def A3.Alphabet.rationalMinor : Plane → Fin 9 → Fin 9 → K :=
+fun p i j => rationalDlog i p.left * rationalDlog j p.right - rationalDlog i p.right * rationalDlog j p.left
+def A3.Alphabet.RationalWedge : Mat → Prop :=
+fun x => ∀ (p : Plane), ∑ i, ∑ j, rationalMinor p i j * (algebraMap Poly K) (MvPolynomial.C (x i j)) = 0
+A3.Alphabet.rational_iff (x : Mat) : RationalWedge x ↔ Wedge x
+A3.Alphabet.logWedge_iff (x : Mat) : LogWedge x ↔ Wedge x
+A3.Alphabet.dlog_independent (c : Fin 9 → ℚ)
+  (h : ∀ (a : Fin 3 → ℚ), Regular a → ∀ (r : Fin 3), ∑ i, dlog a i r * c i = 0) : c = 0
+A3.Alphabet.rationalDlog_linearIndependent : LinearIndependent ℚ rationalDlog
+A3.mem_symbolSpace (k : ℕ) (f : SeqQ) :
+  f ∈ symbolSpace k ↔
+    ((∀ (u v : Word), RationalWedge fun i j => f (u ++ i :: j :: v)) ∧
+        ∀ (i : Letter), 3 ≤ ↑i → ∀ (v : Word), f (i :: v) = 0) ∧
+      ∀ (w : Word), List.length w ≠ k → f w = 0
+A3.finite_symbolSpace (k : ℕ) : Module.Finite ℚ ↥(symbolSpace k)
+A3.symbolEquiv (k : ℕ) : ↥(symbolSpace k) ≃ₗ[ℚ] NormalWords Normal k → ℚ
+A3.unique_normal (f : SeqQ) : f ∈ space → (∀ (w : Word), Normal w → f w = 0) → f = 0
+A3.extend_homogeneous (n : ℕ) (g : SeqQ) (hg : supported n g) :
+  ∃ f ∈ space, (∀ (w : Word), Normal w → f w = g w) ∧ supported n f
+A3.symbolSpace_eq (k : ℕ) : symbolSpace k = symbols k
+A3.count_Normal (n : ℕ) : 2 * normalCount Normal (n + 1) + 2 ^ n = 3 * 4 ^ n + 4 * 3 ^ n
+A3.weight_zero : Module.finrank ℚ ↥(symbols 0) = 1
+A3.conjecture (k : ℕ) (hk : 1 ≤ k) :
+  ↑(Module.finrank ℚ ↥(symbolSpace k)) = 3 / 2 * 4 ^ (k - 1) + 2 * 3 ^ (k - 1) - 2 ^ (↑k - 2)
+A3.dimension (n : ℕ) : 2 * Module.finrank ℚ ↥(symbols (n + 1)) + 2 ^ n = 3 * 4 ^ n + 4 * 3 ^ n
+A3.generating_function :
+  (1 - 2 * PowerSeries.X) * (1 - 3 * PowerSeries.X) * (1 - 4 * PowerSeries.X) * symbolSeries =
+    (1 - PowerSeries.X) * (1 - 5 * PowerSeries.X + 5 * PowerSeries.X ^ 2)
+'A3.conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A3.symbolEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A3.generating_function' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A3.Alphabet.dlog_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A3.Alphabet.rationalDlog_linearIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]

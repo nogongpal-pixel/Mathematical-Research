@@ -1,0 +1,11 @@
+Polynomial coefficient rows: 144
+Wedge rank: 26
+weight  variables  rank  dimension
+     1          9     6          3
+     2         27    16         11
+     3         99    59         40
+     4        360   214        146
+     5       1314   776        538
+     6       4842  2836       2006
+     7      18054 10484       7570
+All intermediate kernel bases checked. All dimensions match.

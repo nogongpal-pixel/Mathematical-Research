@@ -1,0 +1,445 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{19,64,120}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Counting integrable A3 symbols with the penta-ladder first entries}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\h}{\mathfrak h}
+\newcommand{\Lfr}{\mathbb L}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dl}{\mathrm d\log}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\Lie}{Lie}
+\newtheorem*{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newtheorem{prop}[lem]{Proposition}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\title{Counting integrable $A_3$ symbols with the\\penta-ladder first entries\thanks{Research draft. The disclosure at the end describes the role of AI in this work.}}
+\author{}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+He, Li and Yang conjectured a formula for the dimension of the space of
+integrable symbols on the nine-letter penta-ladder alphabet with physical
+first entries. We prove the formula in every weight. Dualizing the
+first-entry condition gives a right ideal in an enveloping algebra.
+We compute its quotient series by forgetting one marked point and
+describing the resulting Lie subalgebra in a free Lie algebra on four
+generators. A second proof in Lean gives explicit coordinates on the symbol space.
+\end{abstract}
+
+\section{The dimension problem}
+
+Let $u,v,w$ be algebraically independent over $\Q$. The alphabet of
+interest in the study of penta-ladder integrals is
+\begin{equation}\label{alphabet}
+ \mathcal A=\{u,v,w,1-u,1-v,1-w,1-uw,1-vw,1-u-v+uvw\}.
+\end{equation}
+Write $V$ for the $\Q$-span of the forms $\dl A$ for $A\in\mathcal A$
+and $F=\langle\dl u,\dl v,\dl w\rangle_{\Q}$. Put $W=\operatorname{im}\mu$
+for the map
+\[
+ \mu\colon V\otimes V\longrightarrow\Omega^2_{\Q(u,v,w)/\Q},
+ \qquad \alpha\otimes\beta\longmapsto\alpha\wedge\beta .
+\]
+All spans and tensor products are over $\Q$, including the span defining $W$.
+For $k\ge1$ let $S_k$ consist of the tensors in $F\otimes V^{\otimes(k-1)}$
+killed by $\mu$ in each adjacent pair of slots. In particular $S_1=F$.
+We keep products and impose no further adjacency restrictions. Set $S_0=\Q$.
+
+\begin{thm}\label{main}
+For every $k\ge1$, the dimension $d_k=\dim S_k$ is
+\begin{equation}\label{answer}
+ \boxed{\displaystyle d_k=\frac32\,4^{k-1}+2\cdot3^{k-1}-2^{k-2}.}
+\end{equation}
+\end{thm}
+
+He, Li and Yang~\cite{HLY} state this conjecture immediately after
+(2.20) in Section 2.4 of the published paper, or after (2.19) in arXiv v3.
+The sequence starts $3,11,40,146,538,2006$. The extra adjacency
+conditions discussed immediately afterwards give a different space.
+Our result counts admissible symbols and makes no assertion that
+individual integrals realize every such symbol.
+
+The unrestricted $A_3$ series is known~\cite[(3.1)]{HS}. Related
+recursions with restrictions on initial entries were studied for
+rank-two alphabets in~\cite[Section 2.2.1]{HLTY}. Our task is to
+compute the precise correction from $V$ to $F$ in the first slot.
+
+\newpage
+\section{Logarithmic forms and the dual algebra}\label{forms}
+
+Following the change of variables in~\cite[Section 2.2]{HLY}, put
+$z_1=-X$, $z_2=-Y$, $z_3=-X/Z$. Equivalently, make the substitution
+\[
+ u=\frac1{1-Y},\qquad v=\frac Z{Z-X},\qquad w=1-X.
+\]
+The inverse is $X=1-w$, $Y=1-1/u$, $Z=vX/(v-1)$. The remaining
+six letters of~\eqref{alphabet} become, in order,
+\[
+ \frac{-Y}{1-Y},\quad \frac{-X}{Z-X},\quad X,\quad
+ \frac{X-Y}{1-Y},\quad \frac{X(Z-1)}{Z-X},\quad
+ \frac{X(Y-Z)}{(1-Y)(Z-X)} .
+\]
+Let $E$ be the unordered pairs of points in $\{0,1,X,Y,Z\}$ except $01$.
+Write $\omega_{ij}=\dl(i-j)=\omega_{ji}$ and $\omega_{01}=0$.
+The factorizations give
+\begin{equation}\label{FV}
+ V=\langle \omega_{ij}:ij\in E\rangle,\qquad
+ F=\langle\omega_{1X},\omega_{1Y},\omega_{0Z}-\omega_{XZ}\rangle .
+\end{equation}
+Indeed one recovers the logarithmic differentials of
+$1-Y,1-X,X,Y,Z-X,Z,X-Y,Z-1,Y-Z$ successively from the letters.
+Residues at the generic points of the nine distinct hyperplanes
+$i=j$ prove independence.
+
+\begin{lem}\label{wedge}
+Order the points with $0,1$ first, and call the later endpoint of an edge
+its upper endpoint. The wedges of edges with distinct upper endpoints,
+taken in increasing order of these endpoints, form a basis of $W$.
+\end{lem}
+\begin{proof}
+The identity
+\[
+ \omega_{ij}\wedge\omega_{iB}
+ +\omega_{iB}\wedge\omega_{jB}
+ +\omega_{jB}\wedge\omega_{ij}=0
+\]
+follows by clearing the three denominators. It eliminates any pair
+with common upper endpoint $B$. In particular
+$\omega_{0B}\wedge\omega_{1B}=0$.
+For independence let $B$ be the last point. A relation takes the form
+$\beta+\sum_{i<B}\alpha_i\wedge\omega_{iB}=0$ with $\beta$ and
+$\alpha_i$ built entirely from the earlier points. Contracting with
+$\partial/\partial B$ yields $\sum_{i<B}\alpha_i/(B-i)=0$.
+Partial fractions in $B$ give $\alpha_i=0$ for each $i$. Independence
+of the one-forms and induction on the number of moving points finish
+the proof.
+\end{proof}
+
+Thus $\dim W=2\cdot3+2\cdot4+3\cdot4=26$. Let $t_{ij}=t_{ji}$ be the
+basis of $V^*$ dual to the edge forms. Define the ordinary Lie algebra
+$\g$, graded by bracket length, on these nine generators with relations
+\begin{equation}\label{relations}
+ [t_{ij},t_{kl}]=0,\qquad [t_{ij},t_{ik}+t_{jk}]=0
+\end{equation}
+for disjoint edges in the first case and for every ordering of a triangle
+with all three edges in $E$ in the second. This is a form of the
+infinitesimal braid presentation familiar from iterated integrals on
+moduli spaces~\cite[(3.16)--(3.19)]{DD}.
+
+The image of $\mu^*\colon W^*\to V^*\otimes V^*$ is exactly the span
+of~\eqref{relations} interpreted as commutators. Indeed the twelve
+disjoint edge pairs each contribute one independent wedge. In each of
+the seven full triangles, writing the forms as $p,q,r$ in cyclic order,
+the only relation is $p\wedge q+q\wedge r+r\wedge p=0$ by
+Lemma~\ref{wedge}. The row space thus consists of differences of the
+three cyclic commutators, as in~\eqref{relations}. Triangles containing
+$01$ contribute zero.
+
+\newpage
+\section{The first slot as a right ideal}\label{dual}
+
+For a positively graded Lie algebra $\mathfrak l$, write $H_{\mathfrak l}$
+for the Hilbert series of its enveloping algebra $U(\mathfrak l)$.
+All graded pieces used below are finite dimensional. Write $\Lfr(P)$
+for the free Lie algebra on a set $P$. Its enveloping algebra is the
+free associative algebra on $P$. We will use the Poincar\'e--Birkhoff--Witt
+theorem (PBW) in its ordered basis form.
+
+By~\eqref{FV} the annihilator $F^\perp\subset V^*$ has basis
+\begin{equation}\label{six}
+ a=t_{0X},\quad b=t_{0Y},\quad c=t_{1Z},\quad d=t_{XY},\quad
+ e=t_{YZ},\quad f=t_{0Z}+t_{XZ}.
+\end{equation}
+Let $\h$ be the Lie subalgebra they generate in $\g$.
+
+\begin{lem}\label{quotient}
+The graded dual $\bigoplus_{k\ge0}S_k^*$ identifies with
+$U(\g)/\h U(\g)$ as a graded vector space. Consequently
+\begin{equation}\label{ratio}
+ D(t)=\sum_{k\ge0}\dim(S_k)t^k=\frac{H_{\g}(t)}{H_{\h}(t)} .
+\end{equation}
+\end{lem}
+\begin{proof}
+In each degree the annihilator of an intersection is the sum of the
+annihilators. The wedge tests place $\operatorname{im}\mu^*$ in every
+adjacent pair, with arbitrary tensors to its left and right. Together
+they give the two-sided ideal of $T(V^*)$ generated by~\eqref{relations}.
+The quotient is $U(\g)$ by the presentation of $\g$.
+The first-slot condition adds the right ideal $F^\perp U(\g)$.
+This equals $\h U(\g)$ since a right ideal is closed under commutators
+of its elements. In PBW order take a homogeneous basis of $\h$ first
+and then a homogeneous complement. Multiplication identifies
+$U(\g)$ with $U(\h)$ tensored with the span of ordered complement
+monomials. The right ideal corresponds to the positive-degree part
+of the first factor tensored with the second. This proves~\eqref{ratio}.
+\end{proof}
+
+\begin{lem}\label{forget}
+For the presentation~\eqref{relations} on any subset containing $0,1$,
+forgetting a moving point $B$ gives a split projection with free Lie
+kernel on $y_i=t_{iB}$ for the remaining points $i$.
+\end{lem}
+\begin{proof}
+The projection kills edges incident to $B$ and the remaining generators
+give a section. On the abstract free Lie algebra on the $y_i$, let an old
+generator $t_{ij}$ act by the derivation
+\begin{equation}\label{action}
+ D_{ij} y_i=[y_i,y_j],\qquad D_{ij} y_j=[y_j,y_i],\qquad
+ D_{ij} y_l=0\quad(l\notin\{i,j\}).
+\end{equation}
+Disjoint derivations commute. On the subalgebra generated by
+$y_i,y_j,y_k$, the sum $D_{ij}+D_{ik}+D_{jk}$ acts by
+$x\mapsto[x,y_i+y_j+y_k]$. It commutes with $D_{ij}$ because $D_{ij}$
+kills the sum of the three generators. Both derivations vanish on all
+other generators, proving the triangle relation. Hence the old algebra
+acts. The cross relations in the resulting semidirect product are
+exactly~\eqref{action}, equivalent to~\eqref{relations} involving $B$.
+There is no relation on $y_0,y_1$ from the missing edge $01$.
+The identity on generators therefore defines inverse maps between the
+two presentations.
+\end{proof}
+
+By PBW a graded extension gives the product of the kernel and quotient
+series. Adding $X,Z,Y$ in order gives
+\begin{equation}\label{ambient}
+ H_{\g}(t)=\frac1{(1-2t)(1-3t)(1-4t)}.
+\end{equation}
+
+\newpage
+\section{The subalgebra determined by the first entries}\label{kernel}
+
+Let $\pi$ forget $Y$. The image $\h_0=\pi(\h)$ lifts by the section of
+Lemma~\ref{forget} to the subalgebra generated by $a,c,f$. We identify
+it with this lift. Disjointness and the triangle $0XZ$ give
+$[a,c]=[a,f]=0$. Forgetting $X$ as well sends $c,f$ to $t_{1Z},t_{0Z}$,
+a free pair by Lemma~\ref{forget}, and kills $a$. Since $a$ is nonzero,
+\begin{equation}\label{image}
+ \h_0=\Q a\oplus\Lfr(c,f),\qquad H_{\h_0}(t)=\frac1{(1-t)(1-2t)}.
+\end{equation}
+
+In $\ker\pi=\Lfr(b,d,t_{1Y},e)$ make the linear change of generators
+$r=b+d$, $s=t_{1Y}$, so $\ker\pi=\Lfr(b,r,s,e)$.
+Let $I$ be the ideal generated by $e$ in $\Lfr(r,s,e)$, and set
+\[
+ J=\Q r+I,\qquad K=\Lie\langle b,J\rangle\subseteq\Lfr(b,r,s,e).
+\]
+Here $J$ is a Lie subalgebra since $[r,I]\subseteq I$.
+$K$ has degree-one part $\langle b,r,e\rangle$. The point is to
+recover every bracket in $r,s,e$ containing $e$.
+
+\begin{prop}\label{exact}
+The kernel of $\pi$ on $\h$ is precisely $K$.
+\end{prop}
+\begin{proof}
+Write $D_x=[x,-]$ on $\ker\pi$. Equation~\eqref{action} gives
+\begin{equation}\label{table}
+\begin{array}{c|cccc}
+        & b & r & s & e\\ \hline
+ D_a & [b,r] &0&0&0\\
+ D_c & 0&0&[s,e]&[e,s]\\
+ D_f & [b,e]&[r,e]&0&[e,r]
+\end{array}
+\end{equation}
+For example $D_f e=[e,b]+[e,d]=[e,r]$. Each row preserves $I$
+and takes $b,r$ into $K$. Thus $\h_0$ normalizes $K$, so $\h_0+K$
+is a Lie subalgebra containing all six elements of~\eqref{six}.
+As $\pi$ is injective on $\h_0$ and kills $K$, we get
+$N:=\h\cap\ker\pi\subseteq K$.
+
+Conversely $b,r,e$ belong to $N$, and $N$ is stable under $D_c,D_f$.
+We prove $I_n\subseteq N$ in each degree $n$ by induction, starting
+with $I_1=\Q e$. Every Lie monomial with at least two occurrences of
+$e$ lies in $[I,I]$. Indeed, at a bracket where two branches each
+contain $e$ the result lies in $[I,I]$, which is an ideal of
+$\Lfr(r,s,e)$ by Jacobi. Thus such monomials of degree $n$ are in
+$N$ by induction, since
+\[
+ [I,I]_n=\sum_{i=1}^{n-1}[I_i,I_{n-i}].
+\]
+
+The monomials with exactly one $e$ are spanned by
+$P(e)=\ad_{x_1}\cdots\ad_{x_m}e$, $x_i\in\{r,s\}$, by
+$\ad_{[x,y]}=[\ad_x,\ad_y]$. For $x=r,s$ put $T_r=-D_f$ and $T_s=-D_c$.
+By~\eqref{table}, $T_x e=[x,e]$ and $T_x r,T_x s\in I$.
+The derivation rule gives
+\[
+ T_x(P(e))\equiv P([x,e])\pmod{[I,I]},
+\]
+because differentiating an outer letter produces a second factor in
+$I$. Both derivations preserve $[I,I]$. Applying
+$T_{x_1},\ldots,T_{x_m}$ to $e$ in this order therefore produces
+$P(e)$ modulo $[I,I]$. The result is in $N$ and the degree-$n$ error
+is in $N$ by the preceding paragraph. This proves $I\subseteq N$ and
+hence $K\subseteq N$.
+\end{proof}
+
+\newpage
+\section{Counting words and extracting the coefficients}\label{count}
+
+The quotient of $\Lfr(r,s,e)$ by $I$ is $\Lfr(r,s)$.
+Also, $J/I=\Q r$. Applying PBW to both extensions gives
+\begin{equation}\label{J}
+ H_I(t)=\frac{1-2t}{1-3t},\qquad
+ H_J(t)=\frac{1-2t}{(1-t)(1-3t)}.
+\end{equation}
+To count $U(K)$, use PBW to embed it into the free associative
+algebra $\Q\langle b,r,s,e\rangle$. Its image is the associative
+subalgebra generated by $b$ and $B=U(J)\subseteq\Q\langle r,s,e\rangle$.
+Every word has a unique decomposition at the occurrences of $b$,
+allowing empty blocks. Consequently multiplication gives a graded
+vector space isomorphism
+\[
+ \bigoplus_{m\ge0}B^{\otimes(m+1)}[m]\ \xrightarrow{\ \sim\ }\ U(K),
+ \qquad
+ P_0\otimes\cdots\otimes P_m\longmapsto P_0 b P_1 b\cdots b P_m ,
+\]
+where $[m]$ raises degree by $m$. In fact for fixed $m$ the map
+on the full word spaces is injective by the unique cuts, hence also
+on their subspaces, and distinct $m$ give disjoint word supports. Thus
+\[
+ H_K(t)=\sum_{m\ge0}t^m H_J(t)^{m+1}
+       =\frac{H_J(t)}{1-tH_J(t)}
+       =\frac{1-2t}{1-5t+5t^2}.
+\]
+By Proposition~\ref{exact} and~\eqref{image} we obtain
+\[
+ H_{\h}(t)=H_{\h_0}(t)H_K(t)=\frac{1}{(1-t)(1-5t+5t^2)}.
+\]
+Substituting into~\eqref{ratio} using~\eqref{ambient} gives
+\begin{align*}
+ D(t)&=\frac{(1-t)(1-5t+5t^2)}{(1-2t)(1-3t)(1-4t)}\\
+     &=1+\frac{3t}{2(1-4t)}+\frac{2t}{1-3t}-\frac{t}{2(1-2t)}.
+\end{align*}
+Taking the coefficient of $t^k$ for $k\ge1$ proves~\eqref{answer}.
+\hfill$\square$
+
+\paragraph{Finite check.}
+As a check independent of the Lie presentation, multiply the wedges
+of~\eqref{alphabet} by the product of all nine letters and compare
+polynomial coefficients. This yields 26 independent rows. Extending
+a basis of $S_{k-1}$ by one letter and imposing the final wedge gives,
+at $k=7$, a matrix of rank $10\,484$ over $\Q$ on $9\cdot 2006=18\,054$
+variables, in agreement with $d_7=7570$.
+
+\paragraph{Normal coordinates.}
+The dimension also follows from an explicit choice of independent
+coefficients, which is useful for a formal proof. Put $p=t_{1X}$ and
+$q=t_{XZ}$ and use the ordered dual alphabet
+\[
+ (b,r,s,e\mid a,p,q\mid c,f).
+\]
+A symbol can be evaluated on words in this alphabet. Write
+$\epsilon$ for the empty word and $A^*$ for all finite words on $A$.
+The normal words are concatenations $yx$ with
+\begin{align*}
+ y&\in\{\epsilon\}\cup s\{r,s\}^*
+       \bigl(\{\epsilon\}\cup b\{b,r,s,e\}^*\bigr),\\
+ x&\in\{\epsilon\}\cup\{p,q\}\{a,p,q\}^* .
+\end{align*}
+For example the words of length one are $s,p,q$. In length two
+there are three words within the first block, two split across the
+blocks, and six within the second. Counting the two blocks gives
+\[
+ \left(1+\frac{t}{1-2t}\left(1+\frac{t}{1-4t}\right)\right)
+ \left(1+\frac{2t}{1-3t}\right)=D(t).
+\]
+
+\newpage
+\section{Formal verification by normal words}\label{formal}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+
+The accompanying Lean~4 proof constructs a linear equivalence
+\[
+ S_k\simeq \operatorname{Map}\bigl(\{w:w\text{ is normal of length } k\},\Q\bigr),
+\]
+giving a second proof of~\eqref{answer}.
+
+\paragraph{Starting equations.}
+The code computes $(\partial_i A)/A$ in the fraction field of $\Q[u,v,w]$.
+For each prefix and suffix, \texttt{A3.Alphabet.RationalWedge} sums
+each two-by-two minor against the rational coefficients of all $9^2$
+ordered pairs. The three vanishing conditions are equivalent to the 26
+relations in the adapted alphabet. The allowed original first letters
+have indices $0,1,2$.
+
+\paragraph{Uniqueness.}
+The first-entry condition kills words beginning with $b,r,e,a,c,f$.
+After any prefix in $\{r,s\}^*$, the letters $e,c,f$ still give zero.
+Indeed, if the three vanish after a prefix, $[c,e]=[e,s]$ and
+$[f,e]=[e,r]$ give vanishing for $se$ and $re$ there. Commuting
+$c,f$ with $r,s$ propagates the three vanishings. Suppose now that
+all normal coefficients vanish. Move an initial $a$ of the second
+block left through the first, using induction on the second block's
+length to discard commutator terms. The same argument orders the two
+blocks and then moves $c,f$ to the front. This gives
+\texttt{A3.unique\_normal}.
+
+\paragraph{Extension.}
+Given arbitrary normal coefficients, write $G(v,y)$ for the extended
+value on $yv$, with $y$ a first-block word and $v$ a word in higher
+letters. For $i\in\{a,c,f\}$ the boundary rule is
+$G(iv,y)=-G(v,[i,y])$, expanding brackets by derivation and evaluating
+linearly. The code extends the second block and then inserts $c,f$ using
+this rule and their commutators. On arbitrary input it processes each
+letter $i$ by updating the current table to
+\[
+ G_i(v,y)=
+ \begin{cases}
+ G(v,iy),& i\in\{b,r,s,e\},\\
+ G(iv,y)+G(v,[i,y]),& i\in\{a,p,q,c,f\}.
+ \end{cases}
+\]
+The commutator identities enforce all wedge tests, and the boundary
+conditions enforce the first entries. The extension recovers the
+original table and restricts to each weight, yielding
+\texttt{A3.symbolEquiv}.
+
+\paragraph{Scope.}
+Theorems \texttt{A3.conjecture} and \texttt{A3.generating\_function}
+give the dimension and the formal series identity. Lean verifies the
+normal-word proof. Sections~\ref{forms}--\ref{count} give the separate
+PBW argument.
+
+\paragraph{Use of AI.}
+The author requested this investigation. OpenAI Codex generated the
+derivations, manuscript, Lean formalization and check scripts and carried out the internal
+checks. The draft has not undergone independent human peer review.
+
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\small
+\bibitem{HLY}
+S.~He, Z.~Li and Q.~Yang,
+\emph{Notes on cluster algebras and some all-loop Feynman integrals},
+\href{https://doi.org/10.1007/JHEP06(2021)119}{JHEP \textbf{06} (2021) 119},
+\arx{2103.02796}.
+\bibitem{HS}
+T.~Harrington and M.~Spradlin,
+\emph{Cluster functions and scattering amplitudes for six and seven points},
+\href{https://doi.org/10.1007/JHEP07(2017)016}{JHEP \textbf{07} (2017) 016},
+\arx{1512.07910}.
+\bibitem{HLTY}
+S.~He, Z.~Li, Y.~Tang and Q.~Yang,
+\emph{Bootstrapping octagons in reduced kinematics from $A_2$ cluster algebras},
+\href{https://doi.org/10.1007/JHEP10(2021)084}{JHEP \textbf{10} (2021) 084},
+\arx{2106.03709}.
+\bibitem{DD}
+V.~Del Duca et al.,
+\emph{Multi-Regge kinematics and the moduli space of Riemann spheres with
+marked points}, \href{https://doi.org/10.1007/JHEP08(2016)152}{JHEP
+\textbf{08} (2016) 152}, \arx{1606.08807}.
+\end{thebibliography}
+\end{document}
