@@ -1,6 +1,6 @@
 # Mathematical Research
 
-[한국어 안내](README.ko.md) · [Reproduction guide](problems/README.md) · [Downloads](downloads/README.md)
+[한국어 안내](README.ko.md) · [Reproduction guide](problems/README.md) · [Downloads](downloads/README.md) · [Prior work and scope](PRIOR-WORK.md#english)
 
 Number theory, partitions, hypergeometric series, mathematical physics and formal proofs in Lean 4
 
@@ -25,6 +25,8 @@ Open a problem for the statement, proof method, source references and Lean entry
 | [Ni · Conjecture 3.1](problems/ni-3-1/) | A truncated Appell double sum modulo a cyclotomic square | [Full](problems/ni-3-1/verification.txt) | [PDF](problems/ni-3-1/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/ni-3-1/ni-3-1.zip) |
 | [Guo–Schlosser · Conjecture 3](problems/guo-schlosser-3/) | Counterexamples at $n=12$ and $27$ for both bounds | [Counterexamples](problems/guo-schlosser-3/verification.txt) | [PDF](problems/guo-schlosser-3/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/guo-schlosser-3/guo-schlosser-3.zip) |
 | [Guo–Schlosser · Fourth power](problems/guo-schlosser-fourth-power/) | Both truncations modulo $\Phi_n(q)^4$ and the prime specialization modulo $p^4$ | [Full](problems/guo-schlosser-fourth-power/verification.txt) | [PDF](problems/guo-schlosser-fourth-power/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/guo-schlosser-fourth-power/guo-schlosser-fourth-power.zip) |
+
+[Proposition 5.3 of manuscript B](finite-congruences/paper/main.pdf#page=14) compares the weight-three identity with the primitive fourth-root component of a numerical relation reported by Singer and Zhao. The [integer certificate](finite-congruences/check/singer_jha.py) checks that comparison separately from the Lean proof of Theorem 5.1.
 
 **Full** covers the main statement under its stated hypotheses. The log links show the exact types and assumptions.
 

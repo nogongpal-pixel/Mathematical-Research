@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 unset PYTHONOPTIMIZE
-for prog in termination roots weight3 towers ni; do
+for prog in termination roots weight3 singer_jha towers ni; do
     python3 -B "$prog.py"
 done
 cd weight4

@@ -26,6 +26,10 @@ $$
 
 For Jha’s original residues, replace each label $a$ by $-pa\bmod 4$. Both conventions are formalized.
 
+### Scope of the rank comparison
+
+[Jha, §§8.3 and 10(3)](https://doi.org/10.5281/zenodo.24769400) reports the rank gaps without printing three specific missing equations. The comparison below concerns the projected matrices defined in this paper. It establishes the same rank gains without identifying any unpublished rows.
+
 ### Why these three equations suffice
 
 The substitution $x\mapsto(1-x)/(1+x)$ produces a polynomial identity. Evaluating it at fourth roots of unity and separating the components gives six equations. Lean proves these equations and the 254 distinct elementary rows used in the integer certificates. The three combinations give the displayed equations multiplied by $64$, $3456$ and $432$. Each multiplier is invertible for $p>5$.
@@ -45,7 +49,7 @@ This fills the rank gaps reported in Jha §8.3 for the explicit system above. Jh
 ## Sources
 
 - [Original question · Jha §8.3 and §10 (3)](https://doi.org/10.5281/zenodo.24769400)
-- [Manuscript B · Theorem 6.1 and §7](../../finite-congruences/paper/main.pdf) · [LaTeX](../../finite-congruences/paper/main.tex#L957)
+- [Manuscript B · Theorem 6.1 and §7](../../finite-congruences/paper/main.pdf) · [LaTeX](../../finite-congruences/paper/main.tex#L1114-L1392)
 - [Main theorem in Jha’s notation and the six rank equalities](../../finite-congruences/lean/Four/W4Complete.lean) · [Residue conversion](../../finite-congruences/lean/Four/W4Original.lean)
 - [Polynomial identity](../../finite-congruences/lean/Four/W4Mobius.lean) · [Components](../../finite-congruences/lean/Four/W4Color.lean) · [Input proofs and all three conclusions](../../finite-congruences/lean/Four/W4Final.lean)
 - [Rank proof](../../finite-congruences/lean/Four/W4IndependentRank.lean) · [Equivalence with the six components](../../finite-congruences/lean/Four/W4IndependentSix.lean) · [Exact calculation](../../finite-congruences/check/weight4/)

@@ -8,7 +8,6 @@ does not run Lean or typeset the paper.
 import argparse
 import hashlib
 import re
-from io import BytesIO
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
@@ -19,7 +18,7 @@ SUPPLEMENTS = {
     'jha-equation-9': ['secondary/README.md', 'secondary/verify_from_source.py',
                        'secondary/checked.log'],
     'ni-3-1': ['check/ni.py'],
-    'jha-weight-three': ['check/weight3.py'],
+    'jha-weight-three': ['check/weight3.py', 'check/singer_jha.py'],
     'jha-weight-four': ['check/weight4/' + f for f in (
         'README.md', 'check.py', 'checked.txt', 'combinations.py', 'relations.py',
         'samples.py', 'w4cert.json', 'export_lean.py', 'export_semantic.py',
@@ -78,6 +77,11 @@ def contents(folder):
     guide = read(folder / 'README.md').decode()
     heading = next(s for s in guide.splitlines() if s.startswith('# '))
     overview = guide.split('## Result\n', 1)[1].split('## Sources\n', 1)[0]
+    overview = overview.replace('](../../', '](https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/')
+    if slug == 'jha-weight-three':
+        overview = overview.replace(
+            '](https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/finite-congruences/check/singer_jha.py)',
+            '](check/singer_jha.py)')
     data['README.md'] = (heading + '\n\n' + overview + '''## Files
 
 [Reading edition](proof.pdf) · [LaTeX](proof.tex) · [Lean targets](lean/Audit.lean) · [Replay record](verification.txt)
@@ -155,6 +159,11 @@ Read the [paper](proof.pdf) and [proof notes](proof-notes.md). The
 [Lean audit](lean/Audit.lean) lists the selected statements. The
 [verification record](verification.txt) gives their types and kernel replay results.
 
+Jha's [Theorems 4.1, 6.2 and 6.1](https://doi.org/10.5281/zenodo.24769400)
+give the prime cases for VII, VIII and IX. The paper compares VII with
+[Theorem B](https://doi.org/10.5281/zenodo.24817103) and derives the extra
+Bernoulli digit for all three series at prime powers.
+
 ## Reproduce the kernel check
 
 Install Git, elan and Bash. In the extracted directory, run
@@ -197,7 +206,7 @@ def dk72_contents(folder):
     if read(project / 'SHA256SUMS') != lean['SHA256SUMS']:
         raise ValueError('Check the Dousse–Kim 7.2 Lean manifest')
     data = {'Lean/' + name: body for name, body in lean.items()}
-    for name in ('README-ko.md', 'Widths.md', 'paper/DK72.pdf', 'paper/DK72.tex',
+    for name in ('README.md', 'README-ko.md', 'Widths.md', 'paper/DK72.pdf', 'paper/DK72.tex',
                  'paper/DK72-ko.pdf', 'paper/DK72-ko.tex', 'checks/CROSSCHECK.md',
                  'checks/box_check.txt', 'checks/dk_small.py', 'checks/dk_tail.py',
                  'checks/independent_box.cpp', 'checks/independent_tail.py',
@@ -242,18 +251,17 @@ def hook_contents(folder):
     return lean, data
 
 
-def ladder_contents(folder):
+def ladder_contents(folder, check):
     # Import only the modules named by the library root, never the Lake cache.
     files = ['README.md', 'ARXIV.md', 'check.sh', 'ladder.pdf', 'ladder.tex',
-             'ladder-arxiv.zip', 'checks/check_algebra.py', 'checks/check_bds.py',
+             'checks/check_algebra.py', 'checks/check_bds.py',
              'checks/check_supports.py', 'checks/moments.py', 'checks/requirements.txt',
              'lean/LadderBox.lean', 'lean/README.md', 'lean/lake-manifest.json',
              'lean/lakefile.toml', 'lean/lean-toolchain', 'lean/Replay.lean',
              'lean/Statements.lean', 'lean/replay.txt', 'lean/statements.txt']
     data = {name: read(folder / name) for name in files}
-    with ZipFile(BytesIO(data['ladder-arxiv.zip'])) as source:
-        if source.namelist() != ['ladder.tex'] or source.read('ladder.tex') != data['ladder.tex']:
-            raise ValueError('The ladder-box submission archive must contain only the current ladder.tex')
+    build_archive(folder / 'ladder-arxiv.zip', {'ladder.tex': data['ladder.tex']}, check)
+    data['ladder-arxiv.zip'] = read(folder / 'ladder-arxiv.zip')
 
     imports = re.findall(r'^import (LadderBox\.\w+)$', data['lean/LadderBox.lean'].decode(), re.M)
     modules = ['LadderBox', *imports]
@@ -287,10 +295,10 @@ def ladder_contents(folder):
     return data
 
 
-def a3_contents(folder):
+def a3_contents(folder, check):
     """Check the A3 project, its recorded replay and both smaller archives."""
     files = ['README.md', 'README.ko.md', 'PROBLEM.md', 'check.sh', 'a3.pdf',
-             'a3.tex', 'a3-arxiv.zip', 'a3-lean.zip', 'checks/README.md',
+             'a3.tex', 'checks/README.md',
              'checks/check_symbols.py', 'checks/results.txt', 'checks/results7.txt',
              'lean/A3.lean', 'lean/README.md', 'lean/Statements.lean', 'lean/Replay.lean',
              'lean/lakefile.toml', 'lean/lake-manifest.json', 'lean/lean-toolchain',
@@ -319,18 +327,20 @@ def a3_contents(folder):
                        ('conjecture', 'generating_function', 'Alphabet.rationalDlog_linearIndependent'))):
         raise ValueError('Check the A3 module list, verification logs and replay counts')
 
-    build_archive(folder / 'a3-arxiv.zip', {'a3.tex': data['a3.tex']}, True)
+    build_archive(folder / 'a3-arxiv.zip', {'a3.tex': data['a3.tex']}, check)
+    data['a3-arxiv.zip'] = read(folder / 'a3-arxiv.zip')
     lean = {f'{folder.name}/{name}': body for name, body in data.items()
             if name.startswith('lean/') or name in ('PROBLEM.md', 'a3.pdf', 'a3.tex')}
-    build_archive(folder / 'a3-lean.zip', lean, True)
+    build_archive(folder / 'a3-lean.zip', lean, check)
+    data['a3-lean.zip'] = read(folder / 'a3-lean.zip')
     data['SHA256SUMS.txt'] = hashes(data)
     return data
 
 
-def lang_contents(folder):
-    """Verify the original research bundle and prepare the bilingual edition."""
+def lang_contents(folder, check):
+    """Package the research bundle and the bilingual edition from the same sources."""
     files = (
-        'lang-vi.tex', 'lang-vi.pdf', 'lang-vi-arxiv.zip',
+        'lang-vi.tex', 'lang-vi.pdf',
         'checks/fredholm.py', 'checks/pressure.py', 'checks/rapidity.py',
         'checks/results.txt', 'checks/verify_lang.py',
         'lean/Lang12.lean', 'lean/Lang12/Value.lean', 'lean/Lang12/Slope.lean',
@@ -346,9 +356,13 @@ def lang_contents(folder):
             or not log.rstrip().endswith('Kernel replay passed for 51 declarations in 3 modules.')
             or not data['lean/verify.txt'].endswith(data['lean/replay.txt'])):
         raise ValueError('Check the Lang rational certificate and replay log')
-    build_archive(folder / 'lang-vi-arxiv.zip', {'lang-vi.tex': data['lang-vi.tex']}, True)
+    build_archive(folder / 'lang-vi-arxiv.zip', {'lang-vi.tex': data['lang-vi.tex']}, check)
+    data['lang-vi-arxiv.zip'] = read(folder / 'lang-vi-arxiv.zip')
     original = read(folder / 'README.ko.md')
-    build_archive(folder / 'lang-vi-bundle.zip', {**data, 'README.md': original}, True)
+    bundle_guide = original.replace(b'(lang-vi-bundle.zip)', (
+        b'(https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/'
+        b'problems/lang-conjecture-vi/lang-vi-bundle.zip)'))
+    build_archive(folder / 'lang-vi-bundle.zip', {**data, 'README.md': bundle_guide}, check)
     data['README.md'] = read(folder / 'README.md')
     data['README.ko.md'] = original.replace(b'(lang-vi-bundle.zip)', (
         b'(https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/'
@@ -382,11 +396,11 @@ def build(folder, check):
         build_archive(folder / 'hook-bias-lean.zip', lean, check)
         build_archive(folder / 'hook-bias-arxiv.zip', {'main.tex': data['paper/main.tex']}, check)
     elif folder.name == 'lang-conjecture-vi':
-        data = lang_contents(folder)
+        data = lang_contents(folder, check)
     elif folder.name == 'a3-symbols':
-        data = a3_contents(folder)
+        data = a3_contents(folder, check)
     elif folder.name == 'ladder-box':
-        data = ladder_contents(folder)
+        data = ladder_contents(folder, check)
     elif folder.name == 'jha-prime-powers':
         data = prime_power_contents(folder)
     else:

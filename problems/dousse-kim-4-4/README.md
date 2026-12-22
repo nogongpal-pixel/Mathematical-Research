@@ -20,6 +20,12 @@ The proof uses a finite Durfee dissection. For even $n\ge4$ the ordinary partiti
 
 **한국어** · 모든 양의 정수 $n$과 모든 차수에서 원래 추측의 계수 부등식을 Lean으로 증명했습니다. 짝수일 때 발생하는 음의 항을 처리하는 과정까지 검증했습니다. 분할의 개수로 해석하는 부분은 논문 1절에서 설명합니다.
 
+## Prior work
+
+Prellberg and Stanton proved monotonicity for ordinary partitions when $n\ge3$ is odd. The related positivity results of [Ai, Mu and Zhu, Theorem 1.4](https://arxiv.org/pdf/2610.18377v1#page=3) and [Prellberg, Theorem 1](https://arxiv.org/pdf/2610.26878v1#page=1) concern Gaussian polynomials. The factors $1+q^j$ in Conjecture 4.4 encode the choice of overlines. Munagi and Ngubane restate this overpartition problem as Conjecture 1.3 and discuss an approach in §4.
+
+**한국어** · Prellberg–Stanton은 홀수 $n\ge3$에서 일반 분할의 단조성을 증명했습니다. 윗줄 표시를 허용하는 이 문제는 Munagi–Ngubane의 추측 1.3에도 나오며, 그 논문 4절에서는 증명 방향을 논의합니다.
+
 ## Sources
 
 - [Dousse and Kim, Conjecture 4.4, p. 10](https://arxiv.org/pdf/1701.07915v2#page=10)

@@ -19,14 +19,18 @@ This disproves the proposed modulus $[n]\Phi_n(q)^3$ under the reduced-numerator
 
 **한국어** · 약분한 분자를 기준으로 $n=12,27$에서 원문이 제시한 두 상한 모두 반례임을 검증했습니다. 원시근에서의 네제곱 결과와는 구분해야 합니다.
 
+### Which factor fails?
+
+Under the same reduced-numerator convention, the $n=12$ example also conflicts with the $[n]$ factor in [Guo and Schlosser, Lemma 3 and Theorem 2, (1.6)](https://doi.org/10.1007/s13398-021-01070-y). The [later third-power result](https://doi.org/10.1017/S0004972721000630) only concerns primitive $n$th roots. Here a primitive cube root detects the obstruction at a proper divisor of $n$.
+
 ## Sources
 
 - [Original question · Guo and Schlosser, arXiv:2101.09753v1, Conjecture 3](https://arxiv.org/abs/2101.09753v1)
-- [Manuscript B · Proposition 3.3 and odd example, p. 6](../../finite-congruences/paper/main.pdf) · [Relevant LaTeX](../../finite-congruences/paper/main.tex#L384-L435)
+- [Manuscript B · Proposition 3.3 and odd example, p. 6](../../finite-congruences/paper/main.pdf) · [Relevant LaTeX](../../finite-congruences/paper/main.tex#L400-L453)
 - [`Four.Counter.counterexample12`](../../finite-congruences/lean/Four/CounterBoth.lean#L135)
 - [`Four.Counter.counterexample27`](../../finite-congruences/lean/Four/CounterBoth.lean#L142)
 
-[Original definitions](../../finite-congruences/paper/main.tex#L190-L216) · [Fourth-power theorem](../guo-schlosser-fourth-power/)
+[Original definitions](../../finite-congruences/paper/main.tex#L194-L220) · [Fourth-power theorem](../guo-schlosser-fourth-power/)
 
 ## Reproduce
 

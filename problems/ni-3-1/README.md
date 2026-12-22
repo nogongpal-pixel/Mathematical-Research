@@ -19,10 +19,16 @@ A row recurrence turns the double sum into a product. The terminating Watson fac
 
 **한국어** · $n\equiv3\pmod4$인 모든 경우에 원래 합의 소멸과 분모를 제거한 정수 다항식의 가분성을 검증했습니다. 다른 홀수 잉여류의 값도 검증했습니다.
 
+### Earlier results
+
+[Ni, Theorem 1.2 and Conjecture 3.1](https://arxiv.org/pdf/2607.04583v2#page=5) treats the first cyclotomic power and asks for the square when $n\equiv3\pmod4$. The other odd class is a companion evaluation. At $n=p>3$ and $q\to1$, the ordinary truncated Appell $F_2$ congruence appears in [Liu (2019)](https://doi.org/10.4064/cm7462-11-2018), also quoted as Ni's (1.8).
+
+**선행 결과** · 소수에서의 고전적 합동식은 Liu가 증명했습니다. 여기서는 두 홀수 잉여류에 대해 원분다항식의 제곱까지 계산합니다.
+
 ## Sources
 
 - [Original question · Ni, arXiv:2607.04583v2, Conjecture 3.1](https://arxiv.org/abs/2607.04583v2)
-- [Manuscript B · Theorem 2.1, pp. 1–3](../../finite-congruences/paper/main.pdf) · [Relevant LaTeX](../../finite-congruences/paper/main.tex#L71-L188)
+- [Manuscript B · Theorem 2.1, pp. 1–3](../../finite-congruences/paper/main.pdf) · [Relevant LaTeX](../../finite-congruences/paper/main.tex#L69-L192)
 - [`Four.Ni.ni_conjecture`](../../finite-congruences/lean/Four/NiPoly.lean#L62)
 - [`Four.Ni.ni_3_1`](../../finite-congruences/lean/Four/NiPoly.lean#L139)
 - [`Four.Ni.ni_even`](../../finite-congruences/lean/Four/NiEven.lean#L8)

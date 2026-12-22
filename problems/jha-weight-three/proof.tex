@@ -24,6 +24,8 @@ We prove the weight-three example in Jha's problem~(3) for primes
 $p>7$ with $p\equiv3\pmod4$, using the residue class $1$ for the
 two unspecified single sums. A change of variable in finite
 polynomials gives the extra relation needed for elimination.
+We also relate the identity to a numerical observation of Singer and
+Zhao at a primitive fourth root of unity.
 \end{abstract}
 \maketitle
 
@@ -201,6 +203,121 @@ At $p=7$ the right side of \eqref{w3:target} is undefined.
 The proof still gives $X_{01}+X_{00}/3=-3qZ_2(1)/4-11Z_3(0)/9$
 at this prime, since the elimination divides by six.
 
+\subsection{Comparison with a numerical relation of Singer and Zhao}
+\label{w3:sz}
+
+Singer and Zhao report a numerical weight-three relation at level four
+in the last display of \cite[p.~16]{SZ}. We compare its finite sums
+at a primitive fourth root with \eqref{w3:target}, prime by prime.
+Specifically, for $p>7$ and $p\equiv3\pmod4$ we evaluate the colors
+of \cite[(5)]{SZ} at $\iota\in\mathbb F_{p^2}$ with $\iota^2=-1$.
+This amounts to projecting the ring $\mathbb F_p[x]/(x^4-1)$
+in \cite[p.~2]{SZ} onto its factor modulo $x^2+1$.
+We make no assertion about the factors $x\pm1$.
+
+Put $a=X_{00}$, $d=X_{01}$, $R=qZ_2(1)/4$, $b=Z_3(1)/7$ and
+$\Delta=d+a/3+3R-11b$. In the convention of \cite[(5)]{SZ} the
+first color belongs to the largest index. Thus we set
+\[
+ U=\sum_{j<k}\frac1{j^2k},\qquad
+ T_{uvw}=\sum_{j<k<\ell}\frac{\iota^{u\ell+vk+wj}}{jk\ell}.
+\]
+The left side minus the right side of the indicated display is
+\begin{align*}
+ S={}&(15-66\iota)U-48\bigl((1+\iota)T_{110}-(1+2\iota)T_{111}\\
+    &\hspace{40mm}{}+2(1-\iota)T_{101}-3(1-\iota)T_{100}\bigr).
+\end{align*}
+
+\begin{proposition}\label{w3:comparison}
+For each such prime, elementary product, reflection and partial
+fraction identities, together with \eqref{w3:vectors}, give
+\[
+ S=576(1-\iota)\Delta.
+\]
+In particular the two vanishing conditions are equivalent.
+\end{proposition}
+
+\begin{proof}
+We give the linear calculation independently of \eqref{w3:key}
+and \eqref{w3:target}. Write $Z_1(r)=\alpha_r q/4$,
+$Z_2(r)=\beta_r Z_2(1)$ and $Z_3(r)=\gamma_r b$ with the integer
+vectors in \eqref{w3:vectors}. Set $c=(q/4)^3$ and
+\[
+ D_{rs}=\frac q4\sum_{\substack{j<k\\(j,k)\equiv(r,s)}}\frac1{jk},
+ \qquad
+ H_{rst}=\sum_{\substack{j<k<\ell\\(j,k,\ell)\equiv(r,s,t)}}
+                 \frac1{jk\ell}.
+\]
+Then $U=\sum_{r,s}Y_{rs}$ and
+$T_{uvw}=\sum_{r,s,t}\iota^{ut+vs+wr}H_{rst}$.
+
+For each pair $r,s$, put $h=3-r-s$ and form the four rows
+\begin{align*}
+ X_{rs}+Y_{sr}-\alpha_r\beta_s R+[r=s]\gamma_r b&=0,\\
+ X_{rs}+Y_{3-s,3-r}&=0,\\
+ X_{r,r+s}+X_{s,r+s}-X_{h,h+s}-X_{s,h+s}&=0,\\
+ Y_{s,r+s}+X_{s,r+s}+X_{r,r+s}-X_{r,3-s}&=0.
+\end{align*}
+For each triple $r,s,t$, form
+\begin{align*}
+ H_{rst}+H_{srt}+H_{str}+[r=s]Y_{rt}+[r=t]X_{st}-\alpha_rD_{st}&=0,\\
+ H_{rst}+H_{3-t,3-s,3-r}&=0,\\
+ H_{s,t,r+t}+H_{r,r+s,r+t}+H_{s,r+s,r+t}+H_{s,t,3-r}&=0.
+\end{align*}
+Finally, for each pair $r,s$, form
+\begin{align*}
+ D_{rs}+D_{sr}-\alpha_r\alpha_s c+[r=s]\beta_r R&=0,\\
+ D_{rs}-D_{3-s,3-r}&=0,\\
+ D_{r,r+s}+D_{s,r+s}+D_{r,3-s}&=0.
+\end{align*}
+The first two rows of each group follow by splitting a product
+and by reflection. For the third row of the first group, sum
+$1/(jk\ell)$ over $j+k+\ell=p$ with residues $r,s,h$. Apply
+$1/(xy)=(1/x+1/y)/(x+y)$ first to the pair $j,k$ or to $\ell,k$.
+The fourth row is the partial fraction calculation
+for \eqref{w3:triangle}. For the third row of the second group, sum
+$1/(jk\ell)$ for $k<\ell$, $j+\ell<p$ with residues $r,s,t$.
+Pair $j,\ell$ and then, in the term retaining $j$, pair $j,k$.
+The resulting ordered triples are $(k,\ell,j+\ell)$,
+$(j,j+k,j+\ell)$ and $(k,j+k,j+\ell)$. Each change is bijective
+onto the ordered triples of the indicated residues.
+Alternatively, replacing $j$ by $p-j$ gives $-H_{s,t,3-r}$.
+The last row follows by pairing $j,k$ in the sum of $1/(jk)$
+over $j+k<p$, or by replacing $k$ by $p-k$.
+
+To reproduce the elimination, within each group
+visit residue tuples in lexicographic order, appending the displayed
+rows in order for each tuple. This gives $304$ rows. Put
+$f=(a,d,R,b,c)^{\mathsf T}$ and let $z$ list the other $14$ entries
+of $X$, followed by $Y,H,D$, each in lexicographic order.
+Write $S=S_0+\iota S_1$ and let $P$ be the two-row integer matrix
+with $Pz=(S_0,S_1)^{\mathsf T}$, obtained by reducing powers
+of $\iota$ modulo $\iota^2+1$.
+Keep a row precisely when its coefficients on $z$ increase the
+rank over $\mathbb Q$. The resulting system $Az+Bf=0$ has
+$110$ rows. Direct elimination gives
+\[
+ \det A=-2^{22}3^7\cdot5,\qquad
+ -PA^{-1}B=192
+ \begin{pmatrix}
+  1&3&9&-33&0\\
+  -1&-3&-9&33&0
+ \end{pmatrix}.
+\]
+For an integer check, the two rows of
+$\operatorname{diag}(10,5)PA^{-1}$, extended by zeros on the
+discarded rows, are supplied in \href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/finite-congruences/check/singer_jha.py}{\texttt{singer\_jha.py}}.
+The script checks their products against all $115$ columns.
+The determinant is a unit modulo $p$, so substitution gives
+$S=192(1-\iota)(a+3d+9R-33b)$. Since $576(1-\iota)$ is a unit,
+the assertion follows.
+\end{proof}
+
+Theorem~\ref{w3:theorem} therefore proves the indicated numerical
+identity at a primitive fourth root for all primes in this range.
+The integer check of the comparison is separate from
+the Lean proof of Theorem~\ref{w3:theorem}.
+
 \section*{Scope of the formal verification}
 The Lean theorem
 \href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/finite-congruences/lean/Four/WeightMain.lean}{\texttt{Four.Weight.weight\_three\_zmod}}
@@ -226,5 +343,12 @@ S.~K. Jha, \emph{$p$-adic analogues of Ramanujan-type $1/\pi^k$ series
 from Au's Wilf--Zeilberger seeds: proofs, reductions, and a conjecture},
 Zenodo preprint, 2026,
 \href{https://doi.org/10.5281/zenodo.24769400}{doi:10.5281/zenodo.24769400}.
+\bibitem{SZ}
+J.~Singer and J.~Zhao, \emph{Finite and symmetrized colored multiple zeta values},
+\href{https://arxiv.org/abs/1512.03691v1}{arXiv:1512.03691v1} (2015),
+pp.~2--3, 16. Published in Finite Fields Appl. \textbf{65} (2020), 101676,
+\href{https://doi.org/10.1016/j.ffa.2020.101676}{doi:10.1016/j.ffa.2020.101676}.
+The page references above refer to the preprint.
+
 \end{thebibliography}
 \end{document}

@@ -18,6 +18,8 @@ $$
 
 The evaluation at zero reads coefficients of the polynomial. It requires no extrapolation of the physical pressure to zero coupling. The manuscript proves the rational polynomial expansion for sufficiently large positive coupling, the degree $n-1$ for $n>0$, and the leading coefficient in Lang’s equation (33).
 
+**Scope of the original calculation.** In [Conjecture VI and Eqs. (30)–(31)](https://arxiv.org/pdf/1907.04410v4#page=8), Lang reports an expansion through $\gamma^{-20}$ and lists $P_0$ through $P_5$. In (30) the factor multiplying $P_{12}$ is proportional to $\gamma^3/(\gamma+2)^{39}$. The linear and constant terms of $P_{12}$ first contribute at orders $\gamma^{-35}$ and $\gamma^{-36}$, respectively.
+
 ## Method and scope
 
 Removing the constant part of the integral kernel gives two triangular moment recurrences. Coefficient extraction in the new variables determines each pressure polynomial. Evaluating the recurrences with dual numbers at $v=1$ supplies the constant and linear terms above.

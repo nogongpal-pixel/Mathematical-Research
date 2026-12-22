@@ -15,9 +15,11 @@ $$
 
 Jha asks for the prime-power pattern for VII in §10 (4). VIII and IX are companion results of this manuscript. The three prime-level evaluations appear as Theorems 4.1, 6.2 and 6.1 in Jha's preprint. [Original question and prime-level formulas](https://doi.org/10.5281/zenodo.24769400)
 
+[Jha's follow-up, Theorem B](https://doi.org/10.5281/zenodo.24817103) gives a cyclotomic congruence for VII. Corollary 2 states its specialization at a prime. The paper here explains why the same limit at $N=p^r$ yields precision $p^{2r+3}$. The Bernoulli correction in Theorem 4.1 determines one further digit for VII.
+
 For each series the proof establishes $S_i(p^r)\equiv p^{2(r-1)}S_i(p)\pmod{p^{2r+4}}$. It evaluates the initial sums using finite Pfaff–Saalschütz identities, harmonic sums and a cubic inverse-binomial congruence. The final theorem combines these results for the original rational sums. [Formal statement](lean/PPJhaPrimePowers.lean) · [Derivation of the Bernoulli coefficients](proof-notes.md)
 
-**한국어** · Jha가 직접 제시한 VII와 동반식 VIII·IX를 모두 증명했다. $r=1$의 베르누이 계수와 모든 $r\ge1$에 대한 확장을 각각 Lean으로 증명한 뒤 세 합동식을 한 정리로 결합했다.
+**한국어** · Jha가 직접 제시한 VII와 동반식 VIII·IX를 모두 증명했다. $r=1$의 베르누이 계수와 모든 $r\ge1$에 대한 확장을 각각 Lean으로 증명한 뒤 세 합동식을 한 정리로 결합했다. VII에 대한 후속 논문의 정리 B와 $p^{2r+4}$까지의 결과를 비교하는 문단은 본문에 별도로 실었다.
 
 ## Kernel verification
 

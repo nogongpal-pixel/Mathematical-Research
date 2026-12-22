@@ -6,6 +6,10 @@ Manuscript F · Research draft
 
 Dhar, Kim, Kim and Yee asked two questions in the last paragraph of [Section 7, page 26](https://arxiv.org/pdf/2603.01112v1#page=26). Both concern the total number of cells of hook length $t$ across partitions of $n$. For each fixed integer $t\ge3$, the paper proves the following inequalities for all sufficiently large $n$. The threshold may depend on $t$.
 
+**Prior work.** For both pairs, [Dhar, Kim, Kim and Yee, Theorems 1.2 and 1.5](https://arxiv.org/pdf/2603.01112v1#page=2) show that the gap class has more one-hooks and fewer two-hooks for sufficiently large $n$. The inequalities below extend the two-hook direction. [Craig, Dawsey and Han, Theorem 1.2](https://arxiv.org/pdf/2311.15013v2#page=3) treat all fixed lengths $t\ge2$ for a different pair, partitions into odd parts and partitions into distinct parts.
+
+**한국어** · 원논문 정리 1.2와 1.5에 따르면 두 경우 모두 충분히 큰 $n$에서 간격 조건을 둔 분할 쪽에 길이 1인 갈고리가 더 많고 길이 2인 갈고리는 더 적습니다. 이 원고는 길이 2에서의 부등호 방향이 고정된 모든 $t\ge3$에서도 유지됨을 보입니다.
+
 ## Rogers-Ramanujan
 
 The first class requires gaps of at least two. The second permits parts congruent to $1,4$ modulo $5$. Writing $\varphi=(1+\sqrt5)/2$, we obtain

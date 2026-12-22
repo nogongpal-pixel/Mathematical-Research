@@ -1,6 +1,6 @@
 # Proofs by problem
 
-[Problem index](../README.md) · [한국어 목차](../README.ko.md) · [Full manuscripts](../downloads/README.md)
+[Problem index](../README.md) · [한국어 목차](../README.ko.md) · [Full manuscripts](../downloads/README.md) · [Prior work](../PRIOR-WORK.md#english)
 
 Each folder contains a PDF, LaTeX source, a statement audit, recorded Lean output and a ZIP with the Lean sources needed to run that audit. The two hook inequalities share one paper and one checker. The Lang, A₃, ladder-box and Dousse–Kim entries each contain a complete paper. Other editions retain the numbering in their parent manuscripts. Sections or theorem numbers may skip ahead.
 
@@ -14,7 +14,7 @@ Each folder contains a PDF, LaTeX source, a statement audit, recorded Lean outpu
 | [Dousse–Kim 4.4](dousse-kim-4-4/) | All coefficients, for every positive integer $n$ | [1](dousse-kim-4-4/Audit.lean) |
 | [Jha 9.5](jha-9-5/) | Divisibility of the rational sum after cancellation | [1](jha-9-5/Audit.lean) |
 | [Jha (9)](jha-equation-9/) | Convergence and value via the Wilf–Zeilberger proof | [1](jha-equation-9/Audit.lean) |
-| [Weight three](jha-weight-three/) | Residue 1 in both depth-one sums | [2](jha-weight-three/Audit.lean) |
+| [Weight three](jha-weight-three/) | Residue 1 in both depth-one sums. The [Singer–Zhao comparison](../finite-congruences/check/singer_jha.py) is a separate integer calculation. | [2](jha-weight-three/Audit.lean) |
 | [Weight four](jha-weight-four/) | Three identities and the projected ranks for every prime $p>5$ | [14](jha-weight-four/Audit.lean) |
 | [Prime powers](jha-prime-powers/) | Three rational congruences for every prime $p>5$ and exponent $r\ge1$ | [6](jha-prime-powers/lean/Audit.lean) |
 | [Ni 3.1](ni-3-1/) | Both odd residue classes | [6](ni-3-1/Audit.lean) |
@@ -106,7 +106,7 @@ For manuscript D, follow the [typesetting instructions](dousse-kim-7-2/README.md
 
 ```sh
 cd problems/ni-3-1
-export SOURCE_DATE_EPOCH=1797782400 FORCE_SOURCE_DATE=1
+export SOURCE_DATE_EPOCH=1797897600 FORCE_SOURCE_DATE=1 TZ=UTC
 for pass in 1 2 3; do
   pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode proof.tex || exit 1
 done
@@ -119,4 +119,11 @@ python3 problems/package.py --check
 (cd problems && sha256sum -c SHA256SUMS.txt)
 ```
 
-To refresh an archive after updating the proof, rerunning the audit and saving its output as `verification.txt`, use `python3 problems/package.py ni-3-1`. For 7.2, the [full manifest](dousse-kim-7-2/SHA256SUMS) and [Lean manifest](dousse-kim-7-2/Lean/SHA256SUMS) must match the sources and the logs in `Lean/logs/` before repacking. For the ladder box, use `python3 problems/package.py ladder-box` after updating its logs and paper. This checks the submission ZIP against the LaTeX source and validates the audit, local module list and replay summary. It uses the existing logs and PDFs. For manuscript F, verify its [manifest](hook-bias/SHA256SUMS) and run `python3 problems/package.py hook-bias` to rebuild the three ZIPs. For manuscript G, run `python3 problems/package.py a3-symbols` to rebuild the full ZIP after checking the two embedded ZIPs against their sources. For manuscript H, run `python3 problems/package.py lang-conjecture-vi` to check the original bundle and rebuild the bilingual ZIP. Neither packaging nor a checksum test runs a proof.
+To rebuild a single archive, pass its folder name, for example `python3 problems/package.py ni-3-1`. Run `python3 problems/package.py` with no arguments to rebuild all problem archives. Use `--check` for a read-only comparison.
+
+- Compile the PDFs first. If a formal statement or proof has changed, rerun the corresponding audit and save the new kernel record before packaging.
+- Dousse–Kim 7.2 checks its [full](dousse-kim-7-2/SHA256SUMS) and [Lean](dousse-kim-7-2/Lean/SHA256SUMS) manifests. The joint hook paper checks its [manifest](hook-bias/SHA256SUMS).
+- For E–H the script packages the submission sources as well as the full ZIPs. It rebuilds the A₃ paper-and-Lean ZIP and the Korean Lang bundle from the same files.
+- The weight-three ZIP contains an independent integer check. After extraction, run `python3 -B check/singer_jha.py`.
+
+The packaging commands compare files to recorded Lean output. They do not run the Lean kernel.

@@ -31,20 +31,16 @@ Guillera series to $p^r$ for $p>5$ and $r\ge1$, prove a weight-three relation at
 level four and obtain three weight-four relations by exact elimination.
 Lean verifies the Appell evaluation, both fourth-power congruences
 and their prime specialization, the counterexamples, all three
-prime-power congruences and the harmonic-sum identities.
+prime-power congruences and the stated identities in Jha's notation.
 \end{abstract}
 \maketitle
 
 \section{Introduction}
-The order of vanishing of a finite sum is often higher than that of
-its individual terms. We study three ways that the additional
-cancellation can arise. These are a recurrence in an inner summation
-index, comparison of two terminating sums, and grouping indices in
-blocks of length $p$. The last two sections on harmonic sums examine
-which relations between finite sums follow from changes of variable
-in polynomials over a finite field.
-
-The results address four questions. Each section fixes its own notation.
+A finite sum may vanish to higher order than its summands. We obtain
+such cancellations by a recurrence in the inner index, by comparing
+two terminating sums and by grouping indices in blocks of length $p$.
+For harmonic sums we use changes of variable in polynomials over a
+finite field. Each section fixes its own notation.
 \begin{enumerate}
 \item In Section~\ref{ni:section} the two residue classes of odd $n$
 are governed by the same two-step recurrence. Theorem~\ref{ni:main}
@@ -59,7 +55,9 @@ Section~\ref{tw:section} uses Jha's evaluations at $r=1$. The Lean proof
 also derives these initial values from finite sums.
 \item For \cite[\S10, problem~(3)]{Jha}, Theorem~\ref{w3:theorem}
 makes explicit a residue convention in the displayed weight-three
-example. Theorem~\ref{w4:theorem} gives three independent additions
+example. Section~\ref{w3:sz} identifies its relation to a numerical
+observation of Singer and Zhao \cite[p.~16]{SZ} at a primitive fourth
+root of unity. Theorem~\ref{w4:theorem} gives three independent additions
 to a specified system of weight-four relations. The source reports
 ranks at weight four without specifying individual missing rows.
 \end{enumerate}
@@ -89,8 +87,14 @@ Let $n=2m+1\ge3$ and $Q=q^2$. In $\mathbb Q[q]/(\Phi_n(q)^2)$,
 \end{equation}
 \end{theorem}
 
-The first case proves \cite[Conjecture 3.1]{Ni}. In the second case the
-exponent differs from $3(n-1)/4$ by $mn/2$, a multiple of $n$.
+The first case proves \cite[Conjecture 3.1]{Ni}. For a prime
+$n=p>3$ with $p\equiv3\pmod4$, its limit at $q=1$ recovers the
+vanishing modulo $p^2$ of Liu's truncated Appell $F_2$ sum
+\cite{LiuAppell}, as stated in \cite[(1.8)]{Ni}. Indeed, after
+cancelling powers of $1-q$, the denominators are units at $q=1$
+in $\mathbb Z_p$ and $\Phi_p(1)=p$.
+The second case extends \cite[(1.13)]{Ni} to a square modulus.
+The exponent differs from $3(n-1)/4$ by $mn/2$, a multiple of $n$.
 We give finite difference proofs of the required specializations of
 the $q$-Chu--Vandermonde and $q$-Watson formulas
 \cite[(1.17), (1.20)]{Ni}.
@@ -223,7 +227,9 @@ This raises the exponent in \cite[Theorem 1.1]{GSfollow} from three to
 four for $d\ge5$. The choices $r=1$ and $r=-1$ with $B=n-1$ give
 the second cases of \cite[Conjectures 1 and 2]{GS}. For prime $n$
 one also has $[n]=\Phi_n(q)$, so \eqref{gs:four} gives the full modulus
-of \cite[Conjecture 3]{GS} in this case.
+of \cite[Conjecture 3]{GS} in this case. For $d=5$, $n=p$ prime
+and $B=p-1$, it also proves the proposed $q$-analogue
+\cite[(4.1)]{GuoLiuSchlosser}.
 Our use of two terminating specializations followed by a reflection
 is motivated by the argument described by Jha \cite{JhaGS} for the
 ordinary supercongruence with $d=7$ and $r=1$.
@@ -376,8 +382,18 @@ A common denominator, including a power of $q$ for any negative
 exponents, then takes a value prime to $p$ at $q=1$.
 The cleared numerator is divisible by the monic polynomial
 $\Phi_p(q)^4$ over $\mathbb Z$, and $\Phi_p(1)=p$.
-For $d=7$, $r=1$ and $B=p-1$ this recovers the congruence of
-\cite{JhaGS} for $p\equiv3\pmod7$.
+
+Several cases of this ordinary congruence were known for $B=p-1$.
+When $d=5$, the hypotheses become $r\le1$ odd, $5\nmid r$,
+$p\ge(5-r)/2$ and $p\equiv2r\pmod5$. Guo, Liu and Schlosser
+\cite[Theorem 1]{GuoLiuSchlosser} proved this case modulo $p^4$.
+For odd primes, Wang \cite[Theorem 1.2]{WangSevenSix} evaluated the
+sum modulo $p^5$. For $d=5$ and $p=2$, only $r=1$ is admissible,
+giving $1+11/5^5=2^6\cdot49/5^5$.
+For $d=7$, $r=1$ and $p\equiv3\pmod7$, the congruence is
+\cite[Theorem 1.1]{JhaGS}. These results also give the shorter
+truncation modulo $p^4$ since $r+dM=(d-2)p$ and $p\nmid d\,k!$
+for $M<k<p$. Each omitted term is thus divisible by $p^d$.
 
 \subsection{A nonprimitive root}
 \begin{proposition}\label{gs:negative}
@@ -413,8 +429,10 @@ The same obstruction occurs at odd composite $n$. For instance, with
 $d=5$, $r=1$ and $n=27$ the two bounds are $16$ and $26$. The
 calculation above gives $2\sum_{j=0}^5 R_j^5$ and
 $2\sum_{j=0}^8 R_j^5$, respectively, at the same root $\omega$.
-In particular, the factor $[n]$ in the printed modulus of
-\cite[Theorem 2]{GS} also fails under the reduced-numerator convention.
+Under the reduced-numerator convention these examples also contradict
+the factor $[n]$ in \cite[Theorem 2, (1.6)]{GS}. Its proof invokes
+\cite[Lemma 3]{GS} for this factor. The same examples apply directly
+to both sums in that lemma, since $m=M$ satisfies $dm\equiv-r\pmod n$.
 
 For comparison, the following integer certificate gives the obstruction
 for $S_7$ in the form used in the formal verification. Write $S_7=N/E$ with
@@ -465,6 +483,30 @@ For $N=p^r$, $r\ge2$, and $N'=N/p$, it takes the form
 The key point is that summing over the first $(p+1)/2$ indices of each block
 of length $p$ produces precisely the factor needed to compensate for
 the change of scale.
+
+\paragraph{Comparison with the cyclotomic congruence for VII.}
+Jha \cite[Theorem~B]{JhaQ} gives a $q$-congruence modulo
+$[N]^2\Phi_N(q)^3$, where $[N]=(1-q^N)/(1-q)$. His Corollary~2 treats
+$N=p$. For $N=p^r$ the same specialization gives
+\[
+ S_7(N)\equiv N^2\binom{2N-1}{N-1}\equiv N^2\pmod{p^{2r+3}}.
+\]
+Indeed, divide both sides of Theorem~B by $(1-q)^2/2$ before setting
+$q=1$. The summands have the limits computed in the proof of
+\cite[Corollary~2]{JhaQ}. In the difference, the reduced denominator
+is a unit at $q=1$ modulo $p$. Indeed, the only cyclotomic
+factors from $(q^2;q^2)_{2k}$ and $(q^2;q^2)_k$ with value divisible by
+$p$ have order $p^a\le 2k<2N$, hence $p^a\mid N$. They cancel by
+Theorem~B. The factors $1+q^j$ specialize to $2$, and regularity
+removes $1-q$. All denominator factors are monic up to sign, so
+the modulus specializes to $N^2\Phi_N(1)^3=p^{2r+3}$.
+For the second congruence, write the binomial as
+$\prod_{j=1}^{N-1}(1+N/j)$. For $r\ge2$ the factors with $p\mid j$
+give the product at $N/p$, and every remaining pair $j,N-j$ has
+product $1+2N^2/(j(N-j))\equiv1\pmod{p^4}$. Wolstenholme's
+congruence finishes the induction at $N=p$. Formula~\eqref{tw:main}
+also determines the coefficient at $p^{2r+3}$ for all three sums.
+Its proof below is independent of Theorem~B.
 
 \subsection{Three finite rows}
 Write $h=1/2$ and use the rising factorial $(h)_j$, extended by
@@ -952,6 +994,121 @@ At $p=7$ the right side of \eqref{w3:target} is undefined.
 The proof still gives $X_{01}+X_{00}/3=-3qZ_2(1)/4-11Z_3(0)/9$
 at this prime, since the elimination divides by six.
 
+\subsection{Comparison with a numerical relation of Singer and Zhao}
+\label{w3:sz}
+
+Singer and Zhao report a numerical weight-three relation at level four
+in the last display of \cite[p.~16]{SZ}. We compare its finite sums
+at a primitive fourth root with \eqref{w3:target}, prime by prime.
+Specifically, for $p>7$ and $p\equiv3\pmod4$ we evaluate the colors
+of \cite[(5)]{SZ} at $\iota\in\mathbb F_{p^2}$ with $\iota^2=-1$.
+This amounts to projecting the ring $\mathbb F_p[x]/(x^4-1)$
+in \cite[p.~2]{SZ} onto its factor modulo $x^2+1$.
+We make no assertion about the factors $x\pm1$.
+
+Put $a=X_{00}$, $d=X_{01}$, $R=qZ_2(1)/4$, $b=Z_3(1)/7$ and
+$\Delta=d+a/3+3R-11b$. In the convention of \cite[(5)]{SZ} the
+first color belongs to the largest index. Thus we set
+\[
+ U=\sum_{j<k}\frac1{j^2k},\qquad
+ T_{uvw}=\sum_{j<k<\ell}\frac{\iota^{u\ell+vk+wj}}{jk\ell}.
+\]
+The left side minus the right side of the indicated display is
+\begin{align*}
+ S={}&(15-66\iota)U-48\bigl((1+\iota)T_{110}-(1+2\iota)T_{111}\\
+    &\hspace{40mm}{}+2(1-\iota)T_{101}-3(1-\iota)T_{100}\bigr).
+\end{align*}
+
+\begin{proposition}\label{w3:comparison}
+For each such prime, elementary product, reflection and partial
+fraction identities, together with \eqref{w3:vectors}, give
+\[
+ S=576(1-\iota)\Delta.
+\]
+In particular the two vanishing conditions are equivalent.
+\end{proposition}
+
+\begin{proof}
+We give the linear calculation independently of \eqref{w3:key}
+and \eqref{w3:target}. Write $Z_1(r)=\alpha_r q/4$,
+$Z_2(r)=\beta_r Z_2(1)$ and $Z_3(r)=\gamma_r b$ with the integer
+vectors in \eqref{w3:vectors}. Set $c=(q/4)^3$ and
+\[
+ D_{rs}=\frac q4\sum_{\substack{j<k\\(j,k)\equiv(r,s)}}\frac1{jk},
+ \qquad
+ H_{rst}=\sum_{\substack{j<k<\ell\\(j,k,\ell)\equiv(r,s,t)}}
+                 \frac1{jk\ell}.
+\]
+Then $U=\sum_{r,s}Y_{rs}$ and
+$T_{uvw}=\sum_{r,s,t}\iota^{ut+vs+wr}H_{rst}$.
+
+For each pair $r,s$, put $h=3-r-s$ and form the four rows
+\begin{align*}
+ X_{rs}+Y_{sr}-\alpha_r\beta_s R+[r=s]\gamma_r b&=0,\\
+ X_{rs}+Y_{3-s,3-r}&=0,\\
+ X_{r,r+s}+X_{s,r+s}-X_{h,h+s}-X_{s,h+s}&=0,\\
+ Y_{s,r+s}+X_{s,r+s}+X_{r,r+s}-X_{r,3-s}&=0.
+\end{align*}
+For each triple $r,s,t$, form
+\begin{align*}
+ H_{rst}+H_{srt}+H_{str}+[r=s]Y_{rt}+[r=t]X_{st}-\alpha_rD_{st}&=0,\\
+ H_{rst}+H_{3-t,3-s,3-r}&=0,\\
+ H_{s,t,r+t}+H_{r,r+s,r+t}+H_{s,r+s,r+t}+H_{s,t,3-r}&=0.
+\end{align*}
+Finally, for each pair $r,s$, form
+\begin{align*}
+ D_{rs}+D_{sr}-\alpha_r\alpha_s c+[r=s]\beta_r R&=0,\\
+ D_{rs}-D_{3-s,3-r}&=0,\\
+ D_{r,r+s}+D_{s,r+s}+D_{r,3-s}&=0.
+\end{align*}
+The first two rows of each group follow by splitting a product
+and by reflection. For the third row of the first group, sum
+$1/(jk\ell)$ over $j+k+\ell=p$ with residues $r,s,h$. Apply
+$1/(xy)=(1/x+1/y)/(x+y)$ first to the pair $j,k$ or to $\ell,k$.
+The fourth row is the partial fraction calculation
+for \eqref{w3:triangle}. For the third row of the second group, sum
+$1/(jk\ell)$ for $k<\ell$, $j+\ell<p$ with residues $r,s,t$.
+Pair $j,\ell$ and then, in the term retaining $j$, pair $j,k$.
+The resulting ordered triples are $(k,\ell,j+\ell)$,
+$(j,j+k,j+\ell)$ and $(k,j+k,j+\ell)$. Each change is bijective
+onto the ordered triples of the indicated residues.
+Alternatively, replacing $j$ by $p-j$ gives $-H_{s,t,3-r}$.
+The last row follows by pairing $j,k$ in the sum of $1/(jk)$
+over $j+k<p$, or by replacing $k$ by $p-k$.
+
+To reproduce the elimination, within each group
+visit residue tuples in lexicographic order, appending the displayed
+rows in order for each tuple. This gives $304$ rows. Put
+$f=(a,d,R,b,c)^{\mathsf T}$ and let $z$ list the other $14$ entries
+of $X$, followed by $Y,H,D$, each in lexicographic order.
+Write $S=S_0+\iota S_1$ and let $P$ be the two-row integer matrix
+with $Pz=(S_0,S_1)^{\mathsf T}$, obtained by reducing powers
+of $\iota$ modulo $\iota^2+1$.
+Keep a row precisely when its coefficients on $z$ increase the
+rank over $\mathbb Q$. The resulting system $Az+Bf=0$ has
+$110$ rows. Direct elimination gives
+\[
+ \det A=-2^{22}3^7\cdot5,\qquad
+ -PA^{-1}B=192
+ \begin{pmatrix}
+  1&3&9&-33&0\\
+  -1&-3&-9&33&0
+ \end{pmatrix}.
+\]
+For an integer check, the two rows of
+$\operatorname{diag}(10,5)PA^{-1}$, extended by zeros on the
+discarded rows, are supplied in \href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/finite-congruences/check/singer_jha.py}{\texttt{singer\_jha.py}}.
+The script checks their products against all $115$ columns.
+The determinant is a unit modulo $p$, so substitution gives
+$S=192(1-\iota)(a+3d+9R-33b)$. Since $576(1-\iota)$ is a unit,
+the assertion follows.
+\end{proof}
+
+Theorem~\ref{w3:theorem} therefore proves the indicated numerical
+identity at a primitive fourth root for all primes in this range.
+The integer check of the comparison is separate from
+the Lean proof of Theorem~\ref{w3:theorem}.
+
 \section{Three weight-four relations at level four}\label{w4:section}
 
 Jha \cite[\S8.3 and \S10, problem~(3)]{Jha} reports a gap of one
@@ -1279,10 +1436,14 @@ odd-square correction for the auxiliary row in series VIII.
 For the negative offsets it proves and applies Sun's inverse-binomial
 congruence \cite[Theorem~1.1, (1.4)]{Sun}.
 
+The specialization of Jha's separate $q$-congruence in
+Section~\ref{tw:section} is a comparison in the text only.
+
 \paragraph{\auditrecord{jha-weight-three}{Weight three.}}
 In \texttt{Four.Weight}, the theorem \texttt{weight\_three\_zmod}
 proves Theorem~\ref{w3:theorem} with residue $1$ in both single sums.
-The variant at $p=7$ appears only in Section~\ref{w3:section}.
+The variant at $p=7$ and the comparison in Section~\ref{w3:sz}
+lie outside this Lean theorem. The latter has its own integer certificate.
 
 \paragraph{\auditrecord{jha-weight-four}{Weight four.}}
 For Theorem~\ref{w4:theorem}, \texttt{Four.WeightFour.certificate\_rows}
@@ -1306,7 +1467,14 @@ scripts. This draft makes no claim of independent human verification
 or priority.
 
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+\bibitem{GuoLiuSchlosser}
+V.~J.~W. Guo, J.-C. Liu and M.~J. Schlosser,
+\emph{An extension of a supercongruence of Long and Ramakrishna},
+Proc. Amer. Math. Soc. \textbf{151} (2023), 1157--1166.
+\href{https://doi.org/10.1090/proc/16179}{doi:10.1090/proc/16179}.
+Numbering follows
+\href{https://arxiv.org/abs/2012.13672v1}{arXiv:2012.13672v1}.
 \bibitem{GS}
 V.~J.~W. Guo and M.~J. Schlosser,
 \emph{Some $q$-supercongruences modulo the square and cube of a
@@ -1318,24 +1486,46 @@ Numbering follows
 \bibitem{GSfollow}
 V.~J.~W. Guo and M.~J. Schlosser,
 \emph{A family of $q$-supercongruences modulo the cube of a cyclotomic
-polynomial}, Bull. Aust. Math. Soc.,
+polynomial}, Bull. Aust. Math. Soc. \textbf{105} (2022), 296--302.
 \href{https://doi.org/10.1017/S0004972721000630}{doi:10.1017/S0004972721000630}.
 \bibitem{JhaGS}
 S.~K. Jha,
 \emph{A fourth-power supercongruence arising from a conjecture of
-Guo and Schlosser}, Zenodo, abstract,
+Guo and Schlosser}, Zenodo preprint, 2026,
 \href{https://doi.org/10.5281/zenodo.22761347}{doi:10.5281/zenodo.22761347}.
 \bibitem{Jha}
 S.~K. Jha, \emph{$p$-adic analogues of Ramanujan-type $1/\pi^k$ series
 from Au's Wilf--Zeilberger seeds: proofs, reductions, and a conjecture},
 Zenodo preprint, 2026,
 \href{https://doi.org/10.5281/zenodo.24769400}{doi:10.5281/zenodo.24769400}.
+\bibitem{LiuAppell}
+J.-C. Liu, \emph{Supercongruences for truncated Appell series},
+Colloq. Math. \textbf{158} (2019), no.~2, 255--263.
+\href{https://doi.org/10.4064/cm7462-11-2018}{doi:10.4064/cm7462-11-2018}.
 \bibitem{Ni}
 H.-X. Ni, \emph{Supercongruences arising from truncated Appell series},
 preprint, 2026,
 \href{https://arxiv.org/abs/2607.04583v2}{arXiv:2607.04583v2}.
+\bibitem{JhaQ}
+S.~K. Jha, \emph{Cyclotomic $q$-supercongruences for Au's $q$-analogues
+of the Gourevich and Guillera series}, Zenodo preprint, 4 December 2026,
+\href{https://doi.org/10.5281/zenodo.24817103}{doi:10.5281/zenodo.24817103}.
+
+\bibitem{SZ}
+J.~Singer and J.~Zhao, \emph{Finite and symmetrized colored multiple zeta values},
+\href{https://arxiv.org/abs/1512.03691v1}{arXiv:1512.03691v1} (2015),
+pp.~2--3, 16. Published in Finite Fields Appl. \textbf{65} (2020), 101676,
+\href{https://doi.org/10.1016/j.ffa.2020.101676}{doi:10.1016/j.ffa.2020.101676}.
+The page references above refer to the preprint.
+
 \bibitem{Sun}
 Z.-W.~Sun, \href{https://arxiv.org/abs/1111.4988}{\emph{$p$-adic congruences motivated by series}},
 J. Number Theory \textbf{134} (2014), 181--196.
+\bibitem{WangSevenSix}
+C. Wang, \emph{Supercongruences arising from a ${}_7F_6$ hypergeometric
+transformation formula}, Forum Math. \textbf{36} (2024), 1267--1277.
+\href{https://doi.org/10.1515/forum-2023-0239}{doi:10.1515/forum-2023-0239}.
+Numbering follows
+\href{https://arxiv.org/abs/2306.02635v1}{arXiv:2306.02635v1}.
 \end{thebibliography}
 \end{document}

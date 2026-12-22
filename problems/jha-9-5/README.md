@@ -15,14 +15,14 @@ $$
 
 For $p\equiv2\pmod3$, the term at $t=(p+1)/3$ has $3t-1=p$. The factor $p$ cancels against $\binom{p+1}{t}$ in the rationals before reduction. A finite Wilf–Zeilberger identity on two regions reduces the sum to boundary terms that cancel by reflection.
 
-**Lean scope.** The proof checks each denominator after cancellation. It then shows that the reduced sum has numerator divisible by $p$ and denominator prime to $p$. The kernel replay covered 14,662 declarations. The consequence for Zhao’s series modulo $p^9$ in Corollary 4.3 also uses Jha’s Theorem 9.1(3). That external reduction is outside the Lean proof.
+**Lean scope.** The proof checks each denominator after cancellation. It then shows that the reduced sum has numerator divisible by $p$ and denominator prime to $p$. The kernel replay covered 14,662 declarations. Jha’s [Theorem 9.1(2)](https://doi.org/10.5281/zenodo.24769400) gives the Zhao truncation modulo $p^8$. The consequence for Zhao’s series modulo $p^9$ in Corollary 4.3 also uses Jha’s Theorem 9.1(3). That external reduction is outside the Lean proof.
 
-**한국어** · $p>5$인 모든 소수에서 유한합의 기약분자와 분모 조건을 검증했습니다. Zhao 급수에 대한 따름정리는 외부 정리를 함께 사용합니다.
+**한국어** · $p>5$인 모든 소수에서 유한합의 기약분자와 분모 조건을 검증했습니다. Jha가 $p^8$까지 증명한 Zhao 급수의 합동식은 이 유한합과 원문의 환원 정리 9.1(3)을 결합해 $p^9$까지 얻습니다.
 
 ## Sources
 
 - [Original question · Jha §10 (1) and §9.5](https://doi.org/10.5281/zenodo.24769400)
-- [Manuscript A · Theorem 1.2, pp. 1 and 5–6](../../paper/jha-equation-9.pdf) · [Relevant LaTeX](../../paper/main.tex#L330-L447)
+- [Manuscript A · Theorem 1.2, pp. 1 and 5–6](../../paper/jha-equation-9.pdf) · [Relevant LaTeX](../../paper/main.tex#L330-L450)
 - [`Jha.conjecture_9_5`](../../lean/Jha/Congruence.lean#L13-L34) · [Rational cancellation and reduction](../../lean/Jha/CRat.lean)
 
 The same terms occur in [Equation (9)](../jha-equation-9/).

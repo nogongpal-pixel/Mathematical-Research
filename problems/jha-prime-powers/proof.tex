@@ -61,6 +61,30 @@ The key point is that summing over the first $(p+1)/2$ indices of each block
 of length $p$ produces precisely the factor needed to compensate for
 the change of scale.
 
+\paragraph{Comparison with the cyclotomic congruence for VII.}
+Jha \cite[Theorem~B]{JhaQ} gives a $q$-congruence modulo
+$[N]^2\Phi_N(q)^3$, where $[N]=(1-q^N)/(1-q)$. His Corollary~2 treats
+$N=p$. For $N=p^r$ the same specialization gives
+\[
+ S_7(N)\equiv N^2\binom{2N-1}{N-1}\equiv N^2\pmod{p^{2r+3}}.
+\]
+Indeed, divide both sides of Theorem~B by $(1-q)^2/2$ before setting
+$q=1$. The summands have the limits computed in the proof of
+\cite[Corollary~2]{JhaQ}. In the difference, the reduced denominator
+is a unit at $q=1$ modulo $p$. Indeed, the only cyclotomic
+factors from $(q^2;q^2)_{2k}$ and $(q^2;q^2)_k$ with value divisible by
+$p$ have order $p^a\le 2k<2N$, hence $p^a\mid N$. They cancel by
+Theorem~B. The factors $1+q^j$ specialize to $2$, and regularity
+removes $1-q$. All denominator factors are monic up to sign, so
+the modulus specializes to $N^2\Phi_N(1)^3=p^{2r+3}$.
+For the second congruence, write the binomial as
+$\prod_{j=1}^{N-1}(1+N/j)$. For $r\ge2$ the factors with $p\mid j$
+give the product at $N/p$, and every remaining pair $j,N-j$ has
+product $1+2N^2/(j(N-j))\equiv1\pmod{p^4}$. Wolstenholme's
+congruence finishes the induction at $N=p$. Formula~\eqref{tw:main}
+also determines the coefficient at $p^{2r+3}$ for all three sums.
+Its proof below is independent of Theorem~B.
+
 \subsection{Three finite rows}
 Write $h=1/2$ and use the rising factorial $(h)_j$, extended by
 $(h)_{-j}=(-1)^j/(h)_j$ for $j\ge0$. For $-n\le t\le n$ set
@@ -374,6 +398,9 @@ prove \eqref{tw:main}.
 \end{proof}
 
 \section*{Scope of the formal verification}
+The comparison with \cite[Theorem~B]{JhaQ} is a separate argument in
+the text. The Lean proof of Theorem~\ref{tw:theorem} does not use it.
+
 The Lean theorem \href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/problems/jha-prime-powers/lean/PPJhaPrimePowers.lean}{\texttt{jha\_prime\_powers}} in \texttt{PPJhaPrimePowers.lean}
 states all three congruences for every prime $p>5$ and integer $r\ge1$.
 In its unnormalized form, put $P=p^{2r}$ and
@@ -424,6 +451,11 @@ S.~K. Jha, \emph{$p$-adic analogues of Ramanujan-type $1/\pi^k$ series
 from Au's Wilf--Zeilberger seeds: proofs, reductions, and a conjecture},
 Zenodo preprint, 2026,
 \href{https://doi.org/10.5281/zenodo.24769400}{doi:10.5281/zenodo.24769400}.
+\bibitem{JhaQ}
+S.~K. Jha, \emph{Cyclotomic $q$-supercongruences for Au's $q$-analogues
+of the Gourevich and Guillera series}, Zenodo preprint, 4 December 2026,
+\href{https://doi.org/10.5281/zenodo.24817103}{doi:10.5281/zenodo.24817103}.
+
 \bibitem{Sun}
 Z.-W.~Sun, \href{https://arxiv.org/abs/1111.4988}{\emph{$p$-adic congruences motivated by series}},
 J. Number Theory \textbf{134} (2014), 181--196.

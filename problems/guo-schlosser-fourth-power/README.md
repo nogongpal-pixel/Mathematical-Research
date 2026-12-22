@@ -23,6 +23,12 @@ $$
 
 For prime $n$, $[n]=\Phi_n(q)$, so the fourth power gives the full modulus of Conjecture 3. For composite $n$, the extra factor $[n]/\Phi_n(q)$ can fail. The counterexamples at $n=12,27$ concern this factor.
 
+### Earlier results
+
+[Guo and Schlosser, Theorem 1.1](https://doi.org/10.1017/S0004972721000630) established the third cyclotomic power. At $q=1$ and $B=p-1$, [Guo, Liu and Schlosser, Theorem 1](https://arxiv.org/pdf/2012.13672#page=2) proved the $d=5$ congruence for all admissible $r$. [Wang, Theorem 1.2](https://arxiv.org/pdf/2306.02635#page=3) determined a correction modulo $p^5$ for odd primes. [Jha, Theorem 1.1](https://doi.org/10.5281/zenodo.22761347) treated $d=7,r=1$.
+
+**선행 결과** · $q=1$에서 $d=5$인 경우와 $d=7,r=1$인 경우에는 선행 증명이 있습니다. 이 원고는 허용된 모든 매개변수와 두 상한에서 $\Phi_n(q)^4$ 가분성을 다룹니다.
+
 ## Lean verification
 
 The four final statements in `GSMain.lean` use the sums in `GSDefs.lean`. The last argument of `qSum` and `ordinarySum` is the number of terms, $B+1$.
@@ -41,7 +47,7 @@ Lean constructs the local ring and the logarithmic coordinate modulo $\Phi_n(q)^
 ## Sources
 
 - [Original question · Guo and Schlosser, arXiv:2101.09753v1, Conjectures 1–3](https://arxiv.org/abs/2101.09753v1)
-- [Manuscript B · Theorem 3.1](../../finite-congruences/paper/main.pdf) · [LaTeX](../../finite-congruences/paper/main.tex)
+- [Manuscript B · Theorem 3.1](../../finite-congruences/paper/main.pdf) · [LaTeX](../../finite-congruences/paper/main.tex#L194-L398)
 - [Final theorems](../../finite-congruences/lean/Four/GSMain.lean) · [Definitions](../../finite-congruences/lean/Four/GSDefs.lean) · [Proof map](../../finite-congruences/lean/README.md)
 - [Composite counterexamples](../guo-schlosser-3/)
 - [Terminating identities](../../finite-congruences/lean/Four/Terminate.lean) · [Expansion](../../finite-congruences/lean/Four/Expansion.lean) · [Reflection](../../finite-congruences/lean/Four/Reflection.lean)

@@ -68,8 +68,8 @@ pdflatex -no-shell-escape -halt-on-error a3.tex
 
 ## 관련 문헌과 검토 상태
 
-- [Harrington–Spradlin 식 (3.1)](https://arxiv.org/abs/1512.07910)는 첫 글자를 제한하기 전의 급수 $H_{\mathfrak g}$를 제시한다. 이 경우 무게 2의 차원은 55다.
-- [He–Li–Tang–Yang §2.2.1](https://arxiv.org/abs/2106.03709)은 랭크 2인 특정 클러스터 대수에서 앞자리 제한을 다룬다. 여기서는 첫 자리 제한에 따른 보정 인자 $1/H_{\mathfrak h}$를 직접 구했다.
+- 무게 2에서 세 조건의 차이가 드러난다. [Harrington–Spradlin 식 (3.1)–(3.2)](https://arxiv.org/pdf/1512.07910v2#page=7)의 첫 글자 제한이 없는 공간은 차원이 55다. 첫 글자를 $u,v,w$로 제한하면 11이고, [He–Li–Yang의 인접 조건](https://arxiv.org/pdf/2103.02796v3#page=17)까지 더하면 8이다. 이 원고의 대상은 두 번째 경우다.
+- [He–Li–Tang–Yang 식 (2.14)](https://arxiv.org/pdf/2106.03709v2#page=15)은 서로 겹치는 두 $A_2$ 알파벳에서 첫 두 자리를 제한한 경우를 센다. 이 원고는 $A_3$의 첫 자리 제한에 따른 보정 인자 $1/H_{\mathfrak h}$를 직접 구했다.
 - INSPIRE에서 수열 일부로 검색하고 원논문의 인용 문헌과 관련 arXiv 논문을 확인했다. 조사한 범위에서 동일한 명제의 선행 증명을 찾지 못했다. 최초성은 확정하지 않았다.
 
 저자의 요청으로 OpenAI Codex가 수학적 유도, 원고와 코드 작성, 내부 검토를 수행했다. 독립적인 인간 연구자의 심사는 아직 받지 않았으며 arXiv에는 제출하지 않았다.

@@ -16,7 +16,17 @@ $$
 d_k=\frac32\,4^{k-1}+2\cdot 3^{k-1}-2^{k-2}.
 $$
 
-The count includes products. The additional adjacency restrictions discussed in the next paragraph of the source define a different problem.
+## Which symbols are counted?
+
+The count includes products. Weight two illustrates how the restrictions affect the dimension.
+
+| Conditions on the $A_3$ alphabet | Dimension at weight two |
+| --- | ---: |
+| Unrestricted first entry, [Harrington and Spradlin, (3.1)–(3.2)](https://arxiv.org/pdf/1512.07910v2#page=7) | 55 |
+| First entry in $\{u,v,w\}$, as in this paper | 11 |
+| Same first entry condition plus [He, Li and Yang's adjacency restrictions](https://arxiv.org/pdf/2103.02796v3#page=17) | 8 |
+
+[He, Li, Tang and Yang, (2.14)](https://arxiv.org/pdf/2106.03709v2#page=15) give a related count for two overlapping $A_2$ alphabets with restrictions on the first two entries.
 
 ## Two proofs
 

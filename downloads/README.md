@@ -17,6 +17,12 @@ For a single problem, use the **PDF** or **ZIP** links in the index. For a compl
 
 The complete and Lean-only packages for B include the separate prime-power project. The complete ZIP places it in <code>lean/prime-powers/</code>, and the Lean-only ZIP places it in <code>prime-powers/</code>. Run the checker there for all three congruences of Theorem 4.1. [Verification guide](../problems/README.md) · [Prime-power log](../problems/jha-prime-powers/verification.txt)
 
+## Research context and supplementary files
+
+[Prior work for all 15 entries](../PRIOR-WORK.md#english) · [한국어](../PRIOR-WORK.md)
+
+Manuscript B includes the [Singer–Zhao comparison](../finite-congruences/paper/main.pdf#page=14) in §5.3. Run the [certificate](../finite-congruences/check/singer_jha.py) with Python 3. The complete ZIP and the weight-three ZIP include the script at `check/singer_jha.py`. In the arXiv source ZIP the same file is under `anc/check/singer_jha.py`. The check is independent of the Lean replay.
+
 ## Archived editions
 
 - [v1.1.0](https://github.com/nogongpal-pixel/Mathematical-Research/releases/tag/v1.1.0) includes both the series and Jha’s Conjecture 9.5.

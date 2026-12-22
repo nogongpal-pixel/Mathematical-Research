@@ -17,7 +17,7 @@ $$
 \sum_{t=1}^{\infty} T_t=-\frac{2\pi^4}{5}.
 $$
 
-The first proof sums a differentiated Wilf–Zeilberger identity. The second extracts a coefficient from Shalev’s identity.
+The first proof sums a differentiated Wilf–Zeilberger identity. The second derives this sum from [Shalev’s earlier four-parameter identity, Theorem 3.1(ii)](https://arxiv.org/pdf/2610.04770v1#page=5) by Laurent coefficient extraction and a telescoping correction.
 
 **Lean scope.** The theorem `Jha.equation_nine` uses the real `HasSum` predicate. Its consequence `Jha.equation_nine.summable.abs` gives absolute convergence. The paper also derives this by the ratio test. The kernel replay for the first proof covered 47,435 declarations. A separate symbolic check verifies the substitutions and telescoping correction for the second proof.
 

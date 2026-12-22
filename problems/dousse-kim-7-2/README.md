@@ -1,4 +1,4 @@
-[All problems](../../README.md) · [한국어 안내](README-ko.md) · [한국어 해설 PDF](paper/DK72-ko.pdf)
+[All problems](https://github.com/nogongpal-pixel/Mathematical-Research#problems) · [한국어 안내](README-ko.md) · [한국어 해설 PDF](paper/DK72-ko.pdf)
 
 # Dousse–Kim · Conjecture 7.2
 
@@ -14,7 +14,9 @@ $$
 a_0 \le \cdots \le a_p \ge \cdots \ge a_{mn}.
 $$
 
-A plateau is allowed. This is [Conjecture 7.2 of Dousse and Kim, p. 18](https://arxiv.org/pdf/1701.07915v2#page=18) at $t=1$. Conjecture 7.1 is outside the scope of this paper.
+A plateau is allowed. This is [Conjecture 7.2 of Dousse and Kim, p. 18](https://arxiv.org/pdf/1701.07915v2#page=18) at $t=1$.
+
+**Related conjectures.** As Dousse and Kim explain in Remark 2, the separate unimodality conditions in Conjecture 7.1 do not immediately give unimodality of the sum. [Keith's Conjecture 1](https://arxiv.org/pdf/2001.08351v1#page=2) fixes the size and varies the color counts. [Kang's counterexample](https://doi.org/10.5281/zenodo.23718211) uses three colors at size 325. Here the size $j$ varies and each $a_j$ sums over all choices of overlines.
 
 The contribution with $k$ overlined parts is symmetric and unimodal around $(mn+k)/2$. The centers vary with $k$. The proof controls the sum between the extreme centers by studying second differences. After exchanging the two sides if necessary, it treats three ranges.
 

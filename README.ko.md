@@ -1,6 +1,6 @@
 # Mathematical Research · 수학 연구 자료
 
-[English](README.md) · [검증 방법](problems/README.md) · [원고별 다운로드](downloads/README.md)
+[English](README.md) · [검증 방법](problems/README.md) · [원고별 다운로드](downloads/README.md) · [15개 문제의 선행 연구와 증명 범위](PRIOR-WORK.md)
 
 정수론, 분할론, 초기하급수, 수리물리, Lean 4 형식 증명
 
@@ -25,6 +25,8 @@
 | [Ni 추측 3.1](problems/ni-3-1/) | Appell 이중합의 원분다항식 제곱 합동식 | [전체](problems/ni-3-1/verification.txt) | [PDF](problems/ni-3-1/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/ni-3-1/ni-3-1.zip) |
 | [Guo–Schlosser 추측 3](problems/guo-schlosser-3/) | 두 상한에 대한 반례 ($n=12,27$) | [반례 검증](problems/guo-schlosser-3/verification.txt) | [PDF](problems/guo-schlosser-3/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/guo-schlosser-3/guo-schlosser-3.zip) |
 | [Guo–Schlosser 원시근 정리](problems/guo-schlosser-fourth-power/) | 두 상한에 대한 $\Phi_n(q)^4$ 합동식과 소수에서의 $p^4$ 합동식 | [전체](problems/guo-schlosser-fourth-power/verification.txt) | [PDF](problems/guo-schlosser-fourth-power/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/guo-schlosser-fourth-power/guo-schlosser-fourth-power.zip) |
+
+[원고 B 명제 5.3](finite-congruences/paper/main.pdf#page=14)에서 가중치 3 식을 Singer–Zhao가 수치로 관찰한 식의 원시 4차 단위근 성분과 비교합니다. [정수 증명서](finite-congruences/check/singer_jha.py)는 정리 5.1의 Lean 증명과 별개로 두 식의 동치를 확인합니다.
 
 **전체**는 명시된 조건에서 핵심 명제를 검증했다는 뜻입니다. 검증 열을 누르면 정리의 정확한 타입과 가정을 볼 수 있습니다.
 

@@ -67,7 +67,9 @@ This raises the exponent in \cite[Theorem 1.1]{GSfollow} from three to
 four for $d\ge5$. The choices $r=1$ and $r=-1$ with $B=n-1$ give
 the second cases of \cite[Conjectures 1 and 2]{GS}. For prime $n$
 one also has $[n]=\Phi_n(q)$, so \eqref{gs:four} gives the full modulus
-of \cite[Conjecture 3]{GS} in this case.
+of \cite[Conjecture 3]{GS} in this case. For $d=5$, $n=p$ prime
+and $B=p-1$, it also proves the proposed $q$-analogue
+\cite[(4.1)]{GuoLiuSchlosser}.
 Our use of two terminating specializations followed by a reflection
 is motivated by the argument described by Jha \cite{JhaGS} for the
 ordinary supercongruence with $d=7$ and $r=1$.
@@ -222,8 +224,18 @@ A common denominator, including a power of $q$ for any negative
 exponents, then takes a value prime to $p$ at $q=1$.
 The cleared numerator is divisible by the monic polynomial
 $\Phi_p(q)^4$ over $\mathbb Z$, and $\Phi_p(1)=p$.
-For $d=7$, $r=1$ and $B=p-1$ this recovers the congruence of
-\cite{JhaGS} for $p\equiv3\pmod7$.
+
+Several cases of this ordinary congruence were known for $B=p-1$.
+When $d=5$, the hypotheses become $r\le1$ odd, $5\nmid r$,
+$p\ge(5-r)/2$ and $p\equiv2r\pmod5$. Guo, Liu and Schlosser
+\cite[Theorem 1]{GuoLiuSchlosser} proved this case modulo $p^4$.
+For odd primes, Wang \cite[Theorem 1.2]{WangSevenSix} evaluated the
+sum modulo $p^5$. For $d=5$ and $p=2$, only $r=1$ is admissible,
+giving $1+11/5^5=2^6\cdot49/5^5$.
+For $d=7$, $r=1$ and $p\equiv3\pmod7$, the congruence is
+\cite[Theorem 1.1]{JhaGS}. These results also give the shorter
+truncation modulo $p^4$ since $r+dM=(d-2)p$ and $p\nmid d\,k!$
+for $M<k<p$. Each omitted term is thus divisible by $p^d$.
 
 \subsection{An algebraic model for the expansion}
 Put $\Phi=\Phi_n(q)$, $S=\mathbb Q[q]_{(\Phi)}$,
@@ -267,6 +279,13 @@ scripts. This draft makes no claim of independent human verification
 or priority.
 
 \begin{thebibliography}{9}
+\bibitem{GuoLiuSchlosser}
+V.~J.~W. Guo, J.-C. Liu and M.~J. Schlosser,
+\emph{An extension of a supercongruence of Long and Ramakrishna},
+Proc. Amer. Math. Soc. \textbf{151} (2023), 1157--1166.
+\href{https://doi.org/10.1090/proc/16179}{doi:10.1090/proc/16179}.
+Numbering follows
+\href{https://arxiv.org/abs/2012.13672v1}{arXiv:2012.13672v1}.
 \bibitem{GS}
 V.~J.~W. Guo and M.~J. Schlosser,
 \emph{Some $q$-supercongruences modulo the square and cube of a
@@ -278,12 +297,18 @@ Numbering follows
 \bibitem{GSfollow}
 V.~J.~W. Guo and M.~J. Schlosser,
 \emph{A family of $q$-supercongruences modulo the cube of a cyclotomic
-polynomial}, Bull. Aust. Math. Soc.,
+polynomial}, Bull. Aust. Math. Soc. \textbf{105} (2022), 296--302.
 \href{https://doi.org/10.1017/S0004972721000630}{doi:10.1017/S0004972721000630}.
 \bibitem{JhaGS}
 S.~K. Jha,
 \emph{A fourth-power supercongruence arising from a conjecture of
-Guo and Schlosser}, Zenodo, abstract,
+Guo and Schlosser}, Zenodo preprint, 2026,
 \href{https://doi.org/10.5281/zenodo.22761347}{doi:10.5281/zenodo.22761347}.
+\bibitem{WangSevenSix}
+C. Wang, \emph{Supercongruences arising from a ${}_7F_6$ hypergeometric
+transformation formula}, Forum Math. \textbf{36} (2024), 1267--1277.
+\href{https://doi.org/10.1515/forum-2023-0239}{doi:10.1515/forum-2023-0239}.
+Numbering follows
+\href{https://arxiv.org/abs/2306.02635v1}{arXiv:2306.02635v1}.
 \end{thebibliography}
 \end{document}

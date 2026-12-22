@@ -1,6 +1,9 @@
 192 terminating rational identities passed
 2278 tests at q of order n modulo a test prime, check modulo its fourth power
 PASS. Weight three including the regular formula at p = 7, 338 primes through 5000.
+PASS. Both integer certificates hold in all 115 columns.
+PASS. Selected 110 of 304 rows. det A = -45864714240
+For p>7, p=3 mod 4, S = 576(1-i) Delta over F_p[i].
 PASS. All three original binomial sums for 65 pairs with 7 <= p <= 101, 1 <= r <= 6 and p^r <= 140000.
 n= 3 direct polynomial mod cyclotomic squared PASS
 n= 5 direct polynomial mod cyclotomic squared PASS
