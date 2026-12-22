@@ -16,7 +16,7 @@ Each folder contains a PDF, LaTeX source, a statement audit, recorded Lean outpu
 | [Prime powers](jha-prime-powers/) | Three rational congruences for every prime $p>5$ and exponent $r\ge1$ | [6](jha-prime-powers/lean/Audit.lean) |
 | [Ni 3.1](ni-3-1/) | Both odd residue classes | [6](ni-3-1/Audit.lean) |
 | [Guo–Schlosser 3](guo-schlosser-3/) | Reduced-numerator counterexamples for both truncations | [3](guo-schlosser-3/Audit.lean) |
-| [Guo–Schlosser fourth power](guo-schlosser-fourth-power/) | Requires the concrete local model and passage to polynomial divisibility | [10](guo-schlosser-fourth-power/Audit.lean) |
+| [Guo–Schlosser fourth power](guo-schlosser-fourth-power/) | Both truncations modulo $\Phi_n(q)^4$, the two signed cases and the prime specialization | [4](guo-schlosser-fourth-power/Audit.lean) |
 
 ## Recheck a single ZIP
 
@@ -71,9 +71,9 @@ bash problems/check.sh ladder-box
 
 [check.sh](check.sh) routes each problem to its checker for [A and B](check-ab.sh), [the full prime-power proof](jha-prime-powers/lean/check.sh), [C](check-c.sh), [D](dousse-kim-7-2/Lean/check.sh) or [E](ladder-box/check.sh). The projects recheck proofs at trust level zero, allowing only `propext`, `Classical.choice` and `Quot.sound`. The printed types show which mathematical hypotheses remain.
 
-Manuscripts A–D select 60 statements, including intermediate lemmas. Manuscript E prints four main statements and [replays all 3,977 project declarations](ladder-box/lean/replay.txt) with Lean and mathlib preloaded. These counts include auxiliary results. The dependency sets overlap, so their sizes must not be added together.
+The individual problem audits for manuscripts A–D select 54 statements, including intermediate lemmas. Manuscript E prints four main statements and [replays all 3,977 project declarations](ladder-box/lean/replay.txt) with Lean and mathlib preloaded. These counts include auxiliary results. The dependency sets overlap, so their sizes must not be added together.
 
-The [A](../lean/README.md) and [B](../finite-congruences/lean/README.md) project guides describe the joint audits. The six B problem editions select 41 statements, including the [six prime-power targets](jha-prime-powers/lean/targets.txt).
+The [A](../lean/README.md) and [B](../finite-congruences/lean/README.md) project guides describe the joint audits. The six B problem editions select 35 statements, including the [six prime-power targets](jha-prime-powers/lean/targets.txt).
 
 ## Rebuild and verify the files
 

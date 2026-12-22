@@ -2,34 +2,53 @@
 
 # Guo–Schlosser · Fourth power
 
-**Partially checked in Lean** · [Proof PDF](proof.pdf) · [LaTeX](proof.tex) · [Download ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/guo-schlosser-fourth-power/guo-schlosser-fourth-power.zip) · [Kernel log](verification.txt)
+**Fully checked in Lean** · [Proof PDF](proof.pdf) · [LaTeX](proof.tex) · [Download ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/guo-schlosser-fourth-power/guo-schlosser-fourth-power.zip) · [Kernel log](verification.txt)
 
 ## Result
 
-Let $d,r$ be coprime odd integers with $d\ge5$ and $r\le d-4$. Assume $n\ge(d-r)/2$ and $d\mid 2n+r$. For the sum in the paper, both truncations satisfy
+Let $d,n$ be positive integers and $r$ an integer. Assume $d,r$ are odd and coprime, $d\ge5$, $r\le d-4$, $2n\ge d-r$ and $d\mid 2n+r$. Negative values of $r$ are allowed. Set $D=(d-r-2)/2$ and $M=n-(2n+r)/d$. For both $B=M$ and $B=n-1$, define
 
 $$
-S_B(q)\equiv0\pmod{\Phi_n(q)^4},\qquad
-B=n-(2n+r)/d\ \text{or}\ n-1.
+S_B(q)=\sum_{k=0}^{B}\frac{1-q^{2dk+r}}{1-q}\,q^{dDk}
+\left(\prod_{j=0}^{k-1}\frac{1-q^{r+dj}}{1-q^{d(j+1)}}\right)^d.
 $$
 
-At a primitive root two terminating specializations cancel the quadratic correction. Reflection cancels the cubic correction. If $n$ is prime, $[n]=\Phi_n(q)$, so this gives the full proposed modulus in that case.
+Then $\Phi_n(q)^4$ divides the reduced numerator of $S_B(q)$ in $\mathbb Q[q]$. Two terminating identities eliminate the quadratic correction, and reflection cancels the cubic correction. For $n=p$ prime, specializing at $q=1$ gives
 
-**Lean scope.** The abstract local argument includes interpolation, expansions and reflection. The written argument supplies the concrete local ring and field, parameter conditions and lifts of the summands. It also derives polynomial divisibility and the prime specialization at $q=1$.
+$$
+\sum_{k=0}^{B}(2dk+r)
+\left(\prod_{j=0}^{k-1}\frac{r+dj}{d(j+1)}\right)^d
+\equiv 0\pmod{p^4}.
+$$
 
-**한국어** · 두 종료 항등식, 3차 전개와 반사에 의한 소거를 검증했습니다. 구체적인 국소환과 사상, 매개변수 조건, 다항식의 가분성 및 소수에서의 $q=1$ 특수화는 원고에서 증명했습니다.
+For prime $n$, $[n]=\Phi_n(q)$, so the fourth power gives the full modulus of Conjecture 3. For composite $n$, the extra factor $[n]/\Phi_n(q)$ can fail. The counterexamples at $n=12,27$ concern this factor.
+
+## Lean verification
+
+The four final statements in `GSMain.lean` use the sums in `GSDefs.lean`. The last argument of `qSum` and `ordinarySum` is the number of terms, $B+1$.
+
+| Theorem in `Four.GS` | Conclusion |
+| --- | --- |
+| `fourth_power` | Divisibility by $\Phi_n(q)^4$ for both upper bounds |
+| `prime_specialization` | Divisibility of the reduced numerator at $q=1$ by $p^4$ |
+| `conjecture_one_fourth` | Second case of Conjecture 1, $r=1$, $B=n-1$, $d\mid 2n+1$ |
+| `conjecture_two_fourth` | Second case of Conjecture 2, $r=-1$, $B=n-1$, $n>1$, $d\mid 2n-1$ |
+
+Lean constructs the local ring and the logarithmic coordinate modulo $\Phi_n(q)^4$, verifies the interpolation parameters and lifts the summands. It then derives divisibility of the reduced numerator and proves the prime specialization.
+
+**한국어** · 음의 $r$을 포함해 두 상한 모두에서 기약분자가 원분다항식의 네제곱으로 나누어떨어짐을 Lean으로 증명했습니다. 추측 1과 2의 두 번째 경우 및 소수 $p$에서 $q=1$을 대입해 얻는 $p^4$ 합동식도 검증했습니다. 합성수에서 추가 인수를 요구하는 추측 3에는 별도의 반례가 있습니다.
 
 ## Sources
 
 - [Original question · Guo and Schlosser, arXiv:2101.09753v1, Conjectures 1–3](https://arxiv.org/abs/2101.09753v1)
-- [Manuscript B · Theorem 3.1, pp. 3–6](../../finite-congruences/paper/main.pdf) · [Relevant LaTeX](../../finite-congruences/paper/main.tex#L190-L382)
-- [`Four.Expansion.both_of_field`](../../finite-congruences/lean/Four/Expansion.lean#L307)
-
-[Terminating sums](../../finite-congruences/lean/Four/Terminate.lean) · [Reflection](../../finite-congruences/lean/Four/Reflection.lean) · [Composite counterexamples](../guo-schlosser-3/)
+- [Manuscript B · Theorem 3.1](../../finite-congruences/paper/main.pdf) · [LaTeX](../../finite-congruences/paper/main.tex)
+- [Final theorems](../../finite-congruences/lean/Four/GSMain.lean) · [Definitions](../../finite-congruences/lean/Four/GSDefs.lean) · [Proof map](../../finite-congruences/lean/README.md)
+- [Composite counterexamples](../guo-schlosser-3/)
+- [Terminating identities](../../finite-congruences/lean/Four/Terminate.lean) · [Expansion](../../finite-congruences/lean/Four/Expansion.lean) · [Reflection](../../finite-congruences/lean/Four/Reflection.lean)
 
 ## Reproduce
 
-With Git, Bash and elan installed, run from the repository root. The [audit](Audit.lean) selects this problem’s statements.
+With Git, Bash and elan installed, run from the repository root. The [audit](Audit.lean) selects the four statements above. The [kernel log](verification.txt) records their types, axioms and replay at trust level zero.
 
 ~~~sh
 (cd finite-congruences/lean && lake exe cache get)

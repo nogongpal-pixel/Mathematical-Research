@@ -20,11 +20,11 @@ Open a problem for the statement, proof method, source references and Lean entry
 | [Jha §10 (4) · Prime powers](problems/jha-prime-powers/) | Truncations of Guillera series VII, VIII and IX | [Full](problems/jha-prime-powers/verification.txt) | [PDF](problems/jha-prime-powers/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/jha-prime-powers/jha-prime-powers.zip) |
 | [Ni · Conjecture 3.1](problems/ni-3-1/) | A truncated Appell double sum modulo a cyclotomic square | [Full](problems/ni-3-1/verification.txt) | [PDF](problems/ni-3-1/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/ni-3-1/ni-3-1.zip) |
 | [Guo–Schlosser · Conjecture 3](problems/guo-schlosser-3/) | Counterexamples at $n=12$ and $27$ for both bounds | [Counterexamples](problems/guo-schlosser-3/verification.txt) | [PDF](problems/guo-schlosser-3/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/guo-schlosser-3/guo-schlosser-3.zip) |
-| [Guo–Schlosser · Fourth power](problems/guo-schlosser-fourth-power/) | Vanishing modulo $\Phi_n(q)^4$ at primitive roots | [Partial](problems/guo-schlosser-fourth-power/verification.txt) | [PDF](problems/guo-schlosser-fourth-power/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/guo-schlosser-fourth-power/guo-schlosser-fourth-power.zip) |
+| [Guo–Schlosser · Fourth power](problems/guo-schlosser-fourth-power/) | Both truncations modulo $\Phi_n(q)^4$ and the prime specialization modulo $p^4$ | [Full](problems/guo-schlosser-fourth-power/verification.txt) | [PDF](problems/guo-schlosser-fourth-power/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/guo-schlosser-fourth-power/guo-schlosser-fourth-power.zip) |
 
-**Full** covers the main statement under its stated hypotheses. **Partial** means the checked theorem requires mathematical inputs still proved only in the manuscript or by a separate calculation. The log links show the exact types and assumptions.
+**Full** covers the main statement under its stated hypotheses. The log links show the exact types and assumptions.
 
-The two Guo–Schlosser entries concern different factors. At composite $n$, divisibility by the fourth power of the cyclotomic polynomial at primitive roots can hold even when the additional factor $[n]$ fails.
+For prime $n$, the Guo–Schlosser modulus $[n]\Phi_n(q)^3$ equals $\Phi_n(q)^4$. For composite $n$, the extra factor $[n]/\Phi_n(q)$ can fail even though the fourth power divides the reduced numerator.
 
 ## Manuscripts
 

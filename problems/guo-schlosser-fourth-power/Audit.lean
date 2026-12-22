@@ -1,22 +1,14 @@
-import Four.Expansion
+import Four.GSMain
 
-#check Four.Expansion.both_of_field
-#print axioms Four.Expansion.both_of_field
-#check Four.Terminate.gasper
-#print axioms Four.Terminate.gasper
-#check Four.Terminate.two_shifts
-#print axioms Four.Terminate.two_shifts
-#check Four.Terminate.terminating
-#print axioms Four.Terminate.terminating
-#check Four.Jet.prod_eq
-#print axioms Four.Jet.prod_eq
-#check Four.Jet.prod_inv
-#print axioms Four.Jet.prod_inv
-#check Four.Expansion.both
-#print axioms Four.Expansion.both
-#check Four.Expansion.term_of_block
-#print axioms Four.Expansion.term_of_block
-#check Four.Reflection.of_parameters
-#print axioms Four.Reflection.of_parameters
-#check Four.Reflection.Local.both
-#print axioms Four.Reflection.Local.both
+#print Four.GS.q
+#print Four.GS.qSum
+#print Four.GS.ordinarySum
+
+#check Four.GS.fourth_power
+#print axioms Four.GS.fourth_power
+#check Four.GS.prime_specialization
+#print axioms Four.GS.prime_specialization
+#check Four.GS.conjecture_one_fourth
+#print axioms Four.GS.conjecture_one_fourth
+#check Four.GS.conjecture_two_fourth
+#print axioms Four.GS.conjecture_two_fourth

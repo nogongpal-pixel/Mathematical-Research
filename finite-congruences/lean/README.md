@@ -45,7 +45,7 @@ translation of a conjecture is the only possible reading.
 | --- | --- | --- |
 | Theorem 2.1 | Ni.ni_conjecture, Ni.ni_3_1, Ni.ni_even | Complete. For odd m, the double sum in the quotient ring vanishes and its cleared integer polynomial is divisible by the square. For even m the theorem includes the unit assertion for the factor moved across the equality. |
 | Proposition 3.3 and odd example | Counter.counterexample12, Counter.counterexample27 | Complete. For d=5 and r=1 both truncations fail divisibility by [n] after cancellation in each case. |
-| Theorem 3.1 | Expansion.both_of_field | Partial. Both sums vanish modulo x⁴ under explicit specialization and local ring data. The proofs include the interpolation sum, expansion and reflection. The concrete local model, parameter conditions, lifts and passage to cyclotomic divisibility remain outside Lean. |
+| Theorem 3.1 | GS.fourth_power, GS.prime_specialization | Complete for both upper bounds. Lean proves divisibility of the reduced polynomial numerator by $\Phi_n(q)^4$ and, for $n=p$ prime at $q=1$, of the reduced integer numerator by $p^4$. |
 | Lemma 4.2 | Tower.finite_rows | Complete finite identities for all N. Tower.centered_quotients and Tower.entries_nonzero check the neighboring quotients and nonvanishing. |
 | Theorem 4.1 | Tower.PrimePower.jha_prime_powers | Complete in the separate prime-power project. All three rational congruences hold for primes $p>5$ and $r\ge1$. The project proves the prime-level evaluations, including the Bernoulli coefficient, and lifts them to every exponent. |
 | Theorem 5.1 | Weight.weight_three_zmod | Complete for primes p>7 with p ≡ 3 mod 4 under the displayed residue convention. The separate p=7 reformulation is in the written proof. |
@@ -54,6 +54,24 @@ translation of a conjecture is the only possible reading.
 `targets.txt` is the replay list. The full archive also provides
 the exact integer elimination scripts and a check of all 373 column
 definitions against the generating code.
+
+## Guo–Schlosser fourth powers
+
+[GSMain](Four/GSMain.lean) states the general theorem and its prime specialization.
+The two further targets, <code>GS.conjecture_one_fourth</code> and
+<code>GS.conjecture_two_fourth</code>, cover the second cases of Conjectures 1
+and 2 with $r=1$ and $r=-1$ respectively. The last argument of
+[`qSum`](Four/GSDefs.lean) is the number of terms, so an inclusive
+upper bound $B$ corresponds to $B+1$.
+
+[GSArith](Four/GSArith.lean) and [GSGasper](Four/GSGasper.lean) derive the
+parameter conditions for interpolation. [GSJet](Four/GSJet.lean) constructs
+the logarithmic coordinate in $\mathbb Q[q]/(\Phi_n(q)^4)$.
+[GSApply](Four/GSApply.lean) supplies the lifted summands for
+<code>Expansion.both_of_field</code>, and [GSConcrete](Four/GSConcrete.lean)
+deduces the divisibility in $\mathbb Q[q]$. [GSAtOne](Four/GSAtOne.lean)
+clears denominators for the specialization, and [GSPrime](Four/GSPrime.lean)
+uses $\Phi_p(1)=p$.
 
 ## Prime powers
 

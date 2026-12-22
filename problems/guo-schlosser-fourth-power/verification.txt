@@ -1,102 +1,40 @@
 Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
-Build completed successfully (1636 jobs).
-Four.Expansion.both_of_field.{u_1, u_2, u_3, u_4} {R : Type u_1} [CommRing R] [Algebra ℚ R] {x : R} {B N : ℕ → R}
-  {n d D M : ℕ} {K : Type u_2} [Field K] [CharZero K] {Q : K} {ev : R →+* K} {F : Type u_3} [Field F] {S : Type u_4}
-  [CommRing S] (ι : S →+* F) (π : S →+* R) (hi : Function.Injective ⇑ι) {m l : ℕ} {w : F} {q₀ A₀ C₀ y v : S}
-  {T₀ : ℕ → ℕ → S} (a : Four.Reflection.Data Q n d D M) (hd : d = 2 * m + 5)
-  (g : Four.Expansion.GasperData (ι q₀ ^ d) (ι A₀) (ι y) (ι v) w d D M m l) (hv : y * v = 1)
-  (hy : π y = Four.Jet.exp3 x) (hx : x ^ 4 = 0) (hk : ∀ (t : R), ev t = 0 → x ∣ t) (hb : ev (π q₀ ^ d) = Q)
-  (hs : ev (π A₀) = (Q ^ M)⁻¹) (hc : (1 - π q₀) * π C₀ = 1)
-  (hl : ∀ (j : ℕ), j + 1 < n → (1 - (π q₀ ^ d) ^ (j + 1)) * B j = 1)
-  (hu : ∀ j < M, (1 - π A₀ * (π q₀ ^ d) ^ j) * N j = 1)
-  (ht :
-    ∀ u ≤ 1, ∀ k ≤ M, ι (T₀ u k) = ι C₀ * Four.Terminate.specialized (ι q₀ ^ d) (ι A₀) (ι v ^ (d - 2)) (ι y) D m u k) :
-  ∑ k ∈ Finset.range (M + 1), Four.Reflection.Local.W₀ (π q₀) (π A₀) (π C₀) B d D k = 0 ∧
-    ∑ k ∈ Finset.range n, Four.Reflection.Local.W₀ (π q₀) (π A₀) (π C₀) B d D k = 0
-'Four.Expansion.both_of_field' depends on axioms: [propext, Classical.choice, Quot.sound]
-Four.Terminate.gasper.{u_1} {K : Type u_1} [Field K] {Q A : K} {M : ℕ} {s : Finset ℕ} {b c : ℕ → K} {h : ℕ → ℕ}
-  (v : Four.Terminate.Valid Q A M s b c h) :
-  ∑ k ∈ Finset.range (M + 1), Four.Terminate.mainTerm Q A M k * ∏ i ∈ s, Four.Terminate.pairTerm Q (b i) (c i) (h i) k =
-    0
-'Four.Terminate.gasper' depends on axioms: [propext, Classical.choice, Quot.sound]
-Four.Terminate.two_shifts.{u_1} {K : Type u_1} [Field K] {Q A : K} {M D : ℕ} {E x w : K} {m l : ℕ} (hQ : Q ≠ 0)
-  (hz : Set.InjOn (Four.Terminate.node Q A) ↑(Finset.range (M + 1))) (hD : M = D + (2 * m + 3) * l) (hd : 0 < D)
-  (he : A * E = (Q ^ M)⁻¹) (hx : A * x * x = Q ^ (2 * l + 1)) (hw : A * x * w = Q ^ (l + 1)) (hc : A * w = Q / w)
-  (h₀ : ∀ k ≤ M, Four.Terminate.P Q Q k * Four.Terminate.P Q (A * Q ^ (M + 1)) k ≠ 0)
-  (h₁ :
-    ∀ u ≤ 1,
-      ∀ i ∈ Finset.range (m + 2),
-        ∀ k ≤ M,
-          Four.Terminate.P Q (Q / Four.Terminate.Y x u i) k * Four.Terminate.P Q (Q / Four.Terminate.Z x w m u i) k ≠ 0)
-  (u : ℕ) : u ≤ 1 → ∑ k ∈ Finset.range (M + 1), Four.Terminate.specialized Q A E x D m u k = 0
-'Four.Terminate.two_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
-Four.Terminate.terminating.{u_1, u_2} {K : Type u_1} [Field K] {Q A : K} {M : ℕ} {h : ℕ → ℕ} {D : ℕ} {E x w : K} {m : ℕ}
-  {R : Type u_2} [CommRing R] (ι : R →+* K) (hinj : Function.Injective ⇑ι) (T : ℕ → ℕ → R) (c₀ : K)
-  (v :
-    ∀ u ≤ 1,
-      Four.Terminate.Valid Q A M (Finset.range (m + 2)) (fun i => Q / Four.Terminate.Y x u i)
-        (fun i => Q / Four.Terminate.Z x w m u i) h)
-  (he : A * E = (Q ^ M)⁻¹)
-  (hy : ∀ u ≤ 1, ∀ i ∈ Finset.range (m + 2), A * Four.Terminate.Y x u i * Four.Terminate.Z x w m u i = Q ^ (h i + 1))
-  (hD : M = D + ∑ i ∈ Finset.range (m + 2), h i) (hw : A * w = Q / w)
-  (ht : ∀ u ≤ 1, ∀ k ≤ M, ι (T u k) = c₀ * Four.Terminate.specialized Q A E x D m u k) (u : ℕ) :
-  u ≤ 1 → ∑ k ∈ Finset.range (M + 1), T u k = 0
-'Four.Terminate.terminating' depends on axioms: [propext, Classical.choice, Quot.sound]
-Four.Jet.prod_eq.{u_1} {R : Type u_1} [CommRing R] [Algebra ℚ R] (l : List ℚ) (z N x : R) (h : (1 - z) * N = 1)
-  (hx : x ^ 4 = 0) (hl : l.sum = 0) :
-  Four.Jet.prod l z x =
-    (1 - z) ^ l.length *
-      (1 + (algebraMap ℚ R) (Four.Jet.moment l 2 / 2) * x ^ 2 * (-z * N ^ 2) +
-        (algebraMap ℚ R) (Four.Jet.moment l 3 / 6) * x ^ 3 * (-z * (1 + z) * N ^ 3))
-'Four.Jet.prod_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
-Four.Jet.prod_inv.{u_1} {R : Type u_1} [CommRing R] [Algebra ℚ R] (l : List ℚ) (z N x : R) (h : (1 - z) * N = 1)
-  (hx : x ^ 4 = 0) (hl : l.sum = 0) :
-  Four.Jet.prod l z (-x) *
-      (N ^ l.length *
-        (1 - (algebraMap ℚ R) (Four.Jet.moment l 2 / 2) * x ^ 2 * (-z * N ^ 2) +
-          (algebraMap ℚ R) (Four.Jet.moment l 3 / 6) * x ^ 3 * (-z * (1 + z) * N ^ 3))) =
-    1
-'Four.Jet.prod_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
-Four.Expansion.both.{u_1, u_2} {R : Type u_1} [CommRing R] [Algebra ℚ R] {x q A C : R} {B N : ℕ → R} {n d D M : ℕ}
-  {T : ℕ → ℕ → R} {K : Type u_2} [Field K] [CharZero K] {Q : K} {ev : R →+* K} (a : Four.Reflection.Data Q n d D M)
-  (hx : x ^ 4 = 0) (hk : ∀ (t : R), ev t = 0 → x ∣ t) (hb : ev (q ^ d) = Q) (hs : ev A = (Q ^ M)⁻¹)
-  (hc : (1 - q) * C = 1) (hl : ∀ (j : ℕ), j + 1 < n → (1 - (q ^ d) ^ (j + 1)) * B j = 1)
-  (hu : ∀ j < M, (1 - A * (q ^ d) ^ j) * N j = 1) (ht : ∀ u ≤ 1, ∀ k ≤ M, Four.Expansion.Term x q A C d D u k (T u k))
-  (hz : ∀ u ≤ 1, ∑ k ∈ Finset.range (M + 1), T u k = 0) :
-  ∑ k ∈ Finset.range (M + 1), Four.Reflection.Local.W₀ q A C B d D k = 0 ∧
-    ∑ k ∈ Finset.range n, Four.Reflection.Local.W₀ q A C B d D k = 0
-'Four.Expansion.both' depends on axioms: [propext, Classical.choice, Quot.sound]
-Four.Expansion.term_of_block.{u_1} {R : Type u_1} [CommRing R] [Algebra ℚ R] {x q A C : R} {d D : ℕ} (hd : 5 ≤ d)
-  (hx : x ^ 4 = 0) {u k : ℕ} {t : R}
-  (ht :
-    t * Four.Expansion.block (q ^ d) (q ^ d) (Four.Jet.exp3 (-x)) (Four.Jet.exp3 x) d u k =
-      (1 - A * (q ^ d) ^ (2 * k)) * C * (q ^ d) ^ (D * k) *
-        Four.Expansion.block (q ^ d) A (Four.Jet.exp3 x) (Four.Jet.exp3 (-x)) d u k) :
-  Four.Expansion.Term x q A C d D u k t
-'Four.Expansion.term_of_block' depends on axioms: [propext, Classical.choice, Quot.sound]
-Four.Reflection.of_parameters.{u_1} {K : Type u_1} [Field K] {Q : K} {n d D M : ℕ} {r : ℤ} {L : ℕ} (hd : 5 ≤ d)
-  (ho : Odd d) (hL : ↑d * ↑L = 2 * ↑n + r) (hD : 2 * ↑D = ↑d - r - 2) (hM : M + L = n) (hQ : Q ^ n = 1)
-  (hp : ∀ (t : ℕ), 0 < t → t < n → Q ^ t ≠ 1) : Four.Reflection.Data Q n d D M
-'Four.Reflection.of_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
-Four.Reflection.Local.both.{u_1, u_2} {K : Type u_1} [Field K] {Q : K} {n d D M : ℕ} {R : Type u_2} [CommRing R]
-  [Algebra ℚ R] [CharZero K] {ev : R →+* K} {x : R} {T : ℕ → ℕ → R} {q A C : R} {B N : ℕ → R}
-  (a : Four.Reflection.Data Q n d D M) (b : Four.Reflection.Local.Input ev x q A C Q B N n d D M T) :
-  x ^ 4 ∣ ∑ k ∈ Finset.range (M + 1), Four.Reflection.Local.W₀ q A C B d D k ∧
-    x ^ 4 ∣ ∑ k ∈ Finset.range n, Four.Reflection.Local.W₀ q A C B d D k
-'Four.Reflection.Local.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2591/2591] Built Four.GSMain (2.7s)
+Build completed successfully (2591 jobs).
+def Four.GS.q : Four.GS.F :=
+(algebraMap (Polynomial ℚ) Four.GS.F) Polynomial.X
+def Four.GS.qSum : ℕ → ℕ → ℤ → ℕ → Four.GS.F :=
+fun d D r b =>
+  ∑ k ∈ Finset.range b,
+    (1 - Four.GS.q ^ (2 * ↑d * ↑k + r)) / (1 - Four.GS.q) * (Four.GS.q ^ d) ^ (D * k) *
+      (∏ j ∈ Finset.range k, (1 - Four.GS.q ^ (r + ↑d * ↑j)) / (1 - Four.GS.q ^ (d * (j + 1)))) ^ d
+def Four.GS.ordinarySum : ℕ → ℤ → ℕ → ℚ :=
+fun d r b => ∑ k ∈ Finset.range b, (2 * ↑d * ↑k + ↑r) * (∏ j ∈ Finset.range k, (↑r + ↑d * ↑j) / (↑d * (↑j + 1))) ^ d
+Four.GS.fourth_power {n d B : ℕ} {r : ℤ} (hd : 5 ≤ d) (ho : Odd d) (hr : Odd r) (hrd : r ≤ ↑d - 4)
+  (hc : d.Coprime r.natAbs) (hn : ↑d - r ≤ 2 * ↑n) (hv : ↑d ∣ 2 * ↑n + r)
+  (hB : B = n - ((2 * ↑n + r) / ↑d).toNat ∨ B = n - 1) :
+  Polynomial.cyclotomic n ℚ ^ 4 ∣ RatFunc.num (Four.GS.qSum d ((↑d - r - 2) / 2).toNat r (B + 1))
+'Four.GS.fourth_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.GS.prime_specialization {n d B : ℕ} {r : ℤ} (hd : 5 ≤ d) (ho : Odd d) (hr : Odd r) (hrd : r ≤ ↑d - 4)
+  (hc : d.Coprime r.natAbs) (hn : ↑d - r ≤ 2 * ↑n) (hv : ↑d ∣ 2 * ↑n + r)
+  (hB : B = n - ((2 * ↑n + r) / ↑d).toNat ∨ B = n - 1) (hp : Nat.Prime n) :
+  ↑n ^ 4 ∣ (Four.GS.ordinarySum d r (B + 1)).num
+'Four.GS.prime_specialization' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.GS.conjecture_one_fourth {n d : ℕ} (hd : 5 ≤ d) (ho : Odd d) (hv : ↑d ∣ 2 * ↑n + 1) :
+  Polynomial.cyclotomic n ℚ ^ 4 ∣ RatFunc.num (Four.GS.qSum d ((d - 3) / 2) 1 n)
+'Four.GS.conjecture_one_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.GS.conjecture_two_fourth {n d : ℕ} (hd : 5 ≤ d) (ho : Odd d) (hn : 1 < n) (hv : ↑d ∣ 2 * ↑n - 1) :
+  Polynomial.cyclotomic n ℚ ^ 4 ∣ RatFunc.num (Four.GS.qSum d ((d - 1) / 2) (-1) n)
+'Four.GS.conjecture_two_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
 Axiom: propext
 Axiom: Classical.choice
 Axiom: Quot.sound
-Transitive closure: 12975 declarations
+Transitive closure: 29209 declarations
 Rechecked 250 nonempty modules
 Rechecked 500 nonempty modules
-PASS: Four.Expansion.both_of_field and its dependencies replayed at trust level zero.
-PASS: Four.Terminate.gasper and its dependencies replayed at trust level zero.
-PASS: Four.Terminate.two_shifts and its dependencies replayed at trust level zero.
-PASS: Four.Terminate.terminating and its dependencies replayed at trust level zero.
-PASS: Four.Jet.prod_eq and its dependencies replayed at trust level zero.
-PASS: Four.Jet.prod_inv and its dependencies replayed at trust level zero.
-PASS: Four.Expansion.both and its dependencies replayed at trust level zero.
-PASS: Four.Expansion.term_of_block and its dependencies replayed at trust level zero.
-PASS: Four.Reflection.of_parameters and its dependencies replayed at trust level zero.
-PASS: Four.Reflection.Local.both and its dependencies replayed at trust level zero.
+Rechecked 750 nonempty modules
+Rechecked 1000 nonempty modules
+PASS: Four.GS.fourth_power and its dependencies replayed at trust level zero.
+PASS: Four.GS.prime_specialization and its dependencies replayed at trust level zero.
+PASS: Four.GS.conjecture_one_fourth and its dependencies replayed at trust level zero.
+PASS: Four.GS.conjecture_two_fourth and its dependencies replayed at trust level zero.

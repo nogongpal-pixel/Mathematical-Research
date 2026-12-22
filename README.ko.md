@@ -20,11 +20,11 @@
 | [Jha §10 (4) 소수 거듭제곱](problems/jha-prime-powers/) | Guillera 급수 VII·VIII·IX의 절단합 | [전체](problems/jha-prime-powers/verification.txt) | [PDF](problems/jha-prime-powers/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/jha-prime-powers/jha-prime-powers.zip) |
 | [Ni 추측 3.1](problems/ni-3-1/) | Appell 이중합의 원분다항식 제곱 합동식 | [전체](problems/ni-3-1/verification.txt) | [PDF](problems/ni-3-1/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/ni-3-1/ni-3-1.zip) |
 | [Guo–Schlosser 추측 3](problems/guo-schlosser-3/) | 두 상한에 대한 반례 ($n=12,27$) | [반례 검증](problems/guo-schlosser-3/verification.txt) | [PDF](problems/guo-schlosser-3/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/guo-schlosser-3/guo-schlosser-3.zip) |
-| [Guo–Schlosser 원시근 정리](problems/guo-schlosser-fourth-power/) | 원분다항식 네제곱에 대한 합동식 | [부분](problems/guo-schlosser-fourth-power/verification.txt) | [PDF](problems/guo-schlosser-fourth-power/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/guo-schlosser-fourth-power/guo-schlosser-fourth-power.zip) |
+| [Guo–Schlosser 원시근 정리](problems/guo-schlosser-fourth-power/) | 두 상한에 대한 $\Phi_n(q)^4$ 합동식과 소수에서의 $p^4$ 합동식 | [전체](problems/guo-schlosser-fourth-power/verification.txt) | [PDF](problems/guo-schlosser-fourth-power/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/guo-schlosser-fourth-power/guo-schlosser-fourth-power.zip) |
 
-**전체**는 명시된 조건에서 핵심 명제를 검증했다는 뜻입니다. **부분**은 원고나 별도 계산에 남아 있는 수학적 가정을 사용했다는 뜻입니다. 검증 열을 누르면 정리의 정확한 타입과 가정을 볼 수 있습니다.
+**전체**는 명시된 조건에서 핵심 명제를 검증했다는 뜻입니다. 검증 열을 누르면 정리의 정확한 타입과 가정을 볼 수 있습니다.
 
-Guo–Schlosser의 두 항목은 서로 다른 인수를 다룹니다. 합성수 $n$에서는 원시근에서 원분다항식의 네제곱으로 나누어떨어져도 추가 인수 $[n]$에 대한 조건이 깨질 수 있습니다.
+$n$이 소수이면 Guo–Schlosser 추측 3의 법은 $[n]\Phi_n(q)^3=\Phi_n(q)^4$입니다. 합성수에서는 기약분자가 원분다항식의 네제곱으로 나누어떨어져도 추가 인수 $[n]/\Phi_n(q)$에 대한 조건이 깨질 수 있습니다.
 
 ## 원고 전체
 

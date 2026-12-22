@@ -43,3 +43,7 @@ Four.WeightFour.Projection.projected_ranks_rat
 Four.WeightFour.Projection.operators_iff
 Four.WeightFour.Projection.operator_ranks_prime
 Four.WeightFour.Projection.operator_ranks_rat
+Four.GS.fourth_power
+Four.GS.prime_specialization
+Four.GS.conjecture_one_fourth
+Four.GS.conjecture_two_fourth

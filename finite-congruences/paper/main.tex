@@ -29,9 +29,9 @@ their Conjecture~3 fails already at $n=12$ under the reduced-numerator
 definition of congruence. We also lift three of Jha's congruences for
 Guillera series to $p^r$ for $p>5$ and $r\ge1$, prove a weight-three relation at
 level four and obtain three weight-four relations by exact elimination.
-Lean verifies the Appell evaluation, the counterexamples, all three
-prime-power congruences and the harmonic-sum identities. For the fourth
-power at primitive roots, Lean verifies the abstract local argument.
+Lean verifies the Appell evaluation, both fourth-power congruences
+and their prime specialization, the counterexamples, all three
+prime-power congruences and the harmonic-sum identities.
 \end{abstract}
 \maketitle
 
@@ -1236,7 +1236,7 @@ the remaining sums as functions of $p$.
 The \href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/main/problems}{companion repository}
 contains the Lean sources, the types of the checked statements and
 the kernel records. The six problem audits for this paper select
-$41$ statements, including intermediate results. Each audit replays
+$35$ statements, including intermediate results. Each audit replays
 its selected proofs and their dependencies in an empty Lean~4.24.0
 kernel at trust level zero, with Mathlib~v4.24.0 as the library.
 The three permitted axioms are propositional extensionality,
@@ -1256,12 +1256,14 @@ numerator at $n=12$ and $27$. The results in
 \texttt{Four.Counter} are \texttt{counterexample12} and \texttt{counterexample27}.
 
 \paragraph{\auditrecord{guo-schlosser-fourth-power}{Fourth power at primitive roots.}}
-For Theorem~\ref{gs:positive}, Lean verifies the interpolation argument,
-two shifted summations, cubic expansions and reflection.
-In \texttt{Four.Expansion}, the theorem \texttt{both\_of\_field} assumes
-an abstract field and local ring, parameter conditions and lifts of the summands.
-Section~\ref{gs:section} supplies the specialization at a primitive
-root and the passage to polynomial divisibility.
+In \texttt{Four.GS}, the theorem \texttt{fourth\_power} proves
+Theorem~\ref{gs:positive} for both bounds. In $\mathbb Q[q]/(\Phi_n^4)$,
+$t=q^n-1$ generates the ideal $(\Phi_n)$ since $q^n-1$ is squarefree.
+The coordinate $x=t-t^2/2+t^3/3$ satisfies $x^4=0$ and
+$1+x+x^2/2+x^3/6=q^n$. Lean constructs the regular lifts, checks
+the interpolation parameters and deduces divisibility of the reduced
+numerator. The theorem \texttt{prime\_specialization} gives the
+congruence at $q=1$.
 
 \paragraph{\auditrecord{jha-prime-powers}{Prime powers.}}
 The theorem \texttt{jha\_prime\_powers} in the namespace

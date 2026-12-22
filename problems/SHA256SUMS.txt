@@ -1,6 +1,6 @@
 e5d04bc7ec7f3993f24eaa3250dc27f143d175900238d4a4b26812ac08011e55  dousse-kim-4-4/proof.pdf
 f34dd9ca3a2eaf69e3439371c73c707932f280ded5c9d09438033c34c89f019b  guo-schlosser-3/proof.pdf
-b2347336d982666c80b5ab1b6b8f7637f0e0fd3495ffd0badea8fadcb8c126c8  guo-schlosser-fourth-power/proof.pdf
+841c77b9db20b2ba7b26439639bbaf3bc320cc9e25d01a65901a355d0a18cce7  guo-schlosser-fourth-power/proof.pdf
 d3e2aaebc95b54312264038d34d805e4b1d0cfb15cf6ae030cc1855fa8b61216  jha-9-5/proof.pdf
 4a904b2e533a1542fbf1544117bdfa7af8c2663eb9fe7f6330f6d33677ccf02a  jha-equation-9/proof.pdf
 a91ea918cb6757ad2e39b887f40798dce69ede81d9d042e66f6fbe6091cbf72e  jha-prime-powers/proof.pdf
@@ -9,7 +9,7 @@ a91ea918cb6757ad2e39b887f40798dce69ede81d9d042e66f6fbe6091cbf72e  jha-prime-powe
 7d2c54289a3bfba40c454f3cd9cdbc833fb60087c1a5cd7876e4ffcee635242d  ni-3-1/proof.pdf
 f31f210c850af7bb0e98073d9806ef274cbeacd1b44ff447121fa5dab25b0aef  dousse-kim-4-4/dousse-kim-4-4.zip
 8ae6a37d82c9a2bb072aa3f9fe7573f20f9f7269cb9aae491195e1a34af8761f  guo-schlosser-3/guo-schlosser-3.zip
-a67c0bc5029eb1dda3ff40492f32928a28ad75debe47c50cb874c98a009c4979  guo-schlosser-fourth-power/guo-schlosser-fourth-power.zip
+6c3c0bf1d56823ee7ffde412b9973d645ad0590edc4802b0eb423493fed7148c  guo-schlosser-fourth-power/guo-schlosser-fourth-power.zip
 7bf10dc80317b266efdcac299816775685ade758d08be09d0e092a4600dc82d6  jha-9-5/jha-9-5.zip
 5c739e8e60db194452b71a6bf31574715933a14d48594dd53f08845d04277e4d  jha-equation-9/jha-equation-9.zip
 fd8924fa954e278e5b1533c66cbbe57118a059cafebe98d48958c4d1afedef53  jha-prime-powers/jha-prime-powers.zip

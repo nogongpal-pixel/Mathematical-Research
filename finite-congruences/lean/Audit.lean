@@ -89,3 +89,11 @@ import Four
 #print axioms Four.WeightFour.Projection.operator_ranks_prime
 #check Four.WeightFour.Projection.operator_ranks_rat
 #print axioms Four.WeightFour.Projection.operator_ranks_rat
+#check Four.GS.fourth_power
+#print axioms Four.GS.fourth_power
+#check Four.GS.prime_specialization
+#print axioms Four.GS.prime_specialization
+#check Four.GS.conjecture_one_fourth
+#print axioms Four.GS.conjecture_one_fourth
+#check Four.GS.conjecture_two_fourth
+#print axioms Four.GS.conjecture_two_fourth

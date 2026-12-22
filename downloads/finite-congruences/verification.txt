@@ -1,12 +1,24 @@
-Manuscript B. The original joint audit follows, then the dedicated audit for Theorem 4.1.
-
-Finite congruences | Lean verification
-Run from lean/ with bash check.sh, then python3 -B ../check/weight4/export_semantic.py --check.
-The printed types list the assumptions for each statement.
-See README.md and section 7 of the paper for the scope of each result.
+Manuscript B. The joint audit follows, then the dedicated audit for Theorem 4.1.
 
 Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
-Build completed successfully (2578 jobs).
+✔ [2541/2589] Built Four.GSParams (1.6s)
+✔ [2548/2589] Built Four.GSLift (2.8s)
+✔ [2549/2589] Built Four.GSLog (2.0s)
+✔ [2550/2589] Built Four.GSGasper (3.3s)
+✔ [2559/2592] Built Four.GSDefs (2.0s)
+✔ [2560/2592] Built Four.GSArith (3.0s)
+✔ [2561/2592] Built Four.GSJet (3.6s)
+✔ [2584/2656] Built Four.GSAtOne (3.5s)
+✔ [2637/2656] Built Four.GSLocal (3.5s)
+✔ [2639/2656] Built Four.GSBounds (2.4s)
+✔ [2640/2656] Built Four.GSResidue (3.0s)
+✔ [2650/2656] Built Four.GSWeights (3.1s)
+✔ [2651/2656] Built Four.GSPrime (2.9s)
+✔ [2652/2656] Built Four.GSApply (3.8s)
+✔ [2653/2656] Built Four.GSConcrete (2.8s)
+✔ [2654/2656] Built Four.GSMain (3.2s)
+✔ [2655/2656] Built Four (2.6s)
+Build completed successfully (2656 jobs).
 Four.Ni.ni_3_1 {n : ℕ} (hn : n % 4 = 3) : Polynomial.cyclotomic n ℤ ^ 2 ∣ Four.Ni.cleared Polynomial.X ((n - 1) / 2)
 'Four.Ni.ni_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 Four.Ni.ni_conjecture {m : ℕ} (ho : Odd m) :
@@ -282,10 +294,26 @@ Four.WeightFour.Projection.operator_ranks_rat :
     Four.WeightFour.Projection.sixRank ℚ 192 = 191 ∧
       Four.WeightFour.Projection.sixRank ℚ 240 - Four.WeightFour.Projection.sixRank ℚ 192 = 47
 'Four.WeightFour.Projection.operator_ranks_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.GS.fourth_power {n d B : ℕ} {r : ℤ} (hd : 5 ≤ d) (ho : Odd d) (hr : Odd r) (hrd : r ≤ ↑d - 4)
+  (hc : d.Coprime r.natAbs) (hn : ↑d - r ≤ 2 * ↑n) (hv : ↑d ∣ 2 * ↑n + r)
+  (hB : B = n - ((2 * ↑n + r) / ↑d).toNat ∨ B = n - 1) :
+  Polynomial.cyclotomic n ℚ ^ 4 ∣ RatFunc.num (Four.GS.qSum d ((↑d - r - 2) / 2).toNat r (B + 1))
+'Four.GS.fourth_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.GS.prime_specialization {n d B : ℕ} {r : ℤ} (hd : 5 ≤ d) (ho : Odd d) (hr : Odd r) (hrd : r ≤ ↑d - 4)
+  (hc : d.Coprime r.natAbs) (hn : ↑d - r ≤ 2 * ↑n) (hv : ↑d ∣ 2 * ↑n + r)
+  (hB : B = n - ((2 * ↑n + r) / ↑d).toNat ∨ B = n - 1) (hp : Nat.Prime n) :
+  ↑n ^ 4 ∣ (Four.GS.ordinarySum d r (B + 1)).num
+'Four.GS.prime_specialization' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.GS.conjecture_one_fourth {n d : ℕ} (hd : 5 ≤ d) (ho : Odd d) (hv : ↑d ∣ 2 * ↑n + 1) :
+  Polynomial.cyclotomic n ℚ ^ 4 ∣ RatFunc.num (Four.GS.qSum d ((d - 3) / 2) 1 n)
+'Four.GS.conjecture_one_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.GS.conjecture_two_fourth {n d : ℕ} (hd : 5 ≤ d) (ho : Odd d) (hn : 1 < n) (hv : ↑d ∣ 2 * ↑n - 1) :
+  Polynomial.cyclotomic n ℚ ^ 4 ∣ RatFunc.num (Four.GS.qSum d ((d - 1) / 2) (-1) n)
+'Four.GS.conjecture_two_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
 Axiom: propext
 Axiom: Quot.sound
 Axiom: Classical.choice
-Transitive closure: 33309 declarations
+Transitive closure: 33648 declarations
 Rechecked 250 nonempty modules
 Rechecked 500 nonempty modules
 Rechecked 750 nonempty modules
@@ -335,82 +363,10 @@ PASS: Four.WeightFour.Projection.projected_ranks_rat and its dependencies replay
 PASS: Four.WeightFour.Projection.operators_iff and its dependencies replayed at trust level zero.
 PASS: Four.WeightFour.Projection.operator_ranks_prime and its dependencies replayed at trust level zero.
 PASS: Four.WeightFour.Projection.operator_ranks_rat and its dependencies replayed at trust level zero.
-Lean checked all 373 columns against the original Python keys.
-
-SHA-256 of Lean sources and build inputs
-275c4aace33268f5033b993fb336bc0789e9f68438733f50880bfe2896910e18  Four/Arithmetic.lean
-62c1d7919de85db2e9bd8631aad2e70984ed1c2f19457135f9a836dddcc3bb49  Four/Chu.lean
-04350f20ad14fb99714a09cdfa2d163c21db3d110c9f7bb425769060bdedf04f  Four/Counter.lean
-ae5d5bf4da1b7d828439e5af1f8dad37a4eab55933400a6eba1def15b3cc7f76  Four/CounterBoth.lean
-7755fd41fc71b35c33754b6f177ad437210c1d4fe204548c1e2beeabf2843b24  Four/Even.lean
-f9e0f1303a54a61a252300df4a73673db963c76c9b64fffe81e2718558f4467a  Four/Expansion.lean
-241fc500f0fcc19e0438deecb64426b72984a2435900e4af6c6ab534d33d8f35  Four/Jet.lean
-dbee1241ecc1527c259f761976ffca2e4f201bf40fba40c59cec73526fb860a4  Four/Linear.lean
-64448430c9e143e3c447a948cf48c2b6776235957b6b9f5e2520e56b24e635e6  Four/Ni.lean
-4237ae743f66db0d84cc28e9bc06fc7ac7cfe1f4eed804e6ab604e1dd4877a6e  Four/NiBase.lean
-caed957b433ee0be98619f0c304a361a662538300c5aa4d3837f8149d7511c00  Four/NiEven.lean
-37f537c9bba98f3cb728bd95dc4deb1b838122ebf2f42256fe16da37b7f51ed0  Four/NiPoly.lean
-5f2b3a1a803ccb41bd63ec03750583818d703cfc2e8da4e188ba93bb83f82e3a  Four/Reflection.lean
-3833b18d5f879a3a56952a1c3cbd96534165f8568cc86fcfcb1d4824079f88d9  Four/Terminate.lean
-4580d7ed495fdb06f0055adfc5fe7df6c253b6cd64cf864098dbe7149a68bc67  Four/Tower.lean
-c0e48a4f2a61615ee73fa916d779b6c35516be4c9cd9c5e9412dd8df5fe8d8be  Four/TowerExtra.lean
-d235533466454711e0b7be69723c7fea56e67f6abc1d38b624db160e80c7c026  Four/W4AtRoot.lean
-ceecb6ce54137857be96b5d2c45b92f53b8a938f1a8596e21a2569138ab5edd7  Four/W4Base.lean
-318de3e2152b9aeede0f11a8fcc9e8978394bfb82db51333553d88a4c0d7bf4a  Four/W4Color.lean
-531fc07ca811530c53b8da45c77fbfdcfaa2923056e05bbb3dca8f4bc988e0e0  Four/W4Color01.lean
-026b1cefdba89b3c6ad852ae8da4cfd8686fd48bbba124d36c363e9639f343a2  Four/W4Color10.lean
-a6466a31ec5ac09c956297915827d8b8edb164972009628a1785cc69a1e641c2  Four/W4Color11.lean
-c0319d382f7763a7ca5cc7e621ceceaaf29da78996a3ae681e2edfa61d2bf730  Four/W4Complete.lean
-55e61ae2f221e75aa4ab96ac65f6882d529f1668119fdf34cd0c3fb7e925b931  Four/W4Depth.lean
-7cde4ff3c7dc7c948f47d71f24ef00194c0c41c0e7245363a04ff25324c15a72  Four/W4Doubling.lean
-41b11861ca456ab9aadf50a7b69bce1a8a244d0f3476eae07f1b3487d3e2b2ce  Four/W4Factor.lean
-eb5fc7975f30fbbf1fc454ca8b1df93d1e6829408928a867b13e4b7ba92894e9  Four/W4Fermat.lean
-9a8e5cb63a511a50e312888598fe7c6bfdc87b84a480a18958f8c9b20f6c3e72  Four/W4Final.lean
-b127bce83e3d466446059992017aa7af268b7822840c1450db4b693832f8186e  Four/W4Independent.lean
-aa5e22242de5c7e042b94ca3598f92402c66809052e6b971e6535a1dd834b942  Four/W4IndependentData.lean
-a6a84fdac1f0359e83230c469752120f324fb7bcae3c357357600edf27450d07  Four/W4IndependentDimension.lean
-95054d1148de625ff20f707be635c70a04b9ab4998eee5d8f999b9a88ad04810  Four/W4IndependentMap.lean
-16365db2b4237cee93a012f20c36dcd6e9af4c6ef9eebed1e4588944242ad277  Four/W4IndependentRank.lean
-11c88c8daf1002f3edfafea3bd0a569b4ac47ba749bc4067c8b0b74bd31863b3  Four/W4IndependentRows.lean
-77d04d07662a3bc9689aae8f7b078057cd4cc4605c07bb1a59a92348740911b2  Four/W4IndependentSix.lean
-977c37dcb7f169e7411cf5bf24f0cecd41d04d039e48164e9af4e41aed50a485  Four/W4IndependentSixData.lean
-5ce510fe344922d03a932786cc7c26a93c7c49154898207297223fd91bc8b73e  Four/W4Last.lean
-b6103401d8b3cb342503a93c5474184ee2e19b4a44eca4fd6b2bfbe3397c2599  Four/W4LastBase.lean
-1e3bf6245c96741ce2317d56cd07304959d5d697b51fe646f09deb7b21d3e8cd  Four/W4Low.lean
-bdaea6366c7581a16a3384fe281368e1b5f6180fbddc5f67062d013fa63660f2  Four/W4Mobius.lean
-8cfbcad9b94b21288f5df2262254cae32d69b4fc2187b3bbbd706c99531a7da1  Four/W4Ops.lean
-f42277436ee114c5c2b34bfcf995112ca3471d6283f3305ad42a86b5d8464551  Four/W4Ord.lean
-caaa3a5c29b4010e6753614bda22b7131c09dd6d27281b61de7a8dfe6ae76d3e  Four/W4OrdColumns.lean
-365847d54b5b5317974d70533e14400b7f0baafad18356609bc687c6e87003d9  Four/W4OrdPair.lean
-fdc923d47bdb0ba454a7eb0006dc2e0e196701bb4e593225016a14f8a6ff8f08  Four/W4OrdTri.lean
-9ddb1951a6e98d7416ef7a9940aaacd37a122fade34572f0ce0762967c825839  Four/W4OrdTriple.lean
-31617c32d36a885ceafe14e441c13ec42b59ba9c4a7dd55c9e557de4702c1be0  Four/W4Original.lean
-b66b42fed170d869025151ad4935478f500df79df2f7162aa88fe7147cd25743  Four/W4Points.lean
-392efff652ea1764f3cc52eeb15d862c900ae76b32d5e07f63f94e9982b900ef  Four/W4RankCore.lean
-137ba985facbaaa5f5ba5aa2644fe3a6efa0a229773e7b905c4b9ae1b4020ac5  Four/W4RankOrd.lean
-9b247264bf93df5ffdda53b3d1a3236dfe948403043ab24d87d5306eb0241bed  Four/W4Rec.lean
-d73a31e8271e970f4e10b6d709bb5b4adbd6f7f3e946caf0f21d41f8243b7825  Four/W4Star.lean
-52a36334e21c5034652855418c77bf2b0a1140dff936a2249551d0901a13b854  Four/W4StarCore.lean
-425d5ce6fe9dd0e000d6c34488c3e98cf0e4b94f635b8d49c2e10774becdb242  Four/W4Stuff.lean
-bd3101ab76fa61086739d0493a27b6269f283a735eaf619dd4cde3ec5ab0dd9a  Four/W4Transform.lean
-9af2f91a64819152b3d8c6db860005513557ec96ca1c06632a1fbbe9ca318b08  Four/W4Tri.lean
-416243fc62f72e1c9873b976a175ff4ea897e533cdb5cc582d37559474faacd3  Four/W4Wave.lean
-e5f5efdcec7f9d6df23bc051b34354a8ed1c38d845df78cc4fbc2b86faa566a4  Four/W4Words.lean
-abb839d6b0704060b7c5a2bd605a10260bcf963930846f1e18efb7632dacc195  Four/W4Z.lean
-3063764d377397d0181a8fe4cc34ab671e92fe78ba97dee0cce7b8b2b6b13e56  Four/Watson.lean
-eaec13bd08bff0e135295c8c380c6457c0e9fdd1cd1d237c9c8f88d4812cbbda  Four/Weight.lean
-7db23c520311a0a876de0cef4cd2fce336d2bb433b370c463db0df40e0e7fea0  Four/WeightFour.lean
-62531bd15c2ef1ae6b9822c75635672ec84b2813a07cddd4592e8f31a190aa97  Four/WeightMain.lean
-40a79e1e86d34bca0d6617c19b182ec8944055fece28d7d780e9fc23d8191169  Four/WeightMobius.lean
-4030d0ecffdd3cedf5635697127f759dc3b2fdcdfd52bb4e7ce205e26c7e6e5b  Four/WeightSums.lean
-2129fddb1139d62cdcc3211afca85f8b8daafe44f38e3f0268441650c94a898b  Audit.lean
-d568e9ce01838e8a9b8dbc2bf55cf3985809d465b8d86db31beaabfd7ef43d98  Four.lean
-c1e77ccf2814948ec91d9a7f5acba4f1e54bef7ddca1207af71e52f427e316b3  Replay.lean
-ab5c6bc31c060c2985f0897d379b351b9d051c6f633521e84bbad7de05734fd3  lake-manifest.json
-24b38e535fa7585fa775887d150d0e2aa6ee569a864a1663823311ad7787086a  lakefile.toml
-42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434  lean-toolchain
-46ef98531f436419dfd96f6501efafb4e7ee3f234b4385da909ff5de25c660ec  targets.txt
-d483589d27a0ca9854cf3f5459872690fd127a580e96ce9c79c61513b64b80cd  check.sh
+PASS: Four.GS.fourth_power and its dependencies replayed at trust level zero.
+PASS: Four.GS.prime_specialization and its dependencies replayed at trust level zero.
+PASS: Four.GS.conjecture_one_fourth and its dependencies replayed at trust level zero.
+PASS: Four.GS.conjecture_two_fourth and its dependencies replayed at trust level zero.
 
 
 Theorem 4.1. Dedicated prime-power project
