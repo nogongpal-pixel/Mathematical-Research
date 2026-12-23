@@ -1,4 +1,4 @@
-"""Cross-check the nine replay records against their problem audits (no Lean invocation)."""
+"""Cross-check the replay records against their problem audits (no Lean invocation)."""
 from pathlib import Path
 import re
 
@@ -55,6 +55,10 @@ def check_all():
                 for full, short in zip(names, expected)), f"Check {key} qualified names")
             expected = names
         selected.update(record(RECORDS / (key + ".txt"), expected, len(paths)))
+    ks = PROBLEMS / "kalita-saikia-6-1"
+    names = lines(ks / "lean" / "targets.txt")
+    require(audit(ks / "lean" / "Audit.lean") == names, "Kalita–Saikia audit and targets.txt disagree")
+    selected.update(record(ks / "verification.txt", names))
     union.update(selected)
     joint = lines(FINITE / "targets.txt")
     require(audit(FINITE / "Audit.lean") == joint, "Joint audit and targets.txt disagree")

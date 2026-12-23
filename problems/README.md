@@ -2,10 +2,11 @@
 
 [Problem index](../README.md) · [한국어 목차](../README.ko.md) · [Full manuscripts](../downloads/README.md) · [Prior work](../PRIOR-WORK.md#english)
 
-Each folder contains a PDF, LaTeX source, a statement audit, recorded Lean output and a ZIP with the Lean sources needed to run that audit. The two hook inequalities share one paper and one checker. The Lang, A₃, ladder-box and Dousse–Kim entries each contain a complete paper. Other editions retain the numbering in their parent manuscripts. Sections or theorem numbers may skip ahead.
+Each folder contains a PDF, LaTeX source, a statement audit, recorded Lean output and a ZIP with the Lean sources needed to run that audit. The two hook inequalities share one paper and one checker. The Kalita–Saikia, Lang, A₃, ladder-box and Dousse–Kim entries each contain a complete paper. Other editions retain the numbering in their parent manuscripts. Sections or theorem numbers may skip ahead.
 
 | Problem | Main statement or limitation | Selected statements |
 | --- | --- | ---: |
+| [Kalita–Saikia 6.1](kalita-saikia-6-1/) | Both parts and the stronger congruences, starting from the generating product | [17](kalita-saikia-6-1/lean/Audit.lean) |
 | [Lang Conjecture VI](lang-conjecture-vi/) | Two negative coefficients at $n=12$. Lean verifies the finite rational calculation. | [12](lang-conjecture-vi/lean/Statements.lean) |
 | [He–Li–Yang A₃ symbols](a3-symbols/) | Dimension in every positive weight under the physical first-entry condition | [15](a3-symbols/lean/Statements.lean) |
 | [Rogers–Ramanujan and little Göllnitz hooks](hook-bias/) | Both eventual inequalities for $t\ge 3$ use the respective one-hook limit | [8](hook-bias/lean/Audit.lean) |
@@ -94,17 +95,21 @@ bash problems/check.sh a3-symbols
 python3 problems/lang-conjecture-vi/checks/verify_lang.py
 (cd problems/lang-conjecture-vi/lean && lake exe cache get)
 bash problems/check.sh lang-conjecture-vi
+
+# Manuscript I, Kalita–Saikia Conjecture 6.1
+(cd problems/kalita-saikia-6-1/lean && lake exe cache get)
+bash problems/check.sh kalita-saikia-6-1
 ```
 
-[check.sh](check.sh) routes each problem to its checker for [A and B](check-ab.sh), [the full prime-power proof](jha-prime-powers/lean/check.sh), [C](check-c.sh), [D](dousse-kim-7-2/Lean/check.sh), [E](ladder-box/check.sh), [F](hook-bias/lean/check.sh), [G](a3-symbols/check.sh) or [H](lang-conjecture-vi/check.sh). The projects recheck proofs at trust level zero, allowing only `propext`, `Classical.choice` and `Quot.sound`. The printed types show which mathematical hypotheses remain.
+[check.sh](check.sh) routes each problem to its checker for [A and B](check-ab.sh), [the full prime-power proof](jha-prime-powers/lean/check.sh), [C](check-c.sh), [D](dousse-kim-7-2/Lean/check.sh), [E](ladder-box/check.sh), [F](hook-bias/lean/check.sh), [G](a3-symbols/check.sh), [H](lang-conjecture-vi/check.sh) or [I](kalita-saikia-6-1/lean/check.sh). The projects recheck proofs at trust level zero, allowing only `propext`, `Classical.choice` and `Quot.sound`. The printed types show which mathematical hypotheses remain.
 
-The individual problem audits for manuscripts A–D select 60 statements, including intermediate lemmas. Manuscript E prints four main statements and [replays all 3,977 project declarations](ladder-box/lean/replay.txt) with Lean and mathlib preloaded. Manuscript F replays eight targets and their dependencies from an empty kernel environment. The comparison theorems assume the two one-hook ratios as described in the [scope note](hook-bias/#proof-and-verification). Manuscript G [replays 730 local declarations](a3-symbols/lean/replay.txt) over the imported dependencies. Its [15 printed statements](a3-symbols/lean/statements.txt) include the all-weight dimension and generating function. Manuscript H [replays 51 local declarations](lang-conjecture-vi/lean/replay.txt) covering the rational recurrence, its first derivative and the two signs. The analytic reduction is given in the [paper](lang-conjecture-vi/lang-vi.pdf). These counts include auxiliary results. The dependency sets overlap, so their sizes must not be added together.
+The individual problem audits for manuscripts A–D select 60 statements, including intermediate lemmas. Manuscript E prints four main statements and [replays all 3,977 project declarations](ladder-box/lean/replay.txt) with Lean and mathlib preloaded. Manuscript F replays eight targets and their dependencies from an empty kernel environment. The comparison theorems assume the two one-hook ratios as described in the [scope note](hook-bias/#proof-and-verification). Manuscript G [replays 730 local declarations](a3-symbols/lean/replay.txt) over the imported dependencies. Its [15 printed statements](a3-symbols/lean/statements.txt) include the all-weight dimension and generating function. Manuscript H [replays 51 local declarations](lang-conjecture-vi/lean/replay.txt) covering the rational recurrence, its first derivative and the two signs. The analytic reduction is given in the [paper](lang-conjecture-vi/lang-vi.pdf). Manuscript I [replays 17 targets and their dependencies](kalita-saikia-6-1/verification.txt) from an empty kernel. The formal proof starts from Kalita and Saikia’s generating function (1.1). The combinatorial derivation of the product is external. These counts include auxiliary results. The dependency sets overlap, so their sizes must not be added together.
 
 The [A](../lean/README.md) and [B](../finite-congruences/lean/README.md) project guides describe the joint audits. The six B problem editions select 41 statements, including the [six prime-power targets](jha-prime-powers/lean/targets.txt).
 
 ## Rebuild and verify the files
 
-For manuscript D, follow the [typesetting instructions](dousse-kim-7-2/README.md) for the English proof and Korean guide. For manuscript E, see the [ladder-box build instructions](ladder-box/README.md#reproduce). For manuscript F, use the [hook-bias build instructions](hook-bias/#reproduce). For manuscript G, see the [A₃ instructions](a3-symbols/#reproduce). For manuscript H, run pdfLaTeX twice on [lang-vi.tex](lang-conjecture-vi/lang-vi.tex). For the other entries, run pdfLaTeX three times on the chosen reading edition, for example
+For manuscript D, follow the [typesetting instructions](dousse-kim-7-2/README.md) for the English proof and Korean guide. For manuscript E, see the [ladder-box build instructions](ladder-box/README.md#reproduce). For manuscript F, use the [hook-bias build instructions](hook-bias/#reproduce). For manuscript G, see the [A₃ instructions](a3-symbols/#reproduce). For manuscript H, run pdfLaTeX twice on [lang-vi.tex](lang-conjecture-vi/lang-vi.tex). For manuscript I and the other entries, run pdfLaTeX three times on the chosen source file, for example
 
 ```sh
 cd problems/ni-3-1
@@ -125,7 +130,7 @@ To rebuild a single archive, pass its folder name, for example `python3 problems
 
 - Compile the PDFs first. If a formal statement or proof has changed, rerun the corresponding audit and save the new kernel record before packaging.
 - Dousse–Kim 7.2 checks its [full](dousse-kim-7-2/SHA256SUMS) and [Lean](dousse-kim-7-2/Lean/SHA256SUMS) manifests. The joint hook paper checks its [manifest](hook-bias/SHA256SUMS).
-- For E–H the script packages the submission sources as well as the full ZIPs. It rebuilds the A₃ paper-and-Lean ZIP and the Korean Lang bundle from the same files.
+- For E–I the script packages the submission sources as well as the full ZIPs. It rebuilds the A₃ paper-and-Lean ZIP and the Korean Lang bundle from the same files.
 - After extracting the weight-three ZIP, run `python3 -B check/singer_jha.py` to verify the integer calculation and `python3 -B check/export_singer.py --check` to compare both generated Lean files with the certificate data.
 
 The packaging commands compare files to recorded Lean output. They do not run the Lean kernel.

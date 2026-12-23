@@ -337,6 +337,49 @@ def a3_contents(folder, check):
     return data
 
 
+def kalita_saikia_contents(folder):
+    """Collect the standalone manuscript, exact project sources and replay record."""
+    files = ('README.md', 'proof.tex', 'proof.pdf', 'verification.txt',
+             'lean/Audit.lean', 'lean/Replay.lean', 'lean/check.sh', 'lean/KS.lean',
+             'lean/lakefile.toml', 'lean/lake-manifest.json', 'lean/lean-toolchain',
+             'lean/targets.txt')
+    data = {name: read(folder / name) for name in files}
+    for path in sorted((folder / 'lean/KS').glob('*.lean')):
+        data[path.relative_to(folder).as_posix()] = read(path)
+    for name, body in data.items():
+        if name.endswith('.lean'):
+            for dep in re.findall(r'^import (KS(?:\.\w+)*)$', body.decode(), re.M):
+                path = 'lean/' + dep.replace('.', '/') + '.lean'
+                if path not in data:
+                    raise ValueError(f'{name} imports missing archive member {path}')
+
+    targets = data['lean/targets.txt'].decode().splitlines()
+    audit = data['lean/Audit.lean'].decode()
+    log = data['verification.txt'].decode()
+    passed = re.findall(r'^PASS: (\S+) and its dependencies replayed at trust level zero\.$', log, re.M)
+    if (not targets or len(targets) != len(set(targets))
+            or re.findall(r'^#check (\S+)$', audit, re.M) != targets
+            or re.findall(r'^#print axioms (\S+)$', audit, re.M) != targets
+            or passed != targets or len(passed) != len(re.findall(r'^PASS:', log, re.M))
+            or sorted(re.findall(r'^Axiom: (\S+)$', log, re.M)) !=
+            ['Classical.choice', 'Quot.sound', 'propext']
+            or 'error:' in log or 'sorryAx' in log):
+        raise ValueError('Check the Kalita–Saikia statements, targets and kernel record')
+
+    repo = 'https://github.com/nogongpal-pixel/Mathematical-Research/'
+    guide = data['README.md'].decode().replace('](../../', '](' + repo + 'blob/main/')
+    for archive in ('kalita-saikia-arxiv.zip', folder.name + '.zip'):
+        guide = guide.replace('](' + archive + ')',
+                              '](' + repo + 'raw/main/problems/' + folder.name + '/' + archive + ')')
+    data['README.md'] = guide.encode()
+    data['check.sh'] = b"""#!/usr/bin/env bash
+set -euo pipefail
+exec bash "$(dirname "$0")/lean/check.sh" "$@"
+"""
+    data['SHA256SUMS.txt'] = hashes(data)
+    return data
+
+
 def lang_contents(folder, check):
     """Package the research bundle and the bilingual edition from the same sources."""
     files = (
@@ -395,6 +438,9 @@ def build(folder, check):
         lean, data = hook_contents(folder)
         build_archive(folder / 'hook-bias-lean.zip', lean, check)
         build_archive(folder / 'hook-bias-arxiv.zip', {'main.tex': data['paper/main.tex']}, check)
+    elif folder.name == 'kalita-saikia-6-1':
+        data = kalita_saikia_contents(folder)
+        build_archive(folder / 'kalita-saikia-arxiv.zip', {'proof.tex': data['proof.tex']}, check)
     elif folder.name == 'lang-conjecture-vi':
         data = lang_contents(folder, check)
     elif folder.name == 'a3-symbols':
@@ -414,7 +460,8 @@ if __name__ == '__main__':
     parser.add_argument('problems', nargs='*')
     args = parser.parse_args()
     slugs = sorted({p.parent.name for p in HERE.glob('*/Audit.lean')} |
-                   {'dousse-kim-7-2', 'jha-prime-powers', 'ladder-box', 'hook-bias', 'a3-symbols', 'lang-conjecture-vi'})
+                   {'dousse-kim-7-2', 'jha-prime-powers', 'ladder-box', 'hook-bias', 'a3-symbols',
+                    'lang-conjecture-vi', 'kalita-saikia-6-1'})
     for slug in args.problems or slugs:
         if slug not in slugs:
             parser.error(f'Unknown problem {slug}')

@@ -6,10 +6,11 @@ Number theory, partitions, hypergeometric series, mathematical physics and forma
 
 ## Problems
 
-Open a problem for the statement, proof method, source references and Lean entry points. The two hook inequalities share manuscript F. The Lang, A₃, ladder-box and Dousse–Kim entries contain standalone manuscripts. The remaining PDFs are reading editions of manuscripts A and B. Each ZIP includes the proof, LaTeX, Lean project and replay record for that entry.
+Open a problem for the statement, proof method, source references and Lean entry points. The two hook inequalities share manuscript F. The Kalita–Saikia, Lang, A₃, ladder-box and Dousse–Kim entries contain standalone manuscripts. The remaining PDFs are reading editions of manuscripts A and B. Each ZIP includes the proof, LaTeX, Lean project and replay record for that entry.
 
 | Problem | Result | Lean | Files |
 | --- | --- | --- | --- |
+| [Kalita–Saikia · Conjecture 6.1](problems/kalita-saikia-6-1/) | $M_k(4N)-M_k(N)$ modulo 32 for $N\equiv3,5\pmod8$ and modulo 128 for $N\equiv5\pmod8$, $4\mid k$ | [From the generating product](problems/kalita-saikia-6-1/verification.txt) | [PDF](problems/kalita-saikia-6-1/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/kalita-saikia-6-1/kalita-saikia-6-1.zip) |
 | [Guillaume Lang · Conjecture VI](problems/lang-conjecture-vi/) | Sign alternation fails at $n=12$ for Lieb–Liniger pressure polynomials | [Finite arithmetic](problems/lang-conjecture-vi/lean/) | [PDF](problems/lang-conjecture-vi/lang-vi.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/lang-conjecture-vi/lang-conjecture-vi.zip) |
 | [He–Li–Yang · A₃ symbols](problems/a3-symbols/) | Dimension in every weight with physical first entries | [Full](problems/a3-symbols/lean/replay.txt) | [PDF](problems/a3-symbols/a3.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/a3-symbols/a3-symbols.zip) |
 | [Rogers–Ramanujan · Hook bias](problems/hook-bias/#rogers-ramanujan) | For fixed $t\ge 3$ and all large $n$, $r_{1,t}(n)<r_{2,t}(n)$ | [Assumes one-hook limit](problems/hook-bias/lean/replay.txt) | [PDF](problems/hook-bias/paper/HookBias.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/hook-bias/hook-bias.zip) |
@@ -58,9 +59,12 @@ For prime $n$, the Guo–Schlosser modulus $[n]\Phi_n(q)^3$ equals $\Phi_n(q)^4$
 **H · A counterexample to the sign assertion in Lang’s pressure conjecture**
 [PDF](problems/lang-conjecture-vi/lang-vi.pdf) · [LaTeX](problems/lang-conjecture-vi/lang-vi.tex) · [arXiv ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/lang-conjecture-vi/lang-vi-arxiv.zip) · [Lean](problems/lang-conjecture-vi/lean/) · [Exact coefficients](problems/lang-conjecture-vi/checks/results.txt) · [Kernel replay](problems/lang-conjecture-vi/lean/replay.txt) · [한국어 해설](problems/lang-conjecture-vi/README.ko.md)
 
+**I · Comparing the parity bias of missing integers at $N$ and $4N$ in overpartition tuples**
+[PDF](problems/kalita-saikia-6-1/proof.pdf) · [LaTeX](problems/kalita-saikia-6-1/proof.tex) · [arXiv ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/kalita-saikia-6-1/kalita-saikia-arxiv.zip) · [Lean](problems/kalita-saikia-6-1/lean/) · [Kernel replay](problems/kalita-saikia-6-1/verification.txt)
+
 ## Verify one result
 
-The [combined kernel report](verification/) covers all nine Lean projects. It includes the checked statements, source hashes, replay commands and remaining mathematical hypotheses.
+The [combined kernel report](verification/) covers all ten Lean projects. It includes the checked statements, source hashes, replay commands and remaining mathematical hypotheses.
 
 With Git, Bash and [elan](https://github.com/leanprover/elan) installed, run the following from the repository root to check Ni’s Conjecture 3.1.
 
@@ -69,7 +73,7 @@ With Git, Bash and [elan](https://github.com/leanprover/elan) installed, run the
 bash problems/check.sh ni-3-1
 ~~~
 
-The eight manuscripts use nine Lean projects, all pinned to Lean and Mathlib 4.24.0. The prime-power proof has a dedicated [project and replay](problems/jha-prime-powers/lean/). The [verification guide](problems/README.md) explains the kernel replay, local builds and checksums.
+The nine manuscripts use ten Lean projects, all pinned to Lean and Mathlib 4.24.0. The prime-power proof has a dedicated [project and replay](problems/jha-prime-powers/lean/). The [verification guide](problems/README.md) explains the kernel replay, local builds and checksums.
 
 ## Authorship and review
 

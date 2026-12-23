@@ -1,0 +1,17 @@
+KS.term_spec
+KS.M_eq
+KS.F_factor
+KS.P_expand
+KS.rep2
+KS.rep4
+KS.mixed
+KS.Had.four
+KS.theta_diff
+KS.base32
+KS.base128
+KS.residue_three
+KS.residue_five
+KS.multiple_four
+KS.conjecture_A
+KS.conjecture_B
+KS.conjecture_6_1

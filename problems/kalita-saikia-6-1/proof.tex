@@ -1,0 +1,482 @@
+% Model ID: GPT-6 (exact ID unavailable).
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,amsmath,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.87in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Comparing the parity bias of missing integers at N and 4N},
+ pdfkeywords={overpartitions, missing integers, congruences, Lean}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\raggedbottom
+\begin{document}
+\title[Missing integers at $N$ and $4N$]{Comparing the parity bias of missing integers\\ at $N$ and $4N$ in overpartition tuples}
+\date{December 23, 2026}
+\subjclass[2020]{Primary 11P83. Secondary 05A17, 11E25.}
+\keywords{Overpartitions, missing integers, congruences, binary quadratic forms, formal verification}
+\begin{abstract}
+Let $M_k(n)$ denote the difference between the numbers of overpartition
+$k$-tuples of size $n$ with an even and with an odd total number of
+missing integers. For $N\equiv3,5\pmod8$ we determine
+$M_k(4N)-M_k(N)$ modulo $32$ for every $k$. For $N\equiv5\pmod8$
+we prove that this difference vanishes modulo $128$ whenever $4\mid k$.
+These results imply both parts of Conjecture~6.1 of Kalita and Saikia.
+The proof pairs representations by two binary quadratic forms and
+uses a four-square transformation. We formalize the results in Lean
+starting from the generating product.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+In an overpartition, the first occurrence of each distinct part may be
+overlined. Count as missing every positive integer below the largest
+part that does not occur. The empty overpartition has no missing
+integers. For an ordered $k$-tuple the count is the sum of the counts
+in its components. Give the tuple weight $1$ if this sum is even and
+$-1$ otherwise, and let $M_k(n)$ be the sum of the weights at total
+size $n$.
+
+Bhoria, Eyyunni and Santra~\cite{BES} studied missing integers in
+partitions and overpartitions. Sarmah and Kalita~\cite{SK} obtained
+higher congruences for one overpartition. For tuples we take as our
+starting point the generating function of Kalita and Saikia
+\cite[(1.1)]{KS},
+\begin{equation}\label{eq:F}
+ F(q)=\prod_{j\ge1}\frac{1+3q^j}{1+q^j},
+ \qquad M_k(n)=[q^n]F(q)^k.
+\end{equation}
+Kalita and Saikia~\cite[Theorems~1.4--1.6]{KS} give divisibility results along progressions
+scaled by powers of four. Their Conjecture~6.1 asks whether the values
+at two arguments agree to higher precision. We compute the difference
+directly. Write $\tau(n)$ and $\sigma(n)$ for the number and sum of
+the positive divisors of $n$, respectively.
+
+\begin{theorem}\label{thm:main}
+For positive integers $k,N$ we have
+\begin{equation}\label{eq:all}
+ M_k(4N)-M_k(N)\equiv
+ \begin{cases}
+  8\tau(N)\binom{k}{3},&N\equiv3\pmod8,\\[3pt]
+  8\tau(N)\binom{k}{2},&N\equiv5\pmod8
+ \end{cases}
+ \pmod{32}.
+\end{equation}
+Moreover, if $N\equiv5\pmod8$ and $4\mid k$, then
+\begin{equation}\label{eq:128}
+ M_k(4N)\equiv M_k(N)\pmod{128}.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[Kalita--Saikia, Conjecture 6.1]\label{cor:ks}
+The difference vanishes modulo $32$ if $k\equiv1\pmod4$ and
+$N\equiv3,5\pmod8$, and modulo $128$ if $k\equiv4\pmod8$ and
+$N\equiv5\pmod8$.
+\end{corollary}
+\begin{proof}
+In the first case $\tau(N)$ is even because $N$ is a nonsquare.
+Both binomial coefficients are even since
+$(1+x)^k\equiv(1+x)(1+x^4)^{(k-1)/4}\pmod2$.
+The second case follows from \eqref{eq:128}.
+\end{proof}
+
+For instance, \eqref{eq:all} gives a difference of $16$ modulo $32$
+at $(k,N)=(3,3)$ and $(2,5)$. The two classes of $N$ distinguish
+the contributions of three squares and two squares.
+
+\subsection*{From missing integers to the product}
+We recall why \eqref{eq:F} counts the signed tuples, using the
+specialization of \cite[Corollary~3.2]{BES} at weight $-1$. For one
+overpartition with largest part $m\ge1$ the generating series is
+\[
+ W_m=\frac{2q^m}{1-q^m}\prod_{j=1}^{m-1}
+       \left(-1+\frac{2q^j}{1-q^j}\right).
+\]
+Indeed, an absent smaller part contributes $-1$ and every present
+part size has two choices of overlining. To sum these terms set
+\[
+ H(z)=\prod_{j\ge0}\frac{1+3zq^j}{1+zq^j}
+     =\sum_{m\ge0}h_m z^m\quad\text{in }\mathbb Z[[q]][[z]].
+\]
+From $(1+z)H(z)=(1+3z)H(qz)$ we get $h_0=1$ and
+$(1-q^m)h_m=(3q^{m-1}-1)h_{m-1}$ for $m\ge1$.
+Iterating gives $q^mh_m=W_m$, so $F(q)=H(q)=1+\sum_{m\ge1}W_m$.
+The constant term accounts for the empty overpartition.
+Independent choices of the $k$ components give \eqref{eq:F}.
+
+\subsection*{Notation}
+We work coefficientwise in $\mathbb Z[[q]]$. For a fixed $N$ write
+$\Delta G=[q^{4N}]G-[q^N]G$. Put
+\[
+ S=\sum_{j\ge1}q^{j^2},\quad A=\sum_{j\ge1}(-1)^j q^{j^2},
+ \quad D=\sum_{n\ge1}\tau(n)q^n,\quad L=\sum_{n\ge1}\sigma(n)q^n.
+\]
+Since only squares have an odd number of divisors, $A\equiv D\equiv S
+\pmod2$. In particular $C=(A+D)/2$ has integral coefficients. Set
+\[
+ x_j=\frac{q^j}{1-q^j},\qquad P=\prod_{j\ge1}(1+4x_j),\qquad
+ R_h(m)=\#\{(x,y)\in\mathbb Z_{>0}^2:x^2+hy^2=m\}.
+\]
+In either residue class of the theorem, $N$ is odd and nonsquare.
+Thus $\tau(N)$ and $\sigma(N)$ are even, and
+\begin{equation}\label{eq:diff}
+ \Delta A=0,\qquad \Delta D=2\tau(N),\qquad
+ \Delta L=6\sigma(N).
+\end{equation}
+Indeed the factors $1,2,4$ multiplying the divisors of $N$ account for
+all divisors of $4N$.
+
+
+\section{A finite proof of the theta factorization}\label{sec:gauss}
+
+\begin{lemma}\label{lem:gauss}
+In $\mathbb Z[[q]]$ we have $F=(1+2A)P$.
+\end{lemma}
+
+\begin{proof}
+This is the case $k=1$ of \cite[Lemma~3.1]{KS}.
+Factoring each numerator as
+$1+3q^j=(1-q^j)(1+4q^j/(1-q^j))$ reduces the claim to Gauss's
+theta product. We give a finite telescoping argument so that the
+coefficient bounds in the formal proof are explicit.
+
+For $n\ge0$ and $0\le k\le n$, put
+\[
+ w_{n,k}=\prod_{j=1}^k\frac{1-q^{n+1-j}}{1-q^{n+j}},\quad
+ t_{n,k}=(-1)^kq^{k^2}w_{n,k},\quad
+ g_{n,k}=q^{n-k}(1-q^{n+k})t_{n,k}.
+\]
+Set $t_{n,n+1}=g_{n,n+1}=0$. All denominators are units. For
+$n\ge1$ and $0\le k\le n$, cancelling factors gives
+\begin{align*}
+ (1-q^n)^2t_{n-1,k}
+   &=(1-q^{n-k})(1-q^{n+k})t_{n,k},\\
+ g_{n,k+1}&=-q^{n+k}(1-q^{n-k})t_{n,k}.
+\end{align*}
+At $k=n$ both equations hold because $1-q^{n-k}=0$.
+These two equations give
+\[
+ (1-q^{2n})t_{n,k}-(1-q^n)^2t_{n-1,k}=g_{n,k}-g_{n,k+1}.
+\]
+The right side sums over $0\le k\le n$ to $q^n(1-q^n)$.
+Thus $G_n=2\sum_{k=0}^n t_{n,k}-1$ satisfies
+\[
+ (1-q^{2n})G_n=(1-q^n)^2G_{n-1},\quad G_0=1,
+\]
+so $G_n=\prod_{j=1}^n(1-q^j)/(1+q^j)$.
+
+Finally $w_{n,k}\equiv1\pmod{q^{n+1-k}}$. Since $k^2\ge k$,
+each $t_{n,k}$ agrees with $(-1)^kq^{k^2}$ through degree $n$.
+Terms with $k>n$ in the theta series have higher degree.
+Consequently $G_n\equiv1+2A\pmod{q^{n+1}}$ for every $n$, proving
+the required identity coefficient by coefficient.
+\end{proof}
+
+\subsection*{The first two product terms}
+We use the expansion of \eqref{eq:F} through the precision needed for
+the fourth power. The single-color expansion modulo $32$ also appears
+in \cite[Theorem~6.8]{SK}. Counting contributions at each positive degree gives
+$\sum_j x_j=D$ and $\sum_j x_j^2=L-D$. For the latter identity a
+divisor $d$ of the exponent contributes $d-1$. Consequently
+\begin{equation}\label{eq:expansion}
+ 2\sum_{i<j}x_i x_j=D^2-L+D,\qquad
+ P\equiv1+4D+8(D^2-L+D)\pmod{64}.
+\end{equation}
+Multiplying by $1+2A$, using the evenness of $D^2-L+D$, we get
+\begin{align}
+ F&\equiv1+2A+12D-8L+8D(A+D)\notag\\
+  &\equiv1+2A+12D-8L+16CS\pmod{32}.\label{eq:linear}
+\end{align}
+The last step uses $D\equiv S\pmod2$. It remains to compare the
+coefficients of $CS$ at $N$ and $4N$.
+
+
+\section{Parity of two binary representation numbers}\label{sec:parity}
+
+\begin{lemma}\label{lem:parity}
+If $h=2$ and $m\equiv3\pmod8$, or if $h=4$ and $m\equiv5\pmod8$, then
+\[
+                 2R_h(m)\equiv\tau(m)\pmod4.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $a=4/h$ and consider the finite set
+\[
+ \mathcal T=\{(x,y,z)\in\mathbb Z_{>0}^{\,3}:x^2+hyz=m\}.
+\]
+Swapping $y$ and $z$ fixes exactly $R_h(m)$ triples. We give a second
+involution with $\tau(m)/2$ fixed points. For $h=4$ this is the
+involution of Zagier~\cite{Zagier}, applied here to a nonsquare which
+need not be prime. For $h=2$ we use Jackson's five-branch
+involution~\cite{Jackson}, in the form recorded by Dubach and
+M\"uhlb\"ock~\cite[\S2.3, (5)--(7)]{DM}. For fixed points on composite
+inputs and related constructions see Elsholtz~\cite[\S\S2.2, 3.3.1]{Elsholtz}.
+
+The coordinate $x$ is odd. When $h=4$, the equality $y=x+z$
+would give $m=(x+2z)^2$. When $h=2$, reduction modulo $8$ gives
+$yz\equiv1\pmod4$, so $y$ and $z$ are odd and $y\equiv z\pmod4$.
+Thus $x=2y$, $y=a(x+z)$ and $z=a(y-x)$ are all excluded in the
+respective cases.
+
+On three disjoint regions we use the map
+\[
+ (x,y,z)\longmapsto
+ \begin{cases}
+ (x-2y,\ z+a(x-y),\ y),& x>2y,\\
+ (x+2z,\ z,\ y-a(x+z)),& y>a(x+z),\\
+ (2y-x,\ y,\ z+a(x-y)),& x<2y,\ z>a(y-x).
+ \end{cases}
+\]
+In each row the entries are positive and the form is preserved since
+$ah=4$. The first two rows exchange their regions and are inverse
+to each other. In the third row the new first coordinate is less than
+$2y$, and the new third coordinate exceeds $a(y-(2y-x))$ by $z$.
+Hence the third row applies again and restores the original triple.
+
+The only remaining region occurs for $h=2$ and is given by
+$2x+z<2y$ and $y<2(x+z)$. Write
+\[
+ (u,v,w)=(3x-2y+2z,\ 2x+2z-y,\ 2y-2x-z).
+\]
+Here $v,w>0$, $u$ is odd and $u^2+2vw=x^2+2yz$.
+Use $(u,v,w)$ if $u>0$ and $(-u,w,v)$ if $u<0$.
+Recomputing $(u,v,w)$ at the image gives $(x,y,z)$ in the first
+case and $(-x,z,y)$ in the second. This checks both that the image
+stays in the same region and that the map squares to the identity.
+A fixed point would require $y=x+z$ or $y=2x+z$, respectively.
+The former contradicts oddness of $y$ and the latter contradicts
+$y\equiv z\pmod4$.
+
+Thus the fixed points are precisely the triples with $x=y$, which
+give $m=x(x+hz)$. Every factor pair $d e=m$ with $d<e$ yields one
+such triple $(d,d,(e-d)/h)$, since $e\equiv d\pmod h$ by oddness
+and $m\equiv1\pmod h$. There are $\tau(m)/2$ such pairs since $m$
+is a nonsquare. Each involution pairs off its nonfixed points, so
+$R_h(m)\equiv\#\mathcal T\equiv\tau(m)/2\pmod2$.
+\end{proof}
+
+\section{The mixed term}\label{sec:mix}
+
+\begin{lemma}\label{lem:mix}
+For $N\equiv3,5\pmod8$ we have
+\[
+             2\Delta(CS)\equiv\tau(N)\pmod4.
+\]
+\end{lemma}
+\begin{proof}
+Write $c(m)=[q^m]C$. Both $N$ and $4N$ are nonsquares. Pair the
+term for $2j$ in $[q^{4N}]CS$ with that for $j$ in $[q^N]CS$.
+For $m=N-j^2>0$, write $m=2^a u$ with $u$ odd. Since
+$\tau(4m)-\tau(m)=2\tau(u)$ and the sign on an odd square changes
+when the argument is multiplied by four, we obtain
+\[
+ c(4m)-c(m)=\tau(u)+\mathbf{1}_{\{m\text{ is an odd square}\}}.
+\]
+For odd $m$ this is even. For even $m$ it is odd exactly when $u$
+is a square. In the latter case $j$ is odd, so $m\equiv N-1\pmod8$.
+In these two classes the exponent $a$ must be $1$ and $2$,
+respectively, and an odd square is $1$ modulo eight.
+Thus the paired terms contribute $R_2(N)$ modulo two for $N\equiv3$
+and $R_4(N)$ for $N\equiv5$. By Lemma~\ref{lem:parity} their
+contribution in either case is $\tau(N)/2$ modulo two.
+
+For the remaining terms, $i$ is positive and odd and
+$m=4N-i^2>0$ is $3$ modulo eight. Consequently
+$c(m)=\tau(m)/2\equiv R_2(m)\pmod2$. The remaining contribution
+therefore has the parity of the number of positive triples
+\[
+                     i^2+x^2+2y^2=4N,\qquad i\ \text{odd}.
+\]
+Here $x$ and $y$ are also odd. Interchanging $i$ and $x$ reduces
+the parity calculation to the fixed points $i=x$, for which
+$i^2+y^2=2N$. Interchanging $i$ and $y$ among these solutions
+has no fixed points since $N$ is a nonsquare. This proves the lemma.
+\end{proof}
+
+Combining \eqref{eq:diff}, \eqref{eq:linear} and
+Lemma~\ref{lem:mix}, we obtain
+\begin{equation}\label{eq:base}
+ \Delta F\equiv24\tau(N)-48\sigma(N)+8\tau(N)
+             \equiv0\pmod{32},
+\end{equation}
+since $\sigma(N)$ is even.
+
+\section{The difference modulo 32}\label{sec:32}
+Following the square-count expansion of \cite[(1.13)]{KS}, we
+work directly with differences. Put $X=(F-1)/2$. By \eqref{eq:linear} and $A\equiv D\pmod2$,
+\[
+ X\equiv A+2D\equiv-A\pmod4.
+\]
+Writing $X=-A+4Y$ gives $X^2\equiv A^2\pmod8$,
+$X^3\equiv-A^3\pmod4$ and $X^4\equiv A^4\pmod2$.
+In the binomial expansion of $(1+2X)^k$, the constant contributes
+nothing to $\Delta$, and the linear term has difference $k\Delta F$.
+The term in $X^4$ also has zero difference modulo $32$, because
+$A^4\equiv S(q^4)\pmod2$ and $N$ is an odd nonsquare. By
+\eqref{eq:base} it follows that
+\[
+ \Delta(F^k)\equiv4\binom{k}{2}\Delta(A^2)
+                -8\binom{k}{3}\Delta(A^3)\pmod{32}.
+\]
+
+For $j=2,3$, put $r_j(m)=[q^m]S^j$. A sum of two or three squares
+is a multiple of four only when all summands are even squares.
+Dividing every coordinate by two therefore gives $r_j(4N)=r_j(N)$.
+Since $A(q)=S(-q)$ and $N$ is odd, $\Delta(A^j)=2r_j(N)$. Hence
+\begin{equation}\label{eq:r}
+ \Delta(F^k)\equiv
+ 8\binom{k}{2}r_2(N)+16\binom{k}{3}r_3(N)\pmod{32}.
+\end{equation}
+Interchanging the first two coordinates of a three-square
+representation gives $r_3(N)\equiv R_2(N)\pmod2$.
+
+If $N\equiv3\pmod8$, then $r_2(N)=0$, and Lemma~\ref{lem:parity}
+gives $2r_3(N)\equiv\tau(N)\pmod4$, recovering
+\cite[Lemma~3.5]{KS}.
+If $N\equiv5\pmod8$, then $R_2(N)=0$, because $x^2+2y^2$ cannot
+be $5$ modulo eight. One coordinate of every two-square representation
+is even, so $r_2(N)=2R_4(N)\equiv\tau(N)\pmod4$.
+Substitution in \eqref{eq:r} proves \eqref{eq:all}.
+
+\section{The difference modulo 128}\label{sec:128}
+From now on suppose $N\equiv5\pmod8$. To compute the four-square
+contribution we give a direct change of variables.
+
+
+\begin{lemma}\label{lem:theta}
+For $N\equiv5\pmod8$ we have
+$\Delta((1+2A)^4)\equiv32\tau(N)\pmod{128}$.
+\end{lemma}
+\begin{proof}
+Put $T=1+2S$. The coefficient $[q^m]T^4$ counts ordered integer
+quadruples of squared norm $m$. At $m=4N$ all entries are even or
+all are odd, by reduction modulo four. Division by two identifies
+the even quadruples with those of norm $N$. To count the odd ones,
+write $s(x)=x_1+\cdots+x_4$ and let $H$ be the symmetric Hadamard matrix with rows
+$(1,1,1,1)$, $(1,1,-1,-1)$, $(1,-1,1,-1)$, $(1,-1,-1,1)$.
+The map $x\mapsto Hx$
+multiplies the squared norm by four and satisfies $H^2=4I$.
+At norm $N$ the sum $s(x)$ is odd, and $Hx$ has odd coordinates
+whose sum is $4x_1\equiv0\pmod4$. Conversely if $y$ has all
+coordinates odd and $s(y)\equiv0\pmod4$, then $Hy/4$ has integral
+coordinates and is the unique preimage. Negating the first coordinate
+interchanges the two possible sum classes of odd quadruples.
+Hence $[q^{4N}]T^4=3[q^N]T^4$. Since $1+2A=T(-q)$, this gives
+\[
+            \Delta((1+2A)^4)=4[q^N]T^4.
+\]
+Now $[q^N]S=0$, while $[q^N]S^4$ is even since $N$ is odd and
+$S^4\equiv S(q^4)\pmod2$. In a two-square representation of
+$N\equiv5\pmod8$ exactly one coordinate is even. Therefore
+$[q^N]S^2=2R_4(N)$. Expanding $T^4$ and using Lemma~\ref{lem:parity}
+yields
+\[
+ [q^N]T^4\equiv48R_4(N)\equiv8\tau(N)\pmod{32},
+\]
+where the last step also uses $2\mid\tau(N)$. Multiplication by four
+proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:128}]
+Using \eqref{eq:expansion} we have
+\begin{align*}
+ P^4
+ &\equiv 1+16D+32(D^2-L+D)+96D^2\\
+ &\equiv 1+48D-32L\pmod{128}.
+\end{align*}
+Here the discarded terms in $P$ are multiples of $64$, and changing
+a series by $64$ times another does not affect its fourth power
+modulo $128$. As $(1+2A)^4\equiv1\pmod8$, we obtain
+\[
+ F^4\equiv(1+2A)^4+48D-32L\pmod{128}.
+\]
+By \eqref{eq:diff} and Lemma~\ref{lem:theta},
+\[
+ \Delta(F^4)\equiv32\tau(N)+96\tau(N)-192\sigma(N)
+             \equiv0\pmod{128}.
+\]
+It remains to justify lifting this result to $k=4u$. Put
+$B=(F^4-1)/8=X+3X^2+4X^3+2X^4$. Then
+\[
+ B^2\equiv S(q^2)+S(q^4)\pmod2.
+\]
+Neither $N$ nor $4N$ is twice a square or four times a square.
+Thus $\Delta(B^2)$ is even. Expanding $(1+8B)^u$ gives
+\[
+ \Delta(F^{4u})\equiv u\Delta(F^4)
+                 +64\binom{u}{2}\Delta(B^2)\equiv0\pmod{128}.
+\]
+This proves the second assertion of Theorem~\ref{thm:main}.
+\end{proof}
+
+
+
+\section{Formal verification}\label{sec:lean}
+The Lean formalization takes \eqref{eq:F} as the definition of
+$M_k(n)$. It uses the first $n$ factors for degree $n$.
+The theorem \texttt{KS.term\_spec} identifies each factor after
+multiplication by its unit denominator. The theorem
+\texttt{KS.M\_eq} proves agreement with the coefficient of the
+stabilized series. The interpretation by overpartition tuples is the
+published identity \cite[(1.1)]{KS}, derived again in Section~1. The formalization does not independently
+derive that interpretation from a type of overpartitions.
+
+The two lines of \eqref{eq:all} are \texttt{KS.residue\_three} and
+\texttt{KS.residue\_five}. Equation~\eqref{eq:128} is
+\texttt{KS.multiple\_four}. The combined statement of
+Corollary~\ref{cor:ks} is \texttt{KS.conjecture\_6\_1}.
+The formal proofs also establish the theta product and the
+representation lemmas. We used Lean~4.24.0 with Mathlib at the
+corresponding release. The accompanying checker replays the
+dependencies of 17 selected declarations in a fresh kernel environment
+at trust level zero. Its axiom list consists of
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The
+\href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/main/problems/kalita-saikia-6-1}{project directory}
+contains the sources, build instructions and replay log.
+
+\subsection*{Disclosure}
+The author requested this investigation. OpenAI Codex generated the
+mathematical arguments, manuscript, Lean proofs and verification
+scripts. This research draft makes no claim of priority or independent
+human verification.
+
+\begin{thebibliography}{99}
+\bibitem{BES}
+S.~C. Bhoria, P.~Eyyunni and S.~Santra,
+\emph{On the number of missing integers in partitions},
+Int. J. Number Theory (2026).
+\href{https://doi.org/10.1142/S1793042126501496}{doi:10.1142/S1793042126501496}.
+\bibitem{DM}
+G.~Dubach and F.~M\"uhlb\"ock,
+\emph{Formal verification of Zagier's one-sentence proof},
+\href{https://arxiv.org/abs/2103.11389v2}{arXiv:2103.11389v2}.
+\bibitem{Elsholtz}
+C.~Elsholtz,
+\emph{A combinatorial approach to sums of two squares and related problems},
+in \emph{Additive Number Theory}, Springer, 2010, pp.~115--140.
+\href{https://doi.org/10.1007/978-0-387-68361-4_8}{doi:10.1007/978-0-387-68361-4\_8}.
+\bibitem{Jackson}
+T.~H. Jackson,
+\emph{A short proof that every prime $p\equiv3\pmod8$ is of the form $x^2+2y^2$},
+Amer. Math. Monthly \textbf{107} (2000), 447.
+\href{https://doi.org/10.1080/00029890.2000.12005219}{doi:10.1080/00029890.2000.12005219}.
+\bibitem{KS}
+Gitartha Kalita and Manjil P.~Saikia,
+\emph{On the parity bias of missing integers in overpartition $k$-tuples},
+\href{https://arxiv.org/abs/2612.30858v1}{arXiv:2612.30858v1} (2026).
+\bibitem{SK}
+B.~K. Sarmah and G.~Kalita,
+\emph{Higher $2$-adic congruences for the parity bias of missing integers in overpartitions},
+\href{https://arxiv.org/abs/2612.14686v1}{arXiv:2612.14686v1} (2026).
+\bibitem{Zagier}
+D.~Zagier,
+\emph{A one-sentence proof that every prime $p\equiv1\pmod4$ is a sum of two squares},
+Amer. Math. Monthly \textbf{97} (1990), 144.
+\href{https://doi.org/10.1080/00029890.1990.11995566}{doi:10.1080/00029890.1990.11995566}.
+\end{thebibliography}
+\end{document}

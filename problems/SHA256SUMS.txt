@@ -35,3 +35,6 @@ c6ae4c3f3f017fb200e72c55e137f09a090d45c41e23fd537753223ff276ae16  a3-symbols/a3-
 7614abfd086bca0924a57d4e3a02a0fc2d0420b0aee03814bc8268cb06288951  lang-conjecture-vi/lang-vi-arxiv.zip
 d451f8e0b893fef261b516ece17d88c1bd80742ff5d3ce33d88ec3a603477943  lang-conjecture-vi/lang-vi-bundle.zip
 02251c583375e806598b0906a3e00549ff917a7d2b3594f94835eb0c92d3c4e1  lang-conjecture-vi/lang-conjecture-vi.zip
+84e47f72055ac5517f375d5fc005271a27f7b236945ecc8f1624f21d17a4fead  kalita-saikia-6-1/proof.pdf
+8f30d05d9e99436501c0fd40ce05471029fd3a9b478194ab671848a2f9692cbf  kalita-saikia-6-1/kalita-saikia-arxiv.zip
+3e7fdff88227d720dce90e45242b0f4c8d5d7a6df99c87f981973682f1371471  kalita-saikia-6-1/kalita-saikia-6-1.zip
