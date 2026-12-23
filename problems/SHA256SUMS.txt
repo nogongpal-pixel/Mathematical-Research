@@ -42,3 +42,6 @@ d451f8e0b893fef261b516ece17d88c1bd80742ff5d3ce33d88ec3a603477943  lang-conjectur
 3eb65562f95f79cd6d3093a47f1b880e2b24b68a074205feb70b58b02a1cd96a  maity-saikia-talukdar-8-7/MST87-Conjecture-8.7-Lean.zip
 d328ac182d843c9123500ad464e7de73996578a7a78a70c1444334d47d96ca21  maity-saikia-talukdar-8-7/maity-saikia-talukdar-8-7.zip
 36fd91d932dd3405a62ee0bb4d98883351bdb94f673a19d4766ff30c1f2892e6  maity-saikia-talukdar-8-7/mst87-arxiv.zip
+4b15b2c3fee20f0d4a4026ca9c20756b38ac5bda55868f5d609f66bfdee729b5  acko-4-5/proof.pdf
+5971e9a1f3d9f8d64b84ea4c35fd48800bad9c8c442ccea2d21b7ff1d1bab2eb  acko-4-5/acko-4-5.zip
+c7f7be92b40df581efe1922358538be49cdaf95408d5d5987d600fa8e2840fb9  acko-4-5/acko-arxiv.zip

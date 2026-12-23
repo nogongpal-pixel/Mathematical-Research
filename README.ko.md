@@ -1,15 +1,16 @@
 # Mathematical Research · 수학 연구 자료
 
-[English](README.md) · [검증 방법](problems/README.md) · [원고별 다운로드](downloads/README.md) · [17개 문제의 선행 연구와 증명 범위](PRIOR-WORK.md)
+[English](README.md) · [검증 방법](problems/README.md) · [원고별 다운로드](downloads/README.md) · [18개 문제의 선행 연구와 증명 범위](PRIOR-WORK.md)
 
 정수론, 분할론, 초기하급수, 수리물리, Lean 4 형식 증명
 
 ## 문제별 목차
 
-문제 이름을 누르면 명제와 증명 방법, 출처, Lean 정리로 이동합니다. 갈고리 부등식 두 문제는 원고 F에 함께 실었습니다. Maity–Saikia–Talukdar 추측 8.7, Kalita–Saikia 추측 6.1, Lang 추측 VI, A₃ 심벌, 래더 박스와 Dousse–Kim의 두 추측에는 각각 독립 논문을, 나머지 항목에는 원고 A와 B의 발췌본을 실었습니다. ZIP에는 PDF, LaTeX, 개별 Lean 프로젝트와 검증 기록이 들어 있습니다.
+문제 이름을 누르면 명제와 증명 방법, 출처, Lean 정리로 이동합니다. 갈고리 부등식 두 문제는 원고 F에 함께 실었습니다. 원고 C–E와 G–K는 각각 한 문제를 다룹니다. 나머지 항목에는 원고 A와 B의 발췌본을 실었습니다. ZIP에는 PDF, LaTeX, 개별 Lean 프로젝트와 검증 기록이 들어 있습니다.
 
 | 문제 | 핵심 결과 | Lean 검증 | 자료 |
 | --- | --- | --- | --- |
+| [Andrews–Chan–Kim–Osburn · 식 (4.5)](problems/acko-4-5/README.ko.md) | $k\ge1$일 때 $0\le n<2k-1$이면 $A_k(n)=B_k(n)=0$, $n\ge2k-1$이면 $A_k(n)>B_k(n)$ | [원문의 두 생성함수부터](problems/acko-4-5/verification.txt) | [PDF](problems/acko-4-5/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/acko-4-5/acko-4-5.zip) |
 | [Maity–Saikia–Talukdar · 추측 8.7](problems/maity-saikia-talukdar-8-7/) | $t(3528n+B)\equiv0\pmod{512}$, $B\in\{1365,2373,2877\}$ | [조합적 정의부터 전체](problems/maity-saikia-talukdar-8-7/verification.txt) | [PDF](problems/maity-saikia-talukdar-8-7/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/maity-saikia-talukdar-8-7/maity-saikia-talukdar-8-7.zip) |
 | [Kalita–Saikia · 추측 6.1](problems/kalita-saikia-6-1/) | $N\equiv3,5\pmod8$에서 $M_k(4N)-M_k(N)$의 나머지(mod 32)와 $N\equiv5\pmod8$, $4\mid k$에서의 합동식(mod 128) | [생성함수부터](problems/kalita-saikia-6-1/verification.txt) | [PDF](problems/kalita-saikia-6-1/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/kalita-saikia-6-1/kalita-saikia-6-1.zip) |
 | [Guillaume Lang · 추측 VI](problems/lang-conjecture-vi/README.ko.md) | Lieb–Liniger 압력 다항식의 교대부호 조건을 $n=12$에서 반증 | [유리수 계산 검증](problems/lang-conjecture-vi/lean/) | [PDF](problems/lang-conjecture-vi/lang-vi.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/lang-conjecture-vi/lang-conjecture-vi.zip) |
@@ -27,6 +28,8 @@
 | [Ni 추측 3.1](problems/ni-3-1/) | Appell 이중합의 원분다항식 제곱 합동식 | [전체](problems/ni-3-1/verification.txt) | [PDF](problems/ni-3-1/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/ni-3-1/ni-3-1.zip) |
 | [Guo–Schlosser 추측 3](problems/guo-schlosser-3/) | 두 상한에 대한 반례 ($n=12,27$) | [반례 검증](problems/guo-schlosser-3/verification.txt) | [PDF](problems/guo-schlosser-3/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/guo-schlosser-3/guo-schlosser-3.zip) |
 | [Guo–Schlosser 원시근 정리](problems/guo-schlosser-fourth-power/) | 두 상한에 대한 $\Phi_n(q)^4$ 합동식과 소수에서의 $p^4$ 합동식 | [전체](problems/guo-schlosser-fourth-power/verification.txt) | [PDF](problems/guo-schlosser-fourth-power/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/guo-schlosser-fourth-power/guo-schlosser-fourth-power.zip) |
+
+식 (4.5)의 $A_k(n)$과 $B_k(n)$은 원문의 두 생성함수로 정의합니다. 두 금지 조건이 같은 크기를 가리킬 때 그 크기를 한 번만 제외하면 결과가 달라집니다. 이 해석에서는 $k=1$, $n=45$일 때 [두 개수의 차이](problems/acko-4-5/strings.txt)가 $-5$입니다.
 
 [원고 B 명제 5.3](finite-congruences/paper/main.pdf#page=14)에서 가중치 3 식을 Singer–Zhao가 수치로 관찰한 식의 원시 4차 단위근 성분과 비교합니다. [두 식의 동치와 해당 성분의 등식](finite-congruences/lean/Four/SZMain.lean), [유한체에서의 원시근 존재](finite-congruences/lean/Four/SZField.lean), [$p=7$의 별도 식](finite-congruences/lean/Four/SZDelta.lean)을 모두 Lean으로 검증했습니다. [정수 증명서](finite-congruences/check/singer_jha.py)로 소행렬식도 검산할 수 있습니다.
 
@@ -46,10 +49,11 @@ $n$이 소수이면 Guo–Schlosser 추측 3의 법은 $[n]\Phi_n(q)^3=\Phi_n(q)
 - **H · Lang의 압력 다항식 추측 중 교대부호 조건의 반례** — [PDF](problems/lang-conjecture-vi/lang-vi.pdf) · [LaTeX](problems/lang-conjecture-vi/lang-vi.tex) · [arXiv ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/lang-conjecture-vi/lang-vi-arxiv.zip) · [Lean](problems/lang-conjecture-vi/lean/) · [계수 목록](problems/lang-conjecture-vi/checks/results.txt) · [커널 검증 기록](problems/lang-conjecture-vi/lean/replay.txt) · [한국어 해설](problems/lang-conjecture-vi/README.ko.md)
 - **I · 오버파티션 튜플에서 빠진 정수 개수의 홀짝 편향을 $N$과 $4N$에서 비교** — [PDF](problems/kalita-saikia-6-1/proof.pdf) · [LaTeX](problems/kalita-saikia-6-1/proof.tex) · [arXiv ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/kalita-saikia-6-1/kalita-saikia-arxiv.zip) · [Lean](problems/kalita-saikia-6-1/lean/) · [커널 검증 기록](problems/kalita-saikia-6-1/verification.txt)
 - **J · 홀수 차이에 제한이 있는 오버파티션의 법 512 합동식 세 개** — [PDF](problems/maity-saikia-talukdar-8-7/proof.pdf) · [LaTeX](problems/maity-saikia-talukdar-8-7/proof.tex) · [arXiv ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/maity-saikia-talukdar-8-7/mst87-arxiv.zip) · [Lean](problems/maity-saikia-talukdar-8-7/lean/) · [커널 검증 기록](problems/maity-saikia-talukdar-8-7/verification.txt) · [한국어 해설](problems/maity-saikia-talukdar-8-7/README.ko.md)
+- **K · Andrews–Chan–Kim–Osburn 오버파티션 급수의 양의 계수 전개** — [PDF](problems/acko-4-5/proof.pdf) · [LaTeX](problems/acko-4-5/proof.tex) · [arXiv ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/acko-4-5/acko-arxiv.zip) · [Lean](problems/acko-4-5/lean/) · [커널 검증 기록](problems/acko-4-5/verification.txt) · [한국어 해설](problems/acko-4-5/README.ko.md)
 
 ## 한 문제만 다시 검증하기
 
-[전체 커널 검증 기록](verification/)에서 11개 프로젝트의 검증 범위, 소스 해시, 재현 명령 및 남은 가정을 확인할 수 있습니다.
+[전체 커널 검증 기록](verification/)에서 12개 프로젝트의 검증 범위, 소스 해시, 재현 명령 및 남은 가정을 확인할 수 있습니다.
 
 Git, Bash, [elan](https://github.com/leanprover/elan)을 설치합니다. **Dousse–Kim 7.2** 전체 ZIP을 푼 폴더에서는 다음 명령을 실행합니다.
 
@@ -71,6 +75,15 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
+**Andrews–Chan–Kim–Osburn (4.5)**의 전체 ZIP을 푼 폴더에서는 다음 명령을 실행합니다. 마지막 명령은 Lean 검증과 별도로 금지한 크기가 겹치는 경우의 두 해석을 $k=1$, $n=45$에서 비교합니다. [실행 결과](problems/acko-4-5/strings.txt)도 함께 제공합니다.
+
+~~~sh
+sha256sum -c SHA256SUMS.txt
+(cd lean && lake exe cache get)
+bash lean/check.sh
+python3 -B check_strings.py
+~~~
+
 다른 문제의 ZIP을 푼 폴더에서는 아래 명령을 실행합니다.
 
 ~~~sh
@@ -78,6 +91,6 @@ lake env bash check.sh
 bash check.sh
 ~~~
 
-저장소 전체를 복제한 경우 각 문제 페이지의 명령을 사용합니다. 논문 10편의 Lean 프로젝트 11개 모두 Lean과 Mathlib 4.24.0을 사용합니다. [소수 거듭제곱의 증명과 검증 기록](problems/jha-prime-powers/)은 별도 프로젝트에 있습니다.
+저장소 전체를 복제한 경우 각 문제 페이지의 명령을 사용합니다. 논문 11편의 Lean 프로젝트 12개 모두 Lean과 Mathlib 4.24.0을 사용합니다. [소수 거듭제곱의 증명과 검증 기록](problems/jha-prime-powers/)은 별도 프로젝트에 있습니다.
 
 저자의 요청으로 OpenAI Codex가 수학적 논증, 논문, Lean 증명과 검증 스크립트를 작성했습니다. 원고와 발췌본은 연구 초안입니다. 커널 검증이 독립적인 동료 심사나 우선권을 보증하지는 않습니다.

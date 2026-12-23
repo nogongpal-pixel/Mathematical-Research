@@ -1,0 +1,103 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+✔ [1328/1338] Built KS.Basic (2.1s)
+✔ [1329/1338] Built ACKO.Bridge (2.3s)
+✔ [1330/1338] Built KS.ProdBase (2.3s)
+✔ [1331/1338] Built ACKO.Base (1.9s)
+✔ [1332/1338] Built ACKO.Positive (3.4s)
+✔ [1333/1338] Built ACKO.Limit (3.6s)
+✔ [1334/1338] Built ACKO.Step (3.7s)
+✔ [1335/1338] Built ACKO.Stable (2.3s)
+✔ [1336/1338] Built ACKO.Theta (2.7s)
+✔ [1337/1338] Built ACKO (1.9s)
+Build completed successfully (1338 jobs).
+ACKO.acko_4_5 (k n : ℕ) (hk : 0 < k) : ACKO.B ACKO.pbar k n ≤ ACKO.A ACKO.pbar k n
+'ACKO.acko_4_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACKO.strict_iff (k n : ℕ) (hk : 0 < k) : ACKO.B ACKO.pbar k n < ACKO.A ACKO.pbar k n ↔ 2 * k - 1 ≤ n
+'ACKO.strict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACKO.equality_iff (k n : ℕ) (hk : 0 < k) : ACKO.A ACKO.pbar k n = ACKO.B ACKO.pbar k n ↔ n < 2 * k - 1
+'ACKO.equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACKO.below (p : ℕ → ℤ) (k n : ℕ) (_hk : 0 < k) (hn : n < 2 * k - 1) : ACKO.A p k n = 0 ∧ ACKO.B p k n = 0
+'ACKO.below' depends on axioms: [propext, Quot.sound]
+ACKO.positive_expansion (k n : ℕ) (hk : 0 < k) :
+  ACKO.A ACKO.pbar k n - ACKO.B ACKO.pbar k n = KS.cf n (ACKO.D (2 * k - 1) (n + 1))
+'ACKO.positive_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACKO.bridge (p : ℕ → ℤ) (F G : ℕ → ℕ → ℤ)
+  (hf : ∀ (a n : ℕ), 0 < a → F a n = if a ≤ n then p (n - a) - F (a + 1) (n - a) else 0)
+  (hg : ∀ (a n : ℕ), 0 < a → G a n = if 2 * a ≤ n then p (n - 2 * a) - G (a + 1) (n - 2 * a) else 0) (k n : ℕ)
+  (hk : 0 < k) : ACKO.A p k n - ACKO.B p k n = F (2 * k - 1) n + F (2 * k) n - 2 * G k n
+'ACKO.bridge' depends on axioms: [propext, Quot.sound]
+ACKO.bridgeRow_beyond (p : ℕ → ℤ) (k n r : ℕ) (hk : 0 < k) (hn : n < r) : ACKO.bridgeRow p k n r = 0
+'ACKO.bridgeRow_beyond' depends on axioms: [propext, Quot.sound]
+ACKO.Step.ySum (h N : ℕ) (hh : 0 < h) :
+  (1 + KS.Jacobi.q ^ h) * ACKO.Y h (N + 1) - (1 - KS.Jacobi.q ^ 2 * (KS.Jacobi.q ^ h) ^ 2) * ACKO.Y (h + 1) (N + 1) =
+    KS.Jacobi.q ^ (h + 3) * (1 + KS.Jacobi.q ^ (h + 2)) * ACKO.Y (h + 2) N
+'ACKO.Step.ySum' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACKO.Step.dSum (h N : ℕ) (hh : 0 < h) :
+  ACKO.D h (N + 1) + KS.Jacobi.q ^ (h + 1) * ACKO.D (h + 2) N =
+    KS.Jacobi.q ^ h * (1 - (KS.Jacobi.q ^ (h + 1)) ^ 2) * ACKO.Y (h + 1) (N + 1)
+'ACKO.Step.dSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACKO.Y_limit (h N n : ℕ) (hh : n < h) (hN : n < N) : KS.Jacobi.Agree n (ACKO.Y h N) ((1 - KS.Jacobi.q) * ACKO.P)
+'ACKO.Y_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACKO.Z_value (h : ℕ) (hh : 0 < h) : ACKO.Z h = (1 - KS.Jacobi.q) * ACKO.P
+'ACKO.Z_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACKO.D_pos (h N n : ℕ) (hh : 0 < h) (hN : 0 < N) (hn : h ≤ n) : 0 < KS.cf n (ACKO.D h N)
+'ACKO.D_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+def KS.Jacobi.geo : ℕ → KS.Series :=
+fun j => PowerSeries.mk fun n => if j ∣ n then 1 else 0
+def ACKO.plusProd : ℕ → KS.Series :=
+fun n => ∏ i ∈ Finset.range n, (1 + KS.Jacobi.q ^ (i + 1))
+def ACKO.invProd : ℕ → KS.Series :=
+fun n => ∏ i ∈ Finset.range n, KS.Jacobi.geo (i + 1)
+def ACKO.pbar : ℕ → ℤ :=
+fun n => KS.cf n (ACKO.plusProd n * ACKO.invProd n)
+def ACKO.bridgeTri : ℕ → ℕ :=
+fun r => r * (r + 1) / 2
+def ACKO.bridgeExp : ℕ → ℕ → ℕ :=
+fun a r => a * r + ACKO.bridgeTri (r - 1)
+def ACKO.bridgeCoeff : (ℕ → ℤ) → ℕ → ℕ → ℤ :=
+fun p n d => if d ≤ n then p (n - d) else 0
+def ACKO.bridgeRow : (ℕ → ℤ) → ℕ → ℕ → ℕ → ℤ :=
+fun p k n r =>
+  have S := ACKO.bridgeExp (2 * k - 1) r;
+  have T := ACKO.bridgeTri r;
+  have U := 2 * r + 2 * k;
+  ACKO.bridgeCoeff p n S - ACKO.bridgeCoeff p n (S + T) - ACKO.bridgeCoeff p n (S + U) +
+    ACKO.bridgeCoeff p n (S + T + U)
+def ACKO.bridgeSum : (ℕ → ℤ) → ℕ → ℕ → ℤ :=
+fun w bit x =>
+  Nat.brecOn x fun x f =>
+    (match (motive := (x : ℕ) → Nat.below x → ℤ) x with
+      | 0 => fun x => 0
+      | r.succ => fun x => x.1 + if (r + 1) % 2 = bit then w (r + 1) else 0)
+      f
+def ACKO.A : (ℕ → ℤ) → ℕ → ℕ → ℤ :=
+fun p k n => ACKO.bridgeSum (ACKO.bridgeRow p k n) 1 n
+def ACKO.B : (ℕ → ℤ) → ℕ → ℕ → ℤ :=
+fun p k n => ACKO.bridgeSum (ACKO.bridgeRow p k n) 0 n
+def ACKO.evenInv : ℕ → KS.Series :=
+fun n => ∏ i ∈ Finset.range n, KS.Jacobi.geo (2 * (i + 1))
+def ACKO.U : ℕ → ℕ → KS.Series :=
+fun h s => KS.Jacobi.q ^ (3 * s) * ACKO.plusProd (h + 2 * s - 1) * ACKO.evenInv (h + s) * ACKO.evenInv s
+def ACKO.term : ℕ → ℕ → KS.Series :=
+fun h s =>
+  KS.Jacobi.q ^ h * (1 - KS.Jacobi.q ^ h) * (1 + KS.Jacobi.q ^ (h + 2 * s)) * KS.Jacobi.geo (h + 2 * s) * ACKO.U h s
+def ACKO.D : ℕ → ℕ → KS.Series :=
+fun h N => ∑ s ∈ Finset.range N, ACKO.term h s
+Axiom: propext
+Axiom: Quot.sound
+Axiom: Classical.choice
+Transitive closure: 5977 declarations
+No admitted proofs or native reduction axioms in the closure.
+Rechecked 250 nonempty modules
+PASS: ACKO.acko_4_5 and its dependencies replayed at trust level zero.
+PASS: ACKO.strict_iff and its dependencies replayed at trust level zero.
+PASS: ACKO.equality_iff and its dependencies replayed at trust level zero.
+PASS: ACKO.below and its dependencies replayed at trust level zero.
+PASS: ACKO.positive_expansion and its dependencies replayed at trust level zero.
+PASS: ACKO.bridge and its dependencies replayed at trust level zero.
+PASS: ACKO.bridgeRow_beyond and its dependencies replayed at trust level zero.
+PASS: ACKO.Step.ySum and its dependencies replayed at trust level zero.
+PASS: ACKO.Step.dSum and its dependencies replayed at trust level zero.
+PASS: ACKO.Y_limit and its dependencies replayed at trust level zero.
+PASS: ACKO.Z_value and its dependencies replayed at trust level zero.
+PASS: ACKO.D_pos and its dependencies replayed at trust level zero.

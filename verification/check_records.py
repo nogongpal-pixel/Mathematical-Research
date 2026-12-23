@@ -75,6 +75,12 @@ def check_all():
     names = lines(MST87 / "lean" / "targets.txt")
     require(audit(MST87 / "lean" / "Audit.lean") == names, "MST 8.7 audit and targets.txt disagree")
     selected.update(record(MST87 / "verification.txt", names))
+    acko = PROBLEMS / "acko-4-5"
+    names = lines(acko / "lean" / "targets.txt")
+    require(audit(acko / "lean" / "Audit.lean") == names, "ACKO audit and targets.txt disagree")
+    require({"ACKO.positive_expansion", "ACKO.acko_4_5", "ACKO.strict_iff", "ACKO.equality_iff"}
+            <= set(names), "Missing an ACKO expansion, inequality or threshold theorem")
+    selected.update(record(acko / "verification.txt", names))
     union.update(selected)
     joint = lines(FINITE / "targets.txt")
     require(audit(FINITE / "Audit.lean") == joint, "Joint audit and targets.txt disagree")

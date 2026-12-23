@@ -1,0 +1,402 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[letterpaper,textwidth=6.35in,textheight=9.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A positive expansion for the Andrews--Chan--Kim--Osburn overpartition series},
+ pdfkeywords={overpartitions, partial theta series, Gaussian binomial coefficients, Lean}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\gb}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}}
+\newcommand{\pj}{\overline p}
+\newcommand{\project}{\href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/main/problems/acko-4-5}{project directory}}
+\raggedbottom
+\begin{document}
+\title[A positive expansion for an overpartition series]{A positive expansion for the Andrews--Chan--Kim--Osburn overpartition series}
+\date{December 23, 2026}
+\subjclass[2020]{Primary 11P81. Secondary 05A17, 05A30, 11P84.}
+\keywords{Overpartitions, partial theta series, Gaussian binomial coefficients, coefficient inequalities}
+\begin{abstract}
+Andrews, Chan, Kim and Osburn conjectured a coefficient inequality
+between two series arising from the first positive rank and crank
+moments of overpartitions. For the two defining series we prove that
+$A_k(n)>B_k(n)$ precisely when $n\ge 2k-1$. A pair of telescoping
+identities gives a positive expansion in Gaussian binomial coefficients.
+We also explain why counting a repeated forbidden size only once
+changes the inequality. The proof for the defining series has been
+formalized in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{The inequality}
+
+Write $(a;q)_m=\prod_{i=0}^{m-1}(1-aq^i)$, with the usual notation
+for infinite products. An overpartition permits the first occurrence
+of each part size to be overlined. Its generating function is
+\[
+ P=P(q)=\sum_{n\ge0}\pj(n)q^n=\frac{(-q;q)_\infty}{(q;q)_\infty}.
+\]
+Indeed, each size $i$ contributes an optional overlined part and an
+arbitrary number of unmarked parts. All series below belong to
+$\Z[[q]]$. Limits and sums are taken coefficientwise.
+
+Fix $k\ge1$ and put $h=2k-1$. For $r\ge1$ define
+\[
+ S_r=hr+\binom r2,\qquad T_r=\binom{r+1}2,\qquad V_r=2r+2k.
+\]
+We use the two series in \cite[\S 3, p.~11]{ACKO} to define the numbers
+in question. With $H_r=q^{S_r}(1-q^{T_r})(1-q^{V_r})$, these are
+\begin{equation}\label{def}
+ \sum_{n\ge0} A_k(n)q^n=P\!\!\sum_{\substack{r\ge1\\ r\ \mathrm{odd}}} H_r,
+ \qquad
+ \sum_{n\ge0} B_k(n)q^n=P\!\!\sum_{\substack{r\ge1\\ r\ \mathrm{even}}} H_r .
+\end{equation}
+Substituting $r=2\ell-1$ and $r=2\ell$ recovers the two sums in
+the cited order. We retain both factors even when $T_r=V_r$.
+Section~\ref{strings} explains the effect of this convention.
+
+Andrews, Chan, Kim and Osburn proposed $A_k(n)\ge B_k(n)$
+in \cite[(4.5)]{ACKO}. Kim, Kim and Seo \cite[Theorem~1.1]{KKS}
+proved strict inequality for each fixed $k$ and all sufficiently
+large $n$. We obtain an exact threshold.
+
+\begin{theorem}\label{main}
+For $k\ge1$, the coefficients in \eqref{def} satisfy
+\[
+ \begin{cases}
+ A_k(n)=B_k(n)=0,&0\le n<2k-1,\\
+ A_k(n)>B_k(n),&n\ge2k-1.
+ \end{cases}
+\]
+\end{theorem}
+
+Write $\gb{a}{b}_{Q}=(Q;Q)_a/((Q;Q)_b(Q;Q)_{a-b})$ for $0\le b\le a$.
+Our main identity gives a lower bound for the difference in every degree.
+
+\begin{theorem}\label{exp}
+For $h=2k-1$ with $k\ge1$,
+\begin{equation}\label{pos}
+ \sum_{n\ge0}(A_k(n)-B_k(n))q^n
+ =\sum_{s\ge0}
+ \frac{q^{h+3s}(1-q^h)}
+      {(q;q)_{h+2s}(1-q^{h+2s})}
+ \gb{h+2s}{s}_{q^2}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{main} from Theorem~\ref{exp}]
+The Gaussian polynomial $C(a,b)=\gb{a+b}{b}_{q^2}$ satisfies
+$C(a,0)=C(0,b)=1$ and
+\[
+ C(a,b)=C(a-1,b)+q^{2a}C(a,b-1)\qquad(a,b\ge1),
+\]
+as one sees by clearing denominators. Its coefficients are therefore
+nonnegative. Cancel $1-q^h$ against the factor of index $h$ in
+$(q;q)_{h+2s}$. Each summand in \eqref{pos} now has nonnegative
+coefficients. The term $s=0$ is $q^h/(q;q)_h$, whose coefficient in
+every degree $n\ge h$ is at least one, by using the part $1$ alone.
+For $n<h$ both coefficients vanish directly by \eqref{def}.
+\end{proof}
+
+\section{A recurrence for the difference}
+For $a\ge1$ let
+\[
+ f_a(q)=\sum_{r\ge1}(-1)^{r-1}q^{ar+\binom r2},\qquad
+ F_a=P f_a(q),\qquad G_a=P f_a(q^2).
+\]
+Removing the first term gives
+\begin{equation}\label{fg}
+ F_a=q^a(P-F_{a+1}),\qquad G_a=q^{2a}(P-G_{a+1}).
+\end{equation}
+These recurrences determine the two families uniquely, since iteration
+determines each coefficient in finitely many steps.
+
+Let $R_k$ denote the left side of \eqref{pos}. As in
+\cite[p.~11]{ACKO} and \cite[p.~5]{KKS}, we have
+\begin{equation}\label{partialid}
+ R_k=F_h+F_{h+1}-2G_k,\qquad h=2k-1 .
+\end{equation}
+Indeed, $S_r+T_r=2(kr+\binom r2)$,
+$S_r+V_r=S_{r+1}+r+1$ and $S_r+T_r+V_r=S_{r+1}+T_{r+1}$.
+Expanding $H_r$ and shifting the last two sums by one gives
+\eqref{partialid}, since the omitted first terms have the same
+degree $h+1$ and opposite signs.
+
+The factor $q^{2k}$ in \eqref{fg} suggests pairing successive
+values of $R_k$ to eliminate $G_k$. This gives
+\begin{equation}\label{rr}
+ q(R_k+q^{h+1}R_{k+1})=(1-q^{h+1})(F_{h+1}-F_{h+2}).
+\end{equation}
+In fact, the left side is
+\[
+ qF_h+qF_{h+1}+q^{h+2}F_{h+2}+q^{h+2}F_{h+3}-2q^{h+2}P.
+\]
+Use \eqref{fg} first for $F_h$ and $F_{h+2}$ to eliminate
+$F_h$ and $q^{h+2}F_{h+3}$. The remaining term
+$q^{h+1}(1-q)P$ equals $(1-q)(F_{h+1}+q^{h+1}F_{h+2})$,
+which yields \eqref{rr}. We will show that the right side of
+\eqref{pos} satisfies this same recurrence.
+
+\section{Two telescoping identities}
+
+In this section $h$ is any positive integer. Set $d=h+2s$ and define
+\begin{equation}\label{uy}
+ u_{h,s}=\frac{q^{3s}(-q;q)_{d-1}}{(q^2;q^2)_{h+s}(q^2;q^2)_s},
+ \qquad Y_h=\sum_{s\ge0}u_{h,s}.
+\end{equation}
+Set
+\begin{equation}\label{td}
+ t_{h,s}=q^h(1-q^h)\frac{1+q^d}{1-q^d}u_{h,s},\qquad
+ D_h=\sum_{s\ge0}t_{h,s}.
+\end{equation}
+Since $(-q;q)_d=(q^2;q^2)_d/(q;q)_d$, the series $D_h$ is exactly
+the right side of \eqref{pos}. The reason for introducing $Y_h$ is
+that both of the following recurrences can be checked using one
+common denominator.
+
+\begin{lemma}\label{step}
+For every $h\ge1$,
+\begin{align}
+ (1+q^h)Y_h-(1-q^{2h+2})Y_{h+1}
+   &=q^{h+3}(1+q^{h+2})Y_{h+2},\label{yrec}\\
+ D_h+q^{h+1}D_{h+2}
+   &=q^h(1-q^{2h+2})Y_{h+1}.\label{drec}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Write $a=q^h$, $y=q^{2s}$ and
+\[
+ b_{h,s}=\frac{q^{3s}(-q;q)_{h+2s-1}}
+ {(q^2;q^2)_{h+s+1}(q^2;q^2)_s}.
+\]
+With $u_{h,-1}=t_{h,-1}=0$, cancellation gives
+\begin{equation}\label{three}
+ u_{h,s}=(1-q^2a^2y)b_{h,s},\qquad
+ u_{h+1,s}=(1+ay)b_{h,s},\qquad
+ q^3u_{h+2,s-1}=(1-y)b_{h,s}.
+\end{equation}
+The last identity includes $s=0$, since $1-y=0$ in that case.
+The elementary identity
+\[
+ (1+a)(1-q^2a^2y)-(1-q^2a^2)(1+ay)=a(1+q^2a)(1-y)
+\]
+multiplied by $b_{h,s}$ and summed over $s\ge0$ gives \eqref{yrec}.
+
+For the second identity the two terms $t_{h,s}$ and
+$q^{h+1}t_{h+2,s-1}$ have the same index $d$. Substituting
+\eqref{three}, their sum is
+\[
+ \frac{a(1+ay)}{1-ay}\, b_{h,s}
+ \big[(1-a)(1-q^2a^2y)+a(1-q^2a)(1-y)\big].
+\]
+The bracket factors as $(1-q^2a^2)(1-ay)$. This leaves
+$a(1-q^2a^2)u_{h+1,s}$, giving \eqref{drec} after summation.
+All boundary terms at infinity vanish degree by degree because of
+the factor $q^{3s}$ in \eqref{uy}.
+\end{proof}
+
+\section{Determining the auxiliary series}
+
+\begin{lemma}\label{constant}
+For every $h\ge1$,
+\begin{equation}\label{z}
+ Z_h:=(1+q^h)(1+q^{h+1})(Y_h+q^{h+2}Y_{h+1})=(1-q)P.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Subtracting $Z_{h+1}$ from $Z_h$ and taking out $1+q^{h+1}$
+leaves
+\[
+ (1+q^h)Y_h-(1-q^{2h+2})Y_{h+1}
+   -q^{h+3}(1+q^{h+2})Y_{h+2}.
+\]
+This is zero by \eqref{yrec}. To compute the constant value,
+let $h$ tend to infinity. For every fixed degree $n$, only
+$s\le n/3$ can contribute to $[q^n]Y_h$. When $h>n$ the two factors
+$(-q;q)_{h+2s-1}$ and $1/(q^2;q^2)_{h+s}$ in \eqref{uy} already
+agree with their infinite products through degree $n$. Hence
+\begin{equation}\label{lim}
+ Z_h=\lim_{j\to\infty}Y_j
+ =\frac{(-q;q)_\infty}{(q^2;q^2)_\infty}
+   \sum_{s\ge0}\frac{q^{3s}}{(q^2;q^2)_s}.
+\end{equation}
+For clarity, let $L_r=\sum_{s\ge0}q^{rs}/(q^2;q^2)_s$ for $r\ge1$.
+Subtracting $L_{r+2}$ from $L_r$ cancels the last denominator
+factor for $s\ge1$ and gives $q^r L_r$. Thus
+$L_{r+2}=(1-q^r)L_r$. Since $L_r\to1$ as $r\to\infty$,
+iteration gives $L_1=1/(q;q^2)_\infty$ and
+$L_3=(1-q)/(q;q^2)_\infty$. Substituting this last expression
+in \eqref{lim} proves \eqref{z}.
+\end{proof}
+
+\newpage
+\begin{proposition}\label{diff}
+For $h\ge1$ we have
+\begin{equation}\label{frel}
+ F_h-F_{h+1}=q^h(1+q^h)Y_h .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Put
+\[
+ E_h=q^h\left(\frac{P}{1+q^h}+q^hY_h\right).
+\]
+Equation \eqref{z}, together with
+\[
+ \frac{1}{1+q^h}-\frac{q}{1+q^{h+1}}
+  =\frac{1-q}{(1+q^h)(1+q^{h+1})},
+\]
+gives a second expression for the next term,
+\[
+ E_{h+1}=q^h\left(\frac{P}{1+q^h}-Y_h\right).
+\]
+Consequently $E_h=q^h(P-E_{h+1})$. Uniqueness in \eqref{fg} gives
+$E_h=F_h$. Subtracting the displayed expressions gives \eqref{frel}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{exp}]
+Return to $h=2k-1$. Using \eqref{rr}, \eqref{frel} and \eqref{drec},
+we obtain
+\begin{align*}
+ q(R_k+q^{h+1}R_{k+1})
+ &= (1-q^{h+1})q^{h+1}(1+q^{h+1})Y_{h+1}\\
+ &= q(D_h+q^{h+1}D_{h+2}).
+\end{align*}
+Cancel $q$. Writing $W_k=R_k-D_{2k-1}$ gives
+$W_k=-q^{2k}W_{k+1}$. After $m$ iterations $W_k$ is divisible by
+$q^{2km+m(m-1)}$ for every $m\ge1$. Thus $W_k=0$, as desired.
+\end{proof}
+
+\section{A repeated forbidden size}\label{strings}
+
+The string description following the two sums in \cite[\S 3]{ACKO}
+requires care when the two forbidden sizes coincide. To make the
+distinction precise, consider the following convention. In the
+unmarked component remove one copy of each of $h,\ldots,h+r-1$,
+when possible. Count the length $r$ once if the remaining unmarked
+component contains neither $T_r$ nor $V_r$. The overlined component
+is unrestricted. Write $\widetilde A_k(n)$ and $\widetilde B_k(n)$
+for the resulting totals over odd and even lengths, respectively.
+
+For distinct forbidden sizes, removal contributes $q^{S_r}$ and
+each forbidden size cancels its own geometric factor in $P$.
+If $T_r=V_r$, only one such factor is available. Equality of these
+sizes is equivalent to $r(r-3)=4k$. For $k=1$ the only positive
+solution is $r=4$, with $S_4=T_4=V_4=10$. In this case the string
+convention gives $q^{10}(1-q^{10})P$, whereas \eqref{def} uses
+$q^{10}(1-q^{10})^2P$. Hence
+\[
+ \widetilde A_1(n)=A_1(n),\qquad
+ \widetilde B_1(n)-B_1(n)=\pj(n-20)-\pj(n-30),
+\]
+where $\pj(j)=0$ for $j<0$. At $n=45$ the correction is
+$31\,066-1\,472=29\,594$. The two readings give different signs.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$k=1,\ n=45$ & Odd lengths & Even lengths & Difference\\
+\midrule
+Series \eqref{def} & $1\,091\,629$ & $1\,062\,040$ & $29\,589$\\
+One exclusion per size & $1\,091\,629$ & $1\,091\,634$ & $-5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For an independent enumeration of the second row one may sum over
+ordinary partitions of weight $j\le45$ and multiply each contribution
+by the number of partitions of $45-j$ into distinct parts. The
+supplementary script \texttt{check\_strings.py} implements this count.
+For example, at $n=45$ the counts for lengths $1$ through $9$ are
+\[
+ (334440,\ 700618,\ 643114,\ 367574,\ 111212,\ 23288,\ 2862,\ 154,\ 1).
+\]
+No longer string occurs since $S_{10}=55$. The negative entry concerns
+only the convention specified in this section.
+
+\newpage
+\section{Formal verification}
+
+The Lean formalization uses the coefficient of $q^n$ in
+$\prod_{i=1}^{n}(1+q^i)/(1-q^i)$ for $\pj(n)$. It expands the two
+binomials in \eqref{def} separately and sums the appropriate lengths
+through $n$. Larger lengths have $S_r>n$. In \eqref{pos} the sum
+through $s=n$ suffices for the same coefficient. These cutoffs depend
+on the input degree, so there is no fixed upper bound on $n$ or $k$.
+
+The \project{} contains the following results in the namespace
+\texttt{ACKO}.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Lean declaration & Mathematical content\\
+\midrule
+\texttt{bridge} & Reduction of \eqref{def} using \eqref{fg}\\
+\texttt{Step.ySum}, \texttt{Step.dSum} & Finite sums underlying Lemma~\ref{step}\\
+\texttt{Y\_limit}, \texttt{Z\_value} & Stabilization and Lemma~\ref{constant}\\
+\texttt{positive\_expansion} & Coefficients in Theorem~\ref{exp}\\
+\texttt{D\_pos} & Strict positivity from the first summand\\
+\texttt{acko\_4\_5}, \texttt{strict\_iff}, \texttt{equality\_iff} & Theorem~\ref{main}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The project uses Lean and Mathlib 4.24.0. Its replay script checks
+twelve targets and their dependencies in a fresh kernel environment
+with trust level zero. The only axioms in the resulting closure are
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The closure contains $5\,977$ declarations, including dependencies
+from the libraries. The numerical example in Section~\ref{strings} is separate from
+the formal proof.
+
+\subsection*{Reproduction}
+In the project directory, with Git, Bash and the Lean toolchain
+manager installed, run
+\begin{verbatim}
+(cd lean && lake exe cache get)
+bash lean/check.sh
+python3 -B check_strings.py
+\end{verbatim}
+The second command builds the library, displays the statements and
+their axioms, and replays the dependency closure. It compares the
+reconstructed types and proof terms of the targets with those in the
+compiled library. The last command checks the example independently.
+
+\subsection*{Origin of the expansion}
+The two-variable overpartition spt-crank of Garvan and
+Jennings-Shaffer \cite[(2.1), (6.13)]{GJS} suggested \eqref{pos}.
+Indeed, taking the difference of the $z^{h-1}$ and $z^{h+1}$
+coefficients in their equation (6.13) yields \eqref{partialid},
+since the same operation on $1/((1-zu)(1-u/z))$ gives $u^{h-1}$.
+The telescoping proof above is independent of that identity.
+
+\subsection*{Disclosure}
+The author requested this investigation. OpenAI Codex developed
+the arguments and wrote the manuscript, Lean formalization and
+verification code, reusing the repository's formal power series
+helpers and kernel replay infrastructure. This research draft
+makes no claim of priority or independent peer review.
+
+\begin{thebibliography}{9}
+\bibitem{ACKO}
+G.~E.~Andrews, S.~H.~Chan, B.~Kim and R.~Osburn,
+\emph{The first positive rank and crank moments for overpartitions},
+\href{https://doi.org/10.1007/s00026-016-0306-0}{Ann. Comb. \textbf{20} (2016)}.
+Page and equation numbers refer to
+\href{https://arxiv.org/abs/1309.0381v2}{arXiv:1309.0381v2}.
+\bibitem{GJS}
+F.~Garvan and C.~Jennings-Shaffer,
+\emph{The spt-crank for overpartitions},
+\href{https://doi.org/10.4064/aa166-2-3}{Acta Arith. \textbf{166} (2014), 141--188}.
+See \href{https://arxiv.org/abs/1311.3680v3}{arXiv:1311.3680v3}.
+\bibitem{KKS}
+B.~Kim, E.~Kim and J.~Seo,
+\emph{On the number of even and odd strings along the overpartitions of $n$},
+\href{https://doi.org/10.1007/s00013-014-0636-2}{Arch. Math. \textbf{102} (2014), 357--368}.
+We use the corrected version
+\href{https://arxiv.org/abs/1309.3669v4}{arXiv:1309.3669v4}.
+\end{thebibliography}
+\end{document}

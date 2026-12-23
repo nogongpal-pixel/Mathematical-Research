@@ -1,0 +1,15 @@
+The two exclusions coincide at k=1, r=4, T=V=10.
+k=1 n=5
+  Defining series    A=5 B=4 difference=1
+  One exclusion      A=5 B=4 difference=1
+  Counts by length   [5, 4, 0]
+k=1 n=20
+  Defining series    A=1945 B=1810 difference=135
+  One exclusion      A=1945 B=1811 difference=134
+  Counts by length   [1020, 1580, 901, 231, 24, 0]
+k=1 n=45
+  Defining series    A=1091629 B=1062040 difference=29589
+  One exclusion      A=1091629 B=1091634 difference=-5
+  Counts by length   [334440, 700618, 643114, 367574, 111212, 23288, 2862, 154, 1]
+Correction at n=45: pbar(25)-pbar(15)=31066-1472=29594
+Table 1 of ACKO, all k, n=5, odd/even: [8, 4]

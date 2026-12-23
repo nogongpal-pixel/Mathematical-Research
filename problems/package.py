@@ -390,18 +390,20 @@ def mst87_contents(folder, check):
     return data
 
 
-def kalita_saikia_contents(folder):
-    """Collect the standalone manuscript, exact project sources and replay record."""
+def standalone_contents(folder, module, archive, extras=()):
+    """Collect a standalone manuscript, its local Lean imports and the replay record."""
     files = ('README.md', 'proof.tex', 'proof.pdf', 'verification.txt',
-             'lean/Audit.lean', 'lean/Replay.lean', 'lean/check.sh', 'lean/KS.lean',
+             'lean/Audit.lean', 'lean/Replay.lean', 'lean/check.sh', f'lean/{module}.lean',
              'lean/lakefile.toml', 'lean/lake-manifest.json', 'lean/lean-toolchain',
-             'lean/targets.txt')
+             'lean/targets.txt', *extras)
     data = {name: read(folder / name) for name in files}
-    for path in sorted((folder / 'lean/KS').glob('*.lean')):
-        data[path.relative_to(folder).as_posix()] = read(path)
+    # ACKO reuses the finite-product helpers from KS. Never include the Lake cache.
+    for lib in sorted({module, 'KS'}):
+        for path in sorted((folder / 'lean' / lib).glob('*.lean')):
+            data[path.relative_to(folder).as_posix()] = read(path)
     for name, body in data.items():
         if name.endswith('.lean'):
-            for dep in re.findall(r'^import (KS(?:\.\w+)*)$', body.decode(), re.M):
+            for dep in re.findall(r'^import ((?:KS|ACKO)(?:\.\w+)*)$', body.decode(), re.M):
                 path = 'lean/' + dep.replace('.', '/') + '.lean'
                 if path not in data:
                     raise ValueError(f'{name} imports missing archive member {path}')
@@ -417,15 +419,22 @@ def kalita_saikia_contents(folder):
             or sorted(re.findall(r'^Axiom: (\S+)$', log, re.M)) !=
             ['Classical.choice', 'Quot.sound', 'propext']
             or 'error:' in log or 'sorryAx' in log):
-        raise ValueError('Check the Kalita–Saikia statements, targets and kernel record')
+        raise ValueError(f'Check the {module} statements, targets and kernel record')
+    if module == 'ACKO' and not {'ACKO.acko_4_5', 'ACKO.strict_iff', 'ACKO.equality_iff',
+                                 'ACKO.positive_expansion'} <= set(targets):
+        raise ValueError('Incomplete ACKO audit')
 
     repo = 'https://github.com/nogongpal-pixel/Mathematical-Research/'
-    guide = data['README.md'].decode().replace('](../../', '](' + repo + 'blob/main/')
-    for archive in ('kalita-saikia-arxiv.zip', folder.name + '.zip'):
-        guide = guide.replace('](' + archive + ')',
-                              '](' + repo + 'raw/main/problems/' + folder.name + '/' + archive + ')')
-    data['README.md'] = guide.encode()
-    data['check.sh'] = b"""#!/usr/bin/env bash
+    for name in ('README.md', 'README.ko.md'):
+        if name not in data:
+            continue
+        guide = data[name].decode().replace('](../../', '](' + repo + 'blob/main/')
+        for filename in (archive, folder.name + '.zip'):
+            guide = guide.replace('](' + filename + ')',
+                                  '](' + repo + 'raw/main/problems/' + folder.name + '/' + filename + ')')
+        data[name] = guide.encode()
+    if module == 'KS':
+        data['check.sh'] = b"""#!/usr/bin/env bash
 set -euo pipefail
 exec bash "$(dirname "$0")/lean/check.sh" "$@"
 """
@@ -493,8 +502,12 @@ def build(folder, check):
         build_archive(folder / 'hook-bias-arxiv.zip', {'main.tex': data['paper/main.tex']}, check)
     elif folder.name == 'maity-saikia-talukdar-8-7':
         data = mst87_contents(folder, check)
+    elif folder.name == 'acko-4-5':
+        data = standalone_contents(folder, 'ACKO', 'acko-arxiv.zip',
+                                   ('README.ko.md', 'check_strings.py', 'strings.txt'))
+        build_archive(folder / 'acko-arxiv.zip', {'proof.tex': data['proof.tex']}, check)
     elif folder.name == 'kalita-saikia-6-1':
-        data = kalita_saikia_contents(folder)
+        data = standalone_contents(folder, 'KS', 'kalita-saikia-arxiv.zip')
         build_archive(folder / 'kalita-saikia-arxiv.zip', {'proof.tex': data['proof.tex']}, check)
     elif folder.name == 'lang-conjecture-vi':
         data = lang_contents(folder, check)
@@ -517,7 +530,7 @@ if __name__ == '__main__':
     slugs = sorted({p.parent.name for p in HERE.glob('*/Audit.lean')} |
                    {'dousse-kim-7-2', 'jha-prime-powers', 'ladder-box', 'hook-bias', 'a3-symbols',
                     'lang-conjecture-vi', 'kalita-saikia-6-1',
-                    'maity-saikia-talukdar-8-7'})
+                    'maity-saikia-talukdar-8-7', 'acko-4-5'})
     for slug in args.problems or slugs:
         if slug not in slugs:
             parser.error(f'Unknown problem {slug}')

@@ -6,10 +6,11 @@ Number theory, partitions, hypergeometric series, mathematical physics and forma
 
 ## Problems
 
-Open a problem for the statement, proof method, source references and Lean entry points. The two hook inequalities share manuscript F. The Maity–Saikia–Talukdar, Kalita–Saikia, Lang, A₃, ladder-box and Dousse–Kim entries contain standalone manuscripts. The remaining PDFs are reading editions of manuscripts A and B. Each ZIP includes the proof, LaTeX, Lean project and replay record for that entry.
+Open a problem for the statement, proof method, source references and Lean entry points. The two hook inequalities share manuscript F. Manuscripts C–E and G–K each cover one problem. The remaining PDFs are reading editions of manuscripts A and B. Each ZIP includes the proof, LaTeX, Lean project and replay record for that entry.
 
 | Problem | Result | Lean | Files |
 | --- | --- | --- | --- |
+| [Andrews–Chan–Kim–Osburn · (4.5)](problems/acko-4-5/) | For $k\ge1$, $A_k(n)=B_k(n)=0$ for $0\le n<2k-1$ and $A_k(n)>B_k(n)$ for $n\ge2k-1$ | [From the two generating series](problems/acko-4-5/verification.txt) | [PDF](problems/acko-4-5/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/acko-4-5/acko-4-5.zip) |
 | [Maity–Saikia–Talukdar · Conjecture 8.7](problems/maity-saikia-talukdar-8-7/) | $t(3528n+B)\equiv0\pmod{512}$, $B\in\{1365,2373,2877\}$ | [Full, from the count](problems/maity-saikia-talukdar-8-7/verification.txt) | [PDF](problems/maity-saikia-talukdar-8-7/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/maity-saikia-talukdar-8-7/maity-saikia-talukdar-8-7.zip) |
 | [Kalita–Saikia · Conjecture 6.1](problems/kalita-saikia-6-1/) | $M_k(4N)-M_k(N)$ modulo 32 for $N\equiv3,5\pmod8$ and modulo 128 for $N\equiv5\pmod8$, $4\mid k$ | [From the generating product](problems/kalita-saikia-6-1/verification.txt) | [PDF](problems/kalita-saikia-6-1/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/kalita-saikia-6-1/kalita-saikia-6-1.zip) |
 | [Guillaume Lang · Conjecture VI](problems/lang-conjecture-vi/) | Sign alternation fails at $n=12$ for Lieb–Liniger pressure polynomials | [Finite arithmetic](problems/lang-conjecture-vi/lean/) | [PDF](problems/lang-conjecture-vi/lang-vi.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/lang-conjecture-vi/lang-conjecture-vi.zip) |
@@ -27,6 +28,8 @@ Open a problem for the statement, proof method, source references and Lean entry
 | [Ni · Conjecture 3.1](problems/ni-3-1/) | A truncated Appell double sum modulo a cyclotomic square | [Full](problems/ni-3-1/verification.txt) | [PDF](problems/ni-3-1/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/ni-3-1/ni-3-1.zip) |
 | [Guo–Schlosser · Conjecture 3](problems/guo-schlosser-3/) | Counterexamples at $n=12$ and $27$ for both bounds | [Counterexamples](problems/guo-schlosser-3/verification.txt) | [PDF](problems/guo-schlosser-3/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/guo-schlosser-3/guo-schlosser-3.zip) |
 | [Guo–Schlosser · Fourth power](problems/guo-schlosser-fourth-power/) | Both truncations modulo $\Phi_n(q)^4$ and the prime specialization modulo $p^4$ | [Full](problems/guo-schlosser-fourth-power/verification.txt) | [PDF](problems/guo-schlosser-fourth-power/proof.pdf) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/guo-schlosser-fourth-power/guo-schlosser-fourth-power.zip) |
+
+In (4.5), $A_k(n)$ and $B_k(n)$ are defined by the two generating series. Counting each forbidden part size only once when the exclusions coincide changes the result. Under that interpretation the [difference between the counts](problems/acko-4-5/strings.txt) is $-5$ at $k=1$, $n=45$.
 
 [Proposition 5.3 of manuscript B](finite-congruences/paper/main.pdf#page=14) compares the weight-three identity with the primitive fourth-root component of a numerical relation reported by Singer and Zhao. [Lean proves the comparison](finite-congruences/lean/Four/SZMain.lean), the identity in the primitive component, [existence of a root](finite-congruences/lean/Four/SZField.lean) and the [regular formula at 7](finite-congruences/lean/Four/SZDelta.lean). The [integer certificate](finite-congruences/check/singer_jha.py) also checks the minor.
 
@@ -66,9 +69,12 @@ For prime $n$, the Guo–Schlosser modulus $[n]\Phi_n(q)^3$ equals $\Phi_n(q)^4$
 **J · Three congruences modulo 512 for overpartitions with restricted odd differences**
 [PDF](problems/maity-saikia-talukdar-8-7/proof.pdf) · [LaTeX](problems/maity-saikia-talukdar-8-7/proof.tex) · [arXiv ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/maity-saikia-talukdar-8-7/mst87-arxiv.zip) · [Lean](problems/maity-saikia-talukdar-8-7/lean/) · [Kernel replay](problems/maity-saikia-talukdar-8-7/verification.txt) · [한국어 해설](problems/maity-saikia-talukdar-8-7/README.ko.md)
 
+**K · A positive expansion for the Andrews–Chan–Kim–Osburn overpartition series**
+[PDF](problems/acko-4-5/proof.pdf) · [LaTeX](problems/acko-4-5/proof.tex) · [arXiv ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/acko-4-5/acko-arxiv.zip) · [Lean](problems/acko-4-5/lean/) · [Kernel replay](problems/acko-4-5/verification.txt) · [한국어 해설](problems/acko-4-5/README.ko.md)
+
 ## Verify one result
 
-The [combined kernel report](verification/) covers all eleven Lean projects. It includes the checked statements, source hashes, replay commands and remaining mathematical hypotheses.
+The [combined kernel report](verification/) covers all twelve Lean projects. It includes the checked statements, source hashes, replay commands and remaining mathematical hypotheses.
 
 With Git, Bash and [elan](https://github.com/leanprover/elan) installed, run the following from the repository root to check Ni’s Conjecture 3.1.
 
@@ -77,7 +83,7 @@ With Git, Bash and [elan](https://github.com/leanprover/elan) installed, run the
 bash problems/check.sh ni-3-1
 ~~~
 
-The ten manuscripts use eleven Lean projects, all pinned to Lean and Mathlib 4.24.0. The prime-power proof has a dedicated [project and replay](problems/jha-prime-powers/lean/). The [verification guide](problems/README.md) explains the kernel replay, local builds and checksums.
+The eleven manuscripts use twelve Lean projects, all pinned to Lean and Mathlib 4.24.0. The prime-power proof has a dedicated [project and replay](problems/jha-prime-powers/lean/). The [verification guide](problems/README.md) explains the kernel replay, local builds and checksums.
 
 ## Authorship and review
 

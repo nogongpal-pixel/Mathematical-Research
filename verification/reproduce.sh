@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Usage: bash reproduce.sh <repo-root> [jha|four|powers|dk44|dk72|hook|lang|a3|ladder|ks|mst87 ...]
+# Usage: bash reproduce.sh <repo-root> [jha|four|powers|dk44|dk72|hook|lang|a3|ladder|ks|mst87|acko ...]
 # Run after the selected projects' pinned Lean dependencies are installed.
 set -euo pipefail
 base=$(cd -- "$(dirname -- "$0")" && pwd)
 root=$(cd -- "${1:?Pass the root of Mathematical-Research}" && pwd)
 shift
-if (($# == 0)); then set -- jha four powers dk44 dk72 hook lang a3 ladder ks mst87; fi
+if (($# == 0)); then set -- jha four powers dk44 dk72 hook lang a3 ladder ks mst87 acko; fi
 export LEAN_NUM_THREADS=1 LEAN_ABORT_ON_PANIC=1
 for project in "$@"; do
   stack=65536
@@ -21,6 +21,7 @@ for project in "$@"; do
     a3)     dir=problems/a3-symbols/lean; module=A3 ;;
     ks)     dir=problems/kalita-saikia-6-1/lean; module=KS ;;
     mst87)  dir=problems/maity-saikia-talukdar-8-7/lean; module=MST87; stack=131072 ;;
+    acko)   dir=problems/acko-4-5/lean; module=ACKO; stack=131072 ;;
     ladder) dir=problems/ladder-box/lean; module=LadderBox ;;
     *) printf 'Unknown project %s\n' "$project" >&2; exit 2 ;;
   esac
@@ -41,7 +42,7 @@ for project in "$@"; do
     check() { lake env lean -j1 --trust=0 -s "$stack" "$@"; }
     check --version
     case "$project" in
-      four|ks|mst87)
+      four|ks|mst87|acko)
         if [[ "$project" == four ]]; then
           python3 -B ../check/export_singer.py --check
         fi
