@@ -3,7 +3,7 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 case "${1:-}" in
-    jha-prime-powers|kalita-saikia-6-1)
+    jha-prime-powers|kalita-saikia-6-1|maity-saikia-talukdar-8-7)
         if [[ $# != 1 ]]; then echo 'Expected one problem name.' >&2; exit 2; fi
         exec bash "$here/$1/lean/check.sh" ;;
     hook-bias)

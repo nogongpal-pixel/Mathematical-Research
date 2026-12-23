@@ -2,7 +2,7 @@
 
 [한국어 목차](README.ko.md) · [English](#english) · [원고별 다운로드](downloads/README.md)
 
-원고 9편에 실린 16개 결과를 선행 문헌과 대조했다. 원고 A–H는 2026년 12월 22일, 원고 I는 12월 23일에 조사했다. 문제명을 누르면 해당 원고와 검증 기록이 나온다. 아래 표는 수학적 범위의 비교이며 발견이나 증명의 우선권을 확정하지 않는다.
+원고 10편에 실린 17개 결과를 선행 문헌과 대조했다. 원고 A–H는 2026년 12월 22일, 원고 I는 12월 23일에 조사했다. 원고 J는 추측이 실린 원문과 비교했다. 문제명을 누르면 해당 원고와 검증 기록이 나온다. 아래 표는 수학적 범위의 비교이며 발견이나 증명의 우선권을 확정하지 않는다.
 
 | 문제 | 문헌에 있는 결과 | 이 저장소에서 다룬 범위 |
 | --- | --- | --- |
@@ -22,6 +22,7 @@
 | [G · He–Li–Yang A₃](problems/a3-symbols/) | [제한 없는 차원](https://arxiv.org/pdf/1512.07910v2#page=7)과 [첫 글자 및 인접 조건](https://arxiv.org/pdf/2103.02796v3#page=17)은 다르다. | 첫 글자만 $u,v,w$로 제한해 모든 무게에서 차원을 구한다. 무게 2의 차원은 무제한 55, 첫 글자 제한 11, 인접 조건까지 적용하면 8이다. |
 | [H · Lang VI](problems/lang-conjecture-vi/) | [Lang §5](https://arxiv.org/pdf/1907.04410v4#page=8)의 계산은 $\gamma^{-20}$까지다. | $n=12$의 일차항과 상수항은 각각 $\gamma^{-35},\gamma^{-36}$부터 기여한다. 두 계수의 부호로 반증한 부분은 교대부호 조건이다. Lean은 유리수 계산을 검증했다. |
 | [I · Kalita–Saikia 6.1](problems/kalita-saikia-6-1/) | [Sarmah–Kalita §6](https://arxiv.org/abs/2612.14686v1)은 $k=1$의 전개를, [Kalita–Saikia 정리 1.4–1.6](https://arxiv.org/abs/2612.30858v1)은 특정 수열에서의 가분성을 다룬다. | [추측 6.1의 두 주장](https://arxiv.org/pdf/2612.30858v1#page=12)을 증명한다. $N\equiv3,5\pmod8$에서 모든 $k$에 대해 $M_k(4N)-M_k(N)$을 법 32로 구한다. $N\equiv5\pmod8$에서는 법 128의 합동식을 $4\mid k$까지 확장한다. |
+| [J · Maity–Saikia–Talukdar 8.7](problems/maity-saikia-talukdar-8-7/) | [원문 정리 1.1](https://arxiv.org/pdf/2612.30124v1#page=3)의 $\alpha=0$인 경우는 $128\mid t(72n+69)$를 준다. | [추측 8.7](https://arxiv.org/pdf/2612.30124v1#page=22)의 세 수열에서 $512$의 배수임을 보인다. Lean은 제한 오버파티션의 정의부터 원소 수에 대한 결론까지 검증한다. |
 
 원고 I의 이차형식 표현 수를 비교할 때 [Zagier](https://doi.org/10.1080/00029890.1990.11995566)와 [Jackson](https://doi.org/10.1080/00029890.2000.12005219)의 대합을 사용했다. [Dubach–Mühlböck §2.3](https://arxiv.org/pdf/2103.11389v2#page=9)과 [Elsholtz](https://doi.org/10.1007/978-0-387-68361-4_8)도 참고했다. 조사한 공개 자료에서 추측 6.1의 두 합동식에 대한 선행 증명을 찾지 못했다. 일부 검색 요청에는 접속 제한이나 시간 초과가 있었다.
 
@@ -40,7 +41,7 @@ python3 -B finite-congruences/check/export_singer.py --check
 
 [Problem index](README.md) · [Manuscripts and packages](downloads/README.md) · [Verification scope](problems/README.md)
 
-This comparison covers nine manuscripts and sixteen results. The literature checks for A–H were made on 22 December 2026 and the check for I on 23 December 2026. Neither the search nor a kernel replay establishes priority.
+This comparison covers ten manuscripts and seventeen results. The literature checks for A–H were made on 22 December 2026 and the check for I on 23 December 2026. The comparison for J is with the source paper. Neither the search nor a kernel replay establishes priority.
 
 | Entry | Earlier result and scope of this manuscript |
 | --- | --- |
@@ -60,6 +61,7 @@ This comparison covers nine manuscripts and sixteen results. The literature chec
 | [G · A₃](problems/a3-symbols/) | The dimension at weight two is [55 without restrictions](https://arxiv.org/pdf/1512.07910v2#page=7), 11 with physical first entries, and [8 with additional adjacency conditions](https://arxiv.org/pdf/2103.02796v3#page=17). The manuscript counts the middle space in every weight. |
 | [H · Lang VI](problems/lang-conjecture-vi/) | [Lang, §5](https://arxiv.org/pdf/1907.04410v4#page=8), expands through $\gamma^{-20}$. The two coefficients of $P_{12}$ that disprove sign alternation first enter at orders 35 and 36. Lean covers the finite calculation. |
 | [I · Kalita–Saikia 6.1](problems/kalita-saikia-6-1/) | [Sarmah and Kalita, §6](https://arxiv.org/abs/2612.14686v1) give the expansion for one overpartition. [Kalita and Saikia, Theorems 1.4–1.6](https://arxiv.org/abs/2612.30858v1) give divisibility along progressions. Manuscript I proves [both parts of Conjecture 6.1](https://arxiv.org/pdf/2612.30858v1#page=12), computes the difference modulo 32 for all $k$ when $N\equiv3,5\pmod8$ and extends the congruence modulo 128 to $4\mid k$ for $N\equiv5\pmod8$. |
+| [J · Maity–Saikia–Talukdar 8.7](problems/maity-saikia-talukdar-8-7/) | At $\alpha=0$, [Theorem 1.1](https://arxiv.org/pdf/2612.30124v1#page=3) gives $128\mid t(72n+69)$. Manuscript J proves divisibility by $512$ on all three progressions in [Conjecture 8.7](https://arxiv.org/pdf/2612.30124v1#page=22). The Lean theorem starts with the set of restricted overpartitions. |
 
 Manuscript I uses the involutions of [Zagier](https://doi.org/10.1080/00029890.1990.11995566) and [Jackson](https://doi.org/10.1080/00029890.2000.12005219). See also [Dubach and Mühlböck, §2.3](https://arxiv.org/pdf/2103.11389v2#page=9), and [Elsholtz](https://doi.org/10.1007/978-0-387-68361-4_8) for related fixed-point arguments. Searches for the arXiv identifier, the authors and “missing integers” in overpartitions on arXiv, OpenAlex, Crossref, DataCite, Zenodo and GitHub located no earlier proof of the two congruences in Conjecture 6.1. Some arXiv API queries hit rate limits and some requests timed out.
 

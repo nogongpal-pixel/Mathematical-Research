@@ -1,0 +1,9 @@
+PASS [Fraction(1138, 3), Fraction(16, 3), Fraction(384, 1), Fraction(10, 3), Fraction(0, 1), Fraction(6, 1)] [341, 593, 719] 384 685375/168 [1365, 2373, 2877] 14393589
+PASS 1365 4096
+PASS 2373 4096
+PASS 2877 4096
+PASS 1365 terms 4096 last index 14448525
+PASS 2373 terms 4096 last index 14449533
+PASS 2877 terms 4096 last index 14450037
+PASS bytewise comparison of 14450689 residues
+SHA256 8b9c931fb2de939cf9a988bf333a5fff0e5854d11c94b6a19bf2038e9e0124f8

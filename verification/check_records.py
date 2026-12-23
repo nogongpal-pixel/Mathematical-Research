@@ -7,6 +7,14 @@ ROOT = HERE.parent
 PROBLEMS = ROOT / "problems"
 FINITE = ROOT / "finite-congruences" / "lean"
 RECORDS = HERE / "records"
+MST87 = PROBLEMS / "maity-saikia-talukdar-8-7"
+# Replay.lean reports this list only after checking that each dependency is absent.
+MST87_EXCLUSIONS = (
+    "Absent from proof dependencies: [MST87.FiniteCriterion, MST87.ShortCriterion, "
+    "MST87.Initial, MST87.ShortInitial, MST87.small_initial, MST87.first_23, "
+    "MST87.short_extend, MST87.conjecture_8_7_of_inputs, "
+    "MST87.conjecture_8_7_of_short_criterion, sorryAx, Lean.ofReduceBool, Lean.ofReduceNat]"
+)
 
 
 def require(test, msg):
@@ -30,6 +38,11 @@ def record(path, expected, runs=1):
     require(len(set(expected)) == len(expected) > 0, f"Empty or duplicate target in {path}")
     require(sorted(found) == sorted(expected), f"Target mismatch in {path}")
     require(sorted(axioms) == sorted(allowed * runs), f"Axiom list mismatch in {path}")
+    if path == MST87 / "verification.txt":
+        raw = (MST87 / "kernel-raw.txt").read_text(encoding="utf-8")
+        require(data.endswith(raw), "MST 8.7 and its raw replay log disagree")
+        require(raw.splitlines().count(MST87_EXCLUSIONS) == 1, "Check MST 8.7 exclusions")
+        data = data.replace(MST87_EXCLUSIONS, "", 1)
     require("error:" not in data and "sorryAx" not in data, f"Failure marker in {path}")
     print(f"{path.relative_to(ROOT)}   {len(found)} targets")
     return set(found)
@@ -59,6 +72,9 @@ def check_all():
     names = lines(ks / "lean" / "targets.txt")
     require(audit(ks / "lean" / "Audit.lean") == names, "Kalita–Saikia audit and targets.txt disagree")
     selected.update(record(ks / "verification.txt", names))
+    names = lines(MST87 / "lean" / "targets.txt")
+    require(audit(MST87 / "lean" / "Audit.lean") == names, "MST 8.7 audit and targets.txt disagree")
+    selected.update(record(MST87 / "verification.txt", names))
     union.update(selected)
     joint = lines(FINITE / "targets.txt")
     require(audit(FINITE / "Audit.lean") == joint, "Joint audit and targets.txt disagree")

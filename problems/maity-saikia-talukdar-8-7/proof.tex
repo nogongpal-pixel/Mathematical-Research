@@ -1,0 +1,476 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[letterpaper,textwidth=6.39in,textheight=9.04in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Three congruences modulo 512 for overpartitions with restricted odd differences},
+ pdfkeywords={overpartitions, congruences, eta-quotients, Lean}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\orb}{\mathcal P}
+\newcommand{\project}[1]{\href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/main/problems/maity-saikia-talukdar-8-7/lean}{#1}}
+\newcommand{\sourcefile}[2]{\href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/main/problems/maity-saikia-talukdar-8-7/lean/MST87/#1.lean}{\texttt{#2}}}
+\raggedbottom
+\begin{document}
+\title[Restricted overpartitions modulo 512]{Three congruences modulo 512 for overpartitions\\ with restricted odd differences}
+\date{December 23, 2026}
+\subjclass[2020]{Primary 11P83. Secondary 05A17, 11F20.}
+\keywords{Overpartitions, congruences, eta-quotients, formal verification in Lean}
+\begin{abstract}
+We prove Conjecture~8.7 of Maity, Saikia and Talukdar on three
+progressions of overpartition counts modulo $512$. The first proof
+uses a corrected eta-quotient and Radu's criterion to reduce the
+problem to $4080$ coefficients per progression. A separate proof,
+formalized in Lean, reduces the modulus to $4$ and uses a
+$7$-dissection to exclude three exponent classes. It includes the
+combinatorial interpretation of the generating function and requires
+no finite bound on the progression indices.
+\end{abstract}
+\maketitle
+
+\section{The three progressions}
+
+Let $t(n)$ count overpartitions of $n$ in which an odd difference
+between consecutive parts requires the larger part to be overlined,
+and an odd smallest part must be overlined. We use the convention that
+the last occurrence of a given part may be overlined and put $t(0)=1$.
+With $f_d=\prod_{j\ge1}(1-q^{dj})$, the generating function of
+Bringmann, Dousse, Lovejoy and Mahlburg~\cite[Corollary~2]{BDLM} is
+\begin{equation}\label{eq:T}
+ T(q)=\sum_{n\ge0}t(n)q^n=\frac{f_3}{f_1 f_2}.
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+For each $B\in\{1365,2373,2877\}$ and every integer $n\ge0$,
+\[
+                   t(3528n+B)\equiv0\pmod{512}.
+\]
+\end{theorem}
+
+This is Conjecture~8.7 in \cite[p.~22]{MST}. Each of the three
+progressions is contained in $72n+69$, where \cite[Theorem~1.1]{MST}
+gives divisibility by $128$. The identity
+\[
+          3528n+B=21(168n+b),\qquad b\in\{65,113,137\},
+\]
+exhibits the three progressions as a single pattern. The numbers $b$
+are all $17$ modulo $24$, and modulo $7$ they represent the three
+nonzero squares. The first proof uses this fact to determine an orbit.
+The Lean proof in Section~\ref{sec:lean} uses it to locate vanishing
+coefficients.
+
+Both proofs use the dissection \cite[Lemma~3.1]{MST}, credited there to \cite[(3.2)]{Zhang},
+\begin{equation}\label{eq:J}
+ J(q)=\sum_{n\ge0}t(4n+1)q^n
+       =\frac{f_2^8 f_3^3 f_{12}}{f_1^9 f_4 f_6^3}.
+\end{equation}
+The indices $3528n+B=4(882n+i)+1$ correspond to $i=341,593,719$ in $J$.
+
+\section{A finite criterion for the corrected product}
+
+\begin{lemma}\label{lem:correction}
+In $\Z[[q]]$, the coefficients $a(n)$ defined by
+\begin{equation}\label{eq:A}
+ A(q)=\sum_{n\ge0} a(n)q^n
+ =\frac{f_1^{503} f_3^3 f_{12}}{f_2^{248} f_4 f_6^3}
+\end{equation}
+satisfy $a(n)\equiv t(4n+1)\pmod{512}$.
+\end{lemma}
+\begin{proof}
+All denominators have constant term one. Since
+$(1-q^j)^2\equiv1-q^{2j}\pmod2$, we have $f_1^2/f_2\equiv1\pmod2$.
+Squaring a series congruent to $1$ modulo $2^s$, with $s\ge1$,
+gives a series congruent to $1$ modulo $2^{s+1}$. Eight successive
+squarings therefore give
+\[
+             A=J\left(\frac{f_1^2}{f_2}\right)^{256}
+              \equiv J\pmod{512}.
+\]
+The products are coefficientwise well defined, since at degree $n$
+only the first $n$ factors of each $f_d$ can contribute.
+\end{proof}
+
+We recall the specialization of Radu's criterion
+\cite[Lemma~4.5]{Radu} used here, following the statement in
+\cite[\S2.2, Lemma~2.6]{DMS}. Take $M=12$, $N=168$, zero auxiliary
+exponents, and $\kappa=\gcd(m^2-1,24)=1$. Write
+\[
+ \prod_{\delta\mid12}f_\delta^{r_\delta}=\sum_{k\ge0} b(k)q^k,
+ \qquad S=\sum_{\delta\mid12}r_\delta,\qquad
+ W=\sum_{\delta\mid12}\delta r_\delta.
+\]
+For $0\le t_0<m$ let $\orb(t_0)$ contain the integers $0\le i<m$
+of the form
+\begin{equation}\label{eq:orbit}
+ i\equiv t_0 u^2+\frac{u^2-1}{24} W\pmod m,
+ \qquad \gcd(u,24m)=1.
+\end{equation}
+The fraction is integral since $\gcd(u,24)=1$ implies $u^2\equiv1\pmod{24}$.
+The conditions $m\mid N^2$, $12\mid mN$ and
+$24m\mid N(24t_0+W)$ suffice for admissibility in this setting.
+Indeed, the first two ensure the required prime support and divisibility
+for the active factors. The third is the condition on the shift.
+The remaining divisibilities in $\Delta^*$, including the first
+alternative for even $m$, follow from $24\mid N$ and $8\mid N$.
+
+For any matrix in $\mathrm{SL}_2(\Z)$ with first column $(a,c)^t$,
+the cusp quantity is
+\[
+ p(a,c)=\min_{0\le\lambda<m}\frac{1}{24m}
+ \sum_{\delta\mid12} r_\delta
+       \frac{\gcd(\delta(a+\lambda c),mc)^2}{\delta}.
+\]
+If all these quantities are nonnegative, put $i_0=\min\orb(t_0)$ and
+\begin{equation}\label{eq:bound}
+ \nu=\frac1{24}\left(S[\mathrm{SL}_2(\Z):\Gamma_0(N)]
+                              -\frac{W}{m}\right)-\frac{i_0}{m}.
+\end{equation}
+The criterion then extends $b(mn+i)\equiv0\pmod{512}$ from
+$0\le n\le\lfloor\nu\rfloor$ to all $n\ge0$, provided the finite
+test is made for every $i\in\orb(t_0)$.
+
+\begin{proposition}\label{prop:cutoff}
+Theorem~\ref{thm:main} follows from its restriction to
+$0\le n\le4079$.
+\end{proposition}
+\begin{proof}
+Apply the criterion to \eqref{eq:A} with $m=882$ and $t_0=341$.
+The exponents are
+\[
+\begin{array}{c|rrrrrr}
+ \delta&1&2&3&4&6&12\\ \hline
+ r_\delta&503&-248&3&-1&-3&1 .
+\end{array}
+\]
+We have $\kappa=1$, $S=255$ and $W=6$. Also $168^2=32\cdot882$,
+$12\mid882\cdot168$ and $168(24\cdot341+6)=65\cdot24\cdot882$,
+so the admissibility conditions hold.
+
+\emph{The orbit.}
+Multiplying \eqref{eq:orbit} by four and adding one gives the
+equivalent relation
+\[
+            4i+1\equiv1365u^2\pmod{3528}.
+\]
+Since $1365=21\cdot65$ and $3528=21\cdot168$, it is enough to know
+$u^2\bmod168$. Such squares are $1\bmod24$ and belong to
+$\{1,2,4\}$ modulo seven. The Chinese remainder theorem gives the
+three possibilities $1,25,121$ modulo $168$, attained by $u=1,5,11$.
+Each of these choices of $u$ is coprime to $24m$. Thus
+\[
+                \orb(341)=\{341,593,719\},\qquad i_0=341.
+\]
+
+\emph{The cusp inequalities.}
+Fix $\lambda$ and put $x=a+\lambda c$, $y=mc$,
+$g=\gcd(x,y)$ and $h=\gcd(y/g,12)$. The determinant condition
+ensures $g>0$. For each $\delta\mid12$,
+\[
+       \gcd(\delta x,y)=g\gcd(\delta,h)
+\]
+because $x/g$ and $y/g$ are coprime. Thus the expression minimized
+in $p(a,c)$ is $g^2H(h)/(24m)$, where
+\[
+             H(h)=\sum_{\delta\mid12}r_\delta
+                              \frac{\gcd(\delta,h)^2}{\delta}.
+\]
+The six possible values are
+\[
+ \begin{array}{c|rrrrrr}
+ h&1&2&3&4&6&12\\ \hline
+ 3H(h)&1138&16&1152&10&0&18 .
+ \end{array}
+\]
+In particular $p(a,c)\ge0$ for every cusp, including $c=0$.
+
+\emph{The bound.}
+The index of $\Gamma_0(168)$ is
+$168\prod_{p\mid168}(1+1/p)=384$, with $p$ running over primes.
+Hence \eqref{eq:bound} gives
+\[
+ \nu=\frac{255\cdot384-6/882}{24}-\frac{341}{882}
+        =4080-\frac{1365}{3528},\qquad \lfloor\nu\rfloor=4079.
+\]
+Lemma~\ref{lem:correction} identifies $a(882n+i)$ modulo $512$
+with $t(3528n+4i+1)$. As $i$ runs through the orbit, $4i+1$
+runs through the three residues in Theorem~\ref{thm:main}.
+The criterion proves the proposition.
+\end{proof}
+
+\section{Exact coefficient computation}\label{sec:computation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Proposition~\ref{prop:cutoff}, the final degree needed in
+\eqref{eq:T} is
+\[
+                 L=3528\cdot4079+2877=14\,393\,589 .
+\]
+Work in $(\Z/512\Z)[q]/(q^{L+1})$. Euler's pentagonal number
+theorem gives
+\[
+ f_d=1+\sum_{j\ge1}(-1)^j
+       \left(q^{dj(3j-1)/2}+q^{dj(3j+1)/2}\right).
+\]
+Since $j(3j-1)/2\ge j^2$ for $j\ge1$, it suffices to take
+$j\le\lfloor\sqrt{L/d}\rfloor$. The denominator $f_1f_2$
+has constant term $1$ and is invertible in this ring.
+The following is the complete finite calculation in Python~3.12
+with \texttt{python-flint}~0.9.0.
+\par\smallskip\noindent\begingroup\small\begin{minipage}{\linewidth}
+\begin{verbatim}
+from math import isqrt
+from flint import nmod_poly
+
+B = (1365, 2373, 2877)
+L = 3528 * 4079 + max(B)
+
+def f(d):
+    p = nmod_poly([1], 512)
+    for j in range(1, isqrt(L // d) + 1):
+        for s in (-1, 1):
+            k = d * j * (3*j + s) // 2
+            if k <= L:
+                p[k] = (-1)**j
+    return p
+
+D = (f(1) * f(2)).truncate(L+1)
+T = (f(3) * D.inverse_series_trunc(L+1)).truncate(L+1)
+for b in B:
+    print(b, max(int(T[3528*n+b]) for n in range(4080)))
+\end{verbatim}
+\end{minipage}\par\endgroup\smallskip
+All computed residues, represented in $\{0,\ldots,511\}$, are zero.
+The table records the last degree checked in each progression.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$B$ & Terms & Last degree & Maximum residue\\
+\midrule
+1365 & 4080 & $14\,392\,077$ & 0\\
+2373 & 4080 & $14\,393\,085$ & 0\\
+2877 & 4080 & $14\,393\,589$ & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+This verifies all $12\,240$ required coefficients and completes the proof.
+\end{proof}
+
+\subsection*{Independent implementation}
+A second program uses successive divisions by $f_2$ and $f_1$,
+starting from $f_3$. If $Y=V/f_d$, then
+\[
+ [q^n]Y=[q^n]V-\sum_{k=1}^n [q^k]f_d\,[q^{n-k}]Y .
+\]
+The program uses the sparse pentagonal shifts in this recurrence.
+It performs the arithmetic modulo $2^{16}$ and finally reduces
+modulo $512$, which divides $2^{16}$. The two implementations agreed
+coefficient by coefficient through degree $14\,450\,688$, covering
+$4096$ terms in each class. The extra terms are a consistency check.
+The proof only uses the range of Proposition~\ref{prop:cutoff}.
+
+\section{A second proof by dissection}\label{sec:lean}
+
+This section outlines the proof formalized in the
+\project{Lean project}. All the identities used in this proof are
+established there, including \eqref{eq:T} and \eqref{eq:J}. The
+argument does not use Radu's criterion or the coefficient computation of
+Section~\ref{sec:computation}.
+
+\subsection*{From parts to coefficients}
+Write an overpartition as a weakly decreasing list of positive parts
+$\lambda_i$ with a Boolean mark on each part. Append zeros to length $N$
+and set $\lambda_{N+1}=0$. The gaps $g_i=\lambda_i-\lambda_{i+1}$
+determine the parts by partial summation, and the weight is
+$\sum_{i=1}^N i g_i$. A zero gap permits no mark, an odd gap forces a
+mark, and a positive even gap allows both choices. Thus the factor at
+index $i$, with $X=q^i$, is
+\[
+             1+X+2X^2+X^3+2X^4+\cdots
+         =\frac{1+X+X^2}{1-X^2}
+         =\frac{1-X^3}{(1-X)(1-X^2)}.
+\]
+For the coefficient of $q^n$, taking $N=n$ loses no overpartition.
+Deleting the padding recovers the original list and proves
+\eqref{eq:T} coefficientwise. The formal correspondence is
+\sourcefile{Original}{Gaps.original\_count}.
+
+\subsection*{Reducing the modulus}
+For a series $P(q)=\sum_j p_jq^j$ write
+$U_{h,r}P=\sum_{n\ge0} p_{hn+r}q^n$.
+Starting with $J$ from \eqref{eq:J}, the proof applies $U_{3,2}$
+twice and then $U_{2,1}$ once. To describe the intermediate step put
+\[
+ z=q\frac{f_1f_{12}^3}{f_3^3f_4},\qquad
+ E=\frac{f_2^9 f_6^2 f_{12}}{f_1^{10} f_3^2 f_4}.
+\]
+After the two cubic extractions we have, modulo $512$,
+\[
+ U_{3,2}^2J=\sum_{n\ge0}t(36n+33)q^n
+   \equiv32E(-3+2z-6z^2+4z^3-8z^4).
+\]
+Extracting odd powers and using $f_d^4\equiv f_{2d}^2\pmod4$ gives
+\begin{equation}\label{eq:72}
+  \sum_{n\ge0}t(72n+69)q^n
+     \equiv128 f_1^{10}f_2^2f_3^{-29}f_6^{16}
+     \equiv128 f_1^{14}f_3^3\pmod{512}.
+\end{equation}
+The last congruence is recorded in
+\sourcefile{ShortFinal}{seventy\_two}. As $3528=72\cdot49$ and
+$B=72i+69$ with $i=18,32,39$, it remains to show
+\[
+         [q^{49n+i}]f_1^{14}f_3^3\equiv0\pmod4
+                   \qquad(i=18,32,39).
+\]
+
+\subsection*{Separating the classes modulo seven}
+Define $e(q)=q f_{24}$ and abbreviate
+\[
+ U=e(q),\quad V=e(q^3),\quad G=e(q^7),\quad H=e(q^{21}),
+ \quad C=e(q^{49}),\quad D=e(q^{147}).
+\]
+Then $U^{14}V^3=q^{23}f_1(q^{24})^{14}f_3(q^{24})^3$. In this series
+the three target exponents become $24(49n+i)+23=7(168n+b)$.
+Let $\Pi_0$ retain the terms whose exponents are divisible by seven,
+without rescaling their exponents. The decisive identity is
+\begin{equation}\label{eq:seven}
+\begin{aligned}
+ \Pi_0(U^{14}V^3)\equiv{}& C^{14}D^3+
+  2\big((C^2+C^8D^6)G^3+C^2D^8H\\
+   &\hspace{35mm} +(C^5+C^2D^9)G^6+C^5D^6\big)\pmod4.
+\end{aligned}
+\end{equation}
+
+Here is the algebra behind \eqref{eq:seven}. The formal proof groups
+Euler's and Jacobi's sums by exponent class. In its localization modulo
+$4$, series with nonzero reduction modulo $2$ are invertible.
+Write $-U/C=1+a+d+b'$ with $a,d,b'$ in the classes $1,2,4$,
+respectively. Put $k=a^2/d$ and $x=a^3/a(q^3)$. The three components satisfy $adb'=1$. The absence of a term of class $1$
+in $U^3$ yields $a+(b')^2+d^2b'=0$. For the mixed relation set
+$\alpha=a(q^3)$ and $\delta=d(q^3)$. The binary lattice bijection
+in \sourcefile{Mixed}{Mixed.relation}, combined with the three
+component expansions in \sourcefile{Quintuple}{Quintuple.lean},
+gives $1+a\delta+ab'\alpha\delta=0$. Solving these relations gives
+\[
+ a^7=-\frac{k^3}{1+k},\qquad
+ -\frac{U}{C}=1+a+\frac{a^2}{k}-\frac{(1+k)a^4}{k^2},\qquad
+ -\frac{V}{D}=1+\frac{a^3}{x}-\frac{k+x}{a^2}-\frac{x}{a(k+x)}.
+\]
+Because $k$ and $x$ have only exponents divisible by seven, reducing
+powers of $a$ modulo the first relation computes the seven projections.
+The class $3$ in $V^3$ vanishes. Its expansion yields
+\[
+ (1+k)x^4+(3k^2+2k-1)x^3+3k^2(k+1)x^2+k^4x-k^4=0 .
+\]
+After clearing denominators, a polynomial certificate uses this
+quartic to evaluate the class $0$ of $U^{14}V^3$ modulo $4$. Two parity identities supply the factors involving $G$ and $H$,
+\[
+ U^3V^3\equiv U^{12}+V^{12},\qquad
+ \Pi_0(U^{14})\equiv C^{14}+G^2\pmod2.
+\]
+In particular the second, evaluated at $q^3$, yields
+$\Pi_0(V^{14})\equiv D^{14}+H^2\pmod2$, since $3$ is invertible
+modulo $7$. The formal proof checks the coefficient arithmetic in the
+kernel and relates the resulting polynomial tables to the actual series.
+See
+\sourcefile{Sections}{Params.sections},
+\sourcefile{FullProjection}{project\_top} and
+\sourcefile{Theorem}{seventh\_dissection}.
+
+To see why \eqref{eq:seven} suffices, Euler's and Jacobi's formulas give
+\[
+ e(q)=\sum_{j\in\Z}(-1)^jq^{(6j-1)^2},\qquad
+ e(q)^3=\sum_{j\ge0}(-1)^j(2j+1)q^{3(2j+1)^2}.
+\]
+The factors $C$ and $D$ have exponents divisible by $49$. In the
+terms multiplied by $2$ we may work modulo $2$, so that squaring
+doubles the exponents. On dividing exponents by seven, the terms of
+$G^3,H,G^6$ have residues of the forms $3j^2,3j^2,6j^2$ modulo $7$,
+respectively. These belong to $\{0,3,5,6\}$, disjoint from the
+residues $2,1,4$ of $65,113,137$. Thus \eqref{eq:seven} gives the
+required vanishing, and \eqref{eq:72} proves all three congruences.
+
+\clearpage
+\section{Formal verification}
+
+The \project{project} uses Lean and Mathlib 4.24.0. The declaration
+\sourcefile{Theorem}{MST87.conjecture\_8\_7} proves the congruence
+for $t$, and \sourcefile{Count}{MST87.conjecture\_8\_7\_dvd} proves
+that $512$ divides the cardinality of the finite set of admissible
+overpartitions in decreasing order. Both quantify over all natural
+numbers $n$, including zero. The only restriction on $B$ is membership
+in the indicated three-element set.
+
+Two replays used fresh Lean kernel environments at trust level zero.
+The first checked three targets, including the main coefficient theorem.
+The second checked $57$ targets, including the combinatorial statement,
+with $18\,711$ declarations in their combined dependency closure.
+The only axioms were \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}. The replay also checks that the proof dependencies
+exclude Radu's criterion and the initial progression tests.
+
+\subsection*{Inspecting the proof}
+The following entry points are relative to the
+\project{project's \texttt{MST87/} source directory}. Each filename
+links to the corresponding source.
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+Module & Result\\
+\midrule
+\sourcefile{Gaps}{Gaps.lean}, \sourcefile{Original}{Original.lean} &
+Cardinality of the admissible lists\\
+\sourcefile{DissectionProof}{DissectionProof.lean} & The identity for $J(q)$ in \eqref{eq:J}\\
+\sourcefile{ShortFinal}{ShortFinal.lean} & The modulus reduction in \eqref{eq:72}\\
+\sourcefile{TableSound}{TableSound.lean}, \sourcefile{Projected}{Projected.lean} &
+Polynomial checks and their series interpretations\\
+\sourcefile{Theorem}{Theorem.lean} & The dissection \eqref{eq:seven} and all three congruences\\
+\sourcefile{Count}{Count.lean} & Divisibility of the cardinality by $512$\\
+\bottomrule
+\end{tabular}
+\end{center}
+With Git, Bash and the Lean toolchain manager \texttt{elan} installed,
+run these commands from the repository root.
+\begin{verbatim}
+cd problems/maity-saikia-talukdar-8-7/lean
+lake exe cache get
+bash check.sh
+\end{verbatim}
+The script builds the project and prints the statements and their
+axioms. It then invokes \texttt{Replay.lean} on the names in
+\texttt{targets.txt}. The verifier compares the types and proof terms
+of the replayed targets with those in the compiled project.
+
+\subsection*{Disclosure}
+The author requested the investigation. OpenAI Codex developed
+the mathematical arguments and wrote the manuscript, the Lean proofs
+and the verification programs. This research draft makes no claim
+of priority or independent peer review.
+
+\begin{thebibliography}{9}
+\bibitem{BDLM}
+K.~Bringmann, J.~Dousse, J.~Lovejoy and K.~Mahlburg,
+\emph{Overpartitions with restricted odd differences},
+Electron. J. Combin. \textbf{22} (2015), no.~3, Paper P3.17.
+\bibitem{DMS}
+H.~Das, S.~Maity and M.~P.~Saikia,
+\emph{Arithmetic properties of generalized cubic and overcubic partitions},
+\href{https://arxiv.org/abs/2503.19399v2}{arXiv:2503.19399v2} (2026).
+\bibitem{MST}
+S.~Maity, M.~P.~Saikia and P.~Talukdar,
+\emph{Congruences modulo powers of $2$ and $3$ for certain restricted
+overpartitions},
+\href{https://arxiv.org/abs/2612.30124v1}{arXiv:2612.30124v1} (2026).
+\bibitem{Radu}
+S.~Radu, \emph{An algorithmic approach to Ramanujan congruences},
+Ramanujan J. \textbf{20} (2009), no.~2, 215--251.
+\bibitem{Zhang}
+L.~Zhang, \emph{Infinite families of congruences modulo $16$, $32$
+and $64$ for overpartitions with restricted odd differences},
+Ramanujan J. \textbf{70} (2026), no.~1, Paper No.~21.
+\end{thebibliography}
+\end{document}

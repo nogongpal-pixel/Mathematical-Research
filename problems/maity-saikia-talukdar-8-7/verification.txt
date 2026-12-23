@@ -1,0 +1,340 @@
+Maity–Saikia–Talukdar • Conjecture 8.7
+Lean 4.24.0 / mathlib v4.24.0
+
+The theorem-only and the 57-target replays ran separately using the Lean kernel.
+The combined run selected MST87.Count, which imports MST87.Theorem and MST87.Original.
+The archive's entry module MST87 imports MST87.Theorem and MST87.Count.
+The only changes to the replayed module sources in the archive were two documentation
+comments in MST87/Main.lean and MST87/ShortGlue.lean. A comparison after removing block
+comments confirmed equality of all proof sources. The archive was rebuilt and audited.
+All external proof inputs are excluded by the kernel replay and the explicit dependency checks.
+
+=== Lean version and aggregate build ===
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+✔ [1818/1822] Built MST87.Gaps (6.6s)
+✔ [1819/1822] Built MST87.Original (3.0s)
+✔ [1820/1822] Built MST87.Count (2.9s)
+✔ [1821/1822] Built MST87 (2.8s)
+Build completed successfully (1822 jobs).
+
+=== #check, #print axioms and selected definitions (Audit.lean) ===
+MST87.t_stabilizes {n N : ℕ} (h : n ≤ N) : (PowerSeries.coeff n) (MST87.T N) = MST87.t n
+'MST87.t_stabilizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.TT_clear : MST87.TT * (MST87.F 1 * MST87.F 2) = MST87.F 3
+'MST87.TT_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.dissection : MST87.Dissection
+'MST87.dissection' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.coeff_four (n : ℕ) : MST87.t (4 * n + 1) = (PowerSeries.coeff n) (MST87.J n)
+'MST87.coeff_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.theta_cubic : MST87.theta 1 = MST87.theta 9 - 2 * PowerSeries.X * MST87.BB 3
+'MST87.theta_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.psi_cubic : MST87.psi 1 = MST87.AA 3 + PowerSeries.X * MST87.psi 9
+'MST87.psi_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.A_four : MST87.AA 1 ^ 3 * MST87.psi 3 = MST87.psi 1 ^ 4 - PowerSeries.X * MST87.psi 3 ^ 4
+'MST87.A_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.pick_eighteen : 512 ∣ MST87.pick 2 1 (MST87.Cubic.get2 (MST87.Cubic.get2 MST87.JJ)) - 128 * MST87.smallForm
+'MST87.pick_eighteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.short_reduction : MST87.ShortReduction
+'MST87.short_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.seventy_two (n : ℕ) : MST87.t (72 * n + 69) ≡ 128 * (PowerSeries.coeff n) MST87.smallForm [ZMOD 512]
+'MST87.seventy_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.equiv_seven : MST87.AllIndices MST87.t ↔ MST87.ShortAll
+'MST87.equiv_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.euler_support (m : ℕ) (hm : m % 7 = 3 ∨ m % 7 = 5 ∨ m % 7 = 6) :
+  (PowerSeries.coeff m) (PowerSeries.X * MST87.F 24) = 0
+'MST87.euler_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.euler_seventh (n : ℕ) :
+  (PowerSeries.coeff (7 * n)) (PowerSeries.X * MST87.F 24) =
+    (PowerSeries.coeff (7 * n)) (-(PowerSeries.X ^ 49 * MST87.F (24 * 49)))
+'MST87.euler_seventh' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.Jacobi.support (m : ℕ) (h : m % 7 = 1 ∨ m % 7 = 2 ∨ m % 7 = 4) :
+  (PowerSeries.coeff m) ((PowerSeries.X * MST87.F 24) ^ 3) = 0
+'MST87.Jacobi.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.Jacobi.zero (m : ℕ) (h : m % 7 = 0) :
+  (PowerSeries.coeff m) ((PowerSeries.X * MST87.F 24) ^ 3) =
+    -7 * (PowerSeries.coeff m) ((PowerSeries.X ^ 49 * MST87.F (24 * 49)) ^ 3)
+'MST87.Jacobi.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.Seven.product : MST87.Seven.piece 1 * MST87.Seven.piece 2 * MST87.Seven.piece 4 = MST87.Seven.base ^ 3
+'MST87.Seven.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.Seven.class_one :
+  MST87.Seven.base ^ 2 * MST87.Seven.piece 1 + MST87.Seven.base * MST87.Seven.piece 4 ^ 2 +
+      MST87.Seven.piece 2 ^ 2 * MST87.Seven.piece 4 =
+    0
+'MST87.Seven.class_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.pairing :
+  2 ∣
+    (PowerSeries.X * MST87.F 24) ^ 3 * (PowerSeries.X ^ 3 * MST87.F 72) ^ 3 -
+      ((PowerSeries.X * MST87.F 24) ^ 12 + (PowerSeries.X ^ 3 * MST87.F 72) ^ 12)
+'MST87.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.pairing7 :
+  2 ∣
+    (MST87.stretch 7 ⋯) (MST87.pick 7 0 ((PowerSeries.X * MST87.F 24) ^ 14)) -
+      ((PowerSeries.X ^ 49 * MST87.F 1176) ^ 14 + (PowerSeries.X ^ 7 * MST87.F 168) ^ 2)
+'MST87.pairing7' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.Seven.quint1 :
+  PowerSeries.X ^ 48 * (MST87.Seven.piece 1 * MST87.Seven.hh 1) = -(MST87.Seven.base * MST87.Seven.hh 2)
+'MST87.Seven.quint1' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.Seven.quint2 : PowerSeries.X ^ 24 * (MST87.Seven.piece 4 * MST87.Seven.hh 2) = MST87.Seven.base * MST87.Seven.hh 3
+'MST87.Seven.quint2' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.Seven.quint3 :
+  MST87.Seven.piece 2 * MST87.Seven.hh 3 = -(PowerSeries.X ^ 72 * (MST87.Seven.base * MST87.Seven.hh 1))
+'MST87.Seven.quint3' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.Mixed.relation :
+  MST87.H 7 1 * MST87.H 21 9 - MST87.H 7 3 * MST87.H 21 6 + PowerSeries.X * (MST87.H 7 2 * MST87.H 21 3) = 0
+'MST87.Mixed.relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.Seven.mixed :
+  have x := MST87.Seven.piece 1 * (MST87.stretch 3 ⋯) (MST87.Seven.piece 2);
+  have y := MST87.Seven.piece 4 * (MST87.stretch 3 ⋯) (MST87.Seven.piece 1);
+  have w := MST87.Seven.base * (MST87.stretch 3 ⋯) MST87.Seven.base;
+  x * y + x * w + w ^ 2 = 0
+'MST87.Seven.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.Seven.params {R : Type} [CommRing R] (red : MST87.PS →+* R) (hC : IsUnit (red MST87.Seven.base))
+  (hD : IsUnit (red ((MST87.stretch 3 ⋯) MST87.Seven.base))) : Nonempty (MST87.Seven.Params red)
+'MST87.Seven.params' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.Seven.denom_units {R : Type} [CommRing R] (red : MST87.PS →+* R) (p : MST87.Seven.Params red)
+  (hC : IsUnit (red MST87.Seven.base)) (hD : IsUnit (red ((MST87.stretch 3 ⋯) MST87.Seven.base)))
+  (hU : ∀ (a : MST87.PS), ¬2 ∣ PowerSeries.constantCoeff a → IsUnit (red a)) :
+  IsUnit (MST87.Septic.Eqn.run p.k p.x MST87.Septic.Certificate.pD) ∧
+    IsUnit (MST87.Septic.Eqn.run p.k p.x MST87.Septic.Certificate.rD) ∧
+      IsUnit (MST87.Septic.Eqn.run p.k p.x MST87.Septic.Certificate.aD) ∧
+        IsUnit (MST87.Septic.Eqn.run p.k p.x MST87.Septic.Certificate.bD) ∧
+          IsUnit (MST87.Septic.Eqn.run p.k p.x MST87.Septic.Certificate.rN)
+'MST87.Seven.denom_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.Seven.red_zero (a : MST87.PS) : MST87.Seven.red a = 0 ↔ 4 ∣ a
+'MST87.Seven.red_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.Seven.two_square (x : MST87.Seven.L4) (h : 2 * x ^ 2 = 0) : 2 * x = 0
+'MST87.Seven.two_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.Seven.proj_mul (i : ℕ) (hi : i < 7) (a b : MST87.PS) :
+  MST87.Seven.proj i (a * b) =
+    MST87.Seven.slotMul a b i 0 + MST87.Seven.slotMul a b i 1 + MST87.Seven.slotMul a b i 2 +
+            MST87.Seven.slotMul a b i 3 +
+          MST87.Seven.slotMul a b i 4 +
+        MST87.Seven.slotMul a b i 5 +
+      MST87.Seven.slotMul a b i 6
+'MST87.Seven.proj_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.Seven.Params.Repr.mul {R : Type} [CommRing R] {f : MST87.PS →+* R} {p : MST87.Seven.Params f} {z w : MST87.PS}
+  {c d g l : R} {v u : ℕ → MST87.Septic.Eqn} (hz : p.Repr z c d v) (hw : p.Repr w g l u) (h : 4 = 0) :
+  p.Repr (z * w) (c * g) (p.ev MST87.Septic.T.V * d * l) (MST87.Septic.T.conv v u)
+'MST87.Seven.Params.Repr.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.Seven.Params.left {R : Type} [CommRing R] {f : MST87.PS →+* R} (p : MST87.Seven.Params f) (h : 4 = 0) :
+  p.Repr (-MST87.Seven.eta) (f MST87.Seven.base) (p.ev MST87.Septic.T.K) MST87.Septic.T.A
+'MST87.Seven.Params.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.Seven.Params.right {R : Type} [CommRing R] {f : MST87.PS →+* R} (p : MST87.Seven.Params f) :
+  p.Repr (-MST87.Seven.eta3) (f (MST87.Seven.tr3 MST87.Seven.base)) (p.ev MST87.Septic.T.H) MST87.Septic.T.B
+'MST87.Seven.Params.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.Seven.Params.sections {R : Type} [CommRing R] {f : MST87.PS →+* R} (p : MST87.Seven.Params f) (h : 4 = 0) :
+  have C := f MST87.Seven.base;
+  have D := f (MST87.Seven.tr3 MST87.Seven.base);
+  have e := p.ev;
+  e MST87.Septic.T.denB * -f (MST87.Seven.proj 3 (MST87.Seven.eta3 ^ 3)) = D ^ 3 * p.a ^ 3 * e (MST87.Septic.T.bbb 3) ∧
+    e MST87.Septic.T.den14 * f (MST87.Seven.proj 0 (MST87.Seven.eta ^ 14)) = C ^ 14 * e (MST87.Septic.T.a14 0) ∧
+      e MST87.Septic.T.den14B * f (MST87.Seven.proj 0 (MST87.Seven.eta3 ^ 14)) = D ^ 14 * e (MST87.Septic.T.b14 0) ∧
+        e MST87.Septic.T.den12 * f (MST87.Seven.proj 3 (MST87.Seven.eta ^ 12)) =
+            C ^ 12 * p.a ^ 3 * e (MST87.Septic.T.a12 3) ∧
+          e MST87.Septic.T.denAB * f (MST87.Seven.proj 3 (MST87.Seven.eta ^ 3 * MST87.Seven.eta3 ^ 3)) =
+              C ^ 3 * D ^ 3 * p.a ^ 3 * e (MST87.Septic.T.ab3 3) ∧
+            e MST87.Septic.T.denP * -f (MST87.Seven.proj 0 (MST87.Seven.eta ^ 14 * MST87.Seven.eta3 ^ 3)) =
+              C ^ 14 * D ^ 3 * e (MST87.Septic.T.mix 0)
+'MST87.Seven.Params.sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.Septic.Certificate.finite_identity.{u_1} {R : Type u_1} [CommRing R] (k x : R) (hR : 4 = 0)
+  (hF :
+    k ^ 4 * x - k ^ 4 + 3 * k ^ 3 * x ^ 2 + 3 * k ^ 2 * x ^ 3 + 3 * k ^ 2 * x ^ 2 + k * x ^ 4 + 2 * k * x ^ 3 + x ^ 4 -
+        x ^ 3 =
+      0) :
+  MST87.Septic.Eqn.run k x MST87.Septic.Certificate.polynomial = 0
+'MST87.Septic.Certificate.finite_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.Septic.T.ftest : MST87.Septic.T.testF.quick 100 128 4096 = true
+'MST87.Septic.T.ftest' depends on axioms: [propext]
+MST87.Septic.T.atest : MST87.Septic.T.testA.quick 100 128 4096 = true
+'MST87.Septic.T.atest' depends on axioms: [propext]
+MST87.Septic.T.ptest : MST87.Septic.T.testP.quick 100 128 4096 = true
+'MST87.Septic.T.ptest' depends on axioms: [propext]
+MST87.Septic.T.passedB : MST87.Septic.T.exprB.verify 128 144 11000 = true
+'MST87.Septic.T.passedB' depends on axioms: [propext]
+MST87.Septic.T.passedR : MST87.Septic.T.exprR.verify 120 112 4096 = true
+'MST87.Septic.T.passedR' depends on axioms: [propext]
+MST87.Seven.quartic_zero (p : MST87.Seven.Params MST87.Seven.red) : p.ev MST87.Septic.Certificate.quartic = 0
+'MST87.Seven.quartic_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.Seven.stars (p : MST87.Seven.Params MST87.Seven.red) (a b : MST87.Seven.L4)
+  (ua : IsUnit (p.ev MST87.Septic.Certificate.aD)) (ub : IsUnit (p.ev MST87.Septic.Certificate.bD))
+  (ha : a * p.ev MST87.Septic.Certificate.aD = p.ev MST87.Septic.Certificate.aN)
+  (hb : b * p.ev MST87.Septic.Certificate.bD = p.ev MST87.Septic.Certificate.bN) :
+  2 * a * MST87.Seven.red MST87.Seven.base ^ 7 = 2 * MST87.Seven.red MST87.Seven.C7 ∧
+    2 * b * MST87.Seven.red MST87.Seven.base3 ^ 7 = 2 * MST87.Seven.red MST87.Seven.D7
+'MST87.Seven.stars' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.Seven.proj_product (p : MST87.Seven.Params MST87.Seven.red) (P : MST87.Seven.L4)
+  (up : IsUnit (p.ev MST87.Septic.Certificate.pD))
+  (hp : P * p.ev MST87.Septic.Certificate.pD = p.ev MST87.Septic.Certificate.pN) :
+  MST87.Seven.red (MST87.Seven.proj 0 (MST87.Seven.eta ^ 14 * MST87.Seven.eta3 ^ 3)) =
+    -(MST87.Seven.red MST87.Seven.base ^ 14 * MST87.Seven.red MST87.Seven.base3 ^ 3) * P
+'MST87.Seven.proj_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.Seven.r_value (p : MST87.Seven.Params MST87.Seven.red) (r : MST87.Seven.L4)
+  (ur : IsUnit (p.ev MST87.Septic.Certificate.rD))
+  (hr : r * p.ev MST87.Septic.Certificate.rD = p.ev MST87.Septic.Certificate.rN) :
+  2 * r * MST87.Seven.red MST87.Seven.base3 ^ 3 = 2 * MST87.Seven.red MST87.Seven.base ^ 9
+'MST87.Seven.r_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.Seven.polynomial_end {R : Type} [CommRing R] (k x P a b r t : R) (h4 : 4 = 0)
+  (hf : MST87.Septic.Eqn.run k x MST87.Septic.Certificate.quartic = 0)
+  (up : IsUnit (MST87.Septic.Eqn.run k x MST87.Septic.Certificate.pD))
+  (ua : IsUnit (MST87.Septic.Eqn.run k x MST87.Septic.Certificate.aD))
+  (ub : IsUnit (MST87.Septic.Eqn.run k x MST87.Septic.Certificate.bD))
+  (ur : IsUnit (MST87.Septic.Eqn.run k x MST87.Septic.Certificate.rD))
+  (un : IsUnit (MST87.Septic.Eqn.run k x MST87.Septic.Certificate.rN))
+  (hp : P * MST87.Septic.Eqn.run k x MST87.Septic.Certificate.pD = MST87.Septic.Eqn.run k x MST87.Septic.Certificate.pN)
+  (ha : a * MST87.Septic.Eqn.run k x MST87.Septic.Certificate.aD = MST87.Septic.Eqn.run k x MST87.Septic.Certificate.aN)
+  (hb : b * MST87.Septic.Eqn.run k x MST87.Septic.Certificate.bD = MST87.Septic.Eqn.run k x MST87.Septic.Certificate.bN)
+  (hr : r * MST87.Septic.Eqn.run k x MST87.Septic.Certificate.rD = MST87.Septic.Eqn.run k x MST87.Septic.Certificate.rN)
+  (ht : r * t = 1) : P + 1 + 2 * (a ^ 3 * r * (1 + r * (1 + r)) + b * (1 + r) * t + a ^ 6 * r ^ 5 * (1 + r) + t) = 0
+'MST87.Seven.polynomial_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.Seven.project_top :
+  ∃ a b r t,
+    2 * a * MST87.Seven.red MST87.Seven.base ^ 7 = 2 * MST87.Seven.red MST87.Seven.C7 ∧
+      2 * b * MST87.Seven.red MST87.Seven.base3 ^ 7 = 2 * MST87.Seven.red MST87.Seven.D7 ∧
+        2 * r * MST87.Seven.red MST87.Seven.base3 ^ 3 = 2 * MST87.Seven.red MST87.Seven.base ^ 9 ∧
+          r * t = 1 ∧
+            MST87.Seven.red (MST87.Seven.proj 0 (MST87.Seven.eta ^ 14 * MST87.Seven.eta3 ^ 3)) =
+              2 * MST87.Seven.red MST87.Seven.base ^ 14 * MST87.Seven.red MST87.Seven.base3 ^ 3 *
+                  (a ^ 3 * r * (1 + r * (1 + r)) + b * (1 + r) * t + a ^ 6 * r ^ 5 * (1 + r) + t) +
+                MST87.Seven.red MST87.Seven.base ^ 14 * MST87.Seven.red MST87.Seven.base3 ^ 3
+'MST87.Seven.project_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.Seven.simplify_rhs (a b r t : MST87.Seven.L4)
+  (ha : 2 * a * MST87.Seven.red MST87.Seven.base ^ 7 = 2 * MST87.Seven.red MST87.Seven.C7)
+  (hb : 2 * b * MST87.Seven.red MST87.Seven.base3 ^ 7 = 2 * MST87.Seven.red MST87.Seven.D7)
+  (hr : 2 * r * MST87.Seven.red MST87.Seven.base3 ^ 3 = 2 * MST87.Seven.red MST87.Seven.base ^ 9) (ht : r * t = 1) :
+  have C := MST87.Seven.red MST87.Seven.base;
+  have D := MST87.Seven.red MST87.Seven.base3;
+  have G := MST87.Seven.red MST87.Seven.C7;
+  have H := MST87.Seven.red MST87.Seven.D7;
+  2 * C ^ 14 * D ^ 3 * (a ^ 3 * r * (1 + r * (1 + r)) + b * (1 + r) * t + a ^ 6 * r ^ 5 * (1 + r) + t) =
+    2 * ((C ^ 2 + C ^ 8 * D ^ 6) * G ^ 3 + C ^ 2 * D ^ 8 * H + (C ^ 5 + C ^ 2 * D ^ 9) * G ^ 6 + C ^ 5 * D ^ 6)
+'MST87.Seven.simplify_rhs' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.Seven.seventh_dissection : MST87.Seven.Needed
+'MST87.Seven.seventh_dissection' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.short_all : MST87.ShortAll
+'MST87.short_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.conjecture_8_7 (B n : ℕ) (hB : B = 1365 ∨ B = 2373 ∨ B = 2877) : MST87.t (3528 * n + B) ≡ 0 [ZMOD 512]
+'MST87.conjecture_8_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.all_three (n : ℕ) :
+  MST87.t (3528 * n + 1365) ≡ 0 [ZMOD 512] ∧
+    MST87.t (3528 * n + 2373) ≡ 0 [ZMOD 512] ∧ MST87.t (3528 * n + 2877) ≡ 0 [ZMOD 512]
+'MST87.all_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.Gaps.mem_partitions (n : ℕ) (xs : List MST87.Gaps.Part) :
+  xs ∈ MST87.Gaps.partitions n ↔ MST87.Gaps.Restricted n xs
+'MST87.Gaps.mem_partitions' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.Gaps.restricted_finite (n : ℕ) : {xs | MST87.Gaps.Restricted n xs}.Finite
+'MST87.Gaps.restricted_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.Gaps.restricted_count (n : ℕ) : ↑{xs | MST87.Gaps.Restricted n xs}.ncard = MST87.t n
+'MST87.Gaps.restricted_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.Gaps.original_finite (n : ℕ) : {xs | MST87.Gaps.Original n xs}.Finite
+'MST87.Gaps.original_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.Gaps.original_count (n : ℕ) : ↑{xs | MST87.Gaps.Original n xs}.ncard = MST87.t n
+'MST87.Gaps.original_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.conjecture_8_7_count (B n : ℕ) (hB : B = 1365 ∨ B = 2373 ∨ B = 2877) :
+  ↑{xs | MST87.Gaps.Original (3528 * n + B) xs}.ncard ≡ 0 [ZMOD 512]
+'MST87.conjecture_8_7_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+MST87.conjecture_8_7_dvd (B n : ℕ) (hB : B = 1365 ∨ B = 2373 ∨ B = 2877) :
+  512 ∣ {xs | MST87.Gaps.Original (3528 * n + B) xs}.ncard
+'MST87.conjecture_8_7_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+def MST87.t : ℕ → ℤ :=
+fun n => (PowerSeries.coeff n) (MST87.T n)
+def MST87.T : ℕ → MST87.PS :=
+fun N => MST87.f N 3 * PowerSeries.invOfUnit (MST87.f N 1 * MST87.f N 2) 1
+def MST87.f : ℕ → ℕ → MST87.PS :=
+fun N d => ∏ j ∈ Finset.range N, (1 - PowerSeries.X ^ (d * (j + 1)))
+def MST87.Seven.Needed : Prop :=
+4 ∣ MST87.pick 7 0 (MST87.Seven.eta ^ 14 * MST87.Seven.eta3 ^ 3) - MST87.Seven.sectionRhs
+theorem MST87.conjecture_8_7 : ∀ (B n : ℕ), B = 1365 ∨ B = 2373 ∨ B = 2877 → MST87.t (3528 * n + B) ≡ 0 [ZMOD 512] :=
+fun B n hB => MST87.Seven.all_of_section MST87.Seven.seventh_dissection B n hB
+def MST87.Gaps.Allowed : ℕ → MST87.Gaps.Part → Prop :=
+fun p x => p ≤ x.1 ∧ (x.2 = true → p < x.1) ∧ (x.2 = false → (x.1 - p) % 2 = 0)
+def MST87.Gaps.Valid : ℕ → List MST87.Gaps.Part → Prop :=
+fun x x_1 =>
+  List.brecOn (motive := fun x => ℕ → Prop) x_1
+    (fun x f x_2 =>
+      (match (motive := ℕ → (x : List MST87.Gaps.Part) → List.below (motive := fun x => ℕ → Prop) x → Prop) x_2, x with
+        | x, [] => fun x => True
+        | p, x :: xs => fun x_3 => MST87.Gaps.Allowed p x ∧ x_3.1 x.1)
+        f)
+    x
+def MST87.Gaps.Original : ℕ → List MST87.Gaps.Part → Prop :=
+fun n xs => MST87.Gaps.weight xs = n ∧ (∀ x ∈ xs, 0 < x.1) ∧ MST87.Gaps.Valid 0 xs.reverse
+theorem MST87.conjecture_8_7_dvd : ∀ (B n : ℕ),
+  B = 1365 ∨ B = 2373 ∨ B = 2877 → 512 ∣ {xs | MST87.Gaps.Original (3528 * n + B) xs}.ncard :=
+fun B n hB =>
+  have h := Int.ModEq.symm (MST87.conjecture_8_7_count B n hB);
+  cast Int.ofNat_dvd._simp_1
+    (Eq.mp (congrArg (fun _a => 512 ∣ _a) (sub_zero ↑{xs | MST87.Gaps.Original (3528 * n + B) xs}.ncard))
+      (Eq.mp (congrArg (fun _a => _a) (propext Int.modEq_iff_dvd)) h))
+
+=== Empty-environment replay of the 57 targets ===
+lean -j1 --trust=0 -s 131072 --run Replay.lean MST87.Count <the names in targets.txt>
+Axiom: propext
+Axiom: Quot.sound
+Axiom: Classical.choice
+Transitive closure: 18711 declarations
+Absent from proof dependencies: [MST87.FiniteCriterion, MST87.ShortCriterion, MST87.Initial, MST87.ShortInitial, MST87.small_initial, MST87.first_23, MST87.short_extend, MST87.conjecture_8_7_of_inputs, MST87.conjecture_8_7_of_short_criterion, sorryAx, Lean.ofReduceBool, Lean.ofReduceNat]
+Rechecked 100 nonempty modules
+Rechecked 200 nonempty modules
+Rechecked 300 nonempty modules
+Rechecked 400 nonempty modules
+Rechecked 500 nonempty modules
+Rechecked 600 nonempty modules
+Rechecked 700 nonempty modules
+Modules with replayed declarations: 778
+PASS: MST87.t_stabilizes and its dependencies replayed at trust level zero.
+PASS: MST87.TT_clear and its dependencies replayed at trust level zero.
+PASS: MST87.dissection and its dependencies replayed at trust level zero.
+PASS: MST87.coeff_four and its dependencies replayed at trust level zero.
+PASS: MST87.theta_cubic and its dependencies replayed at trust level zero.
+PASS: MST87.psi_cubic and its dependencies replayed at trust level zero.
+PASS: MST87.A_four and its dependencies replayed at trust level zero.
+PASS: MST87.pick_eighteen and its dependencies replayed at trust level zero.
+PASS: MST87.short_reduction and its dependencies replayed at trust level zero.
+PASS: MST87.seventy_two and its dependencies replayed at trust level zero.
+PASS: MST87.equiv_seven and its dependencies replayed at trust level zero.
+PASS: MST87.euler_support and its dependencies replayed at trust level zero.
+PASS: MST87.euler_seventh and its dependencies replayed at trust level zero.
+PASS: MST87.Jacobi.support and its dependencies replayed at trust level zero.
+PASS: MST87.Jacobi.zero and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.product and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.class_one and its dependencies replayed at trust level zero.
+PASS: MST87.pairing and its dependencies replayed at trust level zero.
+PASS: MST87.pairing7 and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.quint1 and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.quint2 and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.quint3 and its dependencies replayed at trust level zero.
+PASS: MST87.Mixed.relation and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.mixed and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.params and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.denom_units and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.red_zero and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.two_square and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.proj_mul and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.Params.Repr.mul and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.Params.left and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.Params.right and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.Params.sections and its dependencies replayed at trust level zero.
+PASS: MST87.Septic.Certificate.finite_identity and its dependencies replayed at trust level zero.
+PASS: MST87.Septic.T.ftest and its dependencies replayed at trust level zero.
+PASS: MST87.Septic.T.atest and its dependencies replayed at trust level zero.
+PASS: MST87.Septic.T.ptest and its dependencies replayed at trust level zero.
+PASS: MST87.Septic.T.passedB and its dependencies replayed at trust level zero.
+PASS: MST87.Septic.T.passedR and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.quartic_zero and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.stars and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.proj_product and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.r_value and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.polynomial_end and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.project_top and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.simplify_rhs and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.seventh_dissection and its dependencies replayed at trust level zero.
+PASS: MST87.short_all and its dependencies replayed at trust level zero.
+PASS: MST87.conjecture_8_7 and its dependencies replayed at trust level zero.
+PASS: MST87.all_three and its dependencies replayed at trust level zero.
+PASS: MST87.Gaps.mem_partitions and its dependencies replayed at trust level zero.
+PASS: MST87.Gaps.restricted_finite and its dependencies replayed at trust level zero.
+PASS: MST87.Gaps.restricted_count and its dependencies replayed at trust level zero.
+PASS: MST87.Gaps.original_finite and its dependencies replayed at trust level zero.
+PASS: MST87.Gaps.original_count and its dependencies replayed at trust level zero.
+PASS: MST87.conjecture_8_7_count and its dependencies replayed at trust level zero.
+PASS: MST87.conjecture_8_7_dvd and its dependencies replayed at trust level zero.

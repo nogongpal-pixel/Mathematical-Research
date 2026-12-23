@@ -1,0 +1,10 @@
+Axiom: propext
+Axiom: Quot.sound
+Axiom: Classical.choice
+Transitive closure: 18167 declarations
+Rechecked 250 nonempty modules
+Rechecked 500 nonempty modules
+Rechecked 750 nonempty modules
+PASS: MST87.conjecture_8_7 and its dependencies replayed at trust level zero.
+PASS: MST87.all_three and its dependencies replayed at trust level zero.
+PASS: MST87.short_all and its dependencies replayed at trust level zero.

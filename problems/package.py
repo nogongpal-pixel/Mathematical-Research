@@ -337,6 +337,59 @@ def a3_contents(folder, check):
     return data
 
 
+def mst87_contents(folder, check):
+    """Keep the original Lean archive byte-for-byte and build the paper package."""
+    files = ['README.ko.md', 'verification.txt', 'theorem-only.txt', 'build.txt',
+             'kernel-raw.txt', 'lean-sha256.txt']
+    data = {name: read(folder / name) for name in files}
+    project = {}
+    for line in data['lean-sha256.txt'].decode().splitlines():
+        digest, name = line.split('  ', 1)
+        if not name.startswith('lean/') or '..' in Path(name).parts or name in project:
+            raise ValueError(f'Unexpected MST 8.7 source path {name}')
+        project[name] = read(folder / name)
+        if hashlib.sha256(project[name]).hexdigest() != digest:
+            raise ValueError(f'Changed MST 8.7 source {name}')
+    if hashes(project) != data['lean-sha256.txt']:
+        raise ValueError('Check the Lean source manifest')
+    data.update(project)
+    for name in ('gaps.md', 'reduction.md', 'seven.md', 'sevencheck.py', 'process.py', 'p2.py'):
+        data['notes/' + name] = read(folder / 'notes' / name)
+    targets = data['lean/targets.txt'].decode().splitlines()
+    audit = data['lean/Audit.lean'].decode()
+    raw = data['kernel-raw.txt'].decode()
+    if (len(set(targets)) != 57 or len(targets) != 57
+            or re.findall(r'^#check (\S+)$', audit, re.M) != targets
+            or re.findall(r'^#print axioms (\S+)$', audit, re.M) != targets
+            or re.findall(r'^PASS: (\S+) and its dependencies replayed at trust level zero\.$',
+                          raw, re.M) != targets
+            or not data['verification.txt'].endswith(data['kernel-raw.txt'])
+            or 'MST87.conjecture_8_7_dvd' not in targets):
+        raise ValueError('Check MST 8.7 targets and replay logs')
+    lean = folder / 'MST87-Conjecture-8.7-Lean.zip'
+    # The original replay snapshot has an earlier Korean README. Preserve it
+    # exactly, and check every source and record against the working tree.
+    digest = '3eb65562f95f79cd6d3093a47f1b880e2b24b68a074205feb70b58b02a1cd96a'
+    if hashlib.sha256(read(lean)).hexdigest() != digest:
+        raise ValueError('The original MST 8.7 replay archive has changed')
+    with ZipFile(lean) as z:
+        snapshot = {**data, 'README.ko.md': z.read('README.ko.md')}
+    build_archive(lean, snapshot, True)
+    for name in ('proof.pdf', 'proof.tex', 'README.md', 'computation.txt', 'check/parameters.py',
+                 'check/minimal.py', 'check/verify.cpp', 'check/verify.py', 'check/run.sh',
+                 'check/requirements.txt'):
+        data[name] = read(folder / name)
+    build_archive(folder / 'mst87-arxiv.zip', {'proof.tex': data['proof.tex']}, check)
+    guide = data['README.md'].decode()
+    repo = 'https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/'
+    for name in (folder.name + '.zip', 'mst87-arxiv.zip', lean.name):
+        guide = guide.replace('](' + name + ')', '](' + repo + folder.name + '/' + name + ')')
+    data['README.md'] = guide.encode()
+    data['check.sh'] = b'#!/usr/bin/env bash\nset -euo pipefail\nexec bash "$(dirname "$0")/lean/check.sh" "$@"\n'
+    data['SHA256SUMS.txt'] = hashes(data)
+    return data
+
+
 def kalita_saikia_contents(folder):
     """Collect the standalone manuscript, exact project sources and replay record."""
     files = ('README.md', 'proof.tex', 'proof.pdf', 'verification.txt',
@@ -438,6 +491,8 @@ def build(folder, check):
         lean, data = hook_contents(folder)
         build_archive(folder / 'hook-bias-lean.zip', lean, check)
         build_archive(folder / 'hook-bias-arxiv.zip', {'main.tex': data['paper/main.tex']}, check)
+    elif folder.name == 'maity-saikia-talukdar-8-7':
+        data = mst87_contents(folder, check)
     elif folder.name == 'kalita-saikia-6-1':
         data = kalita_saikia_contents(folder)
         build_archive(folder / 'kalita-saikia-arxiv.zip', {'proof.tex': data['proof.tex']}, check)
@@ -461,7 +516,8 @@ if __name__ == '__main__':
     args = parser.parse_args()
     slugs = sorted({p.parent.name for p in HERE.glob('*/Audit.lean')} |
                    {'dousse-kim-7-2', 'jha-prime-powers', 'ladder-box', 'hook-bias', 'a3-symbols',
-                    'lang-conjecture-vi', 'kalita-saikia-6-1'})
+                    'lang-conjecture-vi', 'kalita-saikia-6-1',
+                    'maity-saikia-talukdar-8-7'})
     for slug in args.problems or slugs:
         if slug not in slugs:
             parser.error(f'Unknown problem {slug}')

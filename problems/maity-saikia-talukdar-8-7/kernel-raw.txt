@@ -1,0 +1,70 @@
+Axiom: propext
+Axiom: Quot.sound
+Axiom: Classical.choice
+Transitive closure: 18711 declarations
+Absent from proof dependencies: [MST87.FiniteCriterion, MST87.ShortCriterion, MST87.Initial, MST87.ShortInitial, MST87.small_initial, MST87.first_23, MST87.short_extend, MST87.conjecture_8_7_of_inputs, MST87.conjecture_8_7_of_short_criterion, sorryAx, Lean.ofReduceBool, Lean.ofReduceNat]
+Rechecked 100 nonempty modules
+Rechecked 200 nonempty modules
+Rechecked 300 nonempty modules
+Rechecked 400 nonempty modules
+Rechecked 500 nonempty modules
+Rechecked 600 nonempty modules
+Rechecked 700 nonempty modules
+Modules with replayed declarations: 778
+PASS: MST87.t_stabilizes and its dependencies replayed at trust level zero.
+PASS: MST87.TT_clear and its dependencies replayed at trust level zero.
+PASS: MST87.dissection and its dependencies replayed at trust level zero.
+PASS: MST87.coeff_four and its dependencies replayed at trust level zero.
+PASS: MST87.theta_cubic and its dependencies replayed at trust level zero.
+PASS: MST87.psi_cubic and its dependencies replayed at trust level zero.
+PASS: MST87.A_four and its dependencies replayed at trust level zero.
+PASS: MST87.pick_eighteen and its dependencies replayed at trust level zero.
+PASS: MST87.short_reduction and its dependencies replayed at trust level zero.
+PASS: MST87.seventy_two and its dependencies replayed at trust level zero.
+PASS: MST87.equiv_seven and its dependencies replayed at trust level zero.
+PASS: MST87.euler_support and its dependencies replayed at trust level zero.
+PASS: MST87.euler_seventh and its dependencies replayed at trust level zero.
+PASS: MST87.Jacobi.support and its dependencies replayed at trust level zero.
+PASS: MST87.Jacobi.zero and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.product and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.class_one and its dependencies replayed at trust level zero.
+PASS: MST87.pairing and its dependencies replayed at trust level zero.
+PASS: MST87.pairing7 and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.quint1 and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.quint2 and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.quint3 and its dependencies replayed at trust level zero.
+PASS: MST87.Mixed.relation and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.mixed and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.params and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.denom_units and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.red_zero and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.two_square and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.proj_mul and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.Params.Repr.mul and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.Params.left and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.Params.right and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.Params.sections and its dependencies replayed at trust level zero.
+PASS: MST87.Septic.Certificate.finite_identity and its dependencies replayed at trust level zero.
+PASS: MST87.Septic.T.ftest and its dependencies replayed at trust level zero.
+PASS: MST87.Septic.T.atest and its dependencies replayed at trust level zero.
+PASS: MST87.Septic.T.ptest and its dependencies replayed at trust level zero.
+PASS: MST87.Septic.T.passedB and its dependencies replayed at trust level zero.
+PASS: MST87.Septic.T.passedR and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.quartic_zero and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.stars and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.proj_product and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.r_value and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.polynomial_end and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.project_top and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.simplify_rhs and its dependencies replayed at trust level zero.
+PASS: MST87.Seven.seventh_dissection and its dependencies replayed at trust level zero.
+PASS: MST87.short_all and its dependencies replayed at trust level zero.
+PASS: MST87.conjecture_8_7 and its dependencies replayed at trust level zero.
+PASS: MST87.all_three and its dependencies replayed at trust level zero.
+PASS: MST87.Gaps.mem_partitions and its dependencies replayed at trust level zero.
+PASS: MST87.Gaps.restricted_finite and its dependencies replayed at trust level zero.
+PASS: MST87.Gaps.restricted_count and its dependencies replayed at trust level zero.
+PASS: MST87.Gaps.original_finite and its dependencies replayed at trust level zero.
+PASS: MST87.Gaps.original_count and its dependencies replayed at trust level zero.
+PASS: MST87.conjecture_8_7_count and its dependencies replayed at trust level zero.
+PASS: MST87.conjecture_8_7_dvd and its dependencies replayed at trust level zero.
