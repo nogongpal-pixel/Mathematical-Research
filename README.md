@@ -40,7 +40,7 @@ For prime $n$, the Guo–Schlosser modulus $[n]\Phi_n(q)^3$ equals $\Phi_n(q)^4$
 ## Manuscripts
 
 **A · Jha’s series for π⁴ and its companion congruence**
-[PDF](paper/jha-equation-9.pdf) · [LaTeX](paper/main.tex) · [Lean](lean/) · [Second proof](secondary/) · [Current package](downloads/jha/jha-complete.zip) · [v1.1.0](https://github.com/nogongpal-pixel/Mathematical-Research/releases/tag/v1.1.0) · [v1.0.0](https://github.com/nogongpal-pixel/Mathematical-Research/releases/tag/v1.0.0)
+[PDF](paper/jha-equation-9.pdf) · [LaTeX](paper/main.tex) · [Lean](lean/) · [Second proof](secondary/) · [Current package](downloads/jha/jha-complete.zip) · [v1.1.0](downloads/v1.1.0/) · [v1.0.0](downloads/v1.0.0/)
 
 **B · Cyclotomic congruences, prime-power truncations and colored harmonic sums**
 [PDF](finite-congruences/paper/main.pdf) · [LaTeX](finite-congruences/paper/main.tex) · [Lean](finite-congruences/lean/) · [Prime-power proof](problems/jha-prime-powers/lean/) · [Exact calculations](finite-congruences/check/) · [한국어 안내](finite-congruences/README.md)
