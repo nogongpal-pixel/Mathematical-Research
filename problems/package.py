@@ -502,6 +502,13 @@ def build(folder, check):
         build_archive(folder / 'hook-bias-arxiv.zip', {'main.tex': data['paper/main.tex']}, check)
     elif folder.name == 'maity-saikia-talukdar-8-7':
         data = mst87_contents(folder, check)
+    elif folder.name == 'n-queens-universal':
+        extras = ('README.ko.md', 'boards.html', 'example-68.json', 'lean/construct.py',
+                  'lean/generate.py', 'lean/seeds.json', 'lean/QueensInsertion.lean',
+                  'lean/Conditions.lean', 'lean/Construction.lean', 'lean/Tail.lean',
+                  'lean/Range.lean', 'lean/Seeds.lean', 'lean/Matching.lean', 'lean/Bridge.lean')
+        data = standalone_contents(folder, 'Universal', 'queens-universal-source.zip', extras)
+        build_archive(folder / 'queens-universal-source.zip', {'proof.tex': data['proof.tex']}, check)
     elif folder.name == 'n-queens-insertion':
         data = standalone_contents(folder, 'QueensInsertion', 'queens-source.zip', ('README.ko.md',))
         build_archive(folder / 'queens-source.zip', {'proof.tex': data['proof.tex']}, check)
@@ -533,7 +540,7 @@ if __name__ == '__main__':
     slugs = sorted({p.parent.name for p in HERE.glob('*/Audit.lean')} |
                    {'dousse-kim-7-2', 'jha-prime-powers', 'ladder-box', 'hook-bias', 'a3-symbols',
                     'lang-conjecture-vi', 'kalita-saikia-6-1',
-                    'maity-saikia-talukdar-8-7', 'acko-4-5', 'n-queens-insertion'})
+                    'maity-saikia-talukdar-8-7', 'acko-4-5', 'n-queens-insertion', 'n-queens-universal'})
     for slug in args.problems or slugs:
         if slug not in slugs:
             parser.error(f'Unknown problem {slug}')

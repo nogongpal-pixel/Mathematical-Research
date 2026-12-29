@@ -20,11 +20,15 @@ For a single problem, use the **PDF** or **ZIP** links in the index. For a compl
 
 The complete and Lean-only packages for B include the separate prime-power project. The complete ZIP places it in <code>lean/prime-powers/</code>, and the Lean-only ZIP places it in <code>prime-powers/</code>. Run the checker there for all three congruences of Theorem 4.1. [Verification guide](../problems/README.md) · [Prime-power log](../problems/jha-prime-powers/verification.txt)
 
-## Research note
+## Research notes
 
 **[Central insertion for quarter-turn symmetric N-queens solutions](../problems/n-queens-insertion/)** · Jeongmu Ryu
 
 [PDF](../problems/n-queens-insertion/proof.pdf) · [Complete ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/n-queens-insertion/n-queens-insertion.zip) · [LaTeX](../problems/n-queens-insertion/proof.tex) · [Lean](../problems/n-queens-insertion/lean/QueensInsertion.lean) · [Replay](../problems/n-queens-insertion/verification.txt) · [한국어 해설](../problems/n-queens-insertion/README.ko.md)
+
+**[Quarter-turn symmetric N-queens solutions by central insertion](../problems/n-queens-universal/)** · Jeongmu Ryu
+
+[PDF](../problems/n-queens-universal/proof.pdf) · [Complete ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/n-queens-universal/n-queens-universal.zip) · [LaTeX](../problems/n-queens-universal/proof.tex) · [Lean](../problems/n-queens-universal/lean/Universal.lean) · [Replay](../problems/n-queens-universal/verification.txt) · [한국어 해설](../problems/n-queens-universal/README.ko.md)
 
 ## Research context and supplementary files
 

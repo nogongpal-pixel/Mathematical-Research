@@ -61,3 +61,10 @@ __pycache__/
 /problems/n-queens-insertion/proof.log
 /problems/n-queens-insertion/proof.out
 /problems/n-queens-insertion/proof.synctex.gz
+
+/problems/n-queens-universal/lean/.lake/
+/problems/n-queens-universal/proof.aux
+/problems/n-queens-universal/proof.log
+/problems/n-queens-universal/proof.out
+/problems/n-queens-universal/proof.synctex.gz
+/problems/n-queens-universal/lean/__pycache__/

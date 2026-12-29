@@ -1,0 +1,8 @@
+name = "queens_universal"
+version = "1.0.0"
+defaultTargets = ["Universal"]
+
+[[lean_lib]]
+name = "Universal"
+roots = ["Conditions", "QueensInsertion", "Construction", "Tail", "Range", "Seeds", "Matching", "Bridge", "Universal"]
+leanOptions = { warningAsError = true }

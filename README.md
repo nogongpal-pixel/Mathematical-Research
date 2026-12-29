@@ -72,7 +72,7 @@ For prime $n$, the Guo–Schlosser modulus $[n]\Phi_n(q)^3$ equals $\Phi_n(q)^4$
 **K · A positive expansion for the Andrews–Chan–Kim–Osburn overpartition series**
 [PDF](problems/acko-4-5/proof.pdf) · [LaTeX](problems/acko-4-5/proof.tex) · [arXiv ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/acko-4-5/acko-arxiv.zip) · [Lean](problems/acko-4-5/lean/) · [Kernel replay](problems/acko-4-5/verification.txt) · [한국어 해설](problems/acko-4-5/README.ko.md)
 
-## Research note
+## Research notes
 
 **[Central insertion for quarter-turn symmetric N-queens solutions](problems/n-queens-insertion/)** · Jeongmu Ryu
 
@@ -80,9 +80,15 @@ An exact test for insertion on every even-order symmetric solution, with a count
 
 [PDF](problems/n-queens-insertion/proof.pdf) · [LaTeX](problems/n-queens-insertion/proof.tex) · [Lean](problems/n-queens-insertion/lean/QueensInsertion.lean) · [Kernel replay](problems/n-queens-insertion/verification.txt) · [한국어 해설](problems/n-queens-insertion/README.ko.md) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/n-queens-insertion/n-queens-insertion.zip)
 
+**[Quarter-turn symmetric N-queens solutions by central insertion](problems/n-queens-universal/)** · Jeongmu Ryu
+
+For every $k\ge4$ a symmetric solution of order $4k$ survives central insertion. Together with the separate orders 12 and 13 this gives existence for every $n\ge12$ congruent to 0 or 1 modulo 4.
+
+[PDF](problems/n-queens-universal/proof.pdf) · [LaTeX](problems/n-queens-universal/proof.tex) · [Lean](problems/n-queens-universal/lean/Universal.lean) · [Kernel replay](problems/n-queens-universal/verification.txt) · [한국어 해설](problems/n-queens-universal/README.ko.md) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/n-queens-universal/n-queens-universal.zip)
+
 ## Verify one result
 
-The [combined kernel report](verification/) covers the twelve Lean projects for manuscripts A–K. The research note has its own Lean 4.19.0 replay. It includes the checked statements, source hashes, replay commands and remaining mathematical hypotheses.
+The [combined kernel report](verification/) covers the twelve Lean projects for manuscripts A–K. It includes the checked statements, source hashes, replay commands and remaining mathematical hypotheses. Each N-queens note has its own Lean 4.19.0 replay.
 
 With Git, Bash and [elan](https://github.com/leanprover/elan) installed, run the following from the repository root to check Ni’s Conjecture 3.1.
 

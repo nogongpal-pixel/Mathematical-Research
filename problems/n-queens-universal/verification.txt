@@ -1,0 +1,70 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+39 explicit matchings and 117 block extensions
+Board checks passed for k = 4...649, 1000, 5000, 10000 and separate boards 12, 13.
+Checking Conditions.lean
+Checking QueensInsertion.lean
+Checking Construction.lean
+Checking Tail.lean
+'Queens.tail_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Range.lean
+Checking Seeds.lean
+'Queens.base_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Matching.lean
+'Queens.universal_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bridge.lean
+Checking Universal.lean
+Queens.insertion_exists (k : Nat) (hk : 4 ≤ k) :
+  ∃ qs, Solution (4 * ↑k) qs ∧ Solution (4 * ↑k + 1) (enlarge (2 * ↑k) qs)
+'Queens.insertion_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Queens.ahrens (n : Nat) (hn : 12 ≤ n) (hav : n % 4 = 0 ∨ n % 4 = 1) : ∃ qs, Solution (↑n) qs
+'Queens.ahrens' depends on axioms: [propext, Classical.choice, Quot.sound]
+Queens.tail_spec (b h : Nat) (low : b ≤ h) (high : h ≤ 4 * b) (mod3 : (2 * h + 1) % 3 ≠ 0) :
+  ∃ ts,
+    ts.length = 2 * h + 1 ∧
+      (∀ (p : Queens.Edge),
+          p ∈ ts →
+            Queens.Valid (b + (2 * h + 1)) p ∧
+              2 * b < p.fst ∧ h < p.snd - p.fst ∧ p.fst + p.snd ≤ 4 * b + 3 * (2 * h + 1)) ∧
+        List.Pairwise Queens.Compatible ts
+'Queens.tail_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Queens.pick (k : Nat) (hk : 160 ≤ k) :
+  ∃ b h,
+    4 ≤ b ∧
+      b < k ∧
+        k = b + (2 * h + 1) ∧
+          b ≤ h ∧ Queens.cap b ≤ h ∧ h ≤ 4 * b ∧ (2 * h + 1) % 3 ≠ 0 ∧ 4 * b + 3 * (2 * h + 1) ≤ Queens.cap k
+'Queens.pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+Queens.extend (tails : Queens.TailClaim) {k b h M : Nat} (seed : Queens.Realized b M) (eq : k = b + (2 * h + 1))
+  (lo : b ≤ h) (fit : M ≤ h) (hi : h ≤ 4 * b) (mod3 : (2 * h + 1) % 3 ≠ 0)
+  (bound : 4 * b + 3 * (2 * h + 1) ≤ Queens.cap k) : Queens.Realized k (Queens.cap k)
+'Queens.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Queens.allOrders (tails : Queens.TailClaim) (small : ∀ (k : Nat), 4 ≤ k → k < 160 → Queens.Realized k (Queens.cap k))
+  (k : Nat) (hk : 4 ≤ k) : Queens.Realized k (Queens.cap k)
+'Queens.allOrders' depends on axioms: [propext, Classical.choice, Quot.sound]
+Queens.base_cases : Queens.Covered 4 160
+'Queens.base_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+Queens.universal_matching (k : Nat) (hk : 4 ≤ k) : Queens.Realized k (Queens.cap k)
+'Queens.universal_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+Queens.matching_solution {k : Nat} (ps : List Queens.Edge) (len : ps.length = k)
+  (val : ∀ (p : Queens.Edge), p ∈ ps → Queens.Valid k p) (ok : List.Pairwise Queens.Compatible ps) :
+  ∃ qs, Queens.Solution (4 * ↑k) qs ∧ Queens.Solution (4 * ↑k + 1) (Queens.enlarge (2 * ↑k) qs)
+'Queens.matching_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+Queens.insertion_exists (k : Nat) (hk : 4 ≤ k) :
+  ∃ qs, Queens.Solution (4 * ↑k) qs ∧ Queens.Solution (4 * ↑k + 1) (Queens.enlarge (2 * ↑k) qs)
+'Queens.insertion_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Queens.ahrens (n : Nat) (hn : 12 ≤ n) (hav : n % 4 = 0 ∨ n % 4 = 1) : ∃ qs, Queens.Solution (↑n) qs
+'Queens.ahrens' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rechecking from an initially empty kernel, trust level 0
+Axiom: propext
+Axiom: Quot.sound
+Axiom: Classical.choice
+Transitive closure: 2410 declarations
+PASS: Queens.tail_spec and its dependencies replayed at trust level zero.
+PASS: Queens.pick and its dependencies replayed at trust level zero.
+PASS: Queens.extend and its dependencies replayed at trust level zero.
+PASS: Queens.allOrders and its dependencies replayed at trust level zero.
+PASS: Queens.base_cases and its dependencies replayed at trust level zero.
+PASS: Queens.universal_matching and its dependencies replayed at trust level zero.
+PASS: Queens.matching_solution and its dependencies replayed at trust level zero.
+PASS: Queens.insertion_exists and its dependencies replayed at trust level zero.
+PASS: Queens.ahrens and its dependencies replayed at trust level zero.

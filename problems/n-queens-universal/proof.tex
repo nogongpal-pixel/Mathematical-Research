@@ -1,0 +1,482 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6.32in,textheight=9.04in]{geometry}
+\usepackage{tikz,etoolbox}
+\makeatletter
+\patchcmd{\@setauthors}{\MakeUppercase{\authors}}{\normalsize\authors}{}{\errmessage{Author style unavailable}}
+\makeatother
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Jeongmu Ryu},
+  pdftitle={Quarter-turn symmetric N-queens solutions by central insertion},
+  pdfkeywords={N-queens, Ahrens, quarter-turn symmetry, central insertion, Lean 4}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\project}{\href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/main/problems/n-queens-universal}{companion project}}
+\definecolor{ink}{HTML}{15334A}
+\definecolor{tint}{HTML}{E6EEF2}
+\definecolor{gridcolor}{HTML}{A8BCC8}
+\definecolor{rust}{HTML}{B23816}
+\definecolor{teal}{HTML}{006957}
+\newcommand{\board}[2]{%
+  \foreach \r in {1,...,#1} {
+    \foreach \c in {1,...,#1} {
+      \ifodd\numexpr\r+\c\relax
+         \fill[tint] (\c-1,\r-1) rectangle (\c,\r);
+      \fi
+    }
+    \node[font=\tiny\sffamily,ink] at (-.58,\r-.5) {\r};
+    \node[font=\tiny\sffamily,ink] at (\r-.5,-.59) {\r};
+  }
+  \ifnum#1=17
+    \fill[teal!18] (8,0) rectangle (9,17);
+    \fill[teal!18] (0,8) rectangle (17,9);
+  \fi
+  \foreach \i in {1,...,#1}
+    \draw[gridcolor,line width=.17pt] (0,\i)--(#1,\i) (\i,0)--(\i,#1);
+  \draw[ink,line width=.55pt] (0,0) rectangle (#1,#1);
+  \ifnum#1=16
+    \draw[teal,densely dashed,line width=.85pt] (8,0)--(8,16) (0,8)--(16,8);
+  \fi
+  \foreach \c [count=\r] in {#2}{
+    \pgfmathtruncatemacro{\vpos}{#1-7}
+    \ifnum\r=1 \def\dotcol{rust}\else
+    \ifnum\r=8 \def\dotcol{rust}\else
+    \ifnum\r=\vpos \def\dotcol{rust}\else
+    \ifnum\r=#1 \def\dotcol{rust}\else
+    \def\dotcol{ink}\fi\fi\fi\fi
+    \fill[\dotcol] (\c-.5,\r-.5) circle[radius=.275];
+  }
+  \ifnum#1=17
+    \filldraw[fill=teal,draw=white,line width=.4pt] (8.14,8.14) rectangle (8.86,8.86);
+  \fi
+}
+\microtypesetup{expansion=false}
+\begin{document}
+\title[Quarter-turn symmetric queens by central insertion]{Quarter-turn symmetric $N$-queens solutions\\ by central insertion}
+\author{Jeongmu Ryu}
+\date{December 29, 2026}
+\begin{abstract}
+For each $k\ge4$ we construct a quarter-turn symmetric solution of order
+$4k$ that remains a solution when a new row, column and queen are inserted
+at the center. A single matching controls both boards. We bound its largest
+pair sum so that a modular permutation can extend a smaller matching
+without creating any diagonal attacks. Together with separate solutions of
+orders 12 and 13, this proves the existence assertion of Ahrens's conjecture
+in Hexagon Problem~18(1). Both results are formalized in Lean~4.
+\end{abstract}
+\maketitle
+\section{Two consecutive orders}
+
+Number rows and columns of an $n\times n$ board from 1. A solution consists
+of $n$ queens with no two in the same row, column or diagonal. We call it
+\emph{symmetric} if the quarter turn $T_n(r,c)=(c,n+1-r)$ preserves the set.
+Every orbit has four cells except for the center of an odd board. Thus
+$n\equiv0$ or $1\pmod4$ is necessary.
+
+On a board of order $4k$, open a gap after row and column $2k$ by adding
+one to each coordinate greater than $2k$. Insert a queen at $(2k+1,2k+1)$
+and call the resulting placement $I(Q)$. Some symmetric solutions fail
+this test \cite{criterion}. We choose the starting placement to make it work.
+
+\begin{theorem}\label{main}
+For every integer $k\ge4$ there exists a symmetric solution $Q$ of order
+$4k$ for which $I(Q)$ is a symmetric solution of order $4k+1$.
+\end{theorem}
+
+\begin{corollary}[Ahrens, as formulated in {\cite[Problem~18(1)]{hex}}]\label{ahrens}
+For each integer $n\ge12$ with $n\equiv0$ or $1\pmod4$, a symmetric solution exists.
+\end{corollary}
+
+\begin{figure}[h]
+\centering
+\begin{minipage}[b]{.48\linewidth}\centering
+\begin{tikzpicture}[x=.300cm,y=-.300cm]
+\board{16}{9,11,13,3,10,2,5,1,16,12,15,7,14,4,6,8}
+\end{tikzpicture}
+
+\small (a) Order 16
+\end{minipage}\hfill
+\begin{minipage}[b]{.48\linewidth}\centering
+\begin{tikzpicture}[x=.28235cm,y=-.28235cm]
+\board{17}{10,12,14,3,11,2,5,1,9,17,13,16,7,15,4,6,8}
+\end{tikzpicture}
+
+\small (b) Order 17
+\end{minipage}
+\caption{The dashed lines open into the shaded row and column. The four
+orange dots form the orbit of $(8,1)$. The square marks the new queen.}
+\label{fig}
+\end{figure}
+\newpage
+
+\section{A matching for two boards}
+Pair the numbers $1,\ldots,2k$ using each number once. Write each pair as
+$(i,j)$ with $i<j$. For a matching $P$, put
+\[
+ D=\{j-i:(i,j)\in P\},\qquad S=\{i+j:(i,j)\in P\},\qquad
+ S-1=\{s-1:s\in S\}.
+\]
+Call $P$ \emph{admissible} if
+\begin{equation}\label{ad}
+ |D|=|S|=k,\qquad D\cap(S-1)=D\cap S=\varnothing.
+\end{equation}
+The even-board test using $D$ and $S-1$ occurs in \cite{oeis}. The extra
+test against $S$ lets us use the same pairs on the odd board.
+
+\begin{lemma}\label{bridge}
+An admissible matching yields both solutions in Theorem~\ref{main}.
+\end{lemma}
+\begin{proof}
+For each pair take the full orbit of $(2k+1-i,2k+1-j)$ on the even board.
+After insertion this initial cell is unchanged. Relative to the board center
+it is $(-u,-v)$ where $(u,v)=(i-\tfrac12,j-\tfrac12)$ before insertion and
+$(u,v)=(i,j)$ afterwards. The coordinate shift commutes with rotation
+between boards since opposite coordinates stay opposite. Each orbit
+therefore uses $\pm u,\pm v$ once on each axis. The matching keeps the
+rows and columns of different orbits disjoint.
+
+Label the two diagonal families by $r-c$ and $r+c-(n+1)$. In each family
+the four cells use the distinct labels $\pm(v-u),\pm(v+u)$. Their positive
+labels are $j-i,i+j-1$ before insertion and $j-i,i+j$ afterwards.
+Condition~\eqref{ad} prevents repetitions on each board. The central queen
+uses the vacant central lines and label zero in both families.
+\end{proof}
+
+For Figure~\ref{fig} the matching is $(1,8),(2,4),(3,7),(5,6)$. Its differences
+are $7,2,4,1$ and its sums are $9,6,10,11$. Neither the sums nor their
+predecessors occur among the differences.
+
+\section{Extending a matching}
+\begin{lemma}\label{extend}
+Let $P$ be admissible on $1,\ldots,2b$, with maximum pair sum $M$.
+Take integers $h,L$ with $M\le h\le4b$, $L=2h+1$ and $3\nmid L$.
+For $0\le t<L$ append the pairs
+\begin{equation}\label{block}
+ (x_t,y_t)=\big(2b+1+t,\ 2b+L+1+(2t\bmod L)\big).
+\end{equation}
+The resulting matching on $1,\ldots,2k$, where $k=b+L$, is admissible
+and its maximum sum is at most $3k+b$.
+\end{lemma}
+
+\begin{proof}
+As $L$ is odd, doubling permutes the residues modulo $L$. The two
+coordinates thus cover successive disjoint intervals of length $L$.
+The new differences are $L+t$ for $0\le t\le h$ and $t$ for $h<t\le2h$.
+Together they run once through $h+1,\ldots,3h+1$. All old differences
+and sums are at most $h$.
+
+The new sums are congruent to $4b+2+3t$ modulo $L$, hence distinct
+because $3\nmid L$. Even after subtracting one they are at least
+$4b+L+1=4b+2h+2\ge3h+2$. This separates them from all differences
+and from the old sums. Finally $x_t+y_t\le4b+3L=3k+b$.
+\end{proof}
+\newpage
+\section{Choosing the size of the smaller matching}
+At each step we bound the largest pair sum by a function that depends only on $k$.
+Write this bound as
+\[
+ B(k)=3k+\floor{k/6}.
+\]
+We prove that every $k\ge4$ admits a matching satisfying \eqref{ad} and $\max S\le B(k)$.
+The extra term $\floor{k/6}$ allows for the $b$ in the conclusion of Lemma~\ref{extend}.
+
+\begin{lemma}\label{choose}
+For $k\ge160$ one can choose $4\le b<k$ and an integer $h$ with
+\[
+ k=b+2h+1,\qquad 3\nmid(2h+1),\qquad B(b)\le h\le4b,\qquad
+ 3k+b\le B(k).
+\]
+\end{lemma}
+\begin{proof}
+Set
+\[
+ T=\floor{\frac{4(k-1)}9},\qquad
+ h=\begin{cases}T-1& T\equiv1\pmod3,\\T&\text{otherwise},\end{cases}
+ \qquad b=k-2h-1.
+\]
+The adjustment ensures $h\not\equiv1\pmod3$, so $3\nmid(2h+1)$.
+The floor loses at most $8/9$ and the adjustment at most one. Thus
+\[
+ \frac{4k-21}{9}\le h\le\frac{4(k-1)}9,\qquad
+ \frac{k-1}9\le b\le\frac{k+33}9.
+\]
+These give $4\le b<k$ and $h\le4b$, the latter being equivalent to
+$9h\le4(k-1)$. Also $b\le k/6$, which gives the last inequality of the lemma.
+Finally,
+\[
+ B(b)\le\frac{19b}6\le\frac{19(k+33)}{54}
+ \le\frac{4k-21}9\le h,
+\]
+where the third inequality amounts to $5k\ge753$.
+\end{proof}
+
+\begin{lemma}\label{finite}
+For $4\le k<160$ an admissible matching with maximum sum
+at most $B(k)$ exists.
+\end{lemma}
+\begin{proof}
+The appendix gives 39 matchings. For each index $b$ decode its pairs
+and check \eqref{ad} and $M_b=\max S\le B(b)$. The other 117 indices
+each require one application of Lemma~\ref{extend}. Here is the full finite
+test for the remaining indices, with $A$ the set of printed indices.
+\begin{quote}\small
+For each $k\in\{4,\ldots,159\}\setminus A$, start with an empty list.
+For each $b\in A$ with $b<k$, set $L=k-b$. If $L\equiv1$ or $5\pmod6$,
+put $h=(L-1)/2$. Record $b$ if $M_b\le h\le4b$ and $6b\le k$.
+Check that the list is nonempty.
+\end{quote}
+All 117 lists are nonempty. The condition $6b\le k$ ensures
+$3k+b\le B(k)$. For example, $k=27$ uses $b=4$, $L=23$ and
+$h=11=M_4$. The file \texttt{Seeds.lean} gives an explicit choice
+for every index and checks each instance in the kernel.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Apply strong induction, starting with Lemma~\ref{finite}. For $k\ge160$,
+choose $b,h$ by Lemma~\ref{choose}. The matching at $b$ has maximum
+sum at most $B(b)\le h$. Lemma~\ref{extend} produces the required matching
+at $k$ with maximum sum at most $3k+b\le B(k)$. Now apply
+Lemma~\ref{bridge}.
+\end{proof}
+
+\medskip
+\noindent\textbf{Example.}
+At $k=160$ the formula gives $T=70$, $h=69$, $L=139$ and $b=21$.
+The appendix gives a matching with $M_{21}=58$. In this step the old
+sums are at most 58, the new differences run from 70 to 208, and
+the new sums start at 225. The bound $3k+b=501$ is below $B(160)=506$.
+This single extension produces symmetric boards of orders 640 and 641.
+\newpage
+
+\section{Orders 12 and 13}
+\begin{proof}[Proof of Corollary~\ref{ahrens}]
+For $n\ge16$ in either allowed residue class, use Theorem~\ref{main}
+with $k=\floor{n/4}$. The remaining orders are 12 and 13. We list the column
+numbers of their queens in order of increasing row number.
+\[
+ \begin{aligned}
+ Q_{12}&=(5,3,11,6,12,9,4,1,7,2,10,8),\\
+ Q_{13}&=(3,8,13,5,10,2,7,12,4,9,1,6,11).
+ \end{aligned}
+\]
+The first is from \cite[p.~37]{hex}. In each list the entries $c_i$
+form a permutation and $c_{c_i}=n+1-i$, giving rotation symmetry.
+The respective sets of differences $i-c_i$ are
+\[
+ \{\pm1,\pm2,\pm3,\pm4,\pm7,\pm8\},\qquad
+ \{0,\pm1,\pm2,\pm4,\pm5,\pm6,\pm10\}.
+\]
+There is no repetition. The quarter turn interchanges the two diagonal
+directions, so both lists are solutions.
+\end{proof}
+
+The two lists are independent. Inserting into $Q_{12}$ would put
+$(1,5)$ and $(6,10)$ on the same diagonal \cite{criterion}. The existence
+result addresses part~1 of \cite[Problem~18]{hex}. The asymptotic
+enumeration asked for in part~2 is a separate question.
+
+\section{Formal verification}
+The \project{} uses Lean 4.19.0. The predicate
+\texttt{Queens.Solution} checks list length, coordinate bounds, closure
+under $T_n$ and pairwise separation. Separation excludes repeated cells.
+Closure implies invariance since $T_n^4$ is the identity.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Declaration in \texttt{Queens} & Mathematical content \\
+\midrule
+\texttt{matching\_solution} & Both boards from a single matching (Lemma~\ref{bridge})\\
+\texttt{tail\_spec}, \texttt{extend} & Construction and extension (Lemma~\ref{extend})\\
+\texttt{pick} & Choice of the smaller order (Lemma~\ref{choose})\\
+\texttt{base\_cases} & Finite certificates (Lemma~\ref{finite})\\
+\texttt{allOrders}, \texttt{universal\_matching} & Strong induction and the resulting matching\\
+\texttt{insertion\_exists}, \texttt{ahrens} & Theorem~\ref{main} and Corollary~\ref{ahrens}\\
+\bottomrule
+\end{tabular}
+\end{center}
+From the project directory, run \texttt{bash lean/check.sh}. Python
+checks that the generated file matches the data and tests sample boards.
+Lean checks the witnesses themselves and the induction. A fresh kernel
+then replays the nine declarations above and their dependencies at
+trust level zero. The only axioms used are \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\medskip
+\noindent\textbf{Authorship and status.}
+Jeongmu Ryu requested the investigation. OpenAI Codex developed the
+construction, wrote the paper and formalized the proof. This research
+draft makes no claim of priority or independent peer review.
+
+\begin{thebibliography}{3}
+\bibitem{hex}
+F.~Alderliefste (coord.),
+\emph{Forgotten open questions II: Twenty more problems from classical
+works, al-Batt\=an\={\i} to Ernst Steinitz},
+\href{https://hexagonmath.org/pdf/2612.08091v1\#page=38}{Hexagon 2612.08091v1}
+(2026), Problem~18, pp.~37--38.
+\bibitem{oeis}
+S.~Manyama, \href{https://oeis.org/A398960}{Sequence A398960},
+\emph{The On-Line Encyclopedia of Integer Sequences}, 2026.
+\bibitem{criterion}
+J.~Ryu, \href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/main/problems/n-queens-insertion}{\emph{Central insertion for quarter-turn symmetric $N$-queens solutions}},
+research note with Lean files, 2026.
+\end{thebibliography}
+\newpage
+\appendix
+\section{Explicit matchings}\label{certs}
+For a row indexed by $b$, start with $U=\{1,\ldots,2b\}$. Read the
+partner list from left to right. For each entry $j$, set $i=\min U$,
+check $j\in U$ and $i<j$, and remove both $i$ and $j$ after recording
+$(i,j)$. Each list has $b$ entries. $M_b$ is the largest sum $i+j$.
+A line with blank index continues the preceding list.
+
+For example, the list $8,4,7,6$ at $b=4$ decodes to
+$(1,8),(2,4),(3,7),(5,6)$. The fourth step takes $i=5$ because
+the second pair already used 4.
+
+\begin{center}
+\begingroup
+\fontsize{9.3}{12.4}\selectfont
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrl@{}}
+\toprule
+$b$ & $M_b$ & Partners $j$ in order of increasing $i$ \\
+\midrule
+4 & 11 & \texttt{8\enspace 4\enspace 7\enspace 6} \\
+\addlinespace[1.9pt]
+5 & 15 & \texttt{8\enspace 3\enspace 10\enspace 7\enspace 9} \\
+\addlinespace[1.9pt]
+6 & 16 & \texttt{11\enspace 6\enspace 12\enspace 10\enspace 8\enspace 9} \\
+\addlinespace[1.9pt]
+7 & 20 & \texttt{13\enspace 8\enspace 14\enspace 5\enspace 10\enspace 12\enspace 11} \\
+\addlinespace[1.9pt]
+8 & 22 & \texttt{12\enspace 16\enspace 4\enspace 14\enspace 10\enspace 15\enspace 13\enspace 11} \\
+\addlinespace[1.9pt]
+9 & 25 & \texttt{18\enspace 4\enspace 13\enspace 16\enspace 9\enspace 15\enspace 17\enspace 14\enspace 12} \\
+\addlinespace[1.9pt]
+10 & 28 & \texttt{20\enspace 12\enspace 6\enspace 19\enspace 17\enspace 18\enspace 9\enspace 14\enspace 16\enspace 15} \\
+\addlinespace[1.9pt]
+11 & 30 & \texttt{22\enspace 17\enspace 6\enspace 14\enspace 19\enspace 20\enspace 12\enspace 21\enspace 16\enspace 18\enspace 15} \\
+\addlinespace[1.9pt]
+12 & 33 & \texttt{24\enspace 16\enspace 6\enspace 23\enspace 21\enspace 22\enspace 20\enspace 13\enspace 11\enspace 18\enspace 19\enspace 17} \\
+\addlinespace[1.9pt]
+13 & 36 & \texttt{26\enspace 18\enspace 10\enspace 25\enspace 23\enspace 8\enspace 24\enspace 14\enspace 22\enspace 20\enspace 17\enspace 21\enspace 19} \\
+\addlinespace[1.9pt]
+14 & 38 & \texttt{28\enspace 20\enspace 14\enspace 27\enspace 25\enspace 9\enspace 26\enspace 18\enspace 22\enspace 24\enspace 13\enspace 23\enspace 21\enspace 19} \\
+\addlinespace[1.9pt]
+15 & 42 & \texttt{30\enspace 25\enspace 12\enspace 29\enspace 27\enspace 11\enspace 28\enspace 20\enspace 10\enspace 24\enspace 22\enspace 19\enspace 26\enspace 23\enspace 21} \\
+\addlinespace[1.9pt]
+16 & 43 & \texttt{32\enspace 27\enspace 10\enspace 31\enspace 29\enspace 11\enspace 30\enspace 22\enspace 12\enspace 28\enspace 25\enspace 21\enspace 24\enspace 26\enspace 20\enspace 23} \\
+\addlinespace[1.9pt]
+17 & 47 & \texttt{34\enspace 29\enspace 17\enspace 33\enspace 31\enspace 15\enspace 32\enspace 16\enspace 14\enspace 22\enspace 27\enspace 30\enspace 28\enspace 25\enspace 21\enspace 26\enspace 24} \\
+\addlinespace[1.9pt]
+18 & 50 & \texttt{36\enspace 31\enspace 18\enspace 35\enspace 33\enspace 20\enspace 34\enspace 17\enspace 14\enspace 12\enspace 29\enspace 30\enspace 27\enspace 32\enspace 26\enspace 25\enspace 28\enspace 24} \\
+\addlinespace[1.9pt]
+19 & 53 & \texttt{38\enspace 33\enspace 14\enspace 37\enspace 35\enspace 8\enspace 36\enspace 15\enspace 17\enspace 31\enspace 34\enspace 32\enspace 20\enspace 26\enspace 29\enspace 30\enspace 27\enspace 24\enspace 28} \\
+\addlinespace[1.9pt]
+20 & 56 & \texttt{40\enspace 35\enspace 15\enspace 39\enspace 37\enspace 14\enspace 38\enspace 21\enspace 19\enspace 17\enspace 33\enspace 36\enspace 34\enspace 22\enspace 32\enspace 31\enspace 26\enspace 28\enspace 30\enspace 29} \\
+\addlinespace[1.9pt]
+21 & 58 & \texttt{42\enspace 37\enspace 15\enspace 41\enspace 39\enspace 20\enspace 40\enspace 19\enspace 12\enspace 38\enspace 35\enspace 36\enspace 16\enspace 23\enspace 33\enspace 29\enspace 31\enspace 34\enspace 32\enspace 30\enspace 28} \\
+\addlinespace[1.9pt]
+22 & 61 & \texttt{44\enspace 39\enspace 16\enspace 43\enspace 41\enspace 17\enspace 42\enspace 20\enspace 12\enspace 40\enspace 37\enspace 38\enspace 15\enspace 35\enspace 23\enspace 31\enspace 36\enspace 30\enspace 32\enspace 34\enspace 29\enspace 33} \\
+\addlinespace[1.9pt]
+23 & 64 & \texttt{46\enspace 41\enspace 15\enspace 45\enspace 43\enspace 25\enspace 44\enspace 22\enspace 12\enspace 42\enspace 39\enspace 40\enspace 21\enspace 38\enspace 19\enspace 26\enspace 35\enspace 36\enspace 33\enspace 37\enspace 32\enspace 34} \\
+ & & \texttt{31} \\
+\addlinespace[1.9pt]
+24 & 67 & \texttt{48\enspace 43\enspace 14\enspace 47\enspace 45\enspace 27\enspace 46\enspace 15\enspace 23\enspace 44\enspace 41\enspace 16\enspace 42\enspace 20\enspace 28\enspace 37\enspace 40\enspace 35\enspace 39\enspace 33\enspace 38\enspace 30} \\
+ & & \texttt{36\enspace 34} \\
+\addlinespace[1.9pt]
+25 & 69 & \texttt{50\enspace 45\enspace 15\enspace 49\enspace 47\enspace 33\enspace 48\enspace 16\enspace 12\enspace 46\enspace 43\enspace 44\enspace 24\enspace 18\enspace 21\enspace 42\enspace 36\enspace 38\enspace 41\enspace 39\enspace 32\enspace 35} \\
+ & & \texttt{40\enspace 34\enspace 37} \\
+\addlinespace[1.9pt]
+26 & 72 & \texttt{52\enspace 47\enspace 18\enspace 51\enspace 49\enspace 36\enspace 50\enspace 20\enspace 27\enspace 48\enspace 45\enspace 14\enspace 46\enspace 26\enspace 24\enspace 33\enspace 43\enspace 40\enspace 44\enspace 37\enspace 42\enspace 41} \\
+ & & \texttt{39\enspace 35\enspace 32\enspace 38} \\
+\addlinespace[1.9pt]
+28 & 78 & \texttt{56\enspace 51\enspace 32\enspace 55\enspace 53\enspace 30\enspace 54\enspace 38\enspace 24\enspace 52\enspace 49\enspace 20\enspace 50\enspace 27\enspace 29\enspace 18\enspace 28\enspace 47\enspace 44\enspace 48\enspace 41\enspace 46} \\
+ & & \texttt{43\enspace 37\enspace 45\enspace 39\enspace 42\enspace 40} \\
+\addlinespace[1.9pt]
+30 & 82 & \texttt{60\enspace 55\enspace 34\enspace 59\enspace 57\enspace 14\enspace 58\enspace 37\enspace 25\enspace 56\enspace 53\enspace 27\enspace 54\enspace 33\enspace 28\enspace 18\enspace 51\enspace 29\enspace 48\enspace 52\enspace 45\enspace 49} \\
+ & & \texttt{50\enspace 47\enspace 41\enspace 46\enspace 40\enspace 43\enspace 44\enspace 42} \\
+\addlinespace[1.9pt]
+31 & 86 & \texttt{62\enspace 57\enspace 18\enspace 61\enspace 59\enspace 31\enspace 60\enspace 30\enspace 51\enspace 58\enspace 55\enspace 29\enspace 56\enspace 26\enspace 16\enspace 33\enspace 53\enspace 27\enspace 50\enspace 54\enspace 47\enspace 28} \\
+ & & \texttt{52\enspace 46\enspace 40\enspace 44\enspace 49\enspace 45\enspace 48\enspace 42\enspace 43} \\
+\addlinespace[1.9pt]
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+
+\newpage
+\begin{center}\textsc{Appendix A. Explicit matchings (continued)}\end{center}
+Use the same decoding rule, always pairing the smallest unused number
+with the next printed entry. The second column gives the actual maximum
+sum, which may be smaller than $B(b)$.
+
+\begin{center}
+\begingroup
+\fontsize{9.3}{12.4}\selectfont
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrl@{}}
+\toprule
+$b$ & $M_b$ & Partners $j$ in order of increasing $i$ \\
+\midrule
+32 & 99 & \texttt{8\enspace 4\enspace 7\enspace 6\enspace 38\enspace 40\enspace 42\enspace 44\enspace 46\enspace 48\enspace 50\enspace 52\enspace 54\enspace 56\enspace 58\enspace 60\enspace 62\enspace 64\enspace 37\enspace 39\enspace 41\enspace 43} \\
+ & & \texttt{45\enspace 47\enspace 49\enspace 51\enspace 53\enspace 55\enspace 57\enspace 59\enspace 61\enspace 63} \\
+\addlinespace[4.5pt]
+34 & 105 & \texttt{8\enspace 4\enspace 7\enspace 6\enspace 40\enspace 42\enspace 44\enspace 46\enspace 48\enspace 50\enspace 52\enspace 54\enspace 56\enspace 58\enspace 60\enspace 62\enspace 64\enspace 66\enspace 68\enspace 39\enspace 41\enspace 43} \\
+ & & \texttt{45\enspace 47\enspace 49\enspace 51\enspace 53\enspace 55\enspace 57\enspace 59\enspace 61\enspace 63\enspace 65\enspace 67} \\
+\addlinespace[4.5pt]
+37 & 112 & \texttt{7\enspace 17\enspace 45\enspace 64\enspace 42\enspace 70\enspace 10\enspace 18\enspace 67\enspace 69\enspace 36\enspace 25\enspace 56\enspace 71\enspace 63\enspace 73\enspace 54\enspace 50\enspace 44\enspace 46\enspace 60\enspace 57} \\
+ & & \texttt{31\enspace 74\enspace 55\enspace 72\enspace 47\enspace 66\enspace 39\enspace 68\enspace 58\enspace 52\enspace 65\enspace 59\enspace 53\enspace 62\enspace 61} \\
+\addlinespace[4.5pt]
+38 & 117 & \texttt{8\enspace 4\enspace 7\enspace 6\enspace 44\enspace 46\enspace 48\enspace 50\enspace 52\enspace 54\enspace 56\enspace 58\enspace 60\enspace 62\enspace 64\enspace 66\enspace 68\enspace 70\enspace 72\enspace 74\enspace 76\enspace 43} \\
+ & & \texttt{45\enspace 47\enspace 49\enspace 51\enspace 53\enspace 55\enspace 57\enspace 59\enspace 61\enspace 63\enspace 65\enspace 67\enspace 69\enspace 71\enspace 73\enspace 75} \\
+\addlinespace[4.5pt]
+39 & 121 & \texttt{8\enspace 4\enspace 7\enspace 6\enspace 45\enspace 47\enspace 49\enspace 51\enspace 53\enspace 55\enspace 57\enspace 59\enspace 61\enspace 63\enspace 65\enspace 67\enspace 69\enspace 71\enspace 73\enspace 75\enspace 77\enspace 44} \\
+ & & \texttt{46\enspace 48\enspace 50\enspace 52\enspace 54\enspace 56\enspace 58\enspace 60\enspace 62\enspace 64\enspace 66\enspace 68\enspace 70\enspace 72\enspace 74\enspace 76\enspace 78} \\
+\addlinespace[4.5pt]
+44 & 130 & \texttt{7\enspace 13\enspace 37\enspace 9\enspace 67\enspace 65\enspace 71\enspace 20\enspace 75\enspace 64\enspace 87\enspace 16\enspace 77\enspace 60\enspace 84\enspace 47\enspace 68\enspace 81\enspace 74\enspace 44\enspace 82\enspace 48} \\
+ & & \texttt{72\enspace 66\enspace 58\enspace 80\enspace 49\enspace 51\enspace 59\enspace 86\enspace 69\enspace 79\enspace 63\enspace 56\enspace 88\enspace 85\enspace 70\enspace 83\enspace 78\enspace 73\enspace 55\enspace 62\enspace 76\enspace 61} \\
+\addlinespace[4.5pt]
+45 & 139 & \texttt{8\enspace 3\enspace 10\enspace 7\enspace 9\enspace 52\enspace 54\enspace 56\enspace 58\enspace 60\enspace 62\enspace 64\enspace 66\enspace 68\enspace 70\enspace 72\enspace 74\enspace 76\enspace 78\enspace 80\enspace 82\enspace 84} \\
+ & & \texttt{86\enspace 88\enspace 90\enspace 51\enspace 53\enspace 55\enspace 57\enspace 59\enspace 61\enspace 63\enspace 65\enspace 67\enspace 69\enspace 71\enspace 73\enspace 75\enspace 77\enspace 79\enspace 81\enspace 83\enspace 85\enspace 87} \\
+ & & \texttt{89} \\
+\addlinespace[4.5pt]
+51 & 154 & \texttt{7\enspace 86\enspace 78\enspace 33\enspace 46\enspace 11\enspace 51\enspace 83\enspace 95\enspace 37\enspace 15\enspace 84\enspace 92\enspace 82\enspace 42\enspace 98\enspace 102\enspace 75\enspace 79\enspace 70\enspace 91\enspace 69} \\
+ & & \texttt{35\enspace 45\enspace 59\enspace 97\enspace 99\enspace 64\enspace 96\enspace 55\enspace 71\enspace 93\enspace 101\enspace 85\enspace 61\enspace 77\enspace 74\enspace 89\enspace 52\enspace 88\enspace 73\enspace 68\enspace 100\enspace 94} \\
+ & & \texttt{67\enspace 90\enspace 72\enspace 81\enspace 76\enspace 87\enspace 80} \\
+\addlinespace[4.5pt]
+52 & 161 & \texttt{11\enspace 6\enspace 12\enspace 10\enspace 8\enspace 9\enspace 60\enspace 62\enspace 64\enspace 66\enspace 68\enspace 70\enspace 72\enspace 74\enspace 76\enspace 78\enspace 80\enspace 82\enspace 84\enspace 86\enspace 88\enspace 90} \\
+ & & \texttt{92\enspace 94\enspace 96\enspace 98\enspace 100\enspace 102\enspace 104\enspace 59\enspace 61\enspace 63\enspace 65\enspace 67\enspace 69\enspace 71\enspace 73\enspace 75\enspace 77\enspace 79\enspace 81\enspace 83\enspace 85\enspace 87} \\
+ & & \texttt{89\enspace 91\enspace 93\enspace 95\enspace 97\enspace 99\enspace 101\enspace 103} \\
+\addlinespace[4.5pt]
+58 & 174 & \texttt{48\enspace 20\enspace 98\enspace 59\enspace 97\enspace 31\enspace 115\enspace 95\enspace 89\enspace 14\enspace 46\enspace 105\enspace 94\enspace 100\enspace 22\enspace 103\enspace 49\enspace 87\enspace 90\enspace 111\enspace 113\enspace 52} \\
+ & & \texttt{58\enspace 39\enspace 99\enspace 107\enspace 74\enspace 84\enspace 67\enspace 92\enspace 96\enspace 69\enspace 110\enspace 108\enspace 104\enspace 116\enspace 71\enspace 82\enspace 86\enspace 73\enspace 101\enspace 93\enspace 102\enspace 61} \\
+ & & \texttt{70\enspace 114\enspace 109\enspace 83\enspace 106\enspace 112\enspace 78\enspace 65\enspace 76\enspace 81\enspace 79\enspace 77\enspace 91\enspace 88} \\
+\addlinespace[4.5pt]
+59 & 183 & \texttt{13\enspace 8\enspace 14\enspace 5\enspace 10\enspace 12\enspace 11\enspace 68\enspace 70\enspace 72\enspace 74\enspace 76\enspace 78\enspace 80\enspace 82\enspace 84\enspace 86\enspace 88\enspace 90\enspace 92\enspace 94\enspace 96} \\
+ & & \texttt{98\enspace 100\enspace 102\enspace 104\enspace 106\enspace 108\enspace 110\enspace 112\enspace 114\enspace 116\enspace 118\enspace 67\enspace 69\enspace 71\enspace 73\enspace 75\enspace 77\enspace 79\enspace 81\enspace 83\enspace 85\enspace 87} \\
+ & & \texttt{89\enspace 91\enspace 93\enspace 95\enspace 97\enspace 99\enspace 101\enspace 103\enspace 105\enspace 107\enspace 109\enspace 111\enspace 113\enspace 115\enspace 117} \\
+\addlinespace[4.5pt]
+65 & 201 & \texttt{13\enspace 8\enspace 14\enspace 5\enspace 10\enspace 12\enspace 11\enspace 74\enspace 76\enspace 78\enspace 80\enspace 82\enspace 84\enspace 86\enspace 88\enspace 90\enspace 92\enspace 94\enspace 96\enspace 98\enspace 100\enspace 102} \\
+ & & \texttt{104\enspace 106\enspace 108\enspace 110\enspace 112\enspace 114\enspace 116\enspace 118\enspace 120\enspace 122\enspace 124\enspace 126\enspace 128\enspace 130\enspace 73\enspace 75\enspace 77\enspace 79\enspace 81\enspace 83\enspace 85\enspace 87} \\
+ & & \texttt{89\enspace 91\enspace 93\enspace 95\enspace 97\enspace 99\enspace 101\enspace 103\enspace 105\enspace 107\enspace 109\enspace 111\enspace 113\enspace 115\enspace 117\enspace 119\enspace 121\enspace 123\enspace 125\enspace 127\enspace 129} \\
+\addlinespace[4.5pt]
+66 & 205 & \texttt{13\enspace 8\enspace 14\enspace 5\enspace 10\enspace 12\enspace 11\enspace 75\enspace 77\enspace 79\enspace 81\enspace 83\enspace 85\enspace 87\enspace 89\enspace 91\enspace 93\enspace 95\enspace 97\enspace 99\enspace 101\enspace 103} \\
+ & & \texttt{105\enspace 107\enspace 109\enspace 111\enspace 113\enspace 115\enspace 117\enspace 119\enspace 121\enspace 123\enspace 125\enspace 127\enspace 129\enspace 131\enspace 74\enspace 76\enspace 78\enspace 80\enspace 82\enspace 84\enspace 86\enspace 88} \\
+ & & \texttt{90\enspace 92\enspace 94\enspace 96\enspace 98\enspace 100\enspace 102\enspace 104\enspace 106\enspace 108\enspace 110\enspace 112\enspace 114\enspace 116\enspace 118\enspace 120\enspace 122\enspace 124\enspace 126\enspace 128\enspace 130\enspace 132} \\
+\addlinespace[4.5pt]
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+
+\noindent
+The same 39 matchings are stored as explicit pairs in \texttt{lean/seeds.json}.
+For each matching one can check \eqref{ad} by counting the distinct
+entries in $D\cup S$ and $D\cup(S-1)$. Each count must equal $2b$.
+\end{document}

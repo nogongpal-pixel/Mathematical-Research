@@ -26,11 +26,15 @@ Each folder contains a PDF, LaTeX source, a statement audit, recorded Lean outpu
 
 The [combined replay guide](../verification/) includes a source manifest and additional checks of the dependencies of Lang, A₃ and the ladder box in an empty kernel.
 
-## Research note on symmetric queens
+## Research notes on symmetric queens
 
 [Central insertion](n-queens-insertion/) · [PDF](n-queens-insertion/proof.pdf) · [Lean](n-queens-insertion/lean/QueensInsertion.lean) · [Replay](n-queens-insertion/verification.txt) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/n-queens-insertion/n-queens-insertion.zip)
 
 This standalone project uses Lean 4.19.0 with no Mathlib dependency. Run `bash problems/check.sh n-queens-insertion` from the repository root or `bash lean/check.sh` inside the extracted ZIP. The replay covers all 17 theorems, including the necessary and sufficient condition for insertion and the counterexample.
+
+[Existence by central insertion](n-queens-universal/) · [PDF](n-queens-universal/proof.pdf) · [Lean](n-queens-universal/lean/Universal.lean) · [Replay](n-queens-universal/verification.txt) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/n-queens-universal/n-queens-universal.zip)
+
+This follow-up checks the construction and Ahrens’s existence statement in Hexagon Problem 18(1). Run `bash problems/check.sh n-queens-universal` from the repository root or `bash lean/check.sh` in the extracted ZIP. It uses Lean 4.19.0, Bash 4+, awk, diffutils and Python 3.10+. The kernel replays nine targets and their dependencies.
 
 ## Recheck a single ZIP
 

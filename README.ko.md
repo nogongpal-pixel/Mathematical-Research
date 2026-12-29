@@ -59,6 +59,12 @@ $n$이 소수이면 Guo–Schlosser 추측 3의 법은 $[n]\Phi_n(q)^3=\Phi_n(q)
 
 [PDF](problems/n-queens-insertion/proof.pdf) · [LaTeX](problems/n-queens-insertion/proof.tex) · [Lean](problems/n-queens-insertion/lean/QueensInsertion.lean) · [검증 기록](problems/n-queens-insertion/verification.txt) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/n-queens-insertion/n-queens-insertion.zip)
 
+**[중앙 삽입으로 만드는 90도 회전대칭 N-퀸 해](problems/n-queens-universal/README.ko.md)** · Jeongmu Ryu
+
+모든 $k\ge4$에서 중앙 삽입에 성공하는 $4k\times4k$ 배치를 구성합니다. 12×12와 13×13의 별도 해를 더해 아렌스의 존재 문제인 Hexagon 18번 1항을 증명합니다.
+
+[PDF](problems/n-queens-universal/proof.pdf) · [LaTeX](problems/n-queens-universal/proof.tex) · [Lean](problems/n-queens-universal/lean/Universal.lean) · [검증 기록](problems/n-queens-universal/verification.txt) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/n-queens-universal/n-queens-universal.zip)
+
 ## 한 문제만 다시 검증하기
 
 [전체 커널 검증 기록](verification/)에서 12개 프로젝트의 검증 범위, 소스 해시, 재현 명령 및 남은 가정을 확인할 수 있습니다.
