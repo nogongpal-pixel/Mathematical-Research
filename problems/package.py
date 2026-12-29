@@ -502,6 +502,9 @@ def build(folder, check):
         build_archive(folder / 'hook-bias-arxiv.zip', {'main.tex': data['paper/main.tex']}, check)
     elif folder.name == 'maity-saikia-talukdar-8-7':
         data = mst87_contents(folder, check)
+    elif folder.name == 'n-queens-insertion':
+        data = standalone_contents(folder, 'QueensInsertion', 'queens-source.zip', ('README.ko.md',))
+        build_archive(folder / 'queens-source.zip', {'proof.tex': data['proof.tex']}, check)
     elif folder.name == 'acko-4-5':
         data = standalone_contents(folder, 'ACKO', 'acko-arxiv.zip',
                                    ('README.ko.md', 'check_strings.py', 'strings.txt'))
@@ -530,7 +533,7 @@ if __name__ == '__main__':
     slugs = sorted({p.parent.name for p in HERE.glob('*/Audit.lean')} |
                    {'dousse-kim-7-2', 'jha-prime-powers', 'ladder-box', 'hook-bias', 'a3-symbols',
                     'lang-conjecture-vi', 'kalita-saikia-6-1',
-                    'maity-saikia-talukdar-8-7', 'acko-4-5'})
+                    'maity-saikia-talukdar-8-7', 'acko-4-5', 'n-queens-insertion'})
     for slug in args.problems or slugs:
         if slug not in slugs:
             parser.error(f'Unknown problem {slug}')

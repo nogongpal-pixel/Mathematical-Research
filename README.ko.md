@@ -51,6 +51,14 @@ $n$이 소수이면 Guo–Schlosser 추측 3의 법은 $[n]\Phi_n(q)^3=\Phi_n(q)
 - **J · 홀수 차이에 제한이 있는 오버파티션의 법 512 합동식 세 개** — [PDF](problems/maity-saikia-talukdar-8-7/proof.pdf) · [LaTeX](problems/maity-saikia-talukdar-8-7/proof.tex) · [arXiv ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/maity-saikia-talukdar-8-7/mst87-arxiv.zip) · [Lean](problems/maity-saikia-talukdar-8-7/lean/) · [커널 검증 기록](problems/maity-saikia-talukdar-8-7/verification.txt) · [한국어 해설](problems/maity-saikia-talukdar-8-7/README.ko.md)
 - **K · Andrews–Chan–Kim–Osburn 오버파티션 급수의 양의 계수 전개** — [PDF](problems/acko-4-5/proof.pdf) · [LaTeX](problems/acko-4-5/proof.tex) · [arXiv ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/acko-4-5/acko-arxiv.zip) · [Lean](problems/acko-4-5/lean/) · [커널 검증 기록](problems/acko-4-5/verification.txt) · [한국어 해설](problems/acko-4-5/README.ko.md)
 
+## 연구 노트
+
+**[90도 회전대칭 N-퀸 해의 중앙 삽입 조건](problems/n-queens-insertion/README.ko.md)** · Jeongmu Ryu
+
+짝수 크기의 회전대칭 해를 확대할 수 있는 필요충분조건을 증명합니다. 12×12에서 실패하는 예와 13×13의 별도 해를 Lean으로 검증했습니다.
+
+[PDF](problems/n-queens-insertion/proof.pdf) · [LaTeX](problems/n-queens-insertion/proof.tex) · [Lean](problems/n-queens-insertion/lean/QueensInsertion.lean) · [검증 기록](problems/n-queens-insertion/verification.txt) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/n-queens-insertion/n-queens-insertion.zip)
+
 ## 한 문제만 다시 검증하기
 
 [전체 커널 검증 기록](verification/)에서 12개 프로젝트의 검증 범위, 소스 해시, 재현 명령 및 남은 가정을 확인할 수 있습니다.
@@ -91,6 +99,6 @@ python3 -B check_strings.py
 bash check.sh
 ~~~
 
-저장소 전체를 복제한 경우 각 문제 페이지의 명령을 사용합니다. 논문 11편의 Lean 프로젝트 12개 모두 Lean과 Mathlib 4.24.0을 사용합니다. [소수 거듭제곱의 증명과 검증 기록](problems/jha-prime-powers/)은 별도 프로젝트에 있습니다.
+저장소 전체를 복제한 경우 각 문제 페이지의 명령을 사용합니다. 원고 A–K의 Lean 프로젝트 12개 모두 Lean과 Mathlib 4.24.0을 사용합니다. N-퀸 연구 노트는 Lean 4.19.0의 표준 라이브러리만 사용합니다. [소수 거듭제곱의 증명과 검증 기록](problems/jha-prime-powers/)은 별도 프로젝트에 있습니다.
 
 저자 Jeongmu RYU의 요청으로 OpenAI Codex가 수학적 논증, 논문, Lean 증명과 검증 스크립트를 작성했습니다. 원고와 발췌본은 연구 초안입니다. 커널 검증이 독립적인 동료 심사나 우선권을 보증하지는 않습니다.

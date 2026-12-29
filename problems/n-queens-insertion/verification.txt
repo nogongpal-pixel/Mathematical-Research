@@ -1,0 +1,71 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+✔ [2/3] Built QueensInsertion
+Build completed successfully.
+Queens.fits_enlarge {m : Int} {qs : List Queens.Cell} (h : Queens.Fits (2 * m) qs) :
+  Queens.Fits (2 * m + 1) (Queens.enlarge m qs)
+'Queens.fits_enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Queens.move_turn (m : Int) (p : Queens.Cell) :
+  Queens.turn (2 * m + 1) (Queens.move m p) = Queens.move m (Queens.turn (2 * m) p)
+'Queens.move_turn' depends on axioms: [propext, Quot.sound]
+Queens.center_turn (m : Int) : Queens.turn (2 * m + 1) (Queens.center m) = Queens.center m
+'Queens.center_turn' depends on axioms: [propext, Quot.sound]
+Queens.symmetric_enlarge {m : Int} {qs : List Queens.Cell} (h : Queens.Symmetric (2 * m) qs) :
+  Queens.Symmetric (2 * m + 1) (Queens.enlarge m qs)
+'Queens.symmetric_enlarge' depends on axioms: [propext, Quot.sound]
+Queens.distinct_lines {qs : List Queens.Cell} {p q : Queens.Cell} (hs : List.Pairwise Queens.Separate qs) (hp : p ∈ qs)
+  (hq : q ∈ qs) : p = q ∨ p.fst ≠ q.fst ∧ p.snd ≠ q.snd
+'Queens.distinct_lines' depends on axioms: [propext, Quot.sound]
+Queens.center_safe {m : Int} {qs : List Queens.Cell} {p : Queens.Cell} (h : Queens.Solution (2 * m) qs) (hp : p ∈ qs) :
+  Queens.Separate (Queens.center m) (Queens.move m p)
+'Queens.center_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+Queens.shift_ne (m : Int) {x y : Int} (h : x ≠ y) : Queens.shift m x ≠ Queens.shift m y
+'Queens.shift_ne' depends on axioms: [propext, Quot.sound]
+Queens.gap_shift (m x y : Int) :
+  Queens.gap (Queens.shift m x) (Queens.shift m y) = Queens.gap x y + if Queens.Crosses m x y then 1 else 0
+'Queens.gap_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Queens.pair_iff {p q : Queens.Cell} (m : Int) (hpq : Queens.Separate p q) :
+  Queens.Separate (Queens.move m p) (Queens.move m q) ↔ ¬Queens.Risk m p q
+'Queens.pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Queens.insertion_iff {m : Int} {qs : List Queens.Cell} (h : Queens.Solution (2 * m) qs) :
+  Queens.Solution (2 * m + 1) (Queens.enlarge m qs) ↔ List.Pairwise (fun a b => ¬Queens.Risk m a b) qs
+'Queens.insertion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Queens.valid12 : Queens.Solution 12 Queens.board12
+'Queens.valid12' depends on axioms: [propext, Quot.sound]
+Queens.collision12 :
+  (1, 5) ∈ Queens.board12 ∧
+    (6, 9) ∈ Queens.board12 ∧
+      Queens.move 6 (1, 5) = (1, 5) ∧
+        Queens.move 6 (6, 9) = (6, 10) ∧ Queens.Risk 6 (1, 5) (6, 9) ∧ ¬Queens.Separate (1, 5) (6, 10)
+'Queens.collision12' depends on axioms: [propext, Quot.sound]
+Queens.failed13 : ¬Queens.Solution 13 (Queens.enlarge 6 Queens.board12)
+'Queens.failed13' depends on axioms: [propext, Quot.sound]
+Queens.symmetric13 : Queens.Symmetric 13 (Queens.enlarge 6 Queens.board12)
+'Queens.symmetric13' depends on axioms: [propext, Quot.sound]
+Queens.success4 : Queens.Solution 4 Queens.board4 ∧ Queens.Solution 5 (Queens.enlarge 2 Queens.board4)
+'Queens.success4' depends on axioms: [propext, Quot.sound]
+Queens.not_always :
+  ¬∀ (k : Int) (ps : List Queens.Cell), Queens.Solution (2 * k) ps → Queens.Solution (2 * k + 1) (Queens.enlarge k ps)
+'Queens.not_always' depends on axioms: [propext, Quot.sound]
+Queens.valid13 : Queens.Solution 13 Queens.board13
+'Queens.valid13' depends on axioms: [propext, Quot.sound]
+Axiom: propext
+Axiom: Classical.choice
+Axiom: Quot.sound
+Transitive closure: 1569 declarations
+PASS: Queens.fits_enlarge and its dependencies replayed at trust level zero.
+PASS: Queens.move_turn and its dependencies replayed at trust level zero.
+PASS: Queens.center_turn and its dependencies replayed at trust level zero.
+PASS: Queens.symmetric_enlarge and its dependencies replayed at trust level zero.
+PASS: Queens.distinct_lines and its dependencies replayed at trust level zero.
+PASS: Queens.center_safe and its dependencies replayed at trust level zero.
+PASS: Queens.shift_ne and its dependencies replayed at trust level zero.
+PASS: Queens.gap_shift and its dependencies replayed at trust level zero.
+PASS: Queens.pair_iff and its dependencies replayed at trust level zero.
+PASS: Queens.insertion_iff and its dependencies replayed at trust level zero.
+PASS: Queens.valid12 and its dependencies replayed at trust level zero.
+PASS: Queens.collision12 and its dependencies replayed at trust level zero.
+PASS: Queens.failed13 and its dependencies replayed at trust level zero.
+PASS: Queens.symmetric13 and its dependencies replayed at trust level zero.
+PASS: Queens.success4 and its dependencies replayed at trust level zero.
+PASS: Queens.not_always and its dependencies replayed at trust level zero.
+PASS: Queens.valid13 and its dependencies replayed at trust level zero.

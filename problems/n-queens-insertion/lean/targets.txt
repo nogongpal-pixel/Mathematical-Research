@@ -1,0 +1,17 @@
+Queens.fits_enlarge
+Queens.move_turn
+Queens.center_turn
+Queens.symmetric_enlarge
+Queens.distinct_lines
+Queens.center_safe
+Queens.shift_ne
+Queens.gap_shift
+Queens.pair_iff
+Queens.insertion_iff
+Queens.valid12
+Queens.collision12
+Queens.failed13
+Queens.symmetric13
+Queens.success4
+Queens.not_always
+Queens.valid13

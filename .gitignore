@@ -55,3 +55,9 @@ __pycache__/
 /problems/acko-4-5/proof.log
 /problems/acko-4-5/proof.out
 /problems/acko-4-5/proof.synctex.gz
+
+/problems/n-queens-insertion/lean/.lake/
+/problems/n-queens-insertion/proof.aux
+/problems/n-queens-insertion/proof.log
+/problems/n-queens-insertion/proof.out
+/problems/n-queens-insertion/proof.synctex.gz

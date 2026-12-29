@@ -26,6 +26,12 @@ Each folder contains a PDF, LaTeX source, a statement audit, recorded Lean outpu
 
 The [combined replay guide](../verification/) includes a source manifest and additional checks of the dependencies of Lang, A₃ and the ladder box in an empty kernel.
 
+## Research note on symmetric queens
+
+[Central insertion](n-queens-insertion/) · [PDF](n-queens-insertion/proof.pdf) · [Lean](n-queens-insertion/lean/QueensInsertion.lean) · [Replay](n-queens-insertion/verification.txt) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/n-queens-insertion/n-queens-insertion.zip)
+
+This standalone project uses Lean 4.19.0 with no Mathlib dependency. Run `bash problems/check.sh n-queens-insertion` from the repository root or `bash lean/check.sh` inside the extracted ZIP. The replay covers all 17 theorems, including the necessary and sufficient condition for insertion and the counterexample.
+
 ## Recheck a single ZIP
 
 Install Git, [elan](https://github.com/leanprover/elan) and Bash. Download one ZIP from the [index](../README.md) and extract it into a new folder. For **Dousse–Kim 7.2** use the following commands in the extracted folder on Linux. For the Lean-only ZIP, omit `cd Lean`.
@@ -65,7 +71,7 @@ sha256sum -c SHA256SUMS.txt
 bash check.sh
 ```
 
-Lean and Mathlib are pinned to version 4.24.0. The first run needs network access to install the toolchain and Mathlib. The independent packages contain the local imports of the selected module, including shared definitions. For weight four, the package keeps the relative paths between the elimination scripts and Lean.
+For manuscripts A–K, Lean and Mathlib are pinned to version 4.24.0. The first run needs network access to install the toolchain and Mathlib. The independent packages contain the local imports of the selected module, including shared definitions. For weight four, the package keeps the relative paths between the elimination scripts and Lean.
 
 ## Recheck a clone
 

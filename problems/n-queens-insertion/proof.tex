@@ -1,0 +1,280 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6.32in,textheight=9.04in]{geometry}
+\usepackage{tikz,etoolbox}
+\makeatletter
+\patchcmd{\@setauthors}{\MakeUppercase{\authors}}{\normalsize\authors}{}{\errmessage{Author style unavailable}}
+\makeatother
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Jeongmu Ryu},
+  pdftitle={Central insertion for quarter-turn symmetric N-queens solutions},
+  pdfkeywords={N-queens, quarter-turn symmetry, central insertion, Lean 4}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\shift}{s_m}
+\newcommand{\ins}{I_m}
+\newcommand{\crosses}{\epsilon_m}
+\newcommand{\project}{\href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/main/problems/n-queens-insertion}{companion Lean project}}
+\definecolor{ink}{HTML}{15334A}
+\definecolor{tint}{HTML}{E6EEF2}
+\definecolor{gridcolor}{HTML}{A8BCC8}
+\definecolor{rust}{HTML}{B23816}
+\definecolor{teal}{HTML}{006957}
+\newcommand{\board}[1]{%
+  \foreach \r in {1,...,#1} {
+    \foreach \c in {1,...,#1} {
+      \ifodd\numexpr\r+\c\relax
+         \fill[tint] (\c-1,\r-1) rectangle (\c,\r);
+      \fi
+    }
+    \node[font=\tiny\sffamily,ink] at (-.52,\r-.5) {\r};
+    \node[font=\tiny\sffamily,ink] at (\r-.5,-.56) {\r};
+  }
+  \ifnum#1=13
+    \fill[teal!18] (6,0) rectangle (7,13);
+    \fill[teal!18] (0,6) rectangle (13,7);
+  \fi
+  \foreach \i in {1,...,#1}
+    \draw[gridcolor,line width=.17pt] (0,\i)--(#1,\i) (\i,0)--(\i,#1);
+  \draw[ink,line width=.55pt] (0,0) rectangle (#1,#1);
+}
+\newcommand{\queens}[1]{%
+  \foreach \c [count=\r] in {#1}
+    \fill[ink] (\c-.5,\r-.5) circle[radius=.21];
+}
+\newcommand{\pairdots}[1]{%
+  \foreach \c/\r in {5/1,#1/6}{
+    \filldraw[fill=rust,draw=white,line width=.65pt] (\c-.5,\r-.5) circle[radius=.33];
+  }
+}
+\begin{document}
+\title[Central insertion for symmetric queens]{Central insertion for quarter-turn symmetric\\ $N$-queens solutions}
+\author{Jeongmu Ryu}
+\date{December 29, 2026}
+\begin{abstract}
+Given a quarter-turn symmetric solution on a board of even order, insert a row
+and a column through the middle and put a queen at their intersection.
+We prove that the central queen is always safe. The construction fails precisely
+when two old queens have coordinate gaps differing by one and the insertion
+increases only the smaller gap. An explicit solution of order twelve exhibits
+this obstruction, although a different symmetric solution exists at order
+thirteen. We formalize the criterion and the examples in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{The construction}
+
+A solution on an $n\times n$ board is a set of $n$ cells, no two in the
+same row, column or diagonal. Number rows from top to bottom and columns
+from left to right, starting at one. Write
+\[
+  T_n(r,c)=(c,n+1-r).
+\]
+A solution $Q$ is \emph{quarter-turn symmetric} if $T_n(Q)=Q$.
+
+Every orbit of $T_n$ has size four except for the center cell on a board
+of odd order. Thus a symmetric solution of odd order necessarily contains
+the central queen. Ahrens's existence question, as presented in
+\cite[Problem~18, pp.~37--38]{hexagon}, asks whether a symmetric solution
+exists at every order $n\ge12$ with $n\equiv0,1\pmod4$. The orbit
+description suggests trying to pass from order $4k$ to order $4k+1$ by
+opening a space for the central queen.
+
+For $m\ge1$ define
+\[
+ \shift(x)=
+ \begin{cases}x & x\le m,\\ x+1 & x>m,\end{cases}
+ \qquad F_m(r,c)=(\shift(r),\shift(c)),\qquad z_m=(m+1,m+1).
+\]
+The proposed enlargement of a solution of order $2m$ is
+$\ins(Q)=F_m(Q)\cup\{z_m\}$. Its success can be tested on the original board.
+
+\section{An exact test}
+
+For two distinct cells $p=(r,c)$ and $q=(u,v)$ write
+$a=\abs{r-u}$ and $b=\abs{c-v}$. Say that the row gap \emph{crosses the
+middle} when $\min(r,u)\le m<\max(r,u)$, and use the analogous convention
+for columns.
+
+\begin{theorem}[Central insertion]\label{thm:main}
+Let $Q$ be a quarter-turn symmetric solution of order $2m$. Then
+$\ins(Q)$ is a quarter-turn symmetric solution of order $2m+1$ if and only
+if no pair of queens in $Q$ satisfies either condition below.
+\begin{enumerate}
+\item $b=a+1$ and only the row gap crosses the middle.
+\item $a=b+1$ and only the column gap crosses the middle.
+\end{enumerate}
+\end{theorem}
+
+\noindent
+In particular, the obstruction can be identified before moving any queen.
+The proof separates attacks involving the new queen from attacks between
+two old queens.
+
+\newpage
+\section{Proof of the criterion}
+
+\begin{lemma}\label{lem:center}
+The enlarged set has $2m+1$ cells, is invariant under $T_{2m+1}$, and
+contains no queen attacking $z_m$.
+\end{lemma}
+
+\begin{proof}
+The map $\shift$ is strictly increasing and skips the value $m+1$.
+Hence $F_m$ preserves distinct rows and columns, maps every old cell inside
+the enlarged board, and leaves the central row and column empty.
+Also
+\[
+ \shift(2m+1-x)=2m+2-\shift(x).
+\]
+It follows that $T_{2m+1}F_m=F_mT_{2m}$, and $T_{2m+1}$ fixes $z_m$.
+
+Suppose that $F_m(p)$ attacks $z_m$ on a diagonal. Its two coordinates
+are equal, or they add to $2m+2$. In the first case injectivity gives
+$r=c$. In the second, the displayed identity and injectivity give
+$c=2m+1-r$. If $r=c$ then $p$ and $T_{2m}(p)$ share a row. If
+$c=2m+1-r$ they share a column. The two queens are distinct since a
+quarter turn on an even board fixes no cell. Both cases contradict the
+hypothesis on $Q$.
+\end{proof}
+
+Define $\crosses(x,y)$ to be one if $\min(x,y)\le m<\max(x,y)$
+and zero otherwise. A gap changes according to
+\begin{equation}\label{eq:gap}
+ \abs{\shift(x)-\shift(y)}=\abs{x-y}+\crosses(x,y).
+\end{equation}
+Indeed, on one side of the middle either both coordinates shift or neither
+does. On opposite sides only the larger coordinate shifts.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:center} and injectivity, it remains to check diagonal
+attacks between images of old queens. Put $e_r=\crosses(r,u)$ and
+$e_c=\crosses(c,v)$. By \eqref{eq:gap}, the condition for such an attack is
+\[
+       a+e_r=b+e_c,\qquad\text{equivalently}\qquad b-a=e_r-e_c.
+\]
+The original pair is nonattacking, so $a\ne b$. The right side can
+therefore only be $1$ or $-1$. For $1$ we must have $(e_r,e_c)=(1,0)$
+and $b=a+1$. For $-1$ we must have $(e_r,e_c)=(0,1)$ and $a=b+1$.
+Conversely, either combination gives equal new gaps, hence a diagonal
+attack. This proves both directions.
+\end{proof}
+
+\section{Success and failure}
+
+We encode a placement by listing the column occupied in each row.
+For example, $(2,4,1,3)$ is a symmetric solution of order four. Inserting
+the central row and column gives $(2,5,3,1,4)$, a symmetric solution of
+order five.
+
+\begin{corollary}\label{cor:fail}
+Central insertion does not work for every quarter-turn symmetric solution
+of even order.
+\end{corollary}
+
+\begin{proof}
+The order-twelve placement in \cite[p.~37]{hexagon} has column list
+\[
+      Q_{12}=(5,3,11,6,12,9,4,1,7,2,10,8).
+\]
+Let $c_i$ denote the $i$th entry. The columns form a permutation
+with $c_{c_i}=13-i$ for every $i$. This verifies the quarter turn.
+The twelve values of $i-c_i$ are distinct, with set
+$\{\pm1,\pm2,\pm3,\pm4,\pm7,\pm8\}$. Rotation interchanges the two
+diagonal directions, so neither admits an attack.
+
+The queens $(1,5)$ and $(6,9)$ have gaps $(5,4)$. Only their column gap
+crosses the middle. Condition~(2) of Theorem~\ref{thm:main} applies.
+\end{proof}
+
+\newpage
+\begin{figure}[t]
+\centering
+\begin{minipage}[b]{.48\linewidth}
+\centering
+\begin{tikzpicture}[x=.351cm,y=-.351cm]
+\board{12}
+\draw[teal,densely dashed,line width=.85pt] (6,0)--(6,12) (0,6)--(12,6);
+\queens{5,3,11,6,12,9,4,1,7,2,10,8}
+\draw[rust,dashed,line width=.8pt] (4.5,.5)--(8.5,5.5);
+\pairdots{9}
+\end{tikzpicture}
+
+\small (a) Original gaps $(5,4)$
+\end{minipage}
+\hfill
+\begin{minipage}[b]{.48\linewidth}
+\centering
+\begin{tikzpicture}[x=.325cm,y=-.325cm]
+\board{13}
+\draw[rust,line width=1pt] (4,0)--(13,9);
+\queens{5,3,12,6,13,10,7,4,1,8,2,11,9}
+\fill[teal] (6.5,6.5) circle[radius=.33];
+\pairdots{10}
+\end{tikzpicture}
+
+\small (b) New gaps $(5,5)$
+\end{minipage}
+\caption{Each dot is a queen. The dashed midlines on the left open into
+the shaded row and column on the right. One attacking pair is highlighted.
+The new center queen at $(7,7)$ is safe.}
+\label{fig:pair}
+\end{figure}
+
+Figure~\ref{fig:pair} shows how the queen at $(6,9)$ moves to $(6,10)$
+while $(1,5)$ stays fixed. Both now lie on the line $c-r=4$.
+Quarter-turn symmetry survives the insertion.
+
+A different symmetric solution of order thirteen has column list
+\[
+ Q_{13}=(3,8,13,5,10,2,7,12,4,9,1,6,11).
+\]
+Here $c_{c_i}=14-i$ and the differences $i-c_i$ are precisely
+$0,\pm1,\pm2,\pm4,\pm5,\pm6,\pm10$.
+Thus Corollary~\ref{cor:fail} concerns a particular rule for extending a
+given solution. The general existence question in \cite{hexagon} remains
+outside the scope of this result.
+
+\section{Formal verification}
+
+The \project{} uses Lean 4.19.0 and its standard library. It encodes
+a placement as a list of integer pairs. The predicate \texttt{Solution}
+checks the number of cells, the bounds on each coordinate, closure under
+the quarter turn and pairwise separation. Two copies of the same cell
+would violate separation. Closure suffices for invariance because
+$T_n^4$ is the identity. The main declarations in the namespace
+\texttt{Queens} are as follows.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Declaration & Statement checked \\
+\midrule
+\texttt{center\_safe} & The central queen is safe from every old queen.\\
+\texttt{gap\_shift}, \texttt{pair\_iff} & The gap equation and the test for one pair.\\
+\texttt{insertion\_iff} & Both directions of Theorem~\ref{thm:main}.\\
+\texttt{valid12}, \texttt{collision12} & The original solution and its obstructing pair.\\
+\texttt{symmetric13}, \texttt{failed13} & Symmetry and failure of the enlarged placement.\\
+\texttt{not\_always} & The negation of universal success.\\
+\texttt{success4}, \texttt{valid13} & The successful example and the separate $Q_{13}$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Authorship and status.}
+Jeongmu Ryu requested this investigation. OpenAI Codex developed the
+argument, wrote the manuscript and formalized the proof. This research
+note makes no claim of priority or independent peer review.
+
+\begin{thebibliography}{1}
+\bibitem{hexagon}
+F.~Alderliefste (coord.),
+\emph{Forgotten open questions II: Twenty more problems from classical
+works, al-Batt\=an\={\i} to Ernst Steinitz}, Hexagon 2612.08091v1 (2026),
+Problem~18, pp.~37--38.
+\href{https://hexagonmath.org/pdf/2612.08091v1\#page=37}{\texttt{hexagonmath.org/pdf/2612.08091v1}}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,7 @@
+name = "queens_insertion"
+version = "1.0.0"
+defaultTargets = ["QueensInsertion"]
+
+[[lean_lib]]
+name = "QueensInsertion"
+leanOptions = { warningAsError = true }
