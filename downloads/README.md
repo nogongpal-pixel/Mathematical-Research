@@ -31,4 +31,4 @@ Manuscript B includes the [Singer–Zhao comparison](../finite-congruences/paper
 - [v1.1.0](v1.1.0/) includes both the series and Jha’s Conjecture 9.5.
 - [v1.0.0](v1.0.0/) covers the series only.
 
-The per-problem reading editions are organized under [problems](../problems/). The copies above omit personal details. The two tagged releases retain their original files.
+The per-problem reading editions are organized under [problems](../problems/). The current manuscripts and reading editions credit Jeongmu RYU. The archived copies above omit personal details. The two tagged releases retain their original files.

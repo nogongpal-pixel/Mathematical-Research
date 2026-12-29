@@ -87,4 +87,4 @@ The eleven manuscripts use twelve Lean projects, all pinned to Lean and Mathlib 
 
 ## Authorship and review
 
-The author requested the investigations. OpenAI Codex developed the mathematical arguments, wrote the manuscripts, and produced the Lean proofs and verification scripts. The papers and their reading editions are research drafts. Kernel checks do not establish priority or independent peer review.
+Jeongmu RYU requested the investigations. OpenAI Codex developed the mathematical arguments, wrote the manuscripts, and produced the Lean proofs and verification scripts. The papers and their reading editions are research drafts. Kernel checks do not establish priority or independent peer review.
