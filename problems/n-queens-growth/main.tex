@@ -1,0 +1,736 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6.38in,textheight=9.14in]{geometry}
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@setauthors}{\MakeUppercase{\authors}}{\normalsize\authors}{}{\errmessage{Author style unavailable}}
+\makeatother
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Jeongmu Ryu},pdftitle={The exponential growth of quarter-turn symmetric n-queens configurations},
+pdfkeywords={N-queens, quarter-turn symmetry, entropy, matchings, asymptotics}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Hq}{\mathcal H_{\rm q}}
+\newcommand{\ph}{\varphi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Real}{\mathcal R}
+\newcommand{\Op}{\mathcal O}
+\newcommand{\sq}{\mathcal S}
+\newcommand{\bignote}[1]{\medskip\noindent\textbf{#1.}\ }
+\linespread{1.055}\raggedbottom
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\title[Quarter-turn symmetric queens]{The exponential growth of quarter-turn\\ symmetric $n$-queens configurations}
+\author{Jeongmu Ryu}
+\date{December 29, 2026}
+\thanks{Research draft for review. Jeongmu Ryu requested the investigation.
+OpenAI Codex developed the argument, wrote the manuscript and produced
+the Lean formalization. See Section~\ref{formal} for scope and provenance.}
+\begin{abstract}
+Let $a(n)$ count nonattacking placements of $n$ queens on an $n\times n$
+board that are invariant under a quarter turn. For $n=4k$ and $n=4k+1$, we obtain
+$a(n)=(n\Lambda)^k\exp(o(k))$ with the same constant in both cases.
+We express $\Lambda$ as a supremum over finite rational matrices.
+The key reduction pairs distances from the center and imposes two
+diagonal exclusions on each pair. A weighted random matching gives the
+lower bound, and an entropy argument with auxiliary vertices gives the
+upper bound. A Lean~4 proof establishes the growth statement by rational
+inequalities. A separate argument using Simkin's results identifies
+$\Lambda$ with the ordinary queens constant in root normalization.
+\end{abstract}
+\maketitle
+
+\section{Two counts and one variational problem}
+Let $a(n)$ count sets of $n$ mutually nonattacking cells invariant under
+$(i,j)\mapsto(j,n+1-i)$. The board is labelled, so distinct sets are
+counted separately. Write $k=\lfloor n/4\rfloor$ and $B(n)=a(n)/2^k$.
+These are the sequences A033148 and A260189 \cite{oeis}. We study the
+growth question in \cite[Problem~18(2)]{hex}. Every orbit has size four
+except for a possible central queen. Thus $a(n)=0$ for $n\equiv2,3\pmod4$.
+
+For $q\ge1$, let $\mathcal G_q$ consist of the nonnegative rational
+$q\times q$ matrices $A$ with every row and column sum equal to one
+and every diagonal sum at most one. Diagonals in either direction
+end at the board boundary. For each such line $L$ put
+$r_L=1-\sum_{(i,j)\in L} A_{ij}$. Write $\ph(x)=-x\log x$, with
+$\ph(0)=0$, using natural logarithms. Define
+\begin{equation}\label{grid}
+ F(A)=\frac{1}{q}\left(\sum_{i,j}\ph(A_{ij})+\sum_L\ph(r_L)\right)
+               -\log q-3,\qquad
+ \Lambda=\sup_{q\ge1,\,A\in\mathcal G_q}\exp F(A).
+\end{equation}
+The sum includes both families, even when two lines have the same single
+cell. No solution count enters this definition.
+
+\begin{theorem}\label{main}
+As $k\to\infty$, for $n=4k$ or $4k+1$,
+\[
+ \frac{a(n)^{1/k}}{n}\longrightarrow\Lambda,\qquad
+ \frac{B(n)^{1/k}}{n}\longrightarrow\frac{\Lambda}{2},
+ \qquad \frac{13}{100}<\Lambda<\frac{249}{1250}.
+\]
+\end{theorem}
+In logarithmic form, $\log a(n)=k(\log n+\log\Lambda)+o(k)$.
+This leaves a factor $\exp(o(k))$ in the count. Write $Q(n)$ for the
+number of unrestricted nonattacking placements of $n$ queens.
+Section~\ref{sim} compares the two growth rates.
+Section~\ref{formal} states the integer inequalities verified in Lean.
+
+\newpage
+\section{Pairs of distances and their diagonal labels}
+
+Write $n=4k+r$ with $r\in\{0,1\}$ and put $c=1-r$. The positive distances to the center on either axis are
+$i-c/2$, $i\in P=[2k]$, where $[m]=\{1,\ldots,m\}$. A symmetric solution of odd
+order must have a central queen by the orbit sizes. A noncentral axis
+point shares a line with its half turn. A noncentral point with equal
+absolute coordinates shares a line with its quarter turn. Thus each
+noncentral orbit uses two distances $i<j$. For $u=i-c/2$, $v=j-c/2$,
+its two options are
+\[
+ \{(-u,-v),(-v,u),(u,v),(v,-u)\}\quad\text{and its transpose}.
+\]
+Each uses $\pm u,\pm v$ once on each axis. The pairs therefore partition $P$.
+
+Use a disjoint set $L=[4k]$ of positive diagonal labels. Introduce one
+real edge for each $i<j$ in $P$, namely
+\begin{equation}\label{edge}
+ e_{ij}=\{i,j\}_{P}\ \cup\ \{j-i,\ i+j-c\}_{L}.
+\end{equation}
+In centered coordinates the diagonals are indexed by $x-y$ and $x+y$.
+Each orbit uses both signs of both labels in each direction. Disjoint
+edges therefore give nonattacking orbits, and conversely. The odd
+center uses label zero. Both orientation choices are independent across
+pairs. Thus the count of matchings of $k$ real edges is precisely
+$B=B(n)$, and $\boxed{a(n)=2^k B}$.
+
+Write $\Real$ for the set of edges in \eqref{edge}. Every two distinct
+vertices occur together in at most three edges. Indeed, two primary
+vertices determine the edge. Two labels determine it too, since the
+smaller is the difference. With a primary $a$ and a label $d$, the other
+primary lies in $\{a+d,a-d,d+c-a\}$. No zero label is needed. A label
+with no incident edge may stay in $L$.
+
+\bignote{Example}
+For $n=16$ take $(1,8)$, $(2,4)$, $(3,7)$ and $(5,6)$. They use
+labels $(7,8)$, $(2,5)$, $(4,9)$ and $(1,10)$, respectively. All eight labels
+are different, so this one pairing gives $16$ placements. The
+orientation factor is therefore distinct from identifying solutions
+up to reflections of the entire board. For instance, changing the
+orientation of just $(1,8)$ leaves the other three orbits unchanged.
+Reflection in the main diagonal changes all four orientations at once.
+
+\bignote{Context}
+The restriction on residues and the divisibility by $2^k$ are classical
+\cite{hex,oeis}. Nielsen \cite{nielsen} uses the configurations fixed by
+rotation to study divisibility of $Q(n)$. Bowtell and Keevash
+\cite[Theorem~1.2]{bk} treat the toroidal count, where diagonal indices
+are taken modulo the board size. Here the boundary and the exact rotation
+condition both matter.
+
+Simkin \cite[Sections~4--5]{simkin} combines entropy, random placement
+and a final correction on the ordinary board. A typical placement
+argument for $Q(n)$ cannot give a count for this exact symmetry class
+just by restricting the limiting density. We work directly with the
+pairs in \eqref{edge}. Every primary must be covered, whereas exactly
+half of the diagonal labels will remain unused. This distinction governs
+both the correction in Section~\ref{complete} and the auxiliary vertices
+in Section~\ref{upper}.
+
+A recent proposal for permutations with extra exclusions
+\cite[Section~1]{arellano} assumes that two different cells share at
+most one vertex and uses separate row and column sets. Our model has
+one set of primaries. The pairs $(1,2)$ and $(2,3)$ share both primary
+$2$ and difference label $1$. The bounded number of edges through
+two vertices suffices for the one-step estimates below.
+
+\newpage
+\section{The continuous functional and its discrete weights}\label{weightssec}
+
+\bignote{Variational constant}
+Let $\sq=[-1/2,1/2]^2$. Use nonnegative densities $f$ constant on
+the cells of some equal square grid on $\sq$, invariant under the eight
+symmetries of the square, with both coordinate marginals uniform. Extend
+$f$ by zero outside. Both diagonal projections have the same even density
+\[
+ d(s)=\int_{\mathbb R} f(x,x+s)\,dx,\qquad -1\le s\le1.
+\]
+Require $d\le1$. Put $\ph(x)=-x\log x$ with $\ph(0)=0$, and set
+\begin{equation}\label{entropy}
+ \Hq(f)=-3+\int_{\sq}\ph(f)+4\int_0^1\ph(1-d(s))\,ds,\qquad
+ H_*=\sup_f\Hq(f).
+\end{equation}
+The factor four accounts for two projections and their two signs.
+We prove the count with $H_*$ and identify it with $\log\Lambda$ in
+Section~\ref{identify}.
+
+The supremum is unchanged if we require $f$ bounded away from zero
+and $d$ bounded away from one. Indeed, mix in an arbitrarily small
+positive proportion of the following three-by-three density from
+\cite[Observation~3.8]{simkin}:
+\[
+ \begin{pmatrix}.9&1.2&.9\\1.2&.6&1.2\\.9&1.2&.9\end{pmatrix}.
+\]
+Its diagonal density is linear between grid points and at most $.8$,
+as one sees by summing grid diagonals and dividing by three.
+Take a common refinement and use continuity of $\ph$ on bounded intervals.
+
+\bignote{Discretization}
+Fix any such strict $f$. At grid boundaries use the average of adjacent
+interior values. Write $x_i=(i-c/2)/n$, $f_e=f(x_i,x_j)$ for $e=e_{ij}$,
+$w_e=2f_e/n$. Put $\lambda_v=1$ on $P$, and
+$\lambda_\ell=\sum_{e\ni\ell}w_e$ on $L$.
+For some $\delta>0$ and all large $k$, uniformly in the indicated indices,
+\begin{align}
+ \sum_{e\ni i} w_e&=1+O(k^{-1})\quad(i\in P),&
+ \lambda_\ell&=d(\ell/n)+O(k^{-1})\le1-\delta, \label{weights}\\
+ \sum_e w_e&=k+O(1),&
+ \sum_e w_e\log f_e&=k\int_{\sq} f\log f+O(1).\label{energy}
+\end{align}
+To see this, the points $\pm x_i$ and, when $r=1$, zero, are exactly the
+centers of the $n$ coordinate intervals. On a fixed row each other distance
+appears twice. On the signed diagonal of label $\ell>0$ each incident
+edge gives two points. Deleting zero coordinates and equal absolute
+coordinates costs $O(1)$ points on a row or such a diagonal. Each line
+crosses boundedly many steps, so the normalized sums have error $O(1/n)$.
+For the last sum each edge gives eight points on the square, with only
+$O(n)$ points deleted. Throughout, constants may depend on this fixed $f$.
+
+For example, on a positive diagonal away from the center each surviving
+point corresponds to one of the two orientations of its pair. Each point
+has sampling weight $f_e/n$. Summing over the two points therefore gives
+$w_e$, with no additional factor of two. For the square sum, the eight
+points have combined weight $8f_e/n^2=(4/n)w_e$. This accounts for the
+different normalizations in \eqref{weights} and \eqref{energy}.
+\newpage
+\section{Random partial matchings}\label{random}
+
+Choose $T=k-\lceil k/\log^2 k\rceil$. At time $i$ after $i$ selections
+write $t=i/k$, $p=1-t$ and $p_v=1-t\lambda_v$. Thus $p_v=p$ on $P$,
+and $p_\ell\ge\delta$ on $L$. Vertices not covered yet are free.
+Let $\Op_i$ be the set of edges whose vertices are all free. The next
+edge is chosen from $\Op_i$ with probabilities $W_e/Z_i$, where
+\[
+ P_e(i)=\prod_{v\in e}p_v,\qquad W_e=w_e/P_e(i),\qquad
+ Z_i=\sum_{e\in\Op_i} W_e.
+\]
+For each free $v$ track
+\[
+ X_v(i)=\sum_{e\in\Op_i:\,v\in e}
+           \frac{w_e}{\prod_{u\in e\setminus\{v\}}p_u},
+ \qquad E_i=\max_v|X_v(i)-\lambda_v|.
+\]
+If a selection covers $v$, freeze $X_v$ at its pre-selection value.
+Stop at the first $E_i>k^{-1/4}$, freeze the process and output null
+symbols for remaining selections. The maximum includes frozen values.
+
+\begin{lemma}\label{track}
+For some $\beta>0$, the probability of stopping by $T$ is at most
+$\exp(-k^\beta)$ for all large $k$.
+\end{lemma}
+\begin{proof}
+All one-step estimates are conditional on the history $\F_i$. Before
+stopping exactly $2kp$ primaries are free. Their $X_v$ sum to $2pZ_i$,
+so $Z_i=k(1+O(E_i))>0$. For a free vertex its probability of being
+covered next is
+\begin{equation}\label{hazard}
+ h_v=\frac{X_v(i)}{p_vZ_i}=\frac{\lambda_v}{kp_v}
+           +O\left(\frac{E_i}{kp_v}\right).
+\end{equation}
+For two distinct free vertices the joint probability is $O((kp)^{-2})$
+by the bound of three incident edges and $W_e=O(1/(kp^2))$.
+
+Fix a term in $X_v$ indexed by $e$. On a hit at $v$ it freezes.
+On a hit at $e\setminus\{v\}$ missing $v$ it disappears, with probability
+$\sum_{u\in e\setminus\{v\}} h_u+O((kp)^{-2})$.
+Otherwise, with probability $1-O(1/(kp))$, it is multiplied by
+\[
+ 1+\sum_{u\in e\setminus\{v\}}\frac{\lambda_u}{kp_u}
+       +O((kp)^{-2}).
+\]
+The first-order terms cancel by \eqref{hazard}. Since $X_v=O(1)$,
+\[
+ \left|\E[\Delta X_v\mid\F_i]\right|
+ \le C E_i/(kp)+C/(kp)^2,\qquad |\Delta X_v|\le C/(kp^2).
+\]
+For the jump bound, when $v$ survives at most twelve summands disappear,
+each $O(1/(kp^2))$, and the increases total $O(1/(kp))$.
+The estimates also hold for frozen variables.
+
+Apply Azuma's inequality to partial sums of the centered increments.
+Their sum of squared jump bounds is $O(\log^8 k/k)$. A union bound over
+all times and vertices makes every centered sum at most $k^{-1/3}$ in
+absolute value except with probability $\exp(-k^\beta)$ for some $\beta>0$.
+Using \eqref{weights} and summing the drift, on that event of high probability
+\[
+ E_j\le 2k^{-1/3}+\sum_{i<j}\frac{C E_i}{k-i}
+ \le 2k^{-1/3}\exp\left(\sum_{i<T}\frac{C}{k-i}\right)<k^{-1/4}.
+\]
+Here the accumulated second error is $O(\log^2 k/k)$ and the exponential
+factor is polylogarithmic. This excludes a stop.
+\end{proof}
+\newpage
+\section{Completing a typical partial matching}\label{complete}
+
+For distinct primaries $a,b$, a selected edge $xy$ with an ordering
+$(x,y)$ is a candidate for a switch if $x,y\notin\{a,b\}$ and the four
+labels
+\begin{equation}\label{switch}
+ |a-x|,\quad a+x-c,\quad |b-y|,\quad b+y-c
+\end{equation}
+are distinct and free. When $a,b$ are free, we may delete $xy$ and add
+$ax,by$, covering two additional primaries. We count candidates for every
+$a,b$ even before we know which primaries will be left over.
+
+\begin{lemma}\label{absorb}
+With probability at least $1-\exp(-k^{\beta'})$ for some $\beta'>0$,
+the process reaches $T$ without stopping and the resulting matching
+can be completed with at most $3(k-T)$ single-edge edits.
+\end{lemma}
+\begin{proof}
+Fix $a,b$. Let $A_i$ count ordered candidates after $i$ steps. A given
+label in \eqref{switch} fixes $x$ or $y$ up to two possibilities each.
+Indeed among $a-d$ and $d+c-a$ at most one is positive, and the other
+possible partner is $a+d$. Since the selected edges form a matching,
+each primary occurs at most once as a first endpoint, and at most once
+as a second endpoint. Hence one newly occupied label destroys at most
+four candidates. One new edge contributes at most two orientations.
+Thus $|\Delta A_i|=O(1)$. By \eqref{hazard} each existing candidate
+is lost with probability $O(1/k)$, since its labels have $p_\ell\ge\delta$.
+
+For some fixed small $\tau>0$ and $i<\tau k$, there is a probability
+bounded below by a positive constant of creating at least one candidate.
+To prove this, consider all $x<y$ outside $\{a,b\}$. Require all six
+labels of $ax,by,xy$ to be distinct. Within each pair the two labels
+are already distinct. Between different pairs, splitting the absolute
+values into signs reduces each equality to a nontrivial linear equation
+in $x,y$, since one variable occurs on only one side. Thus $O(k)$
+choices are excluded. Each covered primary excludes $O(k)$ more choices
+of $x,y$ and each occupied label excludes $O(k)$ choices by the same
+linear equations. There remain $\Omega(k^2)$ choices if $\tau$ is
+small enough. Each gives an open edge of selection probability
+$\Omega(k^{-2})$, by positivity of $f$, $P_e(i)\le1$ and $Z_i=O(k)$.
+Selecting it leaves the four replacement labels free.
+
+Consequently, before stopping, for constants $c_0,C>0$ independent
+of $a,b$,
+\[
+ \E[\Delta A_i\mid\F_i]\ge c_0\mathbf1_{\{i<\tau k\}}-C A_i/k.
+\]
+Let $\xi_i=\Delta A_i-\E[\Delta A_i\mid\F_i]$, using zero increments
+after stopping. On paths without a stop, iteration with $q=1-C/k$ yields
+\[
+ A_T\ge c_0\sum_{0\le i<\tau k}q^{T-1-i}
+               +\sum_{i<T}q^{T-1-i}\xi_i .
+\]
+The first sum with its coefficient is $\Omega(k)$. The deterministic
+weights on the martingale differences are at most one. Azuma's
+inequality and a union bound over $a,b$, together with Lemma~\ref{track},
+give $\Omega(k)$ candidates for every pair simultaneously except
+with the stated probability.
+
+Pair the $2(k-T)$ uncovered primaries arbitrarily and perform a switch
+for each pair. Each switch removes one original edge and occupies at most
+four new labels. This destroys at most $2+4\cdot4$ original candidates
+for any later pair. As $k-T=o(k)$, every step remains possible.
+\end{proof}
+
+The completion can be made deterministic by always taking the first
+available pair and candidate in fixed orders. To maintain the lower
+bound on the number of candidates, it suffices to keep track of the
+original candidates that survive all switches. Newly created candidates
+can be ignored. This is why no new random choices are needed during
+completion.
+\newpage
+
+\section{Counting the successful outputs}\label{lower}
+
+Let $Y$ be the ordered sequence of $T$ outputs, including nulls after
+a stop. Write $\HH$ for Shannon entropy with natural logarithms.
+We first obtain the unconditional selection probabilities needed in
+the entropy chain rule.
+
+\begin{lemma}\label{survive}
+Uniformly over $e\in\Real$ and $i<T$,
+\[
+ \Prob(Y_{i+1}=e)=\frac{w_e}{k}\left(1+O(k^{-1/5})\right).
+\]
+\end{lemma}
+\begin{proof}
+Put $s_i=\Prob(e\in\Op_i)$, keeping open edges frozen after a stop.
+For an open edge before stopping, \eqref{hazard} and the two-vertex
+bound show that its probability of disappearing at this step is
+\[
+ \sum_{v\in e}\frac{\lambda_v}{kp_v}
+       +O\left(\frac{k^{-1/4}}{kp}+\frac{1}{(kp)^2}\right).
+\]
+The leading sum is $1-P_e(i+1)/P_e(i)+O((kp)^{-2})$ by expanding
+the product. Hence, using Lemma~\ref{track},
+\[
+ s_{i+1}=s_i\,\frac{P_e(i+1)}{P_e(i)}
+  +O\left(\frac{k^{-1/4}}{kp}+\frac{1}{(kp)^2}+\exp(-k^\beta)\right).
+\]
+The ratios are at most one and $s_0=P_e(0)=1$. The accumulated absolute
+error is $O(k^{-1/4}\log\log k+\log^2 k/k)$. Since
+$P_e(i)\ge\delta^2/\log^4 k$, the relative error is $O(k^{-1/5})$.
+On an open, unstopped history the selection probability is
+$w_e/(P_e(i)Z_i)$. Use $Z_i=k(1+O(k^{-1/4}))$ and discard the
+exponentially small stopping probability to conclude.
+\end{proof}
+
+On an actual selection, conditional self-information is
+$\log Z_i-\log w_e+\sum_{v\in e}\log p_v$. A forced null contributes zero.
+The chain rule, Lemma~\ref{survive} and \eqref{energy} give
+\begin{align*}
+ \HH(Y)={}& T\log(kn/2)-\frac{T}{k}\sum_e w_e\log f_e
+                +2\sum_{i<T}\log(1-i/k)\\
+ &+\sum_{\ell\in L}\frac{\lambda_\ell}{k}
+       \sum_{i<T}\log(1-\lambda_\ell i/k)+o(k).
+\end{align*}
+Indeed all terms per choice are $O(\log k)$, so an $O(k^{-1/5})$
+relative error in the marginal probabilities contributes $o(k)$.
+The primary sum with its factor two is $-2k+o(k)$ by Stirling.
+The label sums are uniform Riemann sums since $\lambda_\ell\le1-\delta$.
+Using $\int_0^1 u\log(1-ut)\,dt=-u+\ph(1-u)$ and
+$\sum_\ell\lambda_\ell=2k+O(1)$, they give
+$-2k+4k\int_0^1\ph(1-d(s))\,ds+o(k)$ by \eqref{weights}. Thus
+\[
+ \HH(Y)=k\big(\log(kn/2)-1+\Hq(f)\big)+o(k).
+\]
+
+Fix deterministic completion choices on successful histories. Each full
+matching has at most $(O(k^2))^{O(k-T)}=\exp(o(k))$ possible unordered
+preimages by Lemma~\ref{absorb}, each with at most $T!$ orders. Failure
+costs $o(k)$ in entropy since the entire support has size $\exp(O(k\log k))$.
+Splitting by the success indicator costs at most $\log 2$. Hence
+\[
+ \log B\ge\HH(Y)-\log(T!)-o(k)
+        = k\big(\log(n/2)+\Hq(f)\big)+o(k).
+\]
+Here $k-T=o(k/\log k)$. Take the lower limit first for fixed $f$, then
+the supremum. In particular $\log B\ge k\log k-O(k)$.
+\newpage
+\section{Upper bound by pairing the unused labels}\label{upper}
+
+Add $2k$ auxiliary vertices and every two-element edge joining an
+auxiliary vertex to a label. Each original matching of size $k$ uses
+exactly $2k$ labels, so it admits $(2k)!$ perfect completions by
+bijection with the unused labels. Conversely all perfect matchings of
+this enlarged system arise this way, since every primary must be covered.
+The numbers of edges per perfect matching and of vertices are
+$K=3k$ and $V=8k$, respectively.
+
+Choose a uniform perfect matching $M$ of the enlarged system.
+Write $q_e=\Prob(e\in M)$ for each candidate edge, real or auxiliary.
+For a label $\ell$ let
+\[
+ u_\ell=\sum_{e\in\Real:\,\ell\in e}q_e,\qquad z_\ell=1-u_\ell.
+\]
+Each auxiliary edge at $\ell$ has probability $z_\ell/(2k)$.
+
+\bignote{Small sets of edges}
+Any $O(k)$ candidate edges have total $q$-mass $o(k)$ uniformly
+for a fixed implied constant. The auxiliary contribution is $O(1)$.
+For the real edges, subadditivity of entropy on their indicators gives
+\[
+ \log B\le\sum_{e\in\Real}\big(\ph(q_e)+\ph(1-q_e)\big)
+ \le \sum_{e\in\Real}\ph(q_e)+k.
+\]
+Here the real matching is uniform and $\ph(1-x)\le x$. If $Ck$ real
+edges have mass $s$, their contribution to the last sum is at most
+$Ck/\mathrm e$. By concavity the rest contribute at most
+$(k-s)\log(2k^2/(k-s))\le(k-s)\log k+O(k)$, with the continuous
+interpretation at $s=k$. The lower bound of Section~\ref{lower} implies
+$s=O(k/\log k)$.
+
+\bignote{Random exposure}
+Order the edges of $M$ uniformly at random as $E_1,\ldots,E_K$.
+After $i$ exposures put $p=(K-i)/K$. On edges disjoint from the
+exposed vertices use reference weights $q_e p^{-|e|}$ of total $Z'_i$.
+For a fixed $M$, call a candidate exceptional if two of its vertices
+belong to a single member of $M$. There are only $O(k)$ exceptional
+candidates. Indeed the members contain $O(k)$ vertex pairs, each in at
+most three candidates even after augmentation. A nonexceptional edge
+meets $|e|$ different members, so its probability of remaining available
+given $M$ is $(K-i)_{|e|}/(K)_{|e|}\le p^{|e|}$, using falling factorials.
+By the uniform mass bound,
+\[
+ \E Z'_i\le K(1+\eta_k p^{-4}),\qquad \eta_k=O(1/\log k).
+\]
+Consequently $\sum_{i<K}\log\E Z'_i\le K\log K+o(k)$. Indeed the
+average error is bounded by $\int_0^1\log(1+\eta_k x^{-4})\,dx=o(1)$
+by monotonicity in $x$ and dominated convergence, using the integrable
+majorant $\log 2-4\log x$ once $\eta_k\le1$.
+
+Normalize the reference weights to probabilities. They are positive
+on the conditional support of $E_{i+1}$. Its conditional entropy is
+at most the expected negative log of this reference probability.
+Apply Jensen to $\log Z'_i$ and use $\E|E_{i+1}|=V/K$ to obtain
+\begin{align*}
+ \log B+\log((2k)!)+\log(K!)
+ &\le \sum_{i<K}\log\E Z'_i+\sum_e\ph(q_e)
+            +\frac VK\sum_{j=1}^K\log(j/K)\\
+ &\le K\log K+\sum_e\ph(q_e)-V+o(k).
+\end{align*}
+The auxiliary part of the entropy sum is
+$2k\log(2k)+\sum_\ell\ph(z_\ell)$. Stirling's formula gives
+\begin{equation}\label{upperbound}
+ \log B\le \sum_{e\in\Real}\ph(q_e)+\sum_{\ell\in L}\ph(z_\ell)-3k+o(k).
+\end{equation}
+\newpage
+\section{From the matching to the same continuous entropy}\label{identify}
+
+Independently orient each real edge of the uniform matching with
+probabilities $1/2,1/2$. On the $n\times n$ grid in $\sq$ set $f_n$
+equal to $n$ times the probability that the associated board cell contains
+a queen. The marginals are uniform since each row and column contains
+one queen. Each real edge $e$ corresponds to eight cells, four per
+orientation, on all of which $f_n=nq_e/2$. The center cell has density
+$n$ when $r=1$. Hence $f_n$ is invariant under all square symmetries and
+\begin{equation}\label{fn}
+ \frac n4\int_{\sq}\ph(f_n)=
+ \sum_{e\in\Real}\ph(q_e)+k\log 2-\frac n4\log n.
+\end{equation}
+
+Write $d_n$ for the diagonal projection density of $f_n$. A cell with
+occupancy probability $P$ centered on the diagonal $s=j/n$ contributes
+$P\max(0,1-n|s-j/n|)$, by intersecting that cell with a line of slope
+one. Thus $d_n$ interpolates linearly between mesh points. In either
+orientation an edge using label $j$ contributes one queen to the
+positive signed diagonal $j$. Consequently
+\[
+ d_n(0)=r,\qquad d_n(j/n)=u_j\quad(1\le j<n),\qquad d_n(1)=0.
+\]
+For even $n$ the extra label $n$ has $u_n=0$. We have $d_n\le1$,
+so $f_n$ is admissible in \eqref{entropy}. By concavity of $\ph$ on
+each interpolation interval and the vanishing endpoint entropies,
+\[
+ n\int_0^1\ph(1-d_n(s))\,ds\ \ge\ \sum_{\ell\in L}\ph(z_\ell).
+\]
+Combine this with \eqref{fn}, \eqref{upperbound} and $a(n)=2^k B$ to obtain
+\[
+ \log a(n)\le\frac n4\big(\log n+\Hq(f_n)\big)+3r/4+o(k)
+       \le k(\log n+H_*)+o(k).
+\]
+Section~\ref{lower} gives the matching lower limit.
+
+\bignote{Comparing the two variational problems}
+For any $A\in\mathcal G_q$, put density $qA_{ij}$ on its grid cells.
+It has uniform coordinate marginals. By the same interpolation argument,
+each diagonal density $d_\pm$ is at most one. For a density without
+square symmetry replace the last term of \eqref{entropy} by
+$\sum_{\pm}\int_{-1}^1\ph(1-d_\pm(s))\,ds$. Concavity on each mesh
+interval shows that this expression is at least $q^{-1}\sum_L\ph(r_L)$.
+The cell integral equals $q^{-1}\sum_{i,j}\ph(A_{ij})-\log q$.
+Averaging the density over the eight symmetries preserves the marginals
+and constraints. The two diagonal projections are permuted or reflected
+by each symmetry, so concavity shows that the entropy cannot decrease.
+Consequently $\log\Lambda\le H_*$.
+
+Conversely fix a strict density $f$ as in Section~\ref{weightssec}.
+Refine its grid to order $q$ through multiples of the original order.
+Put $A_{ij}=q^{-1}f_{ij}$, where $f_{ij}$ is the density on the cell
+interior. The row and column sums are one and the diagonal sums are
+the mesh values of $d$. The cell contribution, including $-\log q$,
+is exact. The slack contribution converges by Riemann sums because
+$d$ is continuous. Hence $F(A)\to\Hq(f)$ for these real matrices.
+At any fixed $q$ approximate the upper left $(q-1)\times(q-1)$ block
+by rationals and complete the last row and column by their sums.
+The two prescriptions for the corner agree. An entrywise perturbation
+of at most $\eps$ on the block changes each completed entry by at most
+$q^2\eps$. Strict positivity and diagonal slack persist for sufficiently
+small $\eps$, and $F$ is continuous. This proves $H_*\le\log\Lambda$.
+
+\newpage
+\bignote{Explicit bounds}
+On the uniform $7\times7$ matrix the nontrivial slack values are
+$j/7$, $1\le j\le6$, each occurring four times. Thus
+\[
+ \Lambda\ge \exp\!\left(-3+\frac47\sum_{j=1}^6\ph(j/7)\right)
+      >\frac{13}{100}.
+\]
+For example, the strict inequality follows by raising to power $49$,
+using $\mathrm e<(255/254)^{255}$ and comparing the integers in
+\[
+ 100^{49}\,254^{255\cdot147}\,7^{84}
+  >13^{49}\,255^{255\cdot147}\prod_{j=1}^6 j^{4j}.
+\]
+For the upper bound the $q$ row entropies total at most $q\log q$.
+Add an empty line of slack one in each family. In each family the
+$2q$ slacks sum to $q$, so their total entropy is at most
+$2q\ph(1/2)=q\log 2$. Therefore
+$\Lambda\le4/\mathrm e^3<249/1250$.
+The last comparison follows from $\mathrm e>(1+1/8192)^{8192}$.
+This finishes the proof of Theorem~\ref{main}. \hfill$\square$
+
+\section{Comparison with unrestricted configurations}\label{sim}
+The relation between the two counts has an intermediate step.
+Averaging over symmetries of a density preserves admissibility, while
+averaging individual placements need not produce a placement. This is
+why we first counted the invariant placements using the discrete pairs.
+We now use the ordinary counting theorem only to evaluate the supremum.
+\begin{corollary}\label{comparison}
+Let $\alpha$ be given by $\log Q(n)=n(\log n-\alpha)+o(n)$.
+Then $\Lambda=\mathrm e^{-\alpha}$ and, on the two admissible residues,
+\[
+ \log a(n)=\tfrac14\log Q(n)+o(n),\qquad
+ \log B(n)=k(\log(n/2)-\alpha)+o(k).
+\]
+\end{corollary}
+\begin{proof}
+Use the version of Simkin's paper specified in \cite{simkin}.
+A step density in Section~\ref{weightssec} defines a step queenon by
+Definitions~2.3--2.4. Both complementary diagonal measures in
+Definition~2.8 have density $1-d$ on $[-1,1]$, of mass one. Relative
+to the uniform density $1/2$, each contributes
+$\int_{-1}^1\ph(1-d(s))\,ds-\log 2$ to the negative relative entropy.
+The two constants cancel the $2\log 2$ in Definition~2.9. Thus the
+functional in \eqref{entropy} agrees with Simkin's entropy on these
+densities. By Lemma~2.22, Theorem~2.24 applied to the whole space
+and Theorem~1.1, the maximum over all queenons is $-\alpha$.
+
+By Lemma~3.5 the finite-entropy maximizer admits step approximants
+with arbitrarily small entropy loss. Averaging an approximant over
+the eight symmetries preserves its step grid and cannot decrease its
+entropy. The average belongs to our class. Hence $H_*=-\alpha$.
+The result follows from $H_*=\log\Lambda$ and $n/4=k+O(1)$.
+\end{proof}
+For scale, Nobel, Agrawal and Boyd \cite[p.~1230]{nab} report
+$1.944000752\le\alpha\le1.944001082$. This gives approximately
+$0.143130$ and $0.071565$ for the two limits. Neither the numerical
+optimization nor the external theorems are part of the Lean check.
+
+\newpage
+\section{Formal statement and reproducibility}\label{formal}
+The supplement uses Lean 4.19.0 and its standard library. We describe
+the correspondence between the real notation here and the integer
+statements in the code. The two proofs use different discretizations.
+
+\bignote{The cut}
+Write $A_{ij}=w_{ij}/D$ and $r_L=s_L/D$, adding an empty line to each
+family as above. Set $P=\prod w_{ij}^{w_{ij}}\prod s_L^{s_L}$ with $0^0=1$.
+The total exponent is $3qD$. Thus $\exp F(A)\le x/y$ for positive
+integers $x,y$ exactly when
+\[
+ D^{3qD}\bigl((b^{b+1})^3 y\bigr)^{qD}
+ \le P\bigl(((b+1)^{b+1})^3 xq\bigr)^{qD}
+ \qquad\text{for all integers } b\ge1.
+\]
+Indeed $(1+1/b)^{b+1}$ tends to $\mathrm e$ from above. Varying the
+number of empty lines only changes a common factor. This is the
+interpretation of \texttt{Covers} in \texttt{GridCuts.lean}. For $u,v>0$,
+\texttt{Below} asks for a rational $x/y>u/v$ where this test fails on
+some grid. Dually, \texttt{Above} asks for a rational $x/y<u/v$ where it
+holds on all grids. By density these encode the strict comparisons with
+$\Lambda$.
+
+\bignote{From tests to counts}
+The theorem \texttt{QueensGrowth.quarter\_turn\_growth} in
+\texttt{Main.lean} supplies, for any positive integer $p$, positive integers
+$i>0$ and $b>2p$ with $i/b<\Lambda<(i+2)/b$ in these tests.
+For all sufficiently large admissible $n$ it proves simultaneously
+\[
+ (i\,n)^k\le b^k a(n)\le((i+2)n)^k,\qquad
+ (i\,n)^k\le(2b)^k B(n)\le((i+2)n)^k .
+\]
+Taking roots gives intervals of widths $2/b$ and $1/b$. The Lean
+statement quantifies over the lengths of duplicate-free, exhaustive
+lists of placements. The theorem \texttt{countsN\_iff}
+identifies their lengths with the count at each board size.
+
+\bignote{A difference between the proofs}
+Starting with a fixed strict grid of order $q$ and denominator $C$, the
+formal lower bound takes $m=4(\lfloor k/q\rfloor+1)$, $N=mq$ and $D=mC$.
+Thus $4k+2\le N\le 4k+4q$. Collect the numerators of eight refined cells
+per pair into $W_e$ and let $S=\sum_e W_e$. The boundary estimates give
+$0\le ND-S=O(k)$ and $qS\ge k^2$ for large $k$. Replacing $w_e$ by
+$kW_e/S$ makes the mass exactly $k$. These estimates yield the integer
+weights (\texttt{QueensFold.approximation}).
+The code proves one-step inequalities for the evolving weights
+(\texttt{QueensV.vertex\_theorem}) and uses finite probability and
+product inequalities. The argument here uses a fixed step density
+and real asymptotic estimates. The check covers the integer statements and their proof dependencies.
+The joint interval theorem is unconditional. Only the separate comparison
+\texttt{grid\_comparison} assumes \texttt{OrdinaryRoots Below Above}.
+
+\bignote{Reproduction}
+Run \texttt{python3 check.py} in the extracted \texttt{QueensFormal}
+directory. The recorded build checks 238 proof modules. Kernel replay
+from an empty environment checks 1,011 named results and 7,016
+declarations including dependencies, using only propositional
+extensionality, classical choice and quotient soundness. The totals
+include auxiliary and conditional results.
+
+\bignote{Provenance}
+Jeongmu Ryu requested the problem investigation and formalization.
+OpenAI Codex (GPT-6 family) generated the mathematical arguments, Lean
+code, test scripts and prose, including this revision. No independent
+human review or claim of priority is recorded.
+
+\newpage
+\section*{Appendix. Small orders}
+As a check on the meaning of the two counts, consider the following
+finite computation. One procedure chooses an uncovered row, tries
+each legal orbit through it, and repeats until the board is covered.
+The other pairs the least unused primary with each possible partner
+in turn while checking that neither of the two labels was previously
+used. The former counts $a(n)$ directly and the latter counts $B(n)$.
+A central singleton, when present, contributes no orientation factor.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}\begin{tabular}{rrrr@{\hspace{2.7em}}rrrr}
+\toprule
+$n$ & $k$ & $a(n)$ & $B(n)$ & $n$ & $k$ & $a(n)$ & $B(n)$\\
+\midrule
+4 & 1 & 2 & 1 & 5 & 1 & 2 & 1\\
+8 & 2 & 0 & 0 & 9 & 2 & 0 & 0\\
+12 & 3 & 8 & 1 & 13 & 3 & 8 & 1\\
+16 & 4 & 64 & 4 & 17 & 4 & 128 & 8\\
+20 & 5 & 480 & 15 & 21 & 5 & 704 & 22\\
+24 & 6 & 3328 & 52 & 25 & 6 & 3264 & 51\\
+28 & 7 & 32896 & 257 & 29 & 7 & 43776 & 342\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example the direct computation at $n=20$ returns 480 and the pairing
+computation returns 15. The factor is $2^5=32$, whereas identifying a
+placement with its mirror would give just a factor of two.
+
+The two calculations agree after multiplication by $2^k$ and match
+the entries in \cite{oeis}. The file \texttt{count\_check.py} reproduces
+the checks for $1\le n\le29$. In particular the two residues can give
+different counts at the same $k$. Theorem~\ref{main} concerns their
+normalized roots, and does not assert convergence of the ratio of the
+two counts. The proof uses none of these data.
+
+\begin{thebibliography}{8}
+\bibitem{hex} F.~Alderliefste (contributor), \emph{Forgotten open questions II.
+Twenty more problems from classical works, al-Batt\=an\={\i} to Ernst Steinitz},
+\href{https://hexagonmath.org/2612.08091v1}{Hexagon 2612.08091v1}
+(2026), Problem~18, pp.~37--38.
+\bibitem{arellano} G.~Arellano (project contact), \emph{A deletion argument for
+counting permutations with extra exclusions},
+\href{https://hexagonmath.org/2612.11312v1}{Hexagon 2612.11312v1}
+(2026), proof proposal.
+\bibitem{bk} C.~Bowtell and P.~Keevash, \emph{The $n$-queens problem},
+\href{https://arxiv.org/abs/2109.08083v1}{arXiv:2109.08083v1} (2021).
+\bibitem{nielsen} H.~M{\o}ller Nielsen, \emph{$Q(n)$ is divisible by 4},
+\href{https://arxiv.org/abs/2601.05856v1}{arXiv:2601.05856v1} (2026).
+\bibitem{nab} P.~Nobel, A.~Agrawal and S.~Boyd,
+\emph{Computing tighter bounds on the $n$-queens constant via Newton's method},
+\href{https://doi.org/10.1007/s11590-022-01933-2}{Optimization Letters \textbf{17} (2023), 1229--1240}.
+\bibitem{oeis} OEIS Foundation, \emph{The On-Line Encyclopedia of Integer Sequences},
+\href{https://oeis.org/A033148}{A033148} and \href{https://oeis.org/A260189}{A260189},
+accessed December 29, 2026.
+\bibitem{simkin} M.~Simkin, \emph{The number of $n$-queens configurations},
+\href{https://doi.org/10.1016/j.aim.2023.109127}{Advances in Mathematics \textbf{427} (2023), 109127}.
+Numbered results here refer to
+\href{https://arxiv.org/abs/2107.13460v3}{arXiv:2107.13460v3} (2022).
+\end{thebibliography}
+\end{document}

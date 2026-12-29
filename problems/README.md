@@ -36,6 +36,10 @@ This standalone project uses Lean 4.19.0 with no Mathlib dependency. Run `bash p
 
 This follow-up checks the construction and Ahrens’s existence statement in Hexagon Problem 18(1). Run `bash problems/check.sh n-queens-universal` from the repository root or `bash lean/check.sh` in the extracted ZIP. It uses Lean 4.19.0, Bash 4+, awk, diffutils and Python 3.10+. The kernel replays nine targets and their dependencies.
 
+[Growth of the two counts](n-queens-growth/) · [PDF](n-queens-growth/proof.pdf) · [Lean](n-queens-growth/lean/Main.lean) · [Replay](n-queens-growth/lean/verification.txt) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/n-queens-growth/n-queens-growth.zip)
+
+For Hexagon Problem 18(2), run `bash problems/check.sh n-queens-growth` at the repository root or `bash lean/check.sh` in the complete ZIP. This checks the numerical examples and replays 1,011 targets with Lean 4.19.0, Python 3.10+ and Bash. The grid limit is unconditional. The separate comparison to ordinary queens assumes their root law.
+
 ## Recheck a single ZIP
 
 Install Git, [elan](https://github.com/leanprover/elan) and Bash. Download one ZIP from the [index](../README.md) and extract it into a new folder. For **Dousse–Kim 7.2** use the following commands in the extracted folder on Linux. For the Lean-only ZIP, omit `cd Lean`.

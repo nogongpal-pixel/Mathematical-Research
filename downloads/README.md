@@ -30,6 +30,10 @@ The complete and Lean-only packages for B include the separate prime-power proje
 
 [PDF](../problems/n-queens-universal/proof.pdf) · [Complete ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/n-queens-universal/n-queens-universal.zip) · [LaTeX](../problems/n-queens-universal/proof.tex) · [Lean](../problems/n-queens-universal/lean/Universal.lean) · [Replay](../problems/n-queens-universal/verification.txt) · [한국어 해설](../problems/n-queens-universal/README.ko.md)
 
+**[The exponential growth of quarter-turn symmetric n-queens configurations](../problems/n-queens-growth/)** · Jeongmu Ryu
+
+[PDF](../problems/n-queens-growth/proof.pdf) · [Complete ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/n-queens-growth/n-queens-growth.zip) · [LaTeX](../problems/n-queens-growth/main.tex) · [Lean](../problems/n-queens-growth/lean/Main.lean) · [Replay](../problems/n-queens-growth/lean/verification.txt) · [한국어 해설](../problems/n-queens-growth/README.ko.md)
+
 ## Research context and supplementary files
 
 [Prior work for the 18 entries in manuscripts A–K](../PRIOR-WORK.md#english) · [한국어](../PRIOR-WORK.md)

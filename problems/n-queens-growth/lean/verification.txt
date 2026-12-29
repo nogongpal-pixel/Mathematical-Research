@@ -1,0 +1,1354 @@
+QueensFormal v3  |  Lean 4.19.0  |  Source and kernel verification
+A new temporary directory was used for the source build. The second batch rechecked all source and dependency digests.
+238 proof modules, 1011 public theorem targets, 7016 declarations in the transitive closure.
+The main results are QueensGrowth.grid_limits, quarter_turn_growth and numerical_interval.
+QueensFold.approximation and QueensV.vertex_theorem discharge the two prior hypotheses.
+The separate grid_comparison assumes OrdinaryRoots Below Above. Conditional results are checked as implications.
+A separate inspection of quarter_turn_growth found 6358 transitive declarations, including 847 targets.
+Its proof does not use OrdinaryRoots, ToroidalLower, or QueensGrowth.Q.
+Run python3 check.py for a single clean rebuild and the same kernel replay.
+The Lean claims are integer inequalities. Explanatory prose, real analysis and external literature are outside the kernel checks.
+
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+
+Clean build in temporary directory /tmp/queens-lean-zuqbzpkz
+Checked BlockDefs c5a78fdc6073fa9767270d2ebbf42404b0154c28efea106c6462b7ae326195d2
+Checked Conditions 796c60d8630c6d37904b39829950696e8f7bf88bb78e83df2641e3b55058a75c
+Checked AMGMDefs 3819a375c2ea4bfc27f879391b048f6f2e1dd25d86160d8460475f6ddb5f5857
+Checked GeometryDefs d7abf5c54f565f6832c8e1545d03160a9af774ca079cb5ab6a85bbd869f52b47
+Checked Permutations 0186a9fa0c28819d88c0efdebb77a8a2d89060e958e2c73166642f91c3d11154
+Checked SwitchDrift 5750d522e50490cc68b143336403d6eedb3c0ed4ff393be3cd969be79f1d44b2
+Checked Labels a0b5ef32a2dfce6684c7230d4edebaa8177eb55d456ce7621adbb5f41baac13f
+Checked Construction 71d019b8e63819bb00bf81d7c19f037ccc3ef896e89a018c07dcf109dc6627bf
+Checked Tilt d651239096d7d282e2857747e828dfa74a29a6efd8a14938cd70d7c63bd940fa
+Checked AMGM ce664225bdd979be1024ff6c2ae0c491e681dcde25caf08cea33cb5f594281ed
+Checked Codes ea437a6e92c4d2eb0a2c421a77b8062d4ee50c565b4ec55630149241ecaf69a8
+Checked OrientDefs 230fc678521e312c228729f89c0d0ea6f8cc1fac3d0a7a2ab67b0294b172c86c
+Checked Scale 010a392b36287d804dafbafc2fdf7661e99a34071f3ecd4b7e9ea1e1e50e60da
+Checked Tail 9c7e806702c6744fe70c90d84f64e49138ca5aac501229efe55b20a005edd4b4
+Checked Entropy b4d8f1f9fe850e5951d7913be9591779aa917d8f3eaf08fab8238d931eea3bb2
+Checked AzumaRatio 69e8c9d193f087482c04c1c397a10c67b00ac8f68665aba7308e79e08a8984cd
+Checked CompletionBase 0cfe5cfe1cf998f03221f993b4e68e8c3eeba14b872512a78f4107f616514324
+Checked RootPowers 3d021de994b392bcb8f60d77b6a8e7bf9c8b30a725e1f00bde5dc988ed2a4558
+Checked Gronwall d7bb5170c495b80a7500845d5e821c6c09258d123eadb2d6c9ad49fa2faf01fe
+Checked Orient 9f586483f624b22caf801ef2faa024d22949d2942d1e92a7d8598795484858bd
+Checked VertexArithmetic 13f0cb1cc4b279aaff110838ab56cefcb875bc4e5fe682d80e14f30cca3bb6a6
+Checked Range 11fd4666f1f7d22fe402c03e2ef71935acd88ab6b2abb97e137e1e18fe17bdbc
+Checked EntropySplit 742a19272e7e6000017d15460811ca508fb4fdbb352a72799196aecc5249d67d
+Checked Shift 308fcf95b7d4ca5c2d5830d64557161996be670cd567da7ffeefe92a40890bec
+Checked Geometry d05dbeb6e22d11fb3f14311625dc884d7a380bc2f4c78c3d4e498000b25ce1c2
+Checked Sums 3ad150eb4c10cbb0e4f0776973c48404e7af59d9937edd4d6f286b29de5a7fe3
+Checked Twenty ec746b784e46b863a7a12c8c5b14e0813c5f0f9797c81cb940130ad6c5aceb23
+Checked CompletionStep 46414777b4b7bd575b03f00b581b33db34d7ade38ce6e1c9a75aaec9021ad2fa
+Checked SwitchScale 663501b50d1b3dd382210eaf78ec9235fda8c808765e215d8b322dec21485fde
+Checked Represent a5c545cbef061b10f3ce7729d2a4199938885ba2bca69f993335212135f56a70
+Checked Bounds addf0fa4577b001edcf7738662f0ba437295bf2d69d0be067792266e112cb264
+Checked VertexControl c2d15bee61850af0624fcd7fb8cec13fb3ed677a684f7fec51a4e9dcdcd9dcc6
+Checked VPair 4e0d2188a09e94c97599792f2ee4c933979a1fc5e43f59079338bd3559e2cd0e
+Checked FailureCost 275a7cb6ac6d11947b649c95c17b46efae2e406b4d48216f715696576c9e0515
+Checked AzumaLaw c75fbafa38a6f5bd0e7647738d395fe820fb45891b4991178f0f7795293bd3df
+Checked Fibres b8babb26ba23f44f2f7afe3376bd755c729221fbc24d3c8895db7d43fed360df
+Checked ShiftBound 0a7c3e4d2f29b374fcb1b52c15ddc09da8096675c51a21dc767e1b03e65a23ac
+Checked WeightedChain 5a7b3decd5b434f193753f8908b0bdf8a909f3c3a01b5facd4fecdc11cc5c043
+Checked ThreeFactors 076c3f6ed94039583a9e5221fbc6e46afd90dadaaabda09d29d8f9deb78d7295
+Checked CompletionLoss 6368a024b52b4f27d4141bf456c555c78e22582c546685dc15919430684cebff
+Checked Exposure 55803aca91d2092cd039c31ac6b846bd702b4711c1bcb1bc5ac5d6076dd264fa
+Checked PaddingBase b5e36ed5cab994c5bf411a65955d74d17ec35dc40ab0a12fd39041d00f80166a
+Checked ToroidalBase f9e3c4f93a4dfd7207db851651a8b44cbb6e1f9e9e0a17116d044123fd35f9f2
+Checked HitRatio 9e906c87aef3be886ec4c58e82b91731c1a2926d55db0e60eca67d90b6bcdcfc
+Checked Azuma 035da62ee9dff1f0ff57444b4646f73bbe8757fb62daa16e1fb280b9756a0de6
+Checked Embedding 7b219630e4a9152c5ad679b5ed893f81824d7f95d96817c10c109d8c36635950
+Checked Chain fc0c0c7d26ef74adab7b5e3490d2a8cc361ee1059d277544d83d750a89b2026c
+Checked AzumaFibres d0c3e9f9fa277a214000ca7309c5829bd76fb20902397093fa80147ecd8fdb0a
+Checked ThreeLinear 1403bf0df85d4d80d8d8dfea07d984e8422f045d9dce0468a32e145115cbd1bd
+Checked Completion 63c069032326a7b5af515b22a408f6be70502d5a31fb2816240841d4e7d495af
+Checked Padding f2f95b4ede9550fddc8e6858e8c723e92a191a51104925b09b864f88a622437f
+Checked AzumaUnion d1e7f338192a832442bff301dfb33a58648df25104f44722f50ecd496af1d6b9
+Checked UniformBase ee9ceddf94a09b33e55159e435e34bf1b1b369ddf7b2b3f57999e3f34147952e
+Checked Toroidal 9a670a081a813558388da2a578ed6326f944a2b93915a0aa499ead9911acd07f
+Checked SwitchCount 1af8e54c96c5a35f20a5790a8f94e0de4f0f48a1213b7e12d063ef3579da676a
+Checked PathBound e26c29493d67902d9110b120463a080f24542c33fbdf404f8c5c47dfe89c53dc
+Checked PaddingCover b883119487cf87a5375dfe5c24c39815716287c5d7e0943ae9a37318d1f2ccbb
+Checked ExList 96b5261427a7f3cf5a1a7f2bddb0ebc865aaa382b29a5bfda1950018bfb0d2f4
+Checked AzumaCenter d4b89db2de3236704aadeced93d389b488e96b58337c14d1dd31b8fe520ec5f8
+Checked Exceptional 6bffba3a63c662089de85103416fa24ae3fcef912b91b28b65de778385e80fc2
+Checked AzumaCover 2a6c61d487a246173b96779b4792cc59cdd773b899caa945eea206cda3a2551c
+Checked SwitchObserve 9f0f2cf40f613843f8e1015f3c47157a4635c07180336a8f49ceb0a43cb36043
+Checked Availability bb010e171d0a5c446caa253845e4cb78f49e0db554e2ca69450e116ddc15a35b
+Checked Active b1f036076a3e867e76b18a31211b48dcecae3ea0d6d2a1d57840c8fccd268598
+Checked Normalizer fdc857f019c39004bb6eae5b66478df5088454e7e9711a776e53aeacc0443add
+Checked HistoryMass 63512df93718abc66e0bc40ec463d7352fa9c6005d691b5609d9cdab4398485d
+Checked Marginal 27978d84ae81d0ebbc78c992ee3ce15ae66fa7167b9332f30c3c45a910031886
+Checked CandidatePool 4363765d4b3df5402b5e524f57ebddb7c1538d98e74775f0136e03a848222532
+Checked Uniform a9dc01e00246e7d499064710c69000d7d48e40a68d454f6254d5e8f6d83dea70
+Checked LabelMass a7a4d635fa6f7d9d41d647381b7807de7799e81a79ce6a9851f4600875a70136
+Checked DummyPerm 319a728a47407803019f34834a2dad77e6d9e7cbb7c905be795692b992bbe549
+Checked Seeds f4e5a8d61c1e35af9ad3944a062dd0a782a2335df1e2d9a30cb3a29679ebb988
+Checked Matching cfa284bed03cef52c6a81c014fecdf0baed3f3cc56c904ba5ee8375dd7675daf
+Checked Count f223c6a8db0dc71944f4e94667f5043cd28e11322d890e467c952dead5541681
+Checked BlockCap 9646b1ea0e2e22e7a8ebf1921c6f28e865dbe7b251cd4ca734c7a28cb71a01c1
+Checked Sharp 447972fa7efcf3b54c71c816242931c674e9859e7eeb8f16ef2c8e1d47fb0d5c
+Checked SmallMass 4dc96e88e34135f52e0af06b223d8f5c82081b046c2f0a12ae199b0b1a0203bf
+Checked ExposureBound c38cf3cc006c936c8dab9c68d720a391c2a7bc90cb3c15492a337884dc15bef1
+Checked Residues efc91b48536d3df8a9853a40cdd5428c536fb888789a2168e8205d60c1dbf40f
+Checked Failure 9e612cd934b8bc4bfc57e78d18266f57a395a6086939b17cda20c72924d2ba91
+Checked WidthPower 3bcaa65e99b4ee28582849e6dd47c7778c5d7525d40262e12995189e16d2a01a
+Checked SwitchPlan 5f28b9bfa2ff2fb054aeb48de97cde58aa667dbeb660474e189a656ed30403c4
+Checked Product 4be3cb8dfbb448de49ad70db4819dd556c64849f7040a79270448b21feb68f2b
+Checked BlockShape 6e5ae28ffedb9f2decd3f0b6f35af94a00db98650700ae44a5b771ae0a3d4b86
+Checked Stopped 7f61cde4f194691921531f4ee0f89f8b0d4abefa84d72841c36561de49dace1b
+Checked RootLimit 2500b8fcda7e8a7d013ee7d35bbf198272722ed0b070e7fe188cf9f0c6d954b7
+Checked Examples 67ef06f5d75d9d321a9caf6fc6e4d212f349c3e2d2f1cb0ebf2c6806b5c1d9cd
+Checked GreedyMarginal 915c711369cb8cce5e46aada75c162b9ac69f3ff3b8240c24146756c900ab414
+Checked FieldScale b3e20e724179ab1a85d351dcc3c099d1e7a09ff58763f93083724cd467ea6b10
+Checked DummyEnergy 66e490e7660b32c04d551adf9b083e0ea9bf9c1598fa9561a21aebb3ad0719a6
+Checked GreedyChain 3ce2cb04105ddfb7260cd74bbeb7c99749c23e8ecae9ef722033fa0479b70d67
+Checked ScoreParts bbfb5b0161ccea8ff18dcc5e208e40286b1006986b63e0bea4da5b32fed99d47
+Checked BlockPairs 18e722cfd4d4b8340d5a51b26801b261b04329c5832c13bbc66b3241d9c54361
+Checked WalkDefs 27ef44708878301f2bd35fafded32baa972ad5aa767de63a3abb7baebed579fc
+Checked MarginalLower 2c03731cce0cd35e8da9396e857bdcadf9267f8cc51e471e8698d88d2dd9753a
+Checked GreedyPower 037ddd9e1e67edbfb268cde3a84f34910458df2ddd70913f1afd602eb75bb3d4
+Checked RealProfile acc54c3560148d6f2a98ff11a9d1165a4463dbb663e369a1f4788cd180ad4e2f
+Checked WalkBranch 46c07a510756d0a57cea18415043c228bb8a6aa64286100aa26a926e158bc6c8
+Checked BlockList 8586377b94164ce3a7e1e34c730352afc151a41d694345c5f6b0e30929307836
+Checked Variational 40b0026c6578e02ae2a84a935bdb22e89f377f6803d22e3c12713ab2926b9eac
+Checked AzumaMarginal fad867549b7d13e5b94302695914513bfcf206c6280b17e363b9e3f1ca4a8467
+Checked GridDefs 1238711940e87c633f430c935f6569739b18204e6ad6c185f95040c4873720c9
+Checked Euler fa24f9646bdfd346363e7c42d6c47093f6a579414b200b759be623721e5b892c
+Checked CloseCuts af6f30daf2abb992d07abdad503c7825dd8a35ca082cb55a9a0750731b376b2c
+Checked Twice cc115c69bee995604f51554eaa0aa02da4a71ed9a1010131cdd86f837130ad96
+Checked FiveBlocks a9a676abe8a8a6345a55d07ae1741b06959d3398e9a3696718594661e4ffee17
+Checked Walk b73e67b619d0054bd2826952248da23ca6ca34ccd07c00ae8d0571f711b8ba47
+Checked Envelope 7f818f06335c48848cc3b9f5c75a941fd1143b02af33aba04ec3bd74a18dc696
+Checked EulerCross bc1d82a554169d65ca2268b678f8d9ebbf1aa7dad934d4e3ec8e94a824991e01
+Checked GridMass d50a37cbb7f9397ace957d475318211d081fc046d51f3a786f8f7a5ad60e989d
+Checked GridOrbit 37d151cbaf9757586b3779a7ac5e81535419ac8e847c6d0f6ff6f6e608d8c37f
+Checked Unconditional 45e0ab40876c886654929a281585fe7a8b9b13c865e668ee59cba7db6cbc5a70
+Checked BoardWalk ef0c0eadf5140666dd5c7b4eb91d324320dc336e3784a59ff86b60869cb45d2f
+Checked CutRate e91c04bf6fbf33b3a210d5b1b05435cb94bd9cbeddca9f89b3e00065ad77dd6c
+Checked WalkTransition 07d22edbc9edbe42f938eed74d692b32949088a70a623844a5d51fc3d6657cc7
+Checked RatioMonotone 5bb6cfd4053a2d59b379bda2147d688f3ed5841fe41ac1f1ddbf2b3929873bc5
+Checked BlockLower e43c9b5b582aeb3e17b8dc4be4e715a10a5aa6c8de3c060e1d2cc39a436d04c3
+Checked GridEntries fc5b1dde587de4e3123f323d5c051bcbb1de451369723c068e57376357b7b1ce
+Checked Ratio ac73515932f487221b15be3ab59ce337925931af75fb990f9d658641fba47def
+Checked KernelRule 85fa0df1b29e99d18ad6f5956d54b498e74e09616ee78c3ac041592a09a83f8f
+Checked Transfer 47ee270e3c1f6cee8d2487c54ae0a195394da38db5265e122b2f3919be88441a
+Checked SwitchCover e875d9b12a03897b635ecb58a4d3551c8d038fef2639ce346c9a88128a7bf743
+Checked Deviation 584fe32369ce6d8bbab67f9706f014b03cb3713308ba103e6529125984f6a55f
+Checked PrefixExpectation 791ff2885f30da11aba8a07b33005b6f0be6ba86390d99ce0ab9acc1cbf8f4ae
+Checked WalkAverage 8ffbedd9bfb59f89cd3ab1767bb8d03105001edec783d2bdf5c008d4c4bc7a70
+Checked GridRate 050aa27001db6030ccb1bb379408651c7117f2e4a9e6c634aa1f0b522356e605
+Checked LogLeading cf110662eebd6be8e5303178352257b9bd44ca396340bb0cee0bbe989e8cb987
+Checked KernelOdds 448fba25b700aa7b6790593949326b4ac1a1d117e35a8b5c8538547d18f83056
+Checked Fifth f0cbde05a523ac2352c67d7b6c7cd4e88e9521eab31b2a9da2ae19b044f4d284
+Checked SwitchTest 773f07e8af0a8e1afd7c8adda6ff7b0039fdbcd40ccc123ffd3ccb16730be769
+Checked LawMass a0647d297f53a15f5a91865ed1de6e5a9128f8da21646420613a2ee5f676bd98
+Checked GridCancel 251d6cb33708dedcfe430c0c8d702ebfb9fe5607abb6610cfbc16fb264605b46
+Checked GridLines e0e27d3ad4effc1bbbecf6e09cbbabf5dfef6c1f795056ab6134f576cdfade65
+Checked KernelEstimate 2e972a6ebebd73ac663d3742340a42246d0ad08e09607addf7cf9b644e9a6e3e
+Checked GridStirling ceac0c86655f1dffe66ddee0a20813c49ab8eb37a0ac9c31ad27b6505c5c513e
+Checked GridEntropy 036567177768c7df77148796bdae7561a11237d39e5a5978839536e966950664
+Checked SwitchLocal 3f08f70d15cfae831353003b983fa11419cdc557dd52c2c0a75925858cb5ef09
+Checked GridAdmissible 146fb7a4cd1a7e491266aec1142e4f1fdd1a295132a82d0f23fb4bed357ccaeb
+Checked DirectCount eade03f559812ec0ffbfc65035bd3d7d8be322f89806450c0d5bca0e14db5079
+Checked GridBridge db2c6ccead85c61dfd0c24d8ab7da92fe58c44025d7b35a66404b30849489998
+Checked KernelAvailability 92f7b467a750be1a660133ebaed6b5dedda2635667b14b3a9306fd17443bebc3
+Checked WeightLabels bfb93e0a392e10ece571c53a8b0bc0295ef3dd45407e3d44002811ced41c28a8
+Checked GridMoment 1fd827c6a7f48b5ebdcd1d610a94d2dcc8a386193251f2a7440446ed7c07462b
+Checked SurvivalStep 39092ffb9c041e3ce20f366b1fc7fb650290e9e0a097b57bc78403ac54e744f9
+Checked TightGrid 83e2279bb97264c2a2f2296f0e729b93657734635ad77bf795f62a9f930ab02b
+Checked WeightProduct 81f24f6669e7df0256b9f24da889807159e7b76c8244f872b62f459faa6d5db7
+Checked GridLift b2abd0dc8bd926cd3a1aefaac705f6c1c822ba3ff3b81ee006d078e0cf6d0cd2
+Checked WeightFactorial c70155fb2f21afe42ba8d0b7e65f6239b4df01b197d58e993546e18498a20690
+Checked GridCeiling 2039f628101c99fce210af95b2956fe74e27a11f01e392c71abba54449ffee86
+Checked WeightEnergy 651648650743a2b26721d4c8f81dea3ab6c0531e3048b381373a91bef4844d50
+Checked GridCuts dc113eaee37d8bb52005ee141d54f36b4d6ccfb70f763380636aec70fb8baa59
+Checked GridPrice 2437092dd4650064818cccc823e034c30ee65f27ba9938ab2f3823457e10efb1
+Checked KernelRecurrence 6d2e3e761a293332c579ede2fadef216810e0e5452767958f84c66a01771729e
+Checked KernelSurvival 927252385026febda0a6495e9de17548b9954213fa08003d001a0303a5da9042
+Checked SurvivalBudget 7b6ba2cca195fa44232e2a9ce1947d0fa4797b8590c05b1d5545b5167f7fe36a
+Checked VertexBounds f78399eec53a0aebefc8c938b67d5f212318f867ca4ea636eb20e9fd276a249b
+Checked CutUpper 76a031ab49f832613849e28c46db8f2394c49641d2d2758cecb27b946aabb295
+Checked SurvivalScale 79056b0f41c3596365c887a0c09f53a4e2d53bd4ee34338b0f59b0c3f9d595b1
+Checked SwitchBirth 778173967ec511735c07e4bb8f043fd6904d54812f31c0b0fd76ede606f29d90
+Checked SurvivalTotal 43fa79f1ee86d7917c6f039999f3c1e0e4126b2f73b286b2060b69099148f49a
+Checked GridTheorem 9c3855809c5a3342bdba62fb2ec8474d610f088f30d1b1e1d5d518f8e9b6c29f
+Checked TrackData bf8358d63f3cbce872f752620a308b6d1ea6347f1a052b3b3c934d60e204d4a0
+Checked GridNumeric 22703ec47aab4954a12de88f999c4b1f11422c1b90e5d8cb2ccd10627585aede
+Checked BirthGrid b094d844c1d29cd0a621c0bef4d209e3fa8a1ff29ca8b1d65d5750546d0b9c45
+Checked GridWitness 81ec9cacb934bfbc86f7676228df4e1c602b3090bef1dc26732c02ed8f7e75d1
+Checked TrackBound 69188ab8a8de967e41b1b5d2b473854d4e8b93cf02478b5f0275685d575ac317
+Checked TrackingGuard 3c6aa3ca069893e2fec5f7416eb05af7cbd09c711c915b9080031904b6b20825
+Checked SwitchAbundance 1b6c77355f6bc8573b926f05cad43778577663a98c24c2fefc6de599ea321586
+Checked GridLower 72c10aa0edefa5b11c90e0ddcbc0f9fc294bdf86d876e61f6c3c843f4ece38e7
+Checked MonitorScale 4d6302e3e3adb1db4e30f3807600435da0aeee95184e87c250e7eaba3b152479
+Checked SwitchRegular dc533266ee0fff0a0417be5fb8b21d61fdc12d9ea78e8642cf3e583d3d47343a
+Checked Balanced 5779d4069f0f97b62f9e7974d857541e3a2e57a7c3736d55123c51da8cec13b0
+Checked BalancedSum f8490870a40725286b17d9ea66c21469c5e642f2735176eb9a7c7c778b79b834
+Checked InitialCheck 7739f8bd4b1fa38fd4f3fb68ab6777f3ed9aa462d3f545fa11e934394bc299ef
+Checked TrackedKernel eb8c82dc76f5445d84d4f22bd768920f097ecf2ff76dc809ccdb1f64cc314faf
+Checked LocalTracking 0862f3c2ca381c522ad9999826c756eb14b01cd72cd559a9e0ab6940b3982ca7
+Checked FieldTest 7159722319c9561d8d604b36633fd7b1dbd6bc2a7cabdbcb7aa85bd0f4636dc5
+Checked GridLimit 9fc6ed55cb6104c0a33511ab2736030ae057824b41580300bcad5599cac21e35
+Checked Observable e2e9ffb82cfc797c671c1c20fb0482f9ee8196304566e3dd7dd591e529fe97ce
+Checked VBase 2348e67477bb0dac992214ac4d82e885c972d61515931f3d050f534fbd62f8f4
+Checked VPrimary ec542cb487671b201158e6d27b7b13bdbf6a894b3e786b8d52dd159f58727930
+Checked FieldConversion 7815e179fdbc450b6b0299852cbd9cd7aa1c6648644eeff8ef01347982ae6b73
+Checked TermRatio c0ae9e1fa8e3ca19b0e79cba79794ec49cef3f3407a48a4785fc25a8de08479b
+Checked VCodegree 05bafeab6098440b1860365c68f48138a0c9b880fb4e23f7d694c8600835c2ae
+Checked VFacts f6a679c9d78fa58a064909763b3fe39103b38ff95a16bcea5eb4f1102b303943
+Checked VScale dbd52073ebf0d0c11695b22204e20296207c0a44584f1df3d71db352f0c333a2
+Checked VMean 6d37d2b3f1042a0f614a949c1489e395921479587ae152ac0daf12d26b294614
+Checked VEdge c6a918b95fec1db1ca021a344e6d976f432e2a0e2e94c81ce2c09aebe2838aea
+Checked VMeanSum 122db60a534363aacee428f5090bee3e4c3a8db8cc5ec2a481d3dd419ee08323
+Checked VSignals 43830d110ce20a8766c1480aa0590858a381d72b4561a8f343a1270f35eb11a4
+Checked VJoint f5a8ae645fa2c8e7f1fa4d0ef3711dcb8dcb7a3e3bd6e70f9ad376b076dd7d4d
+Checked VEstimate c33ba0e4638db9cdc8dd640ce058f770e8f9625d042ac4804a14a6135539624d
+Checked VWeights e8e94e9a5113572651c6e37f77e0a6b7693b54f670285d7bc6058dcba1bb781b
+Checked VJump f3c7bdd20e9fd3a5f1f490553ab75f128427227f9fe555ba4e281108c5f1429f
+Checked VStart c66149e1d7376c96c76186cae45dfc5c8b942b6e907405106bdab13eb3b7c63b
+Checked VHazard 10833fecf9a88c4fbc855a2db6d7ce6398b877584bd1a65ebe65c1d0b64b8967
+Checked VInput 276720913e2a8d12797a4782ff451eea5e57677275b45453b693a582e1a670be
+Checked VResponse 6288bc533146018114ce2263d9c09b978f51f04b3f7728538165a68de2e4f188
+Checked VStep 31d792ee0987d86bc488df6893ab2f43854104c4391b3e674c887ab5dc2bd289
+Checked VertexTheorem 61f3e7f678db0cc9afb2ce06c514fd1cf961a0586c9376cb43badb30b12611cf
+Prepared dependencies
+Checked SlackEuler 595024d52b16e9241749ea7ced6f265a727701d9e7e125292fdc63cb32b17726
+Checked GridBlock af2be433926e5624a2a51151eafce08e2d6d4f5bdd3b1dcd1c2a0bb9c269db0f
+Checked FoldGap f4e364e56834215c5169e7fb80384c6baeb4d668bbfbbba958b3259b6792ce94
+Checked GridBand addc19f032c9842e78826818ea5c2e197c4f27a6267908a1b7a19f4b675f99aa
+Checked SlackCancel 4087f9c53988a64129b61e5c1ae447442617f68b7e4e9fd662eb5d041f0cdc4a
+Checked TimeCancel 21b3624185d1491363d5279b358c254f542c01c356856a27d5faa56f5a3abf22
+Checked FoldTransfer 158ab38960bbef43c185a53fd1ced0b78034418bee0d14fba55892202ec358c1
+Checked FoldPrice 627679c05298a2b20ba7b3354ab917284f135ae89f80facf1a8b17e0b12c6ff6
+Checked GridInterpol de10e3bb9a2f011d9a2f2fbc3d70aa2f0cd7c319b9655eb65b7520bf9d21d0f7
+Checked GridJensen 2987982cdf3693c6ab81b8f0f318e31d05899bc0eae603e8a42ab2464158f9c4
+Checked GridBandTiles dcf3db9c74fb0200bb45e08009e33b17d24f5316c038ecfb39d55d84da21da33
+Checked GridPoints a4bf9dae35baf5cece15fb5e769bb9ac11ebcce86e8e772e64984930532bae72
+Checked GridSource 8fe6eeb1dc40ec1f9ac7b17ef14040c57ae81e79a5970a66e067454b9066c0bc
+Checked GridBlowup 2522c12ea9ac3b8d58eb0735ff1ed18976efa123cc72636f61ff0dec78e9ab93
+Checked GridMix 5e0133226fef601619de06a40142464f0ecfc3512577a7534feffce845dc8c90
+Checked StaticEnergy 4c1aef9f4580f9044dce9b590eeb767da8d3dd2c516a8d29d1edde717693d414
+Checked GridRefine e98c82d5aec4ad4c0b17ed2810f6c237f0dd0cd16f9e6a5cbe43974cb0730ea0
+Checked GridStrict 2f3bdc50876824636a630d80d8c2a0803c11e7cc658f3741cc090f00318f6561
+Checked FoldBase bf8a002fd808a04693206c3b8c8f468dc856de40ee117979968065eab5c1481c
+Checked GridSeed d5daa387be9fac5ffb5d7871f4cc883b0a6c6ee25963b8e296abf11b58016089
+Checked GridMixMoment a14a4f2b61a3bfd1ae406be7dae5b30a1543d51cdc7822080bf20e9110797a1f
+Checked FoldCells 8e0b9e2485c84a801678d8eb66a5a250417b1a418962c07c7557f2d44cb3e833
+Checked FoldBounds 1b13c582c9c4067134d93c195b8b23d6e10a42c0a50ccb94750d3b268e841c8c
+Checked GridStrictMix f941be0df000f242c8a6385dca2f9bb85bfb602df858fcead8cd24606cd1120b
+Checked FoldMoment 4661cac64959f6343fa60deae7605521c88ffd0c73646696660e660da3eb09e9
+Checked FoldSlack 1b64654941457f165f4c7e94372904e1abd675e3d2d968b4c6f397e8fdb06036
+Checked FoldScale 44e5fab98a424d0b94682351b08edbf216aca454f68972f08f36d2151532407e
+Checked GridStrictRich c092836c80c89fe8b09989fec6f6e6aa7441e938a479930f8a9628710c1d9bcc
+Checked FoldSelectors 48769b588d4b9e11bff89ada0785afb1a1a26e52632ee721537dc132ca4f2068
+Checked FoldBalance c01f50f471351dde553e8752092557808c296caed298290bade2d26e93c80402
+Checked FoldStatic 48f46247170561fe07268080ee250d63e3fab8a99e3904d212431198fa1e97f4
+Checked FoldSquare c3060d64427dda86b7ea083d0d4cf663a25cfb30e160687025f378737275d19c
+Checked FoldLines a7ad44ff2c1b9380f724ada76ddd911ecb4ffdd74099d22dcd9c5e15b93fc116
+Checked FoldSeed c577fe98bd886c17337c2e64dab0bf87ec7acb355b970a9a0018cef77f4def24
+Checked FoldRaw c1542bd94d84ac3916e755c176a7f416d1c237ae79812d48ed3bf4bba2fd3134
+Checked FoldTheorem fe66cd75d0f03c39b6bd4637147f6537955d040d9d8951ac0ae9f6a82ed6dff0
+Checked GridPrecision 3bc45cb1315b57fc51d89588727d35a290df04702ed081733dc193bdce3eef67
+Checked Main 0d8c47dad8cbd37a3342b9eb5fa3b36d4733d20d17d09b2b1bc27483ccbdbcf3
+QueensFold.approximation {c : Int} (hc : c = 0 ∨ c = 1) : Approximation c
+QueensV.vertex_theorem {c : Int} (hc : c = 0 ∨ c = 1) : QueensGreedy.VertexInput c
+QueensGrowth.quarter_turn_growth (p : Nat) :
+  ∃ i b,
+    0 < i ∧
+      2 * p < b ∧
+        Below i b ∧
+          Above (i + 2) b ∧
+            ∃ N,
+              ∀ (n : Nat),
+                n ≥ N →
+                  n % 4 ≤ 1 →
+                    ∀ (a : Nat),
+                      CountsN n a →
+                        let k := n / 4;
+                        (i * n) ^ k ≤ b ^ k * a ∧
+                          b ^ k * a ≤ ((i + 2) * n) ^ k ∧
+                            (i * n) ^ k ≤ (2 * b) ^ k * (a / 2 ^ k) ∧ (2 * b) ^ k * (a / 2 ^ k) ≤ ((i + 2) * n) ^ k
+QueensGrowth.numerical_interval :
+  ∃ N,
+    ∀ (n : Nat),
+      n ≥ N →
+        n % 4 ≤ 1 →
+          ∀ (a : Nat),
+            CountsN n a →
+              let k := n / 4;
+              (13 * n) ^ k ≤ 100 ^ k * a ∧
+                1250 ^ k * a ≤ (249 * n) ^ k ∧
+                  (13 * n) ^ k ≤ 200 ^ k * (a / 2 ^ k) ∧ 2500 ^ k * (a / 2 ^ k) ≤ (249 * n) ^ k
+'QueensFold.approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueensV.vertex_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueensGrowth.quarter_turn_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueensGrowth.numerical_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+QueensGrowth.numerical_count :
+  ∃ n₀,
+    ∀ (n : Nat),
+      n ≥ n₀ →
+        n % 4 ≤ 1 →
+          ∀ (a : Nat),
+            CountsN n a →
+              let k := n / 4;
+              2 ^ k ≤ a ∧ 1250 ^ k * a ≤ (249 * n) ^ k ∧ 2500 ^ k * (a / 2 ^ k) ≤ (249 * n) ^ k
+QueensGrowth.grid_bracket : Below 13 100 ∧ Above 249 1250
+QueensGrid.actual_upper {c : Int} (hc : c = 0 ∨ c = 1) (a : Nat → Nat)
+  (counts : ∀ (k : Nat), CountsN (orderNat k c) (a k)) :
+  UpperTests c a Above ∧ UpperTests c (fun k => a k / 2 ^ k) (halfTest Above)
+QueensGrowth.grid_limits {c : Int} (hc : c = 0 ∨ c = 1) :
+  RootTests c (fun k => total (orderNat k c)) Below Above ∧
+    RootTests c (fun k => total (orderNat k c) / 2 ^ k) (halfTest Below) (halfTest Above)
+QueensGrowth.grid_comparison {c : Int} (hc : c = 0 ∨ c = 1) (ord : OrdinaryRoots Below Above) :
+  SameRate (fun k => total (orderNat k c) ^ 4) fun k => Q (orderNat k c)
+'QueensGrowth.numerical_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueensGrowth.grid_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueensGrid.actual_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueensGrowth.grid_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueensGrowth.grid_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+QueensGrowth.count_exact (n a : Nat) (h : CountsN n a) :
+  (0 < a ↔ (n % 4 = 0 ∨ n % 4 = 1) ∧ n ≠ 8 ∧ n ≠ 9) ∧ (n % 4 ≤ 1 → a = 2 ^ (n / 4) * B (n / 4) (1 - ↑(n % 4)))
+QueensGrowth.eventual_count :
+  ∃ n₀,
+    ∀ (n : Nat),
+      n ≥ n₀ →
+        n % 4 ≤ 1 →
+          ∀ (a : Nat),
+            CountsN n a →
+              let k := n / 4;
+              2 ^ k ≤ a ∧ 5 ^ k * a ≤ n ^ k ∧ 10 ^ k * (a / 2 ^ k) ≤ n ^ k
+QueensBlocks.leading_quarter {c : Int} (h : QueensBlocks.ToroidalLower) (hc : c = 0 ∨ c = 1) :
+  QueensBlocks.LeadingQuarter c QueensBlocks.Bcap ∧
+    (QueensBlocks.LeadingQuarter c fun k => B k c) ∧
+      (QueensBlocks.LeadingQuarter c fun k => A k c / 2 ^ k) ∧ QueensBlocks.LeadingQuarter c fun k => A k c
+QueensGrowth.conditional_growth {c : Int} {L U : Test} (hc : c = 0 ∨ c = 1) (round : RoundedTests L U)
+  (nonempty : ∃ a b, L a b) (ordinaryLimit : OrdinaryRoots L U) (lo : MarginalLowerInput c)
+  (hi : QueensUpper.ProfileInput c) :
+  (SameRate (fun k => total (orderNat k c) ^ 4) fun k => Q (orderNat k c)) ∧
+    RootTests c (fun k => total (orderNat k c)) L U ∧
+      RootTests c (fun k => total (orderNat k c) / 2 ^ k) (halfTest L) (halfTest U)
+'QueensGrowth.count_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueensGrowth.eventual_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueensBlocks.leading_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueensGrowth.conditional_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Compiled 238 modules, rechecking any changed dependencies.
+Replaying 1011 selected results and all dependencies.
+Axiom: propext
+Axiom: Quot.sound
+Axiom: Classical.choice
+Transitive closure: 7016 declarations
+Rechecked 250 nonempty modules
+PASS: QueensAMGM.amgm_mean and its dependencies replayed at trust level zero.
+PASS: QueensAMGM.amgm and its dependencies replayed at trust level zero.
+PASS: QueensAMGM.prod_nil and its dependencies replayed at trust level zero.
+PASS: QueensAMGM.prod_cons and its dependencies replayed at trust level zero.
+PASS: QueensAMGM.prod_append and its dependencies replayed at trust level zero.
+PASS: QueensAMGM.sum_append and its dependencies replayed at trust level zero.
+PASS: QueensAMGM.prod_perm and its dependencies replayed at trust level zero.
+PASS: QueensAMGM.sum_perm and its dependencies replayed at trust level zero.
+PASS: QueensAMGM.prod_scale and its dependencies replayed at trust level zero.
+PASS: QueensAMGM.sum_scale and its dependencies replayed at trust level zero.
+PASS: QueensPadding.Perfect.disjoint and its dependencies replayed at trust level zero.
+PASS: QueensPadding.chosen_active and its dependencies replayed at trust level zero.
+PASS: QueensPadding.vertices_length and its dependencies replayed at trust level zero.
+PASS: QueensPadding.mem_vertices and its dependencies replayed at trust level zero.
+PASS: QueensPadding.free_iff and its dependencies replayed at trust level zero.
+PASS: QueensPadding.vertices_nd and its dependencies replayed at trust level zero.
+PASS: QueensPadding.covered and its dependencies replayed at trust level zero.
+PASS: QueensPadding.blockers and its dependencies replayed at trust level zero.
+PASS: QueensPadding.available_bound and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.filter_mass and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.Centered.markov and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.Centered.tail_ratio and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.Centered.upper_tail and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.abs_bound and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.Centered.azuma and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.compensated_step and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.compensated_prior and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.centered_of_adapted and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.tail_of_adapted and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.Concentrated.rare and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.isum_congr and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.isum_le and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.isum_add and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.isum_sub and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.isum_mul and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.isum_cast and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.isum_swap and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.denominator_pos and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.prefix_dvd and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.same_prediction and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.cast_kernel and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.prediction_bound and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.predictive_test and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.Centered.neg and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.Centered.distance and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.Centered.shift and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.Centered.initial and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.Centered.step and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.Centered.exponential and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.marginal_of_azuma and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.greedy_of_azuma and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.lower_of_azuma and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.power_cross and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.tilt_above and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.gap_pos and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.batch_loss and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.loss_factor and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.gain_factor and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.two_power_ratio and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.rare_union and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.event_budget and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.Balanced.strict and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.regular_plans and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.primary_sum and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.Balanced.sum and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.labels_mem and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.avoid_forbidden and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.avoid_cross and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.avoid_blocked and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.allowed_mem and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.interval_nd and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.allowed_nd and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.allowed_length and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.early_nd and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.reject_lengths and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.early_length and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.capped_mem and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.capped_nd and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.Bcap_le and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.Bcap_pos and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.block_length and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.block_mem and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.block_inj and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.block_window and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.block_order and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.block_append and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.block_split and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.capped_power and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.block_before and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.block_recover and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.outer_bounds and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.outer_inj and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.outer_sum and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.outer_diff and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.slice_lt and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.slice_eq and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.edge_window and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.Window.valid and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.Window.cap and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.before_window and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.window_before and its dependencies replayed at trust level zero.
+PASS: QueensWalk.mem_boardMoves and its dependencies replayed at trust level zero.
+PASS: QueensWalk.board_spec and its dependencies replayed at trust level zero.
+PASS: QueensWalk.board_step and its dependencies replayed at trust level zero.
+PASS: QueensWalk.board_edges and its dependencies replayed at trust level zero.
+PASS: QueensWalk.board_pack and its dependencies replayed at trust level zero.
+PASS: QueensWalk.board_oriented and its dependencies replayed at trust level zero.
+PASS: QueensWalk.board_nd and its dependencies replayed at trust level zero.
+PASS: QueensWalk.keep_iff and its dependencies replayed at trust level zero.
+PASS: QueensWalk.board_success and its dependencies replayed at trust level zero.
+PASS: QueensWalk.board_failure and its dependencies replayed at trust level zero.
+PASS: QueensWalk.marginal_of_board and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.fiber_length and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.length_raw and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.raw_mem and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.pairing_bound and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.odd_le and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.raw_upper and its dependencies replayed at trust level zero.
+PASS: QueensPadding.nd_auxPool and its dependencies replayed at trust level zero.
+PASS: QueensPadding.nd_pool and its dependencies replayed at trust level zero.
+PASS: QueensPadding.mem_pool and its dependencies replayed at trust level zero.
+PASS: QueensPadding.pool_sup and its dependencies replayed at trust level zero.
+PASS: QueensPadding.pool_length and its dependencies replayed at trust level zero.
+PASS: QueensChain.one_step and its dependencies replayed at trust level zero.
+PASS: QueensChain.mult_succ and its dependencies replayed at trust level zero.
+PASS: QueensChain.iterate and its dependencies replayed at trust level zero.
+PASS: QueensChain.chain and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.lower_le_one and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.lower_le_upper and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.close_tests and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.le_pow_cancel and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.prod_pos and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.divides_prod and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.reciprocal_facts and its dependencies replayed at trust level zero.
+PASS: QueensCompletion.cell_erase and its dependencies replayed at trust level zero.
+PASS: QueensCompletion.recover_step and its dependencies replayed at trust level zero.
+PASS: QueensCompletion.rich_step and its dependencies replayed at trust level zero.
+PASS: QueensCompletion.complete and its dependencies replayed at trust level zero.
+PASS: QueensCompletion.same_record and its dependencies replayed at trust level zero.
+PASS: QueensCompletion.mem_indices and its dependencies replayed at trust level zero.
+PASS: QueensCompletion.length_indices and its dependencies replayed at trust level zero.
+PASS: QueensCompletion.pack_nodup and its dependencies replayed at trust level zero.
+PASS: QueensCompletion.apart_swap and its dependencies replayed at trust level zero.
+PASS: QueensCompletion.edges_apart and its dependencies replayed at trust level zero.
+PASS: QueensCompletion.nodup_bound and its dependencies replayed at trust level zero.
+PASS: QueensCompletion.free_pair and its dependencies replayed at trust level zero.
+PASS: QueensCompletion.full and its dependencies replayed at trust level zero.
+PASS: QueensCompletion.pack_unique and its dependencies replayed at trust level zero.
+PASS: QueensCompletion.Candidates.sublist and its dependencies replayed at trust level zero.
+PASS: QueensCompletion.bounded_loss and its dependencies replayed at trust level zero.
+PASS: QueensCompletion.orient_primary and its dependencies replayed at trust level zero.
+PASS: QueensCompletion.orient_valid and its dependencies replayed at trust level zero.
+PASS: QueensCompletion.candidate_valid and its dependencies replayed at trust level zero.
+PASS: QueensCompletion.free_before and its dependencies replayed at trust level zero.
+PASS: QueensCompletion.step_size and its dependencies replayed at trust level zero.
+PASS: QueensCompletion.pack_step and its dependencies replayed at trust level zero.
+PASS: Queens.pick and its dependencies replayed at trust level zero.
+PASS: Queens.extend and its dependencies replayed at trust level zero.
+PASS: Queens.allOrders and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.board_spec and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.boards_nodup and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.counts_iff and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.factor and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.exact_scaled and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.positive and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.board_sandwich and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.same_rate_of_tests and its dependencies replayed at trust level zero.
+PASS: QueensGrid.price_finite and its dependencies replayed at trust level zero.
+PASS: QueensGrid.price_rate and its dependencies replayed at trust level zero.
+PASS: QueensWalk.product_deficit and its dependencies replayed at trust level zero.
+PASS: QueensWalk.loss_quarter and its dependencies replayed at trust level zero.
+PASS: QueensWalk.event_at and its dependencies replayed at trust level zero.
+PASS: QueensWalk.event_of_deficit and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.history and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.counted and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.direct_bound and its dependencies replayed at trust level zero.
+PASS: QueensUpper.slack_sum and its dependencies replayed at trust level zero.
+PASS: QueensUpper.dummy_slack and its dependencies replayed at trust level zero.
+PASS: QueensUpper.total_append and its dependencies replayed at trust level zero.
+PASS: QueensUpper.aux_total and its dependencies replayed at trust level zero.
+PASS: QueensUpper.slack_total and its dependencies replayed at trust level zero.
+PASS: QueensUpper.mult_append and its dependencies replayed at trust level zero.
+PASS: QueensUpper.mult_map and its dependencies replayed at trust level zero.
+PASS: QueensUpper.mult_flatMap and its dependencies replayed at trust level zero.
+PASS: QueensUpper.moment_map and its dependencies replayed at trust level zero.
+PASS: QueensUpper.aux_energy and its dependencies replayed at trust level zero.
+PASS: QueensUpper.energy_split and its dependencies replayed at trust level zero.
+PASS: QueensPadding.permute_marginal and its dependencies replayed at trust level zero.
+PASS: QueensPadding.index_at and its dependencies replayed at trust level zero.
+PASS: QueensPadding.dummy_zip and its dependencies replayed at trust level zero.
+PASS: QueensPadding.dummy_at and its dependencies replayed at trust level zero.
+PASS: QueensPadding.dummy_marginal_at and its dependencies replayed at trust level zero.
+PASS: QueensPadding.dummy_symm and its dependencies replayed at trust level zero.
+PASS: QueensPadding.dummy_real_mass and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.lift_valid and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.lift_apart and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.of_realized and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.moment_pos and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.entropy_bound and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.pow_flip and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.entropy_to_support and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.cross_to_support and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.moment_append and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.moment_le_self and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.binary_entropy and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.entropy_split and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.entropy_success and its dependencies replayed at trust level zero.
+PASS: QueensUpper.clear_slack and its dependencies replayed at trust level zero.
+PASS: QueensUpper.bridge and its dependencies replayed at trust level zero.
+PASS: QueensUpper.upper_profile and its dependencies replayed at trust level zero.
+PASS: QueensShift.euler_mono and its dependencies replayed at trust level zero.
+PASS: QueensShift.fact_ratio and its dependencies replayed at trust level zero.
+PASS: QueensShift.fact_start and its dependencies replayed at trust level zero.
+PASS: QueensGrid.euler_anti and its dependencies replayed at trust level zero.
+PASS: QueensGrid.euler_cross and its dependencies replayed at trust level zero.
+PASS: QueensPadding.neighbors_length and its dependencies replayed at trust level zero.
+PASS: QueensPadding.neighbors_self and its dependencies replayed at trust level zero.
+PASS: QueensPadding.neighbors_labels and its dependencies replayed at trust level zero.
+PASS: QueensPadding.neighbors_primary and its dependencies replayed at trust level zero.
+PASS: QueensPadding.neighbors_both and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.small_count and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.initial_counts and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.total_pos_iff and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.board_exists_iff and its dependencies replayed at trust level zero.
+PASS: QueensPadding.neighbors_complete and its dependencies replayed at trust level zero.
+PASS: QueensPadding.exceptional_cover_length and its dependencies replayed at trust level zero.
+PASS: QueensPadding.exceptional_bound and its dependencies replayed at trust level zero.
+PASS: QueensPadding.ordered_exceptional_bound and its dependencies replayed at trust level zero.
+PASS: QueensExposure.mem_avoiding and its dependencies replayed at trust level zero.
+PASS: QueensExposure.weighted_length and its dependencies replayed at trust level zero.
+PASS: QueensExposure.bernoulli and its dependencies replayed at trust level zero.
+PASS: QueensExposure.exposure_bound and its dependencies replayed at trust level zero.
+PASS: QueensUpper.norm_product and its dependencies replayed at trust level zero.
+PASS: QueensUpper.weighted_bound and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.greedy_of_full and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.lower_of_full and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.sharp_of_full_estimates and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.failure_quarter and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.conditioning_budget and its dependencies replayed at trust level zero.
+PASS: QueensChain.fibre_pos and its dependencies replayed at trust level zero.
+PASS: QueensChain.next_app and its dependencies replayed at trust level zero.
+PASS: QueensChain.one_letter and its dependencies replayed at trust level zero.
+PASS: QueensChain.one_history and its dependencies replayed at trust level zero.
+PASS: QueensChain.transport and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.normal_of_vertex and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.clear_of_vertex and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.fields_of_step and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.tracking_of_vertex and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.field_reach and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.FieldScale.error and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.FieldScale.jump and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.FieldScale.drift and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.nonempty_moves and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.local_of_field and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.local_lower and its dependencies replayed at trust level zero.
+PASS: QueensUpper.numerical and its dependencies replayed at trust level zero.
+PASS: QueensUpper.fifth_eventually and its dependencies replayed at trust level zero.
+PASS: QueensUpper.fifth and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.letters_mem and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.extensions_length and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.extensions_nd and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.extensions_subset and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.five_blocks and its dependencies replayed at trust level zero.
+PASS: QueensFold.balanced_family and its dependencies replayed at trust level zero.
+PASS: QueensFold.parameter_bounds and its dependencies replayed at trust level zero.
+PASS: QueensFold.norm_bounds and its dependencies replayed at trust level zero.
+PASS: QueensFold.NormBounds.enough and its dependencies replayed at trust level zero.
+PASS: QueensFold.cells_length and its dependencies replayed at trust level zero.
+PASS: QueensFold.visited_nd and its dependencies replayed at trust level zero.
+PASS: QueensFold.visited_sub and its dependencies replayed at trust level zero.
+PASS: QueensFold.edge_bounds and its dependencies replayed at trust level zero.
+PASS: QueensFold.S_bounds and its dependencies replayed at trust level zero.
+PASS: QueensFold.boundary_gap and its dependencies replayed at trust level zero.
+PASS: QueensFold.relative_gap and its dependencies replayed at trust level zero.
+PASS: QueensFold.primary_bounds and its dependencies replayed at trust level zero.
+PASS: QueensFold.use_le and its dependencies replayed at trust level zero.
+PASS: QueensFold.mult_subset and its dependencies replayed at trust level zero.
+PASS: QueensFold.raw_cell and its dependencies replayed at trust level zero.
+PASS: QueensFold.price_gap and its dependencies replayed at trust level zero.
+PASS: QueensFold.raw_bound and its dependencies replayed at trust level zero.
+PASS: QueensFold.scaled_total and its dependencies replayed at trust level zero.
+PASS: QueensFold.scaled_use and its dependencies replayed at trust level zero.
+PASS: QueensFold.scaled_primary and its dependencies replayed at trust level zero.
+PASS: QueensFold.unused_label and its dependencies replayed at trust level zero.
+PASS: QueensFold.folded_density and its dependencies replayed at trust level zero.
+PASS: QueensFold.seed_size and its dependencies replayed at trust level zero.
+PASS: QueensFold.seed_diag and its dependencies replayed at trust level zero.
+PASS: QueensFold.seed_crop_diag and its dependencies replayed at trust level zero.
+PASS: QueensFold.seed_crop and its dependencies replayed at trust level zero.
+PASS: QueensFold.axialHit_cell and its dependencies replayed at trust level zero.
+PASS: QueensFold.diagHit_cell and its dependencies replayed at trust level zero.
+PASS: QueensFold.axial_visited and its dependencies replayed at trust level zero.
+PASS: QueensFold.diag_visited and its dependencies replayed at trust level zero.
+PASS: QueensFold.axial_complement and its dependencies replayed at trust level zero.
+PASS: QueensFold.use_sum and its dependencies replayed at trust level zero.
+PASS: QueensFold.raw_slack and its dependencies replayed at trust level zero.
+PASS: QueensFold.signed_axes and its dependencies replayed at trust level zero.
+PASS: QueensFold.axial_square and its dependencies replayed at trust level zero.
+PASS: QueensFold.diag_square and its dependencies replayed at trust level zero.
+PASS: QueensFold.axial_square_const and its dependencies replayed at trust level zero.
+PASS: QueensFold.degree_lower and its dependencies replayed at trust level zero.
+PASS: QueensFold.fold_static and its dependencies replayed at trust level zero.
+PASS: QueensFold.approximation and its dependencies replayed at trust level zero.
+PASS: QueensFold.rich_transfer and its dependencies replayed at trust level zero.
+PASS: QueensGeometry.Board.columns and its dependencies replayed at trust level zero.
+PASS: QueensGeometry.Board.sums and its dependencies replayed at trust level zero.
+PASS: QueensGeometry.Board.mem_orbit and its dependencies replayed at trust level zero.
+PASS: QueensGeometry.Board.axis_zero and its dependencies replayed at trust level zero.
+PASS: QueensGeometry.axis_pos and its dependencies replayed at trust level zero.
+PASS: QueensGeometry.axis_neg and its dependencies replayed at trust level zero.
+PASS: QueensGeometry.axis_mk and its dependencies replayed at trust level zero.
+PASS: QueensGeometry.axis_zero_iff and its dependencies replayed at trust level zero.
+PASS: QueensGeometry.Board.quadrant and its dependencies replayed at trust level zero.
+PASS: QueensGeometry.Board.center and its dependencies replayed at trust level zero.
+PASS: QueensGeometry.turn4 and its dependencies replayed at trust level zero.
+PASS: QueensGeometry.place_select and its dependencies replayed at trust level zero.
+PASS: QueensGeometry.selected_valid and its dependencies replayed at trust level zero.
+PASS: QueensGeometry.orbit_closed and its dependencies replayed at trust level zero.
+PASS: QueensGeometry.orbit_inter_left and its dependencies replayed at trust level zero.
+PASS: QueensGeometry.seed_injective and its dependencies replayed at trust level zero.
+PASS: QueensGeometry.orbit_inter and its dependencies replayed at trust level zero.
+PASS: QueensGeometry.orbit_primary and its dependencies replayed at trust level zero.
+PASS: QueensGeometry.orbit_primary_mem and its dependencies replayed at trust level zero.
+PASS: QueensGeometry.orbit_diag and its dependencies replayed at trust level zero.
+PASS: QueensGeometry.orbit_diag_mem and its dependencies replayed at trust level zero.
+PASS: QueensGeometry.select_matching and its dependencies replayed at trust level zero.
+PASS: QueensGeometry.select_place and its dependencies replayed at trust level zero.
+PASS: QueensGeometry.orbit_trans and its dependencies replayed at trust level zero.
+PASS: QueensGeometry.same_orbit_unique and its dependencies replayed at trust level zero.
+PASS: QueensGeometry.place_closed and its dependencies replayed at trust level zero.
+PASS: QueensGeometry.place_axis and its dependencies replayed at trust level zero.
+PASS: QueensGeometry.place_covered and its dependencies replayed at trust level zero.
+PASS: QueensGeometry.place_unique and its dependencies replayed at trust level zero.
+PASS: QueensGeometry.place_board and its dependencies replayed at trust level zero.
+PASS: QueensGeometry.correspondence and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.stopped_of_chain and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.greedy_of_chain and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.lower_of_chain and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.sharp_of_chain and its dependencies replayed at trust level zero.
+PASS: QueensChain.mult_mono and its dependencies replayed at trust level zero.
+PASS: QueensChain.event_factor and its dependencies replayed at trust level zero.
+PASS: QueensChain.prefix_submass and its dependencies replayed at trust level zero.
+PASS: QueensChain.marginal_chain and its dependencies replayed at trust level zero.
+PASS: QueensChain.marginal_transfer and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.fact_power and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.ordinary_upper and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.greedy_power and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.greedy_power_uniform and its dependencies replayed at trust level zero.
+PASS: QueensGrid.axial_load and its dependencies replayed at trust level zero.
+PASS: QueensGrid.diagonal_load and its dependencies replayed at trust level zero.
+PASS: QueensGrid.diagonal_le and its dependencies replayed at trust level zero.
+PASS: QueensGrid.lifted_admissible and its dependencies replayed at trust level zero.
+PASS: QueensGrid.band_mem and its dependencies replayed at trust level zero.
+PASS: QueensGrid.band_nd and its dependencies replayed at trust level zero.
+PASS: QueensGrid.band_length and its dependencies replayed at trust level zero.
+PASS: QueensGrid.band_perm and its dependencies replayed at trust level zero.
+PASS: QueensGrid.band_top and its dependencies replayed at trust level zero.
+PASS: QueensGrid.band_bot and its dependencies replayed at trust level zero.
+PASS: QueensGrid.empty_offset and its dependencies replayed at trust level zero.
+PASS: QueensGrid.band_mass and its dependencies replayed at trust level zero.
+PASS: QueensGrid.band_upper and its dependencies replayed at trust level zero.
+PASS: QueensGrid.band_lower and its dependencies replayed at trust level zero.
+PASS: QueensGrid.tile_perm and its dependencies replayed at trust level zero.
+PASS: QueensGrid.shift_mult and its dependencies replayed at trust level zero.
+PASS: QueensGrid.axis_block and its dependencies replayed at trust level zero.
+PASS: QueensGrid.block_repr and its dependencies replayed at trust level zero.
+PASS: QueensGrid.block_unique and its dependencies replayed at trust level zero.
+PASS: QueensGrid.blowup_inside and its dependencies replayed at trust level zero.
+PASS: QueensGrid.blowup_nd and its dependencies replayed at trust level zero.
+PASS: QueensGrid.blowup_total and its dependencies replayed at trust level zero.
+PASS: QueensGrid.coordinate_single and its dependencies replayed at trust level zero.
+PASS: QueensGrid.block_single and its dependencies replayed at trust level zero.
+PASS: QueensGrid.blowup_rows and its dependencies replayed at trust level zero.
+PASS: QueensGrid.blowup_columns and its dependencies replayed at trust level zero.
+PASS: QueensGrid.blowup_offset and its dependencies replayed at trust level zero.
+PASS: QueensGrid.blowup_slack and its dependencies replayed at trust level zero.
+PASS: QueensGrid.blowup_line_bound and its dependencies replayed at trust level zero.
+PASS: QueensGrid.blowup_ok and its dependencies replayed at trust level zero.
+PASS: QueensGrid.blowup_full and its dependencies replayed at trust level zero.
+PASS: QueensGrid.blowup_cell and its dependencies replayed at trust level zero.
+PASS: QueensGrid.merge and its dependencies replayed at trust level zero.
+PASS: QueensGrid.grid_to_profile and its dependencies replayed at trust level zero.
+PASS: QueensGrid.entropy_mass and its dependencies replayed at trust level zero.
+PASS: QueensGrid.strip and its dependencies replayed at trust level zero.
+PASS: QueensGrid.price and its dependencies replayed at trust level zero.
+PASS: QueensGrid.two_errors and its dependencies replayed at trust level zero.
+PASS: QueensGrid.profile_of_grid and its dependencies replayed at trust level zero.
+PASS: QueensGrid.between and its dependencies replayed at trust level zero.
+PASS: QueensGrid.rounded and its dependencies replayed at trust level zero.
+PASS: QueensGrid.located and its dependencies replayed at trust level zero.
+PASS: QueensGrid.covers_mono and its dependencies replayed at trust level zero.
+PASS: QueensGrid.ceiling and its dependencies replayed at trust level zero.
+PASS: QueensGrid.separated and its dependencies replayed at trust level zero.
+PASS: QueensGrid.positive_edge and its dependencies replayed at trust level zero.
+PASS: QueensGrid.axis_equiv and its dependencies replayed at trust level zero.
+PASS: QueensGrid.rings_positions and its dependencies replayed at trust level zero.
+PASS: QueensGrid.rings_disjoint and its dependencies replayed at trust level zero.
+PASS: QueensGrid.lifted_nodup and its dependencies replayed at trust level zero.
+PASS: QueensGrid.lifted_inside and its dependencies replayed at trust level zero.
+PASS: QueensGrid.matrix_size and its dependencies replayed at trust level zero.
+PASS: QueensGrid.entropy_bound and its dependencies replayed at trust level zero.
+PASS: QueensGrid.coarse_even and its dependencies replayed at trust level zero.
+PASS: QueensGrid.blowup_load and its dependencies replayed at trust level zero.
+PASS: QueensGrid.entropy_with_zeros and its dependencies replayed at trust level zero.
+PASS: QueensGrid.repeated and its dependencies replayed at trust level zero.
+PASS: QueensGrid.blend and its dependencies replayed at trust level zero.
+PASS: QueensGrid.interpolate and its dependencies replayed at trust level zero.
+PASS: QueensGrid.lifted_moment and its dependencies replayed at trust level zero.
+PASS: QueensGrid.price_lower and its dependencies replayed at trust level zero.
+PASS: QueensGrid.root_cut and its dependencies replayed at trust level zero.
+PASS: QueensGrid.both_limits and its dependencies replayed at trust level zero.
+PASS: QueensGrid.compare_ordinary and its dependencies replayed at trust level zero.
+PASS: QueensGrid.first_axial and its dependencies replayed at trust level zero.
+PASS: QueensGrid.second_axial and its dependencies replayed at trust level zero.
+PASS: QueensGrid.sum_diagonal and its dependencies replayed at trust level zero.
+PASS: QueensGrid.diff_diagonal and its dependencies replayed at trust level zero.
+PASS: QueensGrid.patch_axial and its dependencies replayed at trust level zero.
+PASS: QueensGrid.patch_diag and its dependencies replayed at trust level zero.
+PASS: QueensGrid.lift_load and its dependencies replayed at trust level zero.
+PASS: QueensGrid.patch_axial_zero and its dependencies replayed at trust level zero.
+PASS: QueensGrid.absorb_power and its dependencies replayed at trust level zero.
+PASS: QueensGrid.absorb_test and its dependencies replayed at trust level zero.
+PASS: QueensGrid.weight_test and its dependencies replayed at trust level zero.
+PASS: QueensGrid.lower_test and its dependencies replayed at trust level zero.
+PASS: QueensGrid.counts_of_tests and its dependencies replayed at trust level zero.
+PASS: QueensGrid.coord_mem and its dependencies replayed at trust level zero.
+PASS: QueensGrid.coord_nd and its dependencies replayed at trust level zero.
+PASS: QueensGrid.positive_mem and its dependencies replayed at trust level zero.
+PASS: QueensGrid.signed_mem and its dependencies replayed at trust level zero.
+PASS: QueensGrid.signed_length and its dependencies replayed at trust level zero.
+PASS: QueensGrid.signed_nd and its dependencies replayed at trust level zero.
+PASS: QueensGrid.cell_mass and its dependencies replayed at trust level zero.
+PASS: QueensGrid.line_mass and its dependencies replayed at trust level zero.
+PASS: QueensGrid.grid_mass and its dependencies replayed at trust level zero.
+PASS: QueensGrid.grid_moment and its dependencies replayed at trust level zero.
+PASS: QueensGrid.mix_load and its dependencies replayed at trust level zero.
+PASS: QueensGrid.mix_ok and its dependencies replayed at trust level zero.
+PASS: QueensGrid.mix_point and its dependencies replayed at trust level zero.
+PASS: QueensGrid.mix_rem and its dependencies replayed at trust level zero.
+PASS: QueensGrid.mix_moment and its dependencies replayed at trust level zero.
+PASS: QueensGrid.mix_rich and its dependencies replayed at trust level zero.
+PASS: QueensGrid.cell_moment and its dependencies replayed at trust level zero.
+PASS: QueensGrid.side_moment and its dependencies replayed at trust level zero.
+PASS: QueensGrid.line_moment and its dependencies replayed at trust level zero.
+PASS: QueensGrid.covers_euler and its dependencies replayed at trust level zero.
+PASS: QueensGrid.euler_above and its dependencies replayed at trust level zero.
+PASS: QueensGrid.numeric_above and its dependencies replayed at trust level zero.
+PASS: QueensGrid.numeric_upper and its dependencies replayed at trust level zero.
+PASS: QueensGrid.oct_rows and its dependencies replayed at trust level zero.
+PASS: QueensGrid.oct_cols and its dependencies replayed at trust level zero.
+PASS: QueensGrid.oct_sums and its dependencies replayed at trust level zero.
+PASS: QueensGrid.oct_diffs and its dependencies replayed at trust level zero.
+PASS: QueensGrid.oct_nodup and its dependencies replayed at trust level zero.
+PASS: QueensGrid.oct_signature and its dependencies replayed at trust level zero.
+PASS: QueensGrid.oct_inside and its dependencies replayed at trust level zero.
+PASS: QueensGrid.square_mem and its dependencies replayed at trust level zero.
+PASS: QueensGrid.square_nd and its dependencies replayed at trust level zero.
+PASS: QueensGrid.mem_fullGrid and its dependencies replayed at trust level zero.
+PASS: QueensGrid.fullGrid_nd and its dependencies replayed at trust level zero.
+PASS: QueensGrid.point_zero and its dependencies replayed at trust level zero.
+PASS: QueensGrid.point_of_mem and its dependencies replayed at trust level zero.
+PASS: QueensGrid.point_le and its dependencies replayed at trust level zero.
+PASS: QueensGrid.point_fullGrid and its dependencies replayed at trust level zero.
+PASS: QueensGrid.full_total and its dependencies replayed at trust level zero.
+PASS: QueensGrid.full_sum and its dependencies replayed at trust level zero.
+PASS: QueensGrid.full_load and its dependencies replayed at trust level zero.
+PASS: QueensGrid.cell_full and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.grid_limits and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.grid_precision and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.grid_interval and its dependencies replayed at trust level zero.
+PASS: QueensGrid.singleton and its dependencies replayed at trust level zero.
+PASS: QueensGrid.below_pos and its dependencies replayed at trust level zero.
+PASS: QueensGrid.grid_of_ordinary and its dependencies replayed at trust level zero.
+PASS: QueensGrid.profile_of_ordinary and its dependencies replayed at trust level zero.
+PASS: QueensGrid.up_ge and its dependencies replayed at trust level zero.
+PASS: QueensGrid.up_le and its dependencies replayed at trust level zero.
+PASS: QueensGrid.up_grid and its dependencies replayed at trust level zero.
+PASS: QueensGrid.adjust and its dependencies replayed at trust level zero.
+PASS: QueensGrid.normalize and its dependencies replayed at trust level zero.
+PASS: QueensGrid.tiles and its dependencies replayed at trust level zero.
+PASS: QueensGrid.refine_line and its dependencies replayed at trust level zero.
+PASS: QueensGrid.refine_batch and its dependencies replayed at trust level zero.
+PASS: QueensGrid.refine_rich and its dependencies replayed at trust level zero.
+PASS: QueensGrid.strict_seed and its dependencies replayed at trust level zero.
+PASS: QueensGrid.normalize_batch and its dependencies replayed at trust level zero.
+PASS: QueensGrid.noncover_witness and its dependencies replayed at trust level zero.
+PASS: QueensGrid.stirling and its dependencies replayed at trust level zero.
+PASS: QueensGrid.strict3_inside and its dependencies replayed at trust level zero.
+PASS: QueensGrid.strict3_full and its dependencies replayed at trust level zero.
+PASS: QueensGrid.strict3_lines and its dependencies replayed at trust level zero.
+PASS: QueensGrid.strict3_ok and its dependencies replayed at trust level zero.
+PASS: QueensGrid.mix_full_pos and its dependencies replayed at trust level zero.
+PASS: QueensGrid.mix_strict_lines and its dependencies replayed at trust level zero.
+PASS: QueensGrid.strict_rich and its dependencies replayed at trust level zero.
+PASS: QueensGrid.covers_sixteen and its dependencies replayed at trust level zero.
+PASS: QueensGrid.above_pos and its dependencies replayed at trust level zero.
+PASS: QueensGrid.upper_cut and its dependencies replayed at trust level zero.
+PASS: QueensGrid.upper_both and its dependencies replayed at trust level zero.
+PASS: QueensGrid.actual_upper and its dependencies replayed at trust level zero.
+PASS: QueensGrid.uniform_below and its dependencies replayed at trust level zero.
+PASS: QueensTrack.drift_step and its dependencies replayed at trust level zero.
+PASS: QueensTrack.gronwall and its dependencies replayed at trust level zero.
+PASS: QueensTrack.gronwall_div and its dependencies replayed at trust level zero.
+PASS: QueensTrack.horizon_ratio and its dependencies replayed at trust level zero.
+PASS: QueensTrack.gronwall_steps and its dependencies replayed at trust level zero.
+PASS: QueensMass.fact_lower and its dependencies replayed at trust level zero.
+PASS: QueensMass.total_subset and its dependencies replayed at trust level zero.
+PASS: QueensMass.in_words and its dependencies replayed at trust level zero.
+PASS: QueensMass.words_sum and its dependencies replayed at trust level zero.
+PASS: QueensMass.mult_power and its dependencies replayed at trust level zero.
+PASS: QueensMass.indicator_symm and its dependencies replayed at trust level zero.
+PASS: QueensMass.total_hits and its dependencies replayed at trust level zero.
+PASS: QueensMass.no_hit and its dependencies replayed at trust level zero.
+PASS: QueensMass.hits_le and its dependencies replayed at trust level zero.
+PASS: QueensMass.hits_eq and its dependencies replayed at trust level zero.
+PASS: QueensMass.total_hits_subset and its dependencies replayed at trust level zero.
+PASS: QueensMass.total_freq and its dependencies replayed at trust level zero.
+PASS: QueensMass.exp_sum_bound and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.normal_ratio and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.hit_ratio and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.initial_moves and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.initial_check and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.eventual_initial and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.usable_iff and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.ready_iff and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.from_usable and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.selection_lower and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.deficit_at and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.accuracy_of_availability and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.explicit_board and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.explicit_marginal and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.base_pos and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.den_upper and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.odds_le and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.odds_range and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.guard and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.inverse_score and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.P_decreases and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.P_pos and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.survive_step and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.residual_exact and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.den_pos and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.common_pos and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.weight_pos and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.cleared and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.score_pos and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.accumulated_succ and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.survival_lower and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.survive_split and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.availability_of_survival and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.accuracy_of_survival and its dependencies replayed at trust level zero.
+PASS: QueensPadding.total_congr and its dependencies replayed at trust level zero.
+PASS: QueensPadding.total_map and its dependencies replayed at trust level zero.
+PASS: QueensPadding.weighted_single and its dependencies replayed at trust level zero.
+PASS: QueensPadding.marginal_linear and its dependencies replayed at trust level zero.
+PASS: QueensPadding.label_total and its dependencies replayed at trust level zero.
+PASS: QueensPadding.label_split and its dependencies replayed at trust level zero.
+PASS: QueensLabels.label_bounds and its dependencies replayed at trust level zero.
+PASS: QueensLabels.labels_determine_edge and its dependencies replayed at trust level zero.
+PASS: QueensLabels.incident_iff and its dependencies replayed at trust level zero.
+PASS: QueensLabels.other_endpoint and its dependencies replayed at trust level zero.
+PASS: QueensLabels.endpoint_mem and its dependencies replayed at trust level zero.
+PASS: QueensLabels.at_most_two and its dependencies replayed at trust level zero.
+PASS: QueensLabels.at_most_four_switches and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.full_trace and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.first_support and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.law_mass and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.trimmed_stop and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.trimmed_estimates and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.controlled_of_local and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.estimates_of_local and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.power_of_between and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.power_bounds and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.leading_of_power and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.leading_quarter and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.count_exact and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.eventual_count and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.numerical_count and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.grid_bracket and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.quarter_turn_growth and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.numerical_interval and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.grid_comparison and its dependencies replayed at trust level zero.
+PASS: QueensPadding.total_marginal and its dependencies replayed at trust level zero.
+PASS: QueensPadding.marginal_pos and its dependencies replayed at trust level zero.
+PASS: QueensPadding.marginal_le and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.chain_of_marginal and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.greedy_of_marginal and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.lower_of_marginal and its dependencies replayed at trust level zero.
+PASS: Queens.universal_matching and its dependencies replayed at trust level zero.
+PASS: QueensTrack.eventual_monitor and its dependencies replayed at trust level zero.
+PASS: QueensPadding.total_filter and its dependencies replayed at trust level zero.
+PASS: QueensPadding.total_flatMap and its dependencies replayed at trust level zero.
+PASS: QueensPadding.active_interchange and its dependencies replayed at trust level zero.
+PASS: QueensPadding.fixed_bound and its dependencies replayed at trust level zero.
+PASS: QueensPadding.expected_bound and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.coefficient_identity and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.initial_ready and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.starts and its dependencies replayed at trust level zero.
+PASS: QueensOrient.mem_indices and its dependencies replayed at trust level zero.
+PASS: QueensOrient.nd_indices and its dependencies replayed at trust level zero.
+PASS: QueensOrient.mem_grid and its dependencies replayed at trust level zero.
+PASS: QueensOrient.nd_grid and its dependencies replayed at trust level zero.
+PASS: QueensOrient.nd_edges and its dependencies replayed at trust level zero.
+PASS: QueensOrient.mem_edges and its dependencies replayed at trust level zero.
+PASS: QueensOrient.nd_gen and its dependencies replayed at trust level zero.
+PASS: QueensOrient.mem_gen and its dependencies replayed at trust level zero.
+PASS: QueensOrient.nd_pairings and its dependencies replayed at trust level zero.
+PASS: QueensOrient.mem_pairings and its dependencies replayed at trust level zero.
+PASS: QueensOrient.orient_length and its dependencies replayed at trust level zero.
+PASS: QueensOrient.mem_orient and its dependencies replayed at trust level zero.
+PASS: QueensOrient.nd_orient and its dependencies replayed at trust level zero.
+PASS: QueensOrient.nd_placements and its dependencies replayed at trust level zero.
+PASS: QueensOrient.count_factor and its dependencies replayed at trust level zero.
+PASS: QueensOrient.normal_iff and its dependencies replayed at trust level zero.
+PASS: QueensOrient.valid_canon and its dependencies replayed at trust level zero.
+PASS: QueensOrient.primary_canon and its dependencies replayed at trust level zero.
+PASS: QueensOrient.label_canon and its dependencies replayed at trust level zero.
+PASS: QueensOrient.before_canon and its dependencies replayed at trust level zero.
+PASS: QueensOrient.mem_placements and its dependencies replayed at trust level zero.
+PASS: QueensPadding.mem_completions and its dependencies replayed at trust level zero.
+PASS: QueensPadding.mem_padded and its dependencies replayed at trust level zero.
+PASS: QueensPadding.mem_ordered and its dependencies replayed at trust level zero.
+PASS: QueensPadding.length_completions and its dependencies replayed at trust level zero.
+PASS: QueensPadding.nd_completions and its dependencies replayed at trust level zero.
+PASS: QueensPadding.length_padded and its dependencies replayed at trust level zero.
+PASS: QueensPadding.perm_completions and its dependencies replayed at trust level zero.
+PASS: QueensPadding.nd_padded and its dependencies replayed at trust level zero.
+PASS: QueensPadding.padded_properties and its dependencies replayed at trust level zero.
+PASS: QueensPadding.length_ordered and its dependencies replayed at trust level zero.
+PASS: QueensPadding.nd_ordered and its dependencies replayed at trust level zero.
+PASS: QueensPadding.ordered_properties and its dependencies replayed at trust level zero.
+PASS: QueensPadding.mem_two and its dependencies replayed at trust level zero.
+PASS: QueensPadding.mem_used and its dependencies replayed at trust level zero.
+PASS: QueensPadding.mem_unused and its dependencies replayed at trust level zero.
+PASS: QueensPadding.used_length and its dependencies replayed at trust level zero.
+PASS: QueensPadding.used_nd and its dependencies replayed at trust level zero.
+PASS: QueensPadding.used_sub and its dependencies replayed at trust level zero.
+PASS: QueensPadding.unused_nd and its dependencies replayed at trust level zero.
+PASS: QueensPadding.combined_nd and its dependencies replayed at trust level zero.
+PASS: QueensPadding.combined_iff and its dependencies replayed at trust level zero.
+PASS: QueensPadding.unused_length and its dependencies replayed at trust level zero.
+PASS: QueensPadding.mem_pad_real and its dependencies replayed at trust level zero.
+PASS: QueensPadding.mem_pad_aux and its dependencies replayed at trust level zero.
+PASS: QueensPadding.pad_ext and its dependencies replayed at trust level zero.
+PASS: QueensPadding.pad_nd and its dependencies replayed at trust level zero.
+PASS: QueensPadding.pad_length and its dependencies replayed at trust level zero.
+PASS: QueensPadding.padded_perfect and its dependencies replayed at trust level zero.
+PASS: QueensPadding.ordered_perfect and its dependencies replayed at trust level zero.
+PASS: QueensCompletion.canonical_script and its dependencies replayed at trust level zero.
+PASS: QueensCompletion.path_bound and its dependencies replayed at trust level zero.
+PASS: QueensPerm.inserted_perm and its dependencies replayed at trust level zero.
+PASS: QueensPerm.insertions_complete and its dependencies replayed at trust level zero.
+PASS: QueensPerm.mem_permute and its dependencies replayed at trust level zero.
+PASS: QueensPerm.length_insertions and its dependencies replayed at trust level zero.
+PASS: QueensPerm.flat_length and its dependencies replayed at trust level zero.
+PASS: QueensPerm.length_permute and its dependencies replayed at trust level zero.
+PASS: QueensPerm.nd_insertions and its dependencies replayed at trust level zero.
+PASS: QueensPerm.nd_permute and its dependencies replayed at trust level zero.
+PASS: QueensWalk.prediction_rule and its dependencies replayed at trust level zero.
+PASS: QueensUpper.swap_product and its dependencies replayed at trust level zero.
+PASS: QueensUpper.power_product and its dependencies replayed at trust level zero.
+PASS: QueensUpper.by_positions and its dependencies replayed at trust level zero.
+PASS: QueensUpper.letter_power and its dependencies replayed at trust level zero.
+PASS: QueensUpper.letter_product and its dependencies replayed at trust level zero.
+PASS: QueensUpper.marginal_product and its dependencies replayed at trust level zero.
+PASS: QueensUpper.product_energy and its dependencies replayed at trust level zero.
+PASS: QueensUpper.threshold_pos and its dependencies replayed at trust level zero.
+PASS: QueensUpper.marginal_bound and its dependencies replayed at trust level zero.
+PASS: Queens.one and its dependencies replayed at trust level zero.
+PASS: Queens.join and its dependencies replayed at trust level zero.
+PASS: Queens.relax and its dependencies replayed at trust level zero.
+PASS: Queens.useBlock and its dependencies replayed at trust level zero.
+PASS: QueensUpper.ratio and its dependencies replayed at trust level zero.
+PASS: QueensUpper.normalize_cap and its dependencies replayed at trust level zero.
+PASS: QueensUpper.ratio_cap and its dependencies replayed at trust level zero.
+PASS: QueensShift.ratio_end and its dependencies replayed at trust level zero.
+PASS: QueensShift.ratio_23 and its dependencies replayed at trust level zero.
+PASS: QueensUpper.primary_total and its dependencies replayed at trust level zero.
+PASS: QueensUpper.real_load_le and its dependencies replayed at trust level zero.
+PASS: QueensUpper.real_load_end and its dependencies replayed at trust level zero.
+PASS: QueensUpper.total_real and its dependencies replayed at trust level zero.
+PASS: QueensUpper.marginal_profile and its dependencies replayed at trust level zero.
+PASS: QueensOrient.ends_nodup and its dependencies replayed at trust level zero.
+PASS: QueensOrient.size_bound and its dependencies replayed at trust level zero.
+PASS: QueensOrient.mem_ends and its dependencies replayed at trust level zero.
+PASS: QueensOrient.ends_length and its dependencies replayed at trust level zero.
+PASS: QueensOrient.ends_sub and its dependencies replayed at trust level zero.
+PASS: QueensOrient.indices_length and its dependencies replayed at trust level zero.
+PASS: QueensOrient.matched and its dependencies replayed at trust level zero.
+PASS: QueensOrient.exists_repr and its dependencies replayed at trust level zero.
+PASS: QueensOrient.repr_unique and its dependencies replayed at trust level zero.
+PASS: QueensOrient.pairing_subset and its dependencies replayed at trust level zero.
+PASS: QueensOrient.pairing_unique and its dependencies replayed at trust level zero.
+PASS: QueensGeometry.boardN_iff and its dependencies replayed at trust level zero.
+PASS: QueensGeometry.BoardN.mod_four and its dependencies replayed at trust level zero.
+PASS: QueensGeometry.off_residues and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.countsN_of_size and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.countsN_iff and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.total_admissible and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.total_off and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.lower_adjust and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.root_transfer and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.scaled_root and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.normalized_roots and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.roots_of_estimates and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.Root.amplify and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.Root.poly_exp and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.Root.from_lower and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.Root.from_upper and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.mem_ordinary and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.nd_ordinary and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.fact_pos and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.step_sum and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.script_small and its dependencies replayed at trust level zero.
+PASS: QueensUpper.countdown and its dependencies replayed at trust level zero.
+PASS: QueensUpper.score_step and its dependencies replayed at trust level zero.
+PASS: QueensUpper.score_general and its dependencies replayed at trust level zero.
+PASS: QueensUpper.energy_pos and its dependencies replayed at trust level zero.
+PASS: Queens.base_cases and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.copies_pos and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.ordered_count and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.lower_finite and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.upper_finite and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.compare_finite and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.sharp_of_estimates and its dependencies replayed at trust level zero.
+PASS: QueensShift.zero_shift and its dependencies replayed at trust level zero.
+PASS: QueensShift.shift_once and its dependencies replayed at trust level zero.
+PASS: QueensShift.pascal and its dependencies replayed at trust level zero.
+PASS: QueensShift.shifted and its dependencies replayed at trust level zero.
+PASS: QueensShift.bernoulli and its dependencies replayed at trust level zero.
+PASS: QueensShift.doubling and its dependencies replayed at trust level zero.
+PASS: QueensShift.main_power and its dependencies replayed at trust level zero.
+PASS: QueensShift.tail_power and its dependencies replayed at trust level zero.
+PASS: QueensShift.shifted_bound and its dependencies replayed at trust level zero.
+PASS: QueensShift.offset_le and its dependencies replayed at trust level zero.
+PASS: QueensShift.scale_error and its dependencies replayed at trust level zero.
+PASS: QueensShift.fourth and its dependencies replayed at trust level zero.
+PASS: QueensShift.normalizer_product and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.slack_balance and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.slack_cancel and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.euler_factorial and its dependencies replayed at trust level zero.
+PASS: QueensPadding.ordered_lower and its dependencies replayed at trust level zero.
+PASS: QueensPadding.exp_marginal and its dependencies replayed at trust level zero.
+PASS: QueensPadding.small_mass and its dependencies replayed at trust level zero.
+PASS: QueensPadding.expected_marginal and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.energy_static and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.stopped_support and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.full_of_stopped and its dependencies replayed at trust level zero.
+PASS: QueensChain.total_nil and its dependencies replayed at trust level zero.
+PASS: QueensChain.total_cons and its dependencies replayed at trust level zero.
+PASS: QueensChain.mult_nil and its dependencies replayed at trust level zero.
+PASS: QueensChain.mult_cons and its dependencies replayed at trust level zero.
+PASS: QueensChain.total_add and its dependencies replayed at trust level zero.
+PASS: QueensChain.total_mul and its dependencies replayed at trust level zero.
+PASS: QueensChain.total_const and its dependencies replayed at trust level zero.
+PASS: QueensChain.total_le and its dependencies replayed at trust level zero.
+PASS: QueensChain.term_le and its dependencies replayed at trust level zero.
+PASS: QueensChain.interchange and its dependencies replayed at trust level zero.
+PASS: QueensChain.mult_congr and its dependencies replayed at trust level zero.
+PASS: QueensChain.mult_mul and its dependencies replayed at trust level zero.
+PASS: QueensChain.mult_const and its dependencies replayed at trust level zero.
+PASS: QueensChain.mult_pos and its dependencies replayed at trust level zero.
+PASS: QueensChain.unique_hit and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.auxiliary and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.half_floor and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.scaled_allowance and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.accumulate_tol and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.absorb_errors and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.sum_upper and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.uncovered and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.capacity and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.total_budget and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.early_mass and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.fibre_add and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.fibre_mul and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.fibre_portion and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.safe_weight and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.bad_rare and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.accuracy_from_paths and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.rare_from_paths and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.early_move and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.early_abundance and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.birth_mass_lower and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.local_of_regular and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.count_change and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.loss_per_switch and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.loss_control and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.local_of_birth and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.switches_nd and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.mem_switches and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.switch_candidates and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.switch_gain and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.switch_loss and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.switch_jump and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.tests_length and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.concentrated_of_drift and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.drift_bound and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.drift_of_local and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.monitored_drift and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.freeze_compensated and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.observe_valid and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.rich_of_quiet and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.eventual_plan and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.tracked_label and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.tracked_floor and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.local_of_tracking and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.drift_of_tracking and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.quartic_log and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.width_quartic and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.loss_budget and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.survival and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.tally_eq and its dependencies replayed at trust level zero.
+PASS: QueensSwitch.checkLocal_iff and its dependencies replayed at trust level zero.
+PASS: Queens.tail_spec and its dependencies replayed at trust level zero.
+PASS: QueensV.term_ratio and its dependencies replayed at trust level zero.
+PASS: QueensFactors.product_expansion and its dependencies replayed at trust level zero.
+PASS: QueensFactors.residual_positive and its dependencies replayed at trust level zero.
+PASS: QueensFactors.residual_le and its dependencies replayed at trust level zero.
+PASS: QueensFactors.relative and its dependencies replayed at trust level zero.
+PASS: QueensGrid.tight_entropy and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.power_lower and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.power_upper and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.tilt_zero and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.tilt_add and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.tilt_pos_ratio and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.tilt_neg_ratio and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.tilt_tangent and its dependencies replayed at trust level zero.
+PASS: QueensAzuma.tilt_linear and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.time_cancel and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.profile_exists and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.words_length and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.words_nd and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.words_mem and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.all_fin and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.nd_fin and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.toroidal_nd and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.mem_toroidal and its dependencies replayed at trust level zero.
+PASS: QueensBlocks.standard_toroidal and its dependencies replayed at trust level zero.
+PASS: QueensTrack.mul_peak_le and its dependencies replayed at trust level zero.
+PASS: QueensTrack.pred_sum and its dependencies replayed at trust level zero.
+PASS: QueensTrack.quiet and its dependencies replayed at trust level zero.
+PASS: QueensTrack.early_of_control and its dependencies replayed at trust level zero.
+PASS: QueensTrack.peak_le and its dependencies replayed at trust level zero.
+PASS: QueensTrack.le_peak and its dependencies replayed at trust level zero.
+PASS: QueensTrack.test_valid and its dependencies replayed at trust level zero.
+PASS: QueensTrack.test_size and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.guarded_tracking and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.guarded_local and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.guarded_estimates and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.tracked_monitor and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.tracking_clear and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.monitor_clear and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.tracking_ready and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.raise_vertex and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.tracking_vertices and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.finite_comparison and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.comparison_of_inputs and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.conditional_growth and its dependencies replayed at trust level zero.
+PASS: QueensShift.twenty and its dependencies replayed at trust level zero.
+PASS: QueensUpper.uniform_total and its dependencies replayed at trust level zero.
+PASS: QueensUpper.twice_product and its dependencies replayed at trust level zero.
+PASS: QueensUpper.uniform_chain and its dependencies replayed at trust level zero.
+PASS: QueensUpper.unconditional_upper and its dependencies replayed at trust level zero.
+PASS: QueensPadding.ordered_uniform and its dependencies replayed at trust level zero.
+PASS: QueensPadding.arity_at and its dependencies replayed at trust level zero.
+PASS: QueensPadding.deficit_at and its dependencies replayed at trust level zero.
+PASS: QueensPadding.arity_thirds and its dependencies replayed at trust level zero.
+PASS: QueensPadding.deficit_thirds and its dependencies replayed at trust level zero.
+PASS: QueensChain.total_involution and its dependencies replayed at trust level zero.
+PASS: QueensChain.indexed_total and its dependencies replayed at trust level zero.
+PASS: QueensChain.uniform_total and its dependencies replayed at trust level zero.
+PASS: QueensV.onEdge_of_mem and its dependencies replayed at trust level zero.
+PASS: QueensV.codegree and its dependencies replayed at trust level zero.
+PASS: QueensV.joint_weight and its dependencies replayed at trust level zero.
+PASS: QueensV.level_le and its dependencies replayed at trust level zero.
+PASS: QueensV.r_min and its dependencies replayed at trust level zero.
+PASS: QueensV.r_pos and its dependencies replayed at trust level zero.
+PASS: QueensV.r_level and its dependencies replayed at trust level zero.
+PASS: QueensV.r_succ and its dependencies replayed at trust level zero.
+PASS: QueensV.X_hits and its dependencies replayed at trust level zero.
+PASS: QueensV.t_den and its dependencies replayed at trust level zero.
+PASS: QueensV.conservation and its dependencies replayed at trust level zero.
+PASS: QueensV.erase_perm and its dependencies replayed at trust level zero.
+PASS: QueensV.scaled_update and its dependencies replayed at trust level zero.
+PASS: QueensV.primary_X and its dependencies replayed at trust level zero.
+PASS: QueensV.label_X and its dependencies replayed at trust level zero.
+PASS: QueensV.primary_bound and its dependencies replayed at trust level zero.
+PASS: QueensV.vertex_estimate and its dependencies replayed at trust level zero.
+PASS: QueensV.verts_length and its dependencies replayed at trust level zero.
+PASS: QueensV.verts_nd and its dependencies replayed at trust level zero.
+PASS: QueensV.primary_iff and its dependencies replayed at trust level zero.
+PASS: QueensV.label_iff and its dependencies replayed at trust level zero.
+PASS: QueensV.apart_iff and its dependencies replayed at trust level zero.
+PASS: QueensV.moves_edge and its dependencies replayed at trust level zero.
+PASS: QueensV.nd_moves and its dependencies replayed at trust level zero.
+PASS: QueensV.hazard_local and its dependencies replayed at trust level zero.
+PASS: QueensV.move_sum_live and its dependencies replayed at trust level zero.
+PASS: QueensV.move_sum_fixed and its dependencies replayed at trust level zero.
+PASS: QueensV.live_bound and its dependencies replayed at trust level zero.
+PASS: QueensV.one_step and its dependencies replayed at trust level zero.
+PASS: QueensV.vertex_input and its dependencies replayed at trust level zero.
+PASS: QueensV.blocked_count and its dependencies replayed at trust level zero.
+PASS: QueensV.move_to_front and its dependencies replayed at trust level zero.
+PASS: QueensV.joint_bounds and its dependencies replayed at trust level zero.
+PASS: QueensV.jump_bound and its dependencies replayed at trust level zero.
+PASS: QueensV.response_partition and its dependencies replayed at trust level zero.
+PASS: QueensV.mean_error and its dependencies replayed at trust level zero.
+PASS: QueensV.mean_sum and its dependencies replayed at trust level zero.
+PASS: QueensV.catalogue_bound and its dependencies replayed at trust level zero.
+PASS: QueensV.catalogue_mem and its dependencies replayed at trust level zero.
+PASS: QueensV.mem_remaining and its dependencies replayed at trust level zero.
+PASS: QueensV.remaining_length and its dependencies replayed at trust level zero.
+PASS: QueensV.move_ends and its dependencies replayed at trust level zero.
+PASS: QueensV.sum_remaining and its dependencies replayed at trust level zero.
+PASS: QueensV.total_left and its dependencies replayed at trust level zero.
+PASS: QueensV.normalize_remaining and its dependencies replayed at trust level zero.
+PASS: QueensV.updated and its dependencies replayed at trust level zero.
+PASS: QueensV.ratio_bound and its dependencies replayed at trust level zero.
+PASS: QueensV.last_step and its dependencies replayed at trust level zero.
+PASS: QueensV.choose_scale and its dependencies replayed at trust level zero.
+PASS: QueensV.scale_at and its dependencies replayed at trust level zero.
+PASS: QueensV.start_coefficient and its dependencies replayed at trust level zero.
+PASS: QueensV.primary_population and its dependencies replayed at trust level zero.
+PASS: QueensV.label_population and its dependencies replayed at trust level zero.
+PASS: QueensV.signal_count and its dependencies replayed at trust level zero.
+PASS: QueensV.edge_population and its dependencies replayed at trust level zero.
+PASS: QueensV.move_live and its dependencies replayed at trust level zero.
+PASS: QueensV.before_live and its dependencies replayed at trust level zero.
+PASS: QueensV.before_fixed and its dependencies replayed at trust level zero.
+PASS: QueensV.frozen_live and its dependencies replayed at trust level zero.
+PASS: QueensV.change_live and its dependencies replayed at trust level zero.
+PASS: QueensV.change_fixed and its dependencies replayed at trust level zero.
+PASS: QueensV.frozen_bound and its dependencies replayed at trust level zero.
+PASS: QueensV.close_live and its dependencies replayed at trust level zero.
+PASS: QueensV.initial_X and its dependencies replayed at trust level zero.
+PASS: QueensV.initial_frozen and its dependencies replayed at trust level zero.
+PASS: QueensV.start_signals and its dependencies replayed at trust level zero.
+PASS: QueensV.free_step and its dependencies replayed at trust level zero.
+PASS: QueensV.residual_floor and its dependencies replayed at trust level zero.
+PASS: QueensV.weight_max and its dependencies replayed at trust level zero.
+PASS: QueensV.mild and its dependencies replayed at trust level zero.
+PASS: QueensV.move_max and its dependencies replayed at trust level zero.
+PASS: QueensV.weight_vertex and its dependencies replayed at trust level zero.
+PASS: QueensUpper.balance and its dependencies replayed at trust level zero.
+PASS: QueensUpper.cancel_common and its dependencies replayed at trust level zero.
+PASS: QueensUpper.ord_pos and its dependencies replayed at trust level zero.
+PASS: QueensUpper.finite_upper and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.four_decrements and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.floor_twice and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.aggregate_error and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.vertex_cover and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.load_step and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.hazard_of_vertices and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.survival_of_vertices and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.four_control and its dependencies replayed at trust level zero.
+PASS: QueensV.vertex_theorem and its dependencies replayed at trust level zero.
+PASS: QueensV.tracking_theorem and its dependencies replayed at trust level zero.
+PASS: QueensV.roots_of_approximation and its dependencies replayed at trust level zero.
+PASS: QueensV.rate_of_approximation and its dependencies replayed at trust level zero.
+PASS: QueensWalk.leaf_spec and its dependencies replayed at trust level zero.
+PASS: QueensWalk.branch_spec and its dependencies replayed at trust level zero.
+PASS: QueensWalk.run_spec and its dependencies replayed at trust level zero.
+PASS: QueensWalk.inverse_run and its dependencies replayed at trust level zero.
+PASS: QueensWalk.total_eq and its dependencies replayed at trust level zero.
+PASS: QueensWalk.grouped and its dependencies replayed at trust level zero.
+PASS: QueensWalk.total_by_key and its dependencies replayed at trust level zero.
+PASS: QueensWalk.transition_average and its dependencies replayed at trust level zero.
+PASS: QueensWalk.branch_mem and its dependencies replayed at trust level zero.
+PASS: QueensWalk.branch_nd and its dependencies replayed at trust level zero.
+PASS: QueensWalk.factor_exact and its dependencies replayed at trust level zero.
+PASS: QueensWalk.common_pos and its dependencies replayed at trust level zero.
+PASS: QueensWalk.factor_pos and its dependencies replayed at trust level zero.
+PASS: QueensWalk.sum_branches and its dependencies replayed at trust level zero.
+PASS: QueensWalk.branch_mass and its dependencies replayed at trust level zero.
+PASS: QueensWalk.branch_prefix and its dependencies replayed at trust level zero.
+PASS: QueensWalk.branch_head and its dependencies replayed at trust level zero.
+PASS: QueensWalk.Spec.inverse and its dependencies replayed at trust level zero.
+PASS: QueensWalk.exists_path and its dependencies replayed at trust level zero.
+PASS: QueensWalk.next_support and its dependencies replayed at trust level zero.
+PASS: QueensWalk.transition_eq and its dependencies replayed at trust level zero.
+PASS: QueensWalk.Spec.unavailable and its dependencies replayed at trust level zero.
+PASS: QueensWalk.transition_pos_iff and its dependencies replayed at trust level zero.
+PASS: QueensWalk.transition_rule and its dependencies replayed at trust level zero.
+PASS: QueensWalk.Spec.forced_null and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.energy_paid and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.ideal_of_energy and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.marginal_of_energy and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.one_residual and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.cost_pos and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.residual_ratio and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.labels_nodup and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.labels_sub and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.labels_iff and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.load_sum and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.denominator_product and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.restrict_product and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.base_product and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.falling_fact and its dependencies replayed at trust level zero.
+PASS: QueensGreedy.lower_product and its dependencies replayed at trust level zero.
+PASS: QueensChain.next_prefix and its dependencies replayed at trust level zero.
+PASS: QueensChain.telescope and its dependencies replayed at trust level zero.
+PASS: QueensChain.prefix_step and its dependencies replayed at trust level zero.
+PASS: QueensChain.prefix_positive and its dependencies replayed at trust level zero.
+PASS: QueensChain.prefix_start and its dependencies replayed at trust level zero.
+PASS: QueensChain.prefix_end and its dependencies replayed at trust level zero.
+PASS: QueensChain.stage_pos and its dependencies replayed at trust level zero.
+PASS: QueensChain.stage_start and its dependencies replayed at trust level zero.
+PASS: QueensChain.stage_end and its dependencies replayed at trust level zero.
+PASS: QueensChain.weighted_chain and its dependencies replayed at trust level zero.
+PASS: QueensChain.chain_transfer and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.width_eventually and its dependencies replayed at trust level zero.
+

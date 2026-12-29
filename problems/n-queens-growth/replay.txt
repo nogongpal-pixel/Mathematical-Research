@@ -1,0 +1,10 @@
+Axiom: propext
+Axiom: Quot.sound
+Axiom: Classical.choice
+Transitive closure: 6433 declarations
+Rechecked 250 nonempty modules
+PASS: QueensGrowth.count_exact and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.grid_limits and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.quarter_turn_growth and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.numerical_interval and its dependencies replayed at trust level zero.
+PASS: QueensGrowth.grid_comparison and its dependencies replayed at trust level zero.

@@ -65,6 +65,12 @@ $n$이 소수이면 Guo–Schlosser 추측 3의 법은 $[n]\Phi_n(q)^3=\Phi_n(q)
 
 [PDF](problems/n-queens-universal/proof.pdf) · [LaTeX](problems/n-queens-universal/proof.tex) · [Lean](problems/n-queens-universal/lean/Universal.lean) · [검증 기록](problems/n-queens-universal/verification.txt) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/n-queens-universal/n-queens-universal.zip)
 
+**[90도 회전대칭 N-퀸 해의 성장률](problems/n-queens-growth/README.ko.md)** · Jeongmu Ryu
+
+Hexagon 18번 2항을 다룹니다. $n=4k,4k+1$에서 해의 개수와 이를 $2^k$로 나눈 수의 정규화된 $k$제곱근이 각각 격자 상수와 그 절반으로 수렴함을 Lean으로 검증했습니다. 일반 N-퀸과의 비교에는 Simkin의 연구를 인용합니다.
+
+[PDF](problems/n-queens-growth/proof.pdf) · [LaTeX](problems/n-queens-growth/main.tex) · [Lean](problems/n-queens-growth/lean/Main.lean) · [검증 기록](problems/n-queens-growth/lean/verification.txt) · [한국어 증명](problems/n-queens-growth/lean/Proof.ko.md) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/n-queens-growth/n-queens-growth.zip)
+
 ## 한 문제만 다시 검증하기
 
 [전체 커널 검증 기록](verification/)에서 12개 프로젝트의 검증 범위, 소스 해시, 재현 명령 및 남은 가정을 확인할 수 있습니다.

@@ -390,6 +390,35 @@ def mst87_contents(folder, check):
     return data
 
 
+def growth_contents(folder):
+    """Verify the separate source bundles and collect the complete growth archive."""
+    files = ('README.md', 'README.ko.md', 'main.tex', 'proof.pdf', 'Sources.md',
+             'count_check.py', 'check_examples.py', 'counts.csv', 'replay.txt', 'lean/check.sh')
+    data = {name: read(folder / name) for name in files}
+    lean = folder / 'lean'
+    names = ['check.py', 'lean-toolchain', 'targets.txt', 'verification.txt',
+             'SHA256SUMS', 'README.ko.md', 'Proof.ko.md', 'Obligations.ko.md', 'Bridge.ko.md']
+    names.extend(p.name for p in lean.glob('*.lean'))
+    proof = {name: read(lean / name) for name in names}
+    manifest = proof['SHA256SUMS'].splitlines()
+    if sorted(manifest) != sorted(hashes({k: v for k, v in proof.items()
+                                           if k != 'SHA256SUMS'}).splitlines()):
+        raise ValueError('The queens growth sources differ from the verified manifest')
+    # Both original archives are inputs, including their original timestamps.
+    build_archive(folder / 'QueensFormal-v3.zip',
+                  {'QueensFormal/' + name: body for name, body in proof.items()}, True)
+    build_archive(folder / 'Hexagon-source.zip', {'main.tex': data['main.tex']}, True)
+    data.update({'lean/' + name: body for name, body in proof.items()})
+    base = 'https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/n-queens-growth/'
+    for filename in ('README.md', 'README.ko.md'):
+        guide = data[filename].decode()
+        for bundle in ('QueensFormal-v3.zip', 'Hexagon-source.zip', 'n-queens-growth.zip'):
+            guide = guide.replace('](' + bundle + ')', '](' + base + bundle + ')')
+        data[filename] = guide.encode()
+    data['SHA256SUMS.txt'] = hashes(data)
+    return data
+
+
 def standalone_contents(folder, module, archive, extras=()):
     """Collect a standalone manuscript, its local Lean imports and the replay record."""
     files = ('README.md', 'proof.tex', 'proof.pdf', 'verification.txt',
@@ -502,6 +531,8 @@ def build(folder, check):
         build_archive(folder / 'hook-bias-arxiv.zip', {'main.tex': data['paper/main.tex']}, check)
     elif folder.name == 'maity-saikia-talukdar-8-7':
         data = mst87_contents(folder, check)
+    elif folder.name == 'n-queens-growth':
+        data = growth_contents(folder)
     elif folder.name == 'n-queens-universal':
         extras = ('README.ko.md', 'boards.html', 'example-68.json', 'lean/construct.py',
                   'lean/generate.py', 'lean/seeds.json', 'lean/QueensInsertion.lean',
@@ -540,7 +571,8 @@ if __name__ == '__main__':
     slugs = sorted({p.parent.name for p in HERE.glob('*/Audit.lean')} |
                    {'dousse-kim-7-2', 'jha-prime-powers', 'ladder-box', 'hook-bias', 'a3-symbols',
                     'lang-conjecture-vi', 'kalita-saikia-6-1',
-                    'maity-saikia-talukdar-8-7', 'acko-4-5', 'n-queens-insertion', 'n-queens-universal'})
+                    'maity-saikia-talukdar-8-7', 'acko-4-5', 'n-queens-insertion', 'n-queens-universal',
+                    'n-queens-growth'})
     for slug in args.problems or slugs:
         if slug not in slugs:
             parser.error(f'Unknown problem {slug}')

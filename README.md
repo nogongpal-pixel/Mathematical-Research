@@ -86,6 +86,12 @@ For every $k\ge4$ a symmetric solution of order $4k$ survives central insertion.
 
 [PDF](problems/n-queens-universal/proof.pdf) · [LaTeX](problems/n-queens-universal/proof.tex) · [Lean](problems/n-queens-universal/lean/Universal.lean) · [Kernel replay](problems/n-queens-universal/verification.txt) · [한국어 해설](problems/n-queens-universal/README.ko.md) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/n-queens-universal/n-queens-universal.zip)
 
+**[The exponential growth of quarter-turn symmetric n-queens configurations](problems/n-queens-growth/)** · Jeongmu Ryu
+
+For both $n=4k$ and $n=4k+1$, the normalized roots of the symmetric count and its quotient by $2^k$ converge to a grid constant and half that constant. Lean verifies the rational bounds for Hexagon Problem 18(2). The comparison with ordinary queens uses Simkin’s results.
+
+[PDF](problems/n-queens-growth/proof.pdf) · [LaTeX](problems/n-queens-growth/main.tex) · [Lean](problems/n-queens-growth/lean/Main.lean) · [Kernel replay](problems/n-queens-growth/lean/verification.txt) · [한국어 해설](problems/n-queens-growth/README.ko.md) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/n-queens-growth/n-queens-growth.zip)
+
 ## Verify one result
 
 The [combined kernel report](verification/) covers the twelve Lean projects for manuscripts A–K. It includes the checked statements, source hashes, replay commands and remaining mathematical hypotheses. Each N-queens note has its own Lean 4.19.0 replay.
