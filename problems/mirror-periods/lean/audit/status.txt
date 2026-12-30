@@ -1,0 +1,9 @@
+PASS
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+public_theorem_declarations_including_generated=35
+exported_axioms=Classical.choice, Quot.sound, propext
+kernel=leanchecker --from-export (empty initial environment)
+sources_manifest_sha256=27c3b056e1987bfdf7c1d1a1fec5f0b257ec025e746a2664c43a800a7c912325
+theorems_sha256=fd7d987cd8e8604ac176bc8725a504574780d5388489353655e91588a355bedd
+ndjson_sha256=fb57fdcb83c9f744808c18583c1fba66ac242b8974c5f35122fc06223e9fa229
+gzip_sha256=3cf8a541e41efe6f5ca748a842677a248e01298613e455afa21855ddd7b8d7d5
