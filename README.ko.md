@@ -75,7 +75,7 @@ Hexagon 18번 2항을 다룹니다. $n=4k,4k+1$에서 해의 개수와 이를 $2
 
 이산 확장의 세 점 오차 조합에서 로그 계수 $-1/(2\pi)$를 Lean으로 증명했습니다. 두 점은 격자 밖에 있어 중점 하나의 극한은 아직 미해결입니다.
 
-[보고서](problems/k3-midpoint/K3-midpoint-v3.pdf) · [LaTeX](problems/k3-midpoint/K3-midpoint-v3.tex) · [Lean](problems/k3-midpoint/K3Lean/K3/Extension.lean) · [검증 기록](problems/k3-midpoint/K3Lean/audit/status.txt) · [전체 ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/k3-midpoint/K3-Lean-v3.zip)
+[영문 논문](problems/k3-midpoint/K3-midpoint-v3-en.pdf) · [한국어 보고서](problems/k3-midpoint/K3-midpoint-v3.pdf) · [영문 LaTeX](problems/k3-midpoint/K3-midpoint-v3-en.tex) · [한국어 LaTeX](problems/k3-midpoint/K3-midpoint-v3.tex) · [Lean](problems/k3-midpoint/K3Lean/K3/Extension.lean) · [검증 기록](problems/k3-midpoint/K3Lean/audit/status.txt) · [한영 소스 ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/k3-midpoint/K3-Lean-v3-bilingual-source.zip) · [증명항 ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/k3-midpoint/K3-Lean-v3.zip)
 
 ## 한 문제만 다시 검증하기
 

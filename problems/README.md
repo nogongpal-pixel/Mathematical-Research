@@ -42,7 +42,7 @@ For Hexagon Problem 18(2), run `bash problems/check.sh n-queens-growth` at the r
 
 ## Research note on the quartic K3 SYZ base
 
-[Edge midpoint error](k3-midpoint/) · [Report in Korean](k3-midpoint/K3-midpoint-v3.pdf) · [Lean](k3-midpoint/K3Lean/K3/Extension.lean) · [Replay](k3-midpoint/K3Lean/audit/status.txt) · [Full ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/k3-midpoint/K3-Lean-v3.zip)
+[Edge midpoint error](k3-midpoint/) · [English paper](k3-midpoint/K3-midpoint-v3-en.pdf) · [Korean report](k3-midpoint/K3-midpoint-v3.pdf) · [Lean](k3-midpoint/K3Lean/K3/Extension.lean) · [Replay](k3-midpoint/K3Lean/audit/status.txt) · [Bilingual sources](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/k3-midpoint/K3-Lean-v3-bilingual-source.zip) · [Full ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/k3-midpoint/K3-Lean-v3.zip)
 
 The three-point limit is unconditional. The [single-point result](k3-midpoint/K3Lean/audit/conclusions.log) still requires estimates. This project uses Lean 4.35.0 and its own [verification scripts](k3-midpoint/#downloads-and-verification). Run `bash K3Lean/verify.sh --replay` in the extracted full ZIP or `bash problems/k3-midpoint/K3Lean/verify.sh` from a clone.
 

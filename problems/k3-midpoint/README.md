@@ -1,6 +1,6 @@
 # Logarithmic error near an edge midpoint of the quartic K3 SYZ base
 
-[한국어 해설](K3Lean/README.ko.md) · [V3 report in Korean](K3-midpoint-v3.pdf) · [LaTeX](K3-midpoint-v3.tex) · [Lean sources](K3Lean/K3/) · [Verification record](K3Lean/audit/status.txt)
+[English paper, 12 pages](K3-midpoint-v3-en.pdf) · [English LaTeX](K3-midpoint-v3-en.tex) · [한국어 보고서](K3-midpoint-v3.pdf) · [한국어 LaTeX](K3-midpoint-v3.tex) · [한국어 해설](K3Lean/README.ko.md) · [Lean sources](K3Lean/K3/) · [Verification record](K3Lean/audit/status.txt)
 
 **Research note, V3.** The three-point limit below is proved in Lean. The coefficient at the midpoint alone is still open in this work.
 
@@ -28,9 +28,10 @@ The [comparison argument](K3Lean/K3/Comparison.lean) derives the single-point li
 
 ## Downloads and verification
 
-- [Full V3 ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/k3-midpoint/K3-Lean-v3.zip) includes the compressed proof export for offline replay.
-- [Source ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/k3-midpoint/K3-Lean-v3-source.zip) includes the reports, Lean source, audit scripts and logs.
-- [Distribution checksums](../SHA256SUMS.txt) cover both archives and the V3 PDF.
+- [Bilingual source ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/k3-midpoint/K3-Lean-v3-bilingual-source.zip) includes the English paper, Korean report, both LaTeX sources, Lean project and verification records.
+- [Full V3 ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/k3-midpoint/K3-Lean-v3.zip) includes the compressed proof export for offline replay. This original archive predates the English paper.
+- [Original V3 source ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/k3-midpoint/K3-Lean-v3-source.zip) includes the reports, Lean source, audit scripts and logs.
+- [Distribution checksums](../SHA256SUMS.txt) cover all three archives, both V3 PDFs and the English LaTeX source.
 
 With Lean 4.35.0, Bash and Python 3.9+ installed, extract the full ZIP and run these commands from its root.
 
@@ -40,7 +41,7 @@ bash verify.sh --replay
 bash crosscheck.sh
 ~~~
 
-To build from a clone or the source ZIP, run the following from the directory containing K3Lean. The first build needs the pinned dependencies and Mathlib cache.
+To build from a clone or either source ZIP, run the following from the directory containing K3Lean. The first build needs the pinned dependencies and Mathlib cache.
 
 ~~~sh
 cd K3Lean
@@ -48,6 +49,16 @@ bash verify.sh
 ~~~
 
 The [recorded replay](K3Lean/audit/kernel.log) starts with an empty kernel environment. The [1,431 public theorem declarations](K3Lean/audit/theorems.txt) include generated equations and conditional theorems. Their [axiom report](K3Lean/audit/axioms.log) lists only `propext`, `Classical.choice` and `Quot.sound`. The same export passed [leanchecker-paranoid](K3Lean/audit/paranoid.log) and [Nanoda](K3Lean/audit/nanoda.log).
+
+## Typeset the English paper
+
+Run the following twice in this directory with TeX Live, including TikZ and the Palatino math fonts. The figure and bibliography are in the source file.
+
+~~~sh
+pdflatex -no-shell-escape -halt-on-error K3-midpoint-v3-en.tex
+~~~
+
+**Model ID:** GPT-6 (exact ID unavailable)
 
 ## References
 

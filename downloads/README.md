@@ -36,7 +36,7 @@ The complete and Lean-only packages for B include the separate prime-power proje
 
 **[Logarithmic error near an edge midpoint of the quartic K3 SYZ base](../problems/k3-midpoint/)** · Research note V3
 
-[PDF in Korean](../problems/k3-midpoint/K3-midpoint-v3.pdf) · [Full ZIP with kernel export](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/k3-midpoint/K3-Lean-v3.zip) · [Source ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/k3-midpoint/K3-Lean-v3-source.zip) · [LaTeX](../problems/k3-midpoint/K3-midpoint-v3.tex) · [Lean](../problems/k3-midpoint/K3Lean/K3/) · [Replay](../problems/k3-midpoint/K3Lean/audit/status.txt) · [SHA-256](../problems/SHA256SUMS.txt)
+[English paper](../problems/k3-midpoint/K3-midpoint-v3-en.pdf) · [English LaTeX](../problems/k3-midpoint/K3-midpoint-v3-en.tex) · [Korean report](../problems/k3-midpoint/K3-midpoint-v3.pdf) · [Bilingual source ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/k3-midpoint/K3-Lean-v3-bilingual-source.zip) · [Full ZIP with kernel export](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/k3-midpoint/K3-Lean-v3.zip) · [Source ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/k3-midpoint/K3-Lean-v3-source.zip) · [Korean LaTeX](../problems/k3-midpoint/K3-midpoint-v3.tex) · [Lean](../problems/k3-midpoint/K3Lean/K3/) · [Replay](../problems/k3-midpoint/K3Lean/audit/status.txt) · [SHA-256](../problems/SHA256SUMS.txt)
 
 ## Research context and supplementary files
 

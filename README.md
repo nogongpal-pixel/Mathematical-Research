@@ -96,7 +96,7 @@ For both $n=4k$ and $n=4k+1$, the normalized roots of the symmetric count and it
 
 Lean proves the coefficient $-1/(2\pi)$ for a three-point difference of the extension error. Two points lie off the grid. The single-point limit remains open.
 
-[PDF in Korean](problems/k3-midpoint/K3-midpoint-v3.pdf) · [Lean](problems/k3-midpoint/K3Lean/K3/Extension.lean) · [Kernel replay](problems/k3-midpoint/K3Lean/audit/status.txt) · [한국어 해설](problems/k3-midpoint/K3Lean/README.ko.md) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/k3-midpoint/K3-Lean-v3.zip)
+[English paper](problems/k3-midpoint/K3-midpoint-v3-en.pdf) · [Korean report](problems/k3-midpoint/K3-midpoint-v3.pdf) · [Lean](problems/k3-midpoint/K3Lean/K3/Extension.lean) · [Kernel replay](problems/k3-midpoint/K3Lean/audit/status.txt) · [한국어 해설](problems/k3-midpoint/K3Lean/README.ko.md) · [Bilingual sources](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/k3-midpoint/K3-Lean-v3-bilingual-source.zip) · [Kernel ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/k3-midpoint/K3-Lean-v3.zip)
 
 ## Verify one result
 

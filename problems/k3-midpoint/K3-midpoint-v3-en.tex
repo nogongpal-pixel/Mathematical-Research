@@ -1,0 +1,539 @@
+% !TeX program = pdflatex
+% Model ID: GPT-6 (exact ID unavailable)
+% Self-contained source. Run pdfLaTeX twice. No external graphics or bibliography files.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt,headsep=7mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{fancyhdr,titlesec}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{142D43}
+\definecolor{accent}{HTML}{006A6A}
+\definecolor{muted}{HTML}{466073}
+\definecolor{rust}{HTML}{A5411B}
+\definecolor{grid}{HTML}{AFC3CD}
+\usepackage[unicode,colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={Logarithmic error near an edge midpoint of the quartic K3 SYZ base},
+pdfsubject={A three-point asymptotic for the conjugate extension of equal-area weights},
+pdfkeywords={K3, optimal transport, simplex, SYZ, Lean 4}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}MATHEMATICAL RESEARCH}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}K3 \enspace / \enspace Edge midpoint error}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Research note \enspace V3 \qquad December 2026}
+\fancyfoot[R]{\sffamily\bfseries\small\color{accent}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{accent}{\thesection}}{.75em}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+\newtheoremstyle{paper}{7pt}{6pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\fp}{f_*}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\avg}{\operatorname{avg}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\real}{\operatorname{Re}}
+\newcommand{\imag}{\operatorname{Im}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\lean}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\nextsec}[1]{\clearpage\section{#1}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2.5pt}
+\setlength{\emergencystretch}{1.3em}
+\linespread{1.065}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\thispagestyle{opening}
+\noindent\tagline{\small MATHEMATICAL RESEARCH \quad / \quad MIRROR SYMMETRY}\par
+\vspace{6pt}
+{\noindent\sffamily\bfseries\color{ink}\fontsize{23}{28}\selectfont
+Logarithmic error near an edge midpoint\\of the quartic K3 SYZ base\par}
+\vspace{7pt}
+{\noindent\sffamily\color{muted}A three-point asymptotic for equal-area transport weights\par}
+\vspace{10pt}
+\noindent\textbf{Abstract.}
+We study equal-area weights on the boundary of the standard tetrahedron, a model for the Strominger--Yau--Zaslow (SYZ) base of a quartic K3 surface. We prove that the error of their conjugate extension has a signed three-point difference asymptotic to $-(\log k)/(2\pi k^2)$ along $k=6\cdot2^r$. Two features determine the coefficient. The discrete extension is affine across the first mesh interval, while a partial Legendre transform of the limiting potential has boundary derivative $|v|$. We derive the logarithmic term from this boundary condition. The result gives a lower bound for the uniform extension error. We identify the further estimate needed to determine the error at the midpoint itself.
+\par\vspace{11pt}
+\section{The problem and the main result}
+Write $B=\{x\in\R_{\ge0}^4:\sum_{i=0}^3 x_i=1,\ \min_i x_i=0\}$ and $B_k=B\cap k^{-1}\Z^4$.
+On each facet, $\mu$ is half the Lebesgue area in any two free barycentric coordinates. Thus $\mu(B)=1$. For each positive integer $k$, choose weights $f_k\colon B_k\to\R$ of minimum zero such that the minimizers defining $U_k$ below divide $B$ into cells of mass $1/(2k^2+2)$.
+\begin{equation}\label{eq:pair}
+ U_k(y)=\min_{\alpha\in B_k}\{2\alpha\cdot y+f_k(\alpha)\},\qquad
+ V_k(x)=\max_{y\in B}\{U_k(y)-2x\cdot y\}.
+\end{equation}
+Here $y\in B$ and $x\in\R^4$. Every site wins somewhere, so $V_k=f_k$ on $B_k$. Let $V=\lim_k V_k$ as in Section~\ref{sec:uniform}. We follow the median from $m=(1/2,1/2,0,0)$ into the facet $x_3=0$ and write
+\[
+ x(u)=\big((1-u)/2,(1-u)/2,u,0\big),\quad E_k(u)=V_k(x(u))-V(x(u)).
+\]
+\begin{theorem}\label{thm:main}
+Let $k=6\cdot2^r$ and $h=1/k$. As $r\to\infty$,
+\begin{equation}\label{eq:main}
+ D_k:=\frac{E_k(0)+E_k(h)}2-E_k(h/2)
+     =-\frac{\log k}{2\pi k^2}+O(k^{-2}).
+\end{equation}
+Consequently,
+\[
+ \lim_{r\to\infty}\frac{k^2D_k}{\log k}=-\frac1{2\pi},
+ \qquad
+ \liminf_{r\to\infty}\frac{k^2}{\log k}
+ \max_{u\in\{0,h/2,h\}}|E_k(u)|\ \ge\ \frac1{4\pi}.
+\]
+\end{theorem}
+\noindent The lower bound also applies to $\|V_k-V\|_{L^\infty(B)}$. Only the first of the three evaluation points lies in $B_k$. The single-point question asks whether
+\[
+ \lim_{r\to\infty}\frac{k^2}{\log k}\big(f_k(m)-V(m)\big)=-\frac1{2\pi}.
+\]
+We give a conditional estimate for this quantity in Theorem~\ref{thm:flow}. Theorem~\ref{thm:main} and its proof are independent of those additional hypotheses.
+
+\nextsec{Why three points suffice for the extension}
+The semi-discrete problem \eqref{eq:pair} arises in the large complex structure limit studied by Berglund, H\"ubsch, Jejjala, Mirjani\'c and Mishra \cite{balanced}. Their Conjecture~6.1 predicts an $O(k^{-2}\log k)$ uniform rate for the weights and an $O(k^{-2})$ rate on compact sets avoiding the singular locus. For the quartic K3 model the singular set consists of the six edge midpoints. The regularity theory on simplex boundaries is developed in \cite{regularity}, and the local metric at these six points is studied in \cite{singularities}. We work directly with the normalization $\min f_k=0$.
+
+The distinction between a weight and its extension matters at the scale of one mesh interval. In the facet through $m$ use the coordinates
+\begin{equation}\label{eq:chart}
+ X(u,s)=\big((1-u)/2+s,(1-u)/2-s,u,0\big).
+\end{equation}
+For even $k$, the sites at height $u=jh$ have $s/h\in\Z+j/2$, subject to nonnegativity. Thus the median $s=0$ misses the entire first positive row.
+\begin{center}
+\begin{tikzpicture}[x=1.82cm,y=1.48cm,font=\small]
+  \fill[accent!5] (-2.35,0) rectangle (2.35,1);
+  \foreach \j in {0,1,2}{\draw[grid] (-2.35,\j)--(2.35,\j);}
+  \foreach \i in {-2,-1,0,1,2}{
+    \draw[grid!70] (\i,0)--({\i+.5},1)--(\i,2);
+    \draw[grid!70] (\i,0)--({\i-.5},1)--(\i,2);
+    \foreach \j in {0,2}{\fill[ink] (\i,\j) circle (2.45pt);}
+  }
+  \foreach \i in {-2.5,-1.5,-.5,.5,1.5,2.5}{\fill[ink] (\i,1) circle (2.45pt);}
+  \draw[accent,densely dashed] (0,1)--(0,2);
+  \draw[accent,line width=1.5pt] (0,0)--(0,1);
+  \fill[accent] (0,0) circle (3.4pt);
+  \node[below=3pt,accent] at (0,0) {$m=x(0)$};
+  \foreach \j/\desc in {.5/{x(h/2)},1/{x(h)}}{
+    \draw[rust,line width=1.15pt,fill=white] (0,\j) circle (3pt);
+  }
+  \node[anchor=west,fill=white,inner sep=1pt,text=rust] at (.13,1.24) {$x(h)$};
+  \node[anchor=west,fill=white,inner sep=1pt,text=rust] at (.13,.48) {$x(h/2)$};
+  \foreach \j/\desc in {0/0,1/h,2/{2h}} {\node[left,muted] at (-2.6,\j) {$u=\desc$};}
+  \draw[ink,-{Stealth[length=4pt]}] (1.25,-.30)--(2.3,-.30) node[right] {$s$};
+  \node[anchor=west,font=\sffamily\footnotesize,ink] at (2.97,1.5) {grid site};
+  \fill[ink] (2.87,1.5) circle (2.45pt);
+  \node[anchor=west,font=\sffamily\footnotesize,rust] at (2.97,.92) {off grid};
+  \draw[rust,line width=1.15pt,fill=white] (2.87,.92) circle (3pt);
+\end{tikzpicture}
+\captionsetup{hypcap=false}\captionof{figure}{Three rows in the $(s,u)$ chart. The solid median segment is the interval on which the discrete extension is affine. The drawing uses different scales on the two axes.}
+\end{center}
+\subsection{Proof of Theorem~\ref{thm:main} from two local facts}
+Write $\fp=V(m)$ and $b(u)=V(x(u))-\fp+u$. We will prove
+\begin{align}
+ b(u)&=-\frac{2}{\pi}u^2\log u+O(u^2) &&(u\downarrow0), \label{eq:bend}\\
+ V_k(x(u))&=f_k(m)-L_r u &&(0\le u\le h). \label{eq:aff}
+\end{align}
+Equation~\eqref{eq:bend} follows in Section~\ref{sec:analytic} from a boundary condition for a harmonic function. Equation~\eqref{eq:aff} follows in Section~\ref{sec:discrete} by a finite maximization. Substitution gives the exact identity
+\[
+ D_k=b(h/2)-\tfrac12 b(h).
+\]
+The right side is $-h^2\log(h/2)/(2\pi)+h^2\log h/\pi+O(h^2)$, giving \eqref{eq:main}. The sum of the absolute coefficients of $D_k$ is two, so $|D_k|\le2\max |E_k|$ over the three points. This proves the lower bound.\hfill$\square$
+
+The constant $E_k(0)$ and the slope $1-L_r$ cancel simultaneously. Adding the same number to the three errors leaves $D_k$ unchanged. Section~\ref{sec:height} returns to the information needed to recover the height at $m$.
+
+\nextsec{A quantitative passage to the continuum}\label{sec:uniform}
+We use existence, uniqueness and null intersections of distinct cells from \cite[Theorem 2.4]{balanced}. The normalization implies permutation symmetry. The balancing rule \cite[Proposition 2.7]{balanced} gives zero weight at facet barycentres whenever $3\mid k$ and positive weight at $m$ for even $k>2$. The corresponding finite results are included in the Lean project \cite{posture}.
+
+\begin{proposition}\label{prop:uniform}
+The sequence $V_k$ converges uniformly on $\R^4$ to a convex function $V$. For $k\ge8000$ we have $\sup_x|V_k(x)-V(x)|\le100 k^{-1/3}$.
+\end{proposition}
+\begin{proof}
+Write $M_k$ for the average over $B_k$. Two folded unit squares give a useful quadrature bound. For $0\le s,t<1$ and $d=(s+t-1)_+$, use the maps
+\[
+ (s-d,t-d,(1-s-t)_+,d),\qquad
+ ((t-s)_+,(s-t)_+,\min(s,t),1-\max(s,t)).
+\]
+Their four triangles cover the facets up to null sets, with absolute coordinate Jacobian one. The lower left corners of the $k^2$ small squares in each chart give distinct sites covering $B_k$ except for the first two coordinate vertices. Indeed the first map is inverted by $(x_0+x_3,x_1+x_3)$ and the second by $(x_1+x_2,x_0+x_2)$. The first has $x_3=0$ or both $x_0,x_1>0$, whereas the second has $x_3>0$ and $\min(x_0,x_1)=0$. Counting gives $|B_k|=2k^2+2$.
+The displacement within one square is at most $2/k$ in the sup norm. For an $L$-Lipschitz function $\phi$ we obtain
+\[
+ |M_k\phi-\textstyle\int\phi\,\dd\mu|\le 2L/k+L/(k^2+1)\le3L/k.
+\]
+Uniform continuity gives convergence for all continuous $\phi$.
+
+For degrees $k,l$ write $d=U_k-U_l$ and set
+\[
+ g(y)=\min_{\alpha\in B_k}\sum_{a\in\{k,l\}}
+ \big(2\alpha\cdot y+V_a(\alpha)-U_a(y)\big)
+ \qquad(k\ne l).
+\]
+Both summands are nonnegative. Evaluate at a winning $k$-site and use the winning $l$-site to bound $d$ above. Equal cell masses and the $2$-Lipschitz bound on $V_a$ give
+\[
+ \int g\,\dd\mu\le (M_k-M_l)(V_l-V_k)\le 12(1/k+1/l).
+\]
+For points $x,y$ on one facet put $\Delta=(y-x)/N$, $z_j=x+j\Delta$. Choose minimizing sites $\alpha_j$ for $g(z_j)$ when $j>0$, and an exact $U_k$-winner $\alpha_0$ at $x$. Compare $U_k$ forward from $z_j$ and $U_l$ backward from $z_{j+1}$. With $e_0=0$ and $e_j=g(z_j)$ for $j>0$ this gives
+\[
+ d(z_{j+1})-d(z_j)\le2(\alpha_j-\alpha_{j+1})\cdot\Delta+e_j+e_{j+1}.
+\]
+The linear terms telescope. Reversing the roles of the functions, using an exact $U_l$-winner at the start and the same joint slacks thereafter, yields
+\begin{equation}\label{eq:ray}
+ |d(y)-d(x)|\le 8/N+2\sum_{j=1}^N g(z_j).
+\end{equation}
+Average over $y$ with facet probability. The map $y\mapsto z_j$ has area factor $(j/N)^2$, and each facet has mass $1/4$. Thus $d(x)$ differs from the facet mean by at most $8/N+16N^2\int g\,\dd\mu$, using $\sum_{j\ge1}j^{-2}\le2$. All facet means agree by symmetry. Both minima are zero, so $\|d\|_\infty$ is bounded by its oscillation. The maximum in \eqref{eq:pair} then gives
+\[
+ \|V_k-V_l\|_\infty\le16/N+384N^2(1/k+1/l).
+\]
+First take $N$ large, then $k,l$ large. Pass to the limit in $l$ and choose $N=\lceil k^{1/3}/4\rceil\le 3k^{1/3}/10$ for $k\ge8000$. Convexity passes to the limit.
+\end{proof}
+
+\nextsec{Self-duality and the contact relation}\label{sec:dual}
+Define $U(y)=\min_{x\in B}(2x\cdot y+V(x))$. The same formula with $V_k$ gives $U_k$ exactly, since every $x$ gives an upper bound and a winning site attains equality. Hence $U_k\to U$ uniformly and
+\[
+ V(x)=\max_{y\in B}\{U(y)-2x\cdot y\}.
+\]
+We say that $x,y\in B$ are in contact when $\sigma(x,y):=2x\cdot y+V(x)-U(y)$ vanishes. If $\alpha$ wins at $y$ for degree $k$, then $\sigma(\alpha,y)\le 2\|V_k-V\|_\infty$.
+
+\begin{lemma}\label{lem:opposite}
+For even $k$, the unique winner at $m'=(0,0,1/2,1/2)$ is $m$, and $U_k(m')=f_k(m)$.
+\end{lemma}
+\begin{proof}
+For $y$ in the cell of $m$ and $\alpha\in B_k$, set $t=y_0+y_1$ and $s=\alpha_2+\alpha_3$. Average the cost excesses over $m$ for $\alpha$ and its image under $(01)(23)$. By symmetry,
+\[
+ 0\le f_k(\alpha)-f_k(m)+s-2st\le f_k(\alpha)-f_k(m)+s .
+\]
+The last expression is the excess at $m'$. Its vanishing would force both excesses to vanish on the entire cell of $m$, which has positive mass. Null intersections then force $\alpha=m$.
+\end{proof}
+
+\begin{proposition}\label{prop:dual}
+On $B$ one has $U+V=2\fp$. In particular, contact is symmetric.
+\end{proposition}
+\begin{proof}
+Set $D=U+V$. Then $\sigma(y,x)-\sigma(x,y)=D(y)-D(x)$. The continuous nonnegative function $y\mapsto\min_x(\sigma(x,y)+\sigma(y,x))$ has integral at most
+\[
+ 4\|V_k-V\|_\infty+\int D\,\dd\mu-M_kD,
+\]
+by choosing a winning site at each $y$. The bound tends to zero. Full support of $\mu$ gives a mutual contact at every $y$. Such a partner $x$ gives the same upper supporting slope $2x$ for $U$ and $-V$ at $y$.
+
+On a facet segment subdivided as in \eqref{eq:ray}, choose mutual partners $x_j$ at $z_j$. Each of the increments of $U$ and $-V$ lies between $2x_{j+1}\cdot\Delta$ and $2x_j\cdot\Delta$. The sum of the lengths of these intervals is $2(x_0-x_N)\cdot\Delta=O(N^{-1})$. Thus $D$ is constant on each facet, hence on $B$. At $m'$ both $U$ and $V$ equal $\fp$ by Lemma~\ref{lem:opposite} and symmetry.
+\end{proof}
+
+\subsection{Mass carried by contacts}
+The probability measure obtained by sending each $y$ to $(\alpha,y)$, where $\alpha$ wins at $y$, has marginals the uniform grid measure and $\mu$. Compactness gives a weak limit along a subsequence with both marginals $\mu$. It is supported on the contact relation by the uniform slack bound. Consequently, if all partners of a Borel set $A$ lie in a Borel set $C$, then $\mu(A)\le\mu(C)$. The Lean proof obtains this inequality by continuous cutoffs and regularity of the measure.
+
+\nextsec{Uniqueness of the contact point}\label{sec:unique}
+\begin{proposition}\label{prop:mirror}
+Contact is the graph of a measure-preserving involutive homeomorphism $T\colon B\to B$. For all indices $i,j$,
+\[
+ x_i<x_j\ \Longleftrightarrow\ T(x)_i>T(x)_j,\qquad
+ x_i=x_j\ \Longleftrightarrow\ T(x)_i=T(x)_j .
+\]
+\end{proposition}
+\begin{proof}
+\emph{Two partners on one facet.}
+Suppose that distinct points $a,b$ on the same facet both contact $x$. Pick $c$ in that facet such that $\Delta_0=|\det(a-b,c-b)|>0$ in free coordinates. The strip
+\[
+ y=b+p(a-b)+t(c-b),\qquad
+ \tfrac14\le p\le\tfrac12,\quad \eps/2\le t\le\eps
+\]
+has mass $\Delta_0\eps/16$ for $0<\eps\le1/4$. Put $P(u)=2(a-b)\cdot u$ and $Q(u)=2(c-b)\cdot u$. Let $q$ be the minimum of $Q$ over all common partners of $a,b$, a nonempty compact set. Comparing a partner $u$ of $y$ with a point attaining $q$ gives
+\begin{equation}\label{eq:strip}
+ p\,\sigma(u,a)+(1-p)\sigma(u,b)+t(Q(u)-q)\le0 .
+\end{equation}
+It follows that $Q(u)\le q$ and both slacks are $O(\eps)$ uniformly. Their difference is $P(u)-P(x)$. For every $\delta>0$ and all sufficiently small $\eps$, one also has $Q(u)\ge q-\delta$. Otherwise a convergent subsequence would yield a common partner with $Q<q$.
+
+On the tangent space $\sum z_i=0$ the kernel of $(P,Q)$ is spanned, up to permutation, by $(-3,1,1,1)$. Indeed $a-b,c-b$ span the tangent plane to the chosen facet. The kernel direction is transverse to every facet, so $(P,Q)$ restricts to an invertible affine map there. Thus all possible $u$ lie in a set of mass at most $C\eps\delta$, with $C$ independent of $\eps,\delta$. Choosing $\delta$ first contradicts the mass inequality of Section~\ref{sec:dual}.
+
+\emph{Partners on different facets.}
+Suppose $x_i$ is maximal and a partner $y$ satisfies $y_i>0$. Choose $j$ with $y_j=0$. The swap $\tau=(ij)$ would improve the cost if $x_i>x_j$, so $x_i=x_j$ and $\tau y$ is another partner. A second zero of $y$ would put both partners on one facet. Thus $r=\tfrac12\min_{k\ne j}y_k>0$. Take $\ell$ with $x_\ell=0$, necessarily distinct from $i,j$, and form
+\[
+ w=(1-r/y_i)y+(r/y_i)\tau y,\qquad z=w-r\mathbf 1+4r e_\ell .
+\]
+Every competitor has cost at $w$ at least that of $x$, by linear interpolation. Passing to $z$ changes the cost for competitor $u$ by $-2r+8ru_\ell$, least for $x$. Thus $z\in B$ is another partner with $z_j=0$ and $z_i=y_i-2r$, a contradiction.
+
+All partners therefore share a zero coordinate and coincide. The closed graph and compactness give continuity, symmetry gives $T^2=\mathrm{id}$, and the two marginals give $T_\#\mu=\mu$. Swaps reverse weak order. Equivariance preserves equalities, and applying $T$ twice gives the converse and strict order.
+\end{proof}
+
+\subsection{Strict supporting planes}
+The maximum defining $V$ has the unique optimizer $T(x)$ at any $x\in B$. If $y'$ maximizes at $x+z$, then $y'\to T(x)$ as $z\to0$, by compactness and uniqueness. Hence
+\[
+ 0\le V(x+z)-V(x)+2z\cdot T(x)\le 2z\cdot(T(x)-y')=o(\|z\|).
+\]
+In particular $DV(x)[z]=-2z\cdot T(x)$. The plane of support at $x$ touches no other point of $B$, since $T$ is injective. It follows that $V$ is strictly convex on each facet.
+
+\nextsec{From area preservation to a harmonic function}\label{sec:harmonic}
+On the rectangle $0\le u\le1/8$, $|s|\le1/8$ in \eqref{eq:chart}, put $y=T(X(u,s))$ and define
+\[
+ F(u,s)=\tfrac12\big(V(X(u,s))+u\big),\qquad
+ v=y_1-y_0,\qquad a=|v|+\tfrac12(y_3-y_2).
+\]
+One of $x_0,x_1$ is maximal, so at least one of $y_0,y_1$ vanishes. Thus $y_0+y_1=|v|$ and the differential above gives $F_s=v$, $F_u=a$. In particular
+\begin{equation}\label{eq:support}
+ F(t,r)>F(u,s)+a(t-u)+v(r-s)\qquad ((t,r)\ne(u,s)).
+\end{equation}
+At $u=0$ we have $y_2=y_3$, so $a=|v|$. This corner in the boundary derivative is the source of the logarithm.
+
+\subsection{Area and the partially transformed coordinates}
+The map $(u,s)\mapsto(v,a)$ preserves planar area. Indeed $(u,s)\mapsto(x_2,x_0)$ has determinant one. For $s\ge0$ we have $y_0=0$ and $(v,a)=(y_1,1/2+y_1/2-y_2)$. For $s<0$ we have $y_1=0$ and $(v,a)=(-y_0,1/2+y_0/2-y_2)$. These changes of the two free coordinates have absolute determinant one. Their images are separated by the sign of $v$, and the factors of $1/2$ in the two facet measures cancel.
+
+Apply \eqref{eq:support} twice at fixed $u$. The function $s\mapsto v(u,s)$ is strictly increasing, and symmetry gives $v(u,0)=0$. Compactness yields $\eta>0$ such that each image contains $[-\eta,\eta]$ in its interior. Let $s=S(u,v)$ be the inverse there. It is continuous by uniqueness and compactness. Write
+\[
+ A(u,v)=a(u,S(u,v)),\qquad
+ W(u,v)=\min_{|s|\le1/8}\{F(u,s)-sv\}=F(u,S(u,v))-vS(u,v).
+\]
+Comparing the two supporting planes at fixed $v$ gives, for $t>u$,
+\[
+ A(u,v)\le\frac{W(t,v)-W(u,v)}{t-u}\le A(t,v).
+\]
+Comparison of the two minima at fixed $u$ similarly bounds the secant in $v$ by the endpoint values of $-S$. Thus $W_u=A$, $W_v=-S$ with continuous one-sided derivatives on the boundary, and $A$ is nondecreasing in $u$.
+
+\subsection{Two integral identities}
+For an interior rectangle $[b,c]\times[d,e]$ in $(u,v)$, take the strip $b\le p\le c$, $S(p,d)\le s\le S(p,e)$. Its image is exactly $d\le q\le e$, $A(b,q)\le a\le A(c,q)$ by continuity and monotonicity. Equating areas and then integrating the differential of $W$ around the rectangle give, respectively,
+\begin{align*}
+ \int_d^e\big(A(c,q)-A(b,q)\big)\,\dd q
+ &=\int_b^c\big(S(p,e)-S(p,d)\big)\,\dd p,\\
+ \int_d^e\big(S(c,q)-S(b,q)\big)\,\dd q
+ &=-\int_b^c\big(A(p,e)-A(p,d)\big)\,\dd p.
+\end{align*}
+These equations say that the integral of $(A+iS)\,\dd z$, $z=u+iv$, around every such rectangle vanishes. By the rectangular form of Morera's theorem, $A+iS$ is holomorphic. The Cauchy--Riemann equations now give $W_{uu}+W_{vv}=0$.
+
+\nextsec{The logarithmic term and its two traces}\label{sec:analytic}
+The preceding argument only used area and order. In particular, the harmonicity of $W$ did not require a differentiable transport map at a singular point. We can now isolate its nonsmooth boundary data explicitly.
+
+\begin{proposition}\label{prop:split}
+There are $\delta>0$ and a holomorphic even function $H$ on $|z|<\delta$ with $H(0)=\fp/2$ and $H(\bar z)=\overline{H(z)}$ such that
+\begin{equation}\label{eq:split}
+ W(u,v)=\real\big(H(z)+J(z)\big),\qquad
+ J(z)=-\frac{z^2}{\pi}\Log z+\frac{z^2}{2\pi}
+ \quad (u\ge0,\ |z|<\delta).
+\end{equation}
+Here $\Log$ is the principal logarithm and $J(0)=0$.
+\end{proposition}
+\begin{proof}
+The derivative $L(z)=J'(z)=-(2/\pi)z\Log z$ extends continuously to zero with value zero. For $v\ne0$ the argument of $iv$ is $\operatorname{sgn}(v)\pi/2$, so
+\[
+ \real L(iv)=|v|=A(0,v).
+\]
+The field $R=A+iS-L$ therefore has purely imaginary boundary values, including at the origin. Schwarz reflection across the imaginary axis extends it holomorphically to a disk, by the rule $R(z)=-\overline{R(-\bar z)}$ on the left.
+
+Swapping coordinates 0 and 1 makes $A$ even and $S$ odd in $v$. Thus $R(\bar z)=\overline{R(z)}$, and the two symmetries imply $R(-z)=-R(z)$. Its primitive $H$ with $H(0)=\fp/2$ is even and conjugation symmetric. The two partial derivatives of $\real(H+J)$ agree with those of $W$ on the connected interior. The constant of integration is zero because $S(0,0)=0$ and $W(0,0)=\fp/2$. Continuity gives the formula up to the boundary.
+\end{proof}
+
+\subsection{Inward trace}
+Since $S(u,0)=0$, the median satisfies $V(x(u))+u=2W(u,0)$. Evenness gives $H(u)-H(0)=O(u^2)$. Substitution in \eqref{eq:split} proves \eqref{eq:bend},
+\[
+ V(x(u))-\fp+u=-\frac2\pi u^2\log u+O(u^2).
+\]
+
+\subsection{Tangential trace}
+On the imaginary axis let $v\downarrow0$ and put $\lambda=\log(1/v)$. Reading the imaginary part of $H'+L$ and the real part of $H+J$ gives
+\[
+ s=S(0,v)=\frac2\pi v\lambda+O(v),\qquad
+ W(0,v)-W(0,0)=-\frac1\pi v^2\lambda+O(v^2).
+\]
+To recover $F$ we add $sv$, which changes the leading coefficient from $-1/\pi$ to $1/\pi$. Since $\log(1/s)/\lambda\to1$ and $s$ parametrizes a full interval to the right of zero, we obtain
+\begin{equation}\label{eq:tangent}
+ \lim_{s\downarrow0}
+ \frac{(V(X(0,s))-\fp)\log(1/s)}{s^2}=\frac{\pi}{2}.
+\end{equation}
+Thus the excess over the supporting plane has different orders along and across the edge.
+
+\nextsec{An exact affine interval on the discrete side}\label{sec:discrete}
+Return to $k=6\cdot2^r$, $h=1/k$. Both $m$ and the facet barycentre $b_0=(1/3,1/3,1/3,0)$ are sites. We use the full geometric median $x(u)$, independently of the small rectangle in Section~\ref{sec:harmonic}.
+
+\begin{proposition}\label{prop:affine}
+Set
+\[
+ L_r=\max_{\substack{\alpha\in B_k\\\alpha_3=0,\ \alpha_2>0}}
+     \frac{f_k(m)-f_k(\alpha)}{\alpha_2}.
+\]
+Then $0<L_r<1$ and $L_r\to1$. Every maximizing site satisfies $\alpha_2\in\{h,2h\}$. For each such site,
+\[
+ V_k(x(u))=f_k(m)-L_ru\qquad (0\le u\le\alpha_2).
+\]
+\end{proposition}
+\begin{proof}
+The choice $b_0$ gives a positive quotient. The strict upper bound follows by evaluating each candidate at $m'$ and applying Lemma~\ref{lem:opposite}. Consider
+\[
+ y_r=(0,0,L_r/2,1-L_r/2).
+\]
+Its last coordinate is largest. By permutation symmetry we may move a zero coordinate of any competitor to the last position without increasing cost. For sites with $\alpha_3=0$ the cost at $y_r$ is $f_k(\alpha)+L_r\alpha_2$. If $\alpha_2>0$ the definition of $L_r$ bounds this below by $f_k(m)$. If $\alpha_2=0$ the same inequality follows from the comparison at $m'$. Equality holds for $m$ and any maximizer $\alpha$.
+
+Consequently $U_k(y_r)=f_k(m)$ and $V_k(x(u))\ge f_k(m)-L_ru$. For the other inequality, interchange the first two coordinates of a maximizing site to get $\alpha'$. Since $x(\alpha_2)=(\alpha+\alpha')/2$, convexity and equality on the grid give
+\[
+ V_k(x(\alpha_2))\le\tfrac12(f_k(\alpha)+f_k(\alpha'))
+                   =f_k(m)-L_r\alpha_2.
+\]
+Interpolating from $m$ proves the asserted identity. Since $\alpha_2\ge h$, this proves \eqref{eq:aff} for every $r$ and completes the proof of Theorem~\ref{thm:main}.
+
+If $\alpha_2>2h$, the site $x(2h)$ lies strictly inside the affine segment. Any support attaining the maximum there must agree with $V_k$ along the entire segment, since the difference restricts to a nonnegative affine function with an interior zero. The cell of $x(2h)$ would therefore lie inside the cell of $m$, contradicting positive masses and null intersections. Since $\alpha_2$ is a positive multiple of $h$, only the first two positive rows remain.
+
+Finally, every cluster point of $y_r$ contacts $m$, by the uniform slack estimate in Section~\ref{sec:dual}. Lemma~\ref{lem:opposite} gives contact with $m'$, and Proposition~\ref{prop:mirror} gives uniqueness. Thus $y_r\to m'$ and $L_r\to1$.
+\end{proof}
+
+The proof uses no assumption about which neighboring sites bound the midpoint cell. In particular it does not require a rate of convergence of $L_r$. By the coordinate symmetry of the finite and limiting problems, the argument applies at every edge midpoint.
+
+\nextsec{The remaining height estimate}\label{sec:height}
+Set $P_k=k^2/\log k$. Theorem~\ref{thm:main} and $E_k(0)=f_k(m)-\fp$ give the equivalence
+\begin{equation}\label{eq:gap}
+ P_k\big(f_k(m)-\fp\big)\longrightarrow-\frac1{2\pi}
+ \quad\Longleftrightarrow\quad
+ P_k\left(\frac{E_k(0)-E_k(h)}2+E_k(h/2)\right)\longrightarrow0 .
+\end{equation}
+Indeed the expression in parentheses on the right is $E_k(0)-D_k$. We now give a sufficient condition for this limit in terms of finite comparisons. We do not establish the existence of comparisons satisfying the required uniform bounds.
+
+\subsection{Trial weights}
+The comparison value used in the formalization is
+\[
+ G(h)=\frac{h^2}{4\pi}\left(\log(h/4)+\frac12\right),\qquad
+ 2P_kG(h)\longrightarrow-\frac1{2\pi}.
+\]
+A trial $t\colon B_k\to\R$ is permutation invariant, has nonempty cells, and satisfies
+$t(b_0)=0$, $t(m)=\fp+2G(h)$. Denote its cells by $C_t(i)$ and define $U_t,V_t$ by \eqref{eq:pair} with $t$ in place of $f_k$. Write $C_f(i)$ for the exact cells.
+
+For clarity, trial weights alone exist for large $k$. The limit $V$ is nonnegative on $B$ by density and uniform convergence, and $V(b_0)=0$. Strict convexity on the facet and symmetry give $V(m)>0$ by averaging its three edge midpoints. Lower the values of $V$ on the six edge midpoints by $|2G(h)|$ and keep all other grid values fixed. Call the resulting weights $t_0$. They are nonnegative for large $k$. A vertex opposite $b_0$ supports its value zero. At $m'$ the contact of $m$ persists because no competitor has been lowered further. Replacing $t_0$ by $V_{t_0}|_{B_k}$ preserves these active values and the minimum-cost function. Every new site value is attained by a supporting point, as required.
+
+\subsection{The comparison graph}
+On a target facet $y_a=0$ choose free coordinates $y_b,y_c$ and eliminate $y_d$. For sites $i,j$ both maximal in coordinate $a$, put $\xi=j-i$ and $g=(\xi_b-\xi_d,\xi_c-\xi_d)$. A nondegenerate segment in $C_t(i)\cap C_t(j)$ is admissible if its relative interior is contained in the relative interior of this facet and only $i,j$ win along the open segment. Its displacement, after choosing orientation, is $w(-g_2,g_1)$, where here $g=(g_1,g_2)$. The vector $g$ cannot vanish for distinct such sites. Otherwise $\xi_b=\xi_c=\xi_d$ and $\xi_a=-3\xi_b$. After interchanging the sites if necessary, the common difference is positive. All three coordinates $j_b,j_c,j_d$ would then be positive, as would their upper bound $j_a$. This contradicts $j\in B$.
+
+For each admissible pair and facet, choose one such segment of weight $w$ at least half the supremum. Add a unit-weight edge for each distinct pair in a permutation orbit. Give each edge one orientation. For any edge flow $q$, write $\diver q$ for outflow minus inflow and $\cost(q)=\sum_e q_e^2/w_e$.
+
+\nextsec{A conditional bound from two flows}\label{sec:flow}
+For a trial $t$ and its comparison graph let
+\[
+ d_i=\frac{f_k(i)-t(i)}2,\quad
+ R_i=2\left(\mu(C_t(i))-\frac{1}{2k^2+2}\right),\quad
+ S_0=\sum_i d_iR_i .
+\]
+We use the stability estimates of Section~\ref{sec:stability}. The factor two in $R_i$ converts mass to facet coordinate area. Write $\delta_i$ for unit mass at the site $i$.
+
+\begin{theorem}[Conditional midpoint estimate]\label{thm:flow}
+Suppose a constant $C\ge0$ works for all sufficiently large $r$ as follows. On each grid there is a trial whose comparison graph admits flows $q,p$ satisfying
+\begin{align}
+ \|R-\diver q\|_\infty&\le Ch^4, &
+ \cost(q)&\le C^2h^4,\label{eq:q}\\
+ \|\delta_m-\delta_{b_0}-\diver p\|_\infty&\le Ch^2\sqrt{\log k}, &
+ \cost(p)&\le C^2\log k.\label{eq:p}
+\end{align}
+Then, for all sufficiently large $r$,
+\begin{equation}\label{eq:error}
+ |f_k(m)-\fp-2G(h)|\le 48544\,C^2h^2\sqrt{\log k}.
+\end{equation}
+In particular $P_k(f_k(m)-\fp)\to-1/(2\pi)$ under these hypotheses.
+\end{theorem}
+\begin{proof}
+For a zero-sum vector $F$, suppose $\|F-\diver q'\|_\infty\le Ah^2$ and $\cost(q')\le A^2$, with $A\ge0$. For a constant $\bar d$, summation by parts gives
+\[
+ \sum_i d_iF_i=
+ \sum_{e=ij}(d_i-d_j)q'_e+\sum_i(d_i-\bar d)(F_i-(\diver q')_i).
+\]
+Take $\bar d=\tfrac12\int(U_k-U_t)\,\dd\mu$. Cauchy--Schwarz and the two inequalities of Proposition~\ref{prop:stability} yield
+\begin{equation}\label{eq:test}
+ \left|\sum_i d_iF_i\right|
+ \le A\sqrt{2S_0}+A(80\sqrt{S_0}+66 S_0)
+ \le A(82\sqrt{S_0}+66 S_0).
+\end{equation}
+First take $F=R$ and $A=Ch^2$ in \eqref{eq:test}, using \eqref{eq:q}. The left side is $S_0$. For $164Ch^2\le1$ we can absorb the term $66Ch^2 S_0$ into the left side, giving $\sqrt{S_0}\le164Ch^2\le1$. Thus
+\[
+ 82\sqrt{S_0}+66S_0\le148\sqrt{S_0}\le24272Ch^2 .
+\]
+Now use $F=\delta_m-\delta_{b_0}$ and $A=C\sqrt{\log k}$, by \eqref{eq:p}. Since $d_{b_0}=0$, the left side equals $|f_k(m)-\fp-2G(h)|/2$. This proves \eqref{eq:error}. After multiplication by $P_k$ the bound tends to zero.
+\end{proof}
+
+The two flows serve distinct purposes. The first controls the energy from the errors in trial cell areas. The second compares the value at $m$ to the known zero at $b_0$. They must use the same trial. Existence of the trial constructed in Section~\ref{sec:height} supplies neither estimate by itself.
+
+\nextsec{Stability of the comparison graph}\label{sec:stability}
+\begin{proposition}\label{prop:stability}
+Every trial satisfies $S_0\ge0$ and, for $\bar d=\tfrac12\int(U_k-U_t)\,\dd\mu$,
+\begin{equation}\label{eq:energy}
+ \sum_{e=ij}w_e(d_i-d_j)^2\le2S_0,\qquad
+ h^2\sum_i |d_i-\bar d|\le80\sqrt{S_0}+66S_0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Almost everywhere there are unique winners $i$ for $t$ and $j$ for $f_k$. Indeed for symmetric weights a winner on the interior of $y_a=0$ has its largest coordinate at $a$, by a swap. Thus distinct winners there have distinct restricted gradients. Put $\Delta=U_k-U_t$. Then $2d_j\le\Delta\le2d_i$, and $\int 2(d_i-d_j)\,\dd\mu=S_0$ with $i,j$ understood as functions of the target point.
+
+\emph{Energy.} Fix a comparison side joining labels $i,j$. The function $V_t$ is affine along the source segment $[i,j]$, since any point $z$ on the side supports both endpoints. Partition this source segment into maximal intervals of affinity for $V_k$. There are finitely many, since $U_k$ is piecewise affine on each facet and the maximum defining $V_k$ can be taken over the vertices of its finitely many pieces. On each interval choose a common maximizing point $y$ on the same target facet as the side. This is possible by moving a zero to the shared maximal coordinate and choosing a support at an interior point of the interval.
+
+Write $\lambda$ for the interval's fraction of $[i,j]$, $J$ for the left minus right endpoint values of $V_k-V_t$, and $T$ for the open triangle with the chosen side as base and $y$ as apex. In free coordinates $|J|=2\lambda|g\cdot(y-z)|$, with the latter difference projected to the facet. The determinant formula for area yields $w_e|J|=8\lambda\mu(T)$. Since $\sum J=2(d_i-d_j)$ on this edge, Cauchy--Schwarz gives
+\[
+ w_e(d_i-d_j)^2\le \tfrac14\sum w_e J^2/\lambda
+ =2\sum |J|\mu(T).
+\]
+Permutation edges have zero jump.
+
+For $x=(1-\tau)z+\tau y$ in $T$, with $z$ interior to the base and $0<\tau<1$, the interval minimizes $2X\cdot x+(1-\tau)V_t(X)+\tau V_k(X)$ over the simplex. This follows by adding the two support inequalities. Distinct triangles containing $x$ use distinct $\tau$. Indeed equality for a second interval would require equality in both support inequalities. Since $V_t$ is affine on the second source segment, equality at the two ends of its subinterval forces equality at both original sites. Both therefore win at $z$, fixing the pair and facet. At $y$ the support slope fixes the maximal interval. As $\tau$ increases, minimizing slopes of this lower envelope decrease. The sum of the slope drops $|J|$ at $x$ is therefore at most $2(d_i-d_j)$ for the two endpoint winners at $x$. Integration proves the energy estimate.
+
+\emph{Mean.} The joint slack in \eqref{eq:ray} for $U_k,U_t$ has integral at most $S_0$ by the winner inequalities above. Average \eqref{eq:ray} over independent uniform endpoints in one facet. Each interpolated point has density at most four relative to facet probability, by conditioning on the endpoint with smaller coefficient. Symmetry gives $\int|\Delta-2\bar d|\,\dd\mu\le8/N+32NS_0$. Passing to exact sites costs at most $S_0$ since $0\le\Delta-2d_j\le2(d_i-d_j)$. Multiply the resulting mean bound by $h^2|B_k|/2\le2$ and take $N=\lceil1/\sqrt{S_0}\rceil$, or let $N\to\infty$ if $S_0=0$.
+\end{proof}
+
+\nextsec{Formal verification and scope}\label{sec:formal}
+The \href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/dbb1a8c4cf91e0a5a0c2ae20a92abd6b62feb726/problems/k3-midpoint/K3Lean}{Lean 4.35.0 project} fixes the degree, masses and gauge before defining the limit. The table lists declarations relative to the namespace \lean{K3}. Some proofs above use equivalent shorter arguments. In particular, the paper uses weak compactness for the contact measure and a direct quadrature argument.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}p{.40\linewidth}p{.56\linewidth}@{}}
+\toprule
+\textbf{Statement} & \textbf{Lean entry point}\\
+\midrule
+Uniform convergence and rate & \lean{Convergence.V_uniform}, \lean{cube_bound}\\
+Self-duality and uniqueness & \lean{self_dual}, \lean{same_face_unique}\\
+Transport and harmonic field & \lean{mirror_preserves}, \lean{Partial.complex_gradient}\\
+Analytic decomposition & \lean{Partial.analytic_even_decomposition}\\
+Normal and tangential traces & \lean{Edge.expansion}, \lean{Partial.tangent_potential_limit}\\
+First interval and rows & \lean{FirstRow.affine_strict}, \lean{FirstRow.first_or_second}\\
+Three-point limit and bound & \lean{Edge.contrast_limit}, \lean{Edge.boundary_lower}\\
+Off-grid evaluations & \lean{Edge.half_off_grid}, \lean{Edge.end_off_grid}\\
+Height equivalence \eqref{eq:gap} & \lean{Edge.problem_iff_height}\\
+Stability \eqref{eq:energy} & \lean{Trial.stable}, \lean{Average.mean_sites}\\
+Conditional estimate \eqref{eq:error} & \lean{Trial.error}, \lean{problem_one_of_flow_bounds}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The normalized limit in Theorem~\ref{thm:main} is a named theorem. The $O(k^{-2})$ remainder in \eqref{eq:main} follows by substitution from \lean{Edge.expansion} and \lean{Edge.exact_contrast}. The implication \lean{problem_one_of_flow_bounds} has type \lean{FlowBounds} $\to$ \lean{ProblemOne}. The premise requires \eqref{eq:q} and \eqref{eq:p} uniformly. The \href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/dbb1a8c4cf91e0a5a0c2ae20a92abd6b62feb726/problems/k3-midpoint/K3Lean/audit/conclusions.log}{statement audit} records these hypotheses separately from the axiom audit.
+
+The \href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/dbb1a8c4cf91e0a5a0c2ae20a92abd6b62feb726/problems/k3-midpoint/K3Lean/audit/status.txt}{V3 verification record} covers 1,431 public theorem declarations, including generated equations. Their dependency closure passed replay from an empty Lean kernel environment, followed by checks with \lean{leanchecker-paranoid} and Nanoda. The export uses only \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The full V3 archive contains the proof export. Run \lean{bash verify.sh --replay} in its \lean{K3Lean} directory.
+
+\begingroup
+\small
+\renewcommand{\refname}{References}
+\titleformat{\section}{\sffamily\large\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{balanced}
+P.~Berglund, T.~H\"ubsch, V.~Jejjala, V.~Mirjani\'c and C.~Mishra.
+\emph{Balanced metric potentials at the large complex structure limit}.
+\href{https://arxiv.org/abs/2612.10751v1}{arXiv:2612.10751v1} (2026), especially Theorems 2.4 and 5.2 and Conjecture 6.1.
+\bibitem{regularity}
+R.~Andreasson, J.~Hultgren, M.~Jonsson, E.~Mazzon and N.~McCleerey.
+Regularity of the solution to a real Monge--Amp\`ere equation on the boundary of a simplex.
+\emph{Int. Math. Res. Not.} 2025 (3), \href{https://doi.org/10.1093/imrn/rnaf013}{rnaf013}.
+\bibitem{singularities}
+M.~Jonsson, N.~McCleerey, N.~Patram and B.~W.~Scott.
+Singularities of the solution to a Monge--Amp\`ere equation on the boundary of the 3-simplex.
+\emph{J. Geom. Anal.} \textbf{35} (2025), \href{https://doi.org/10.1007/s12220-025-02199-7}{370}.
+\bibitem{posture}
+V.~Mirjani\'c. \emph{Posture}, Lean formalization of the equal-volume problem.
+\href{https://github.com/mirjanic/posture/tree/8418e8c2e27ad3e542f5a0f77d1ef2a3053a96ef/lean/Posture}{Revision \texttt{8418e8c}}, MIT license.
+\end{thebibliography}
+\endgroup
+\noindent{\footnotesize\sffamily\color{muted}Research draft prepared with OpenAI Codex. Model ID: GPT-6 (exact ID unavailable).}
+\end{document}

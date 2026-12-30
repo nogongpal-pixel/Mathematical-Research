@@ -58,3 +58,6 @@ c0fd5d65e7a9b22532a033b3e71a5464859583aca9915991f33eb974f73bfa1d  n-queens-growt
 29c1a3cf4e514c4074b572752afb480dcf9575480b4351a7a2dceb63eda6c99e  k3-midpoint/K3-midpoint-v3.pdf
 0529bf0f0bf9dc55019a708cca206158025f2a2f30dd739e6f0d3089bd3a4d7a  k3-midpoint/K3-Lean-v3.zip
 d9814e8a2d975f020abe03a7478982ab23c4cb8795e2f8ef6da1958ea7b6ae11  k3-midpoint/K3-Lean-v3-source.zip
+87562f850761e3f55f0e433f731b9d8adef1631bb1269f1be3b015fbef3c47c6  k3-midpoint/K3-midpoint-v3-en.pdf
+1998d4d6f96dd6bc55c79e2e8921163da1d4f990230092c7c67785d7965b819f  k3-midpoint/K3-midpoint-v3-en.tex
+ce797bcb430a8e84addc0261b4a691ceeead6efa86974b60470be2e127e31bf7  k3-midpoint/K3-Lean-v3-bilingual-source.zip
