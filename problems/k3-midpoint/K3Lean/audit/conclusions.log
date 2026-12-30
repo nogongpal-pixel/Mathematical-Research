@@ -1,0 +1,12 @@
+K3.problem_one_of_geometry : K3.MissingBridge → K3.ProblemOne
+K3.problem_one_of_sample : ∀ {a : ℝ}, K3.SampleInput a → Filter.Tendsto K3.atMid Filter.atTop (nhds a) → K3.ProblemOne
+K3.problem_one_of_sample_geometry : ∀ {a : ℝ}, K3.SampleInput a → K3.ProblemOne
+K3.Dyadic.problem_one_of_estimator : Filter.Tendsto K3.Dyadic.E Filter.atTop (nhds K3.lead) → K3.ProblemOne
+K3.Flow.via_tests : ∀ {C : ℝ},
+  0 ≤ C →
+    (∀ᶠ (r : ℕ) in Filter.atTop, ∃ T, T.g.energy (K3.difference T.p.v T.label) ≤ 2 * K3.Average.pairingLoss T.p.v) →
+      K3.ProblemOne
+K3.problem_one_of_local_bounds : K3.LocalBounds → K3.ProblemOne
+K3.problem_one_of_flow_bounds : K3.FlowBounds → K3.ProblemOne
+theorems_with_literal_conclusion_K3_ProblemOne=7
+of_these_without_top_level_binders=0

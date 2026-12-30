@@ -1,0 +1,23 @@
+ℹ [2836/3013] Replayed K3.Green
+info: K3/Green.lean:175:0: 'K3.Green.integrable_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: K3/Green.lean:176:0: 'K3.Green.value_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2841/3013] Replayed K3.Modes
+info: K3/Modes.lean:125:0: 'K3.Modes.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: K3/Modes.lean:126:0: 'K3.Modes.ghost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: K3/Modes.lean:127:0: 'K3.Modes.midpoint_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: K3/Modes.lean:128:0: 'K3.Modes.midpoint_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2846/3013] Replayed K3.BoundaryTerm
+info: K3/BoundaryTerm.lean:154:0: 'K3.BoundaryTerm.cosine_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: K3/BoundaryTerm.lean:155:0: 'K3.BoundaryTerm.boundary_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: K3/BoundaryTerm.lean:156:0: 'K3.BoundaryTerm.boundary_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: K3/BoundaryTerm.lean:157:0: 'K3.BoundaryTerm.integrated_ghost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2862/3013] Replayed K3.GreenEquation
+info: K3/GreenEquation.lean:321:0: 'K3.Green.mode_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: K3/GreenEquation.lean:322:0: 'K3.Green.G_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: K3/GreenEquation.lean:323:0: 'K3.Green.ghost_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: K3/GreenEquation.lean:324:0: 'K3.Green.interior_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: K3/GreenEquation.lean:325:0: 'K3.Green.G_deriv2_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2900/3013] Replayed K3.Segments
+info: K3/Segments.lean:135:0: 'K3.common_support_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: K3/Segments.lean:136:0: 'K3.common_support_tolerance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3013 jobs).

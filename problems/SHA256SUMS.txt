@@ -55,3 +55,6 @@ a64d08dec40872da978c295afcebb04d1d0d462e23584861955752574820f44a  n-queens-growt
 d564f89c4e7b52102cff2e78e6c09ec3cedddd8c5f689af6263c5991ed5679a1  n-queens-growth/n-queens-growth.zip
 c0fd5d65e7a9b22532a033b3e71a5464859583aca9915991f33eb974f73bfa1d  n-queens-growth/Hexagon-source.zip
 596513afa3fb0d9c08b007f15a4609561e623afb772c408d77995bdda349b59a  n-queens-growth/QueensFormal-v3.zip
+29c1a3cf4e514c4074b572752afb480dcf9575480b4351a7a2dceb63eda6c99e  k3-midpoint/K3-midpoint-v3.pdf
+0529bf0f0bf9dc55019a708cca206158025f2a2f30dd739e6f0d3089bd3a4d7a  k3-midpoint/K3-Lean-v3.zip
+d9814e8a2d975f020abe03a7478982ab23c4cb8795e2f8ef6da1958ea7b6ae11  k3-midpoint/K3-Lean-v3-source.zip

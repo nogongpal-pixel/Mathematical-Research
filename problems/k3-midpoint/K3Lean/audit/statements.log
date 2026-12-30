@@ -1,0 +1,573 @@
+def K3.degree : ℕ → ℕ :=
+fun n => 2 * (n + 1)
+def K3.weight : {k : ℕ} → K3.Point k → ℝ :=
+fun {k} α => Posture.eqVolWeights K3.μ α / ↑k
+def K3.cell : {k : ℕ} → (K3.Point k → ℝ) → K3.Point k → Set K3.Boundary :=
+fun {k} v α => {y | ∀ (β : Posture.Site (Fin 4) k), Posture.cost α y / ↑k + v α ≤ Posture.cost β y / ↑k + v β}
+def K3.mid : (n : ℕ) → K3.Point (K3.degree n) :=
+fun n => Posture.Site.mk ![n + 1, n + 1, 0, 0] ⋯
+def K3.atMid : ℕ → ℝ :=
+fun n => K3.weight (K3.mid n)
+def K3.limitWeight : ℝ :=
+Filter.atTop.limUnder K3.atMid
+def K3.sample : ℕ → ℕ :=
+fun r => 3 * 2 ^ r - 1
+def K3.ProblemOne : Prop :=
+Filter.Tendsto K3.atMid Filter.atTop (nhds K3.limitWeight) ∧
+  Filter.Tendsto (fun r => (6 * 2 ^ r) ^ 2 * (K3.atMid (K3.sample r) - K3.limitWeight) / Real.log (6 * 2 ^ r))
+      Filter.atTop (nhds (-(1 / (2 * Real.pi)))) ∧
+    -(1 / (2 * Real.pi)) < 0
+def K3.MissingBridge : Prop :=
+∃ a, K3.GeometricInput a
+def K3.GeometricInput : ℝ → Prop :=
+fun a => ∃ C, 0 ≤ C ∧ ∀ᶠ (n : ℕ) in Filter.atTop, Nonempty (K3.Diagram a C n)
+structure K3.Diagram (a C : ℝ) (n : ℕ) : Type
+number of parameters: 3
+fields:
+  K3.Diagram.graph : K3.Energy.Graph
+  K3.Diagram.label : Fin self.graph.n ≃ K3.Point (K3.degree n)
+  K3.Diagram.v : K3.Point (K3.degree n) → ℝ
+  K3.Diagram.ties : K3.NoTies self.v
+  K3.Diagram.value : self.v (K3.mid n) = a + 2 * K3.Green.value (K3.mesh n)
+  K3.Diagram.b : Fin self.graph.n
+  K3.Diagram.balanced : Posture.Site.IsMostBalanced (self.label self.b)
+  K3.Diagram.anchor : |self.v (self.label self.b) / 2| ≤ C * K3.mesh n ^ 2
+  K3.Diagram.mean : ℝ
+  K3.Diagram.poincare : K3.mesh n ^ 2 * ∑ i, |K3.difference self.v self.label i - self.mean| ≤
+      C * √(self.graph.energy (K3.difference self.v self.label))
+  K3.Diagram.geometry : K3.Energy.Refinement self.graph (K3.difference self.v self.label) fun i =>
+      K3.residual self.v (self.label i)
+  K3.Diagram.corr : Fin self.graph.m → ℝ
+  K3.Diagram.rem : Fin self.graph.n → ℝ
+  K3.Diagram.split : ∀ (i : Fin self.graph.n),
+      K3.residual self.v (self.label i) = self.graph.div self.corr i + self.rem i
+  K3.Diagram.small : ∀ (i : Fin self.graph.n), |self.rem i| ≤ C * K3.mesh n ^ 4
+  K3.Diagram.dissipation : self.graph.cost self.corr ≤ (C * K3.mesh n ^ 2) ^ 2
+  K3.Diagram.sourceM : K3.Energy.Probe self.graph (self.label.symm (K3.mid n)) (K3.mesh n) (K3.rootLog n) C
+  K3.Diagram.sourceB : K3.Energy.Probe self.graph self.b (K3.mesh n) (K3.rootLog n) C
+constructor:
+  K3.Diagram.mk {a C : ℝ} {n : ℕ} (graph : K3.Energy.Graph) (label : Fin graph.n ≃ K3.Point (K3.degree n))
+    (v : K3.Point (K3.degree n) → ℝ) (ties : K3.NoTies v) (value : v (K3.mid n) = a + 2 * K3.Green.value (K3.mesh n))
+    (b : Fin graph.n) (balanced : Posture.Site.IsMostBalanced (label b))
+    (anchor : |v (label b) / 2| ≤ C * K3.mesh n ^ 2) (mean : ℝ)
+    (poincare : K3.mesh n ^ 2 * ∑ i, |K3.difference v label i - mean| ≤ C * √(graph.energy (K3.difference v label)))
+    (geometry : K3.Energy.Refinement graph (K3.difference v label) fun i => K3.residual v (label i))
+    (corr : Fin graph.m → ℝ) (rem : Fin graph.n → ℝ)
+    (split : ∀ (i : Fin graph.n), K3.residual v (label i) = graph.div corr i + rem i)
+    (small : ∀ (i : Fin graph.n), |rem i| ≤ C * K3.mesh n ^ 4) (dissipation : graph.cost corr ≤ (C * K3.mesh n ^ 2) ^ 2)
+    (sourceM : K3.Energy.Probe graph (label.symm (K3.mid n)) (K3.mesh n) (K3.rootLog n) C)
+    (sourceB : K3.Energy.Probe graph b (K3.mesh n) (K3.rootLog n) C) : K3.Diagram a C n
+structure K3.Energy.Refinement (g : K3.Energy.Graph) (d r : Fin g.n → ℝ) : Type
+number of parameters: 3
+fields:
+  K3.Energy.Refinement.fine : K3.Energy.Graph
+  K3.Energy.Refinement.D : Fin self.fine.n → ℝ
+  K3.Energy.Refinement.fan : Fin self.fine.n → K3.Energy.Fan
+  K3.Energy.Refinement.localFlux : ∀ (i : Fin self.fine.n), self.fine.lap self.D i = (self.fan i).out
+  K3.Energy.Refinement.pairing : ∑ i, self.D i * (self.fan i).areaDiff = ∑ x, d x * r x
+  K3.Energy.Refinement.pieces : Fin g.m → Finset (Fin self.fine.m)
+  K3.Energy.Refinement.separate : (↑Finset.univ).PairwiseDisjoint self.pieces
+  K3.Energy.Refinement.telescope : ∀ (e : Fin g.m), g.jump d e = ∑ j ∈ self.pieces e, self.fine.jump self.D j
+  K3.Energy.Refinement.capacity : ∀ (e : Fin g.m), g.w e * ∑ j ∈ self.pieces e, 1 / self.fine.w j ≤ 1
+constructor:
+  K3.Energy.Refinement.mk {g : K3.Energy.Graph} {d r : Fin g.n → ℝ} (fine : K3.Energy.Graph) (D : Fin fine.n → ℝ)
+    (fan : Fin fine.n → K3.Energy.Fan) (localFlux : ∀ (i : Fin fine.n), fine.lap D i = (fan i).out)
+    (pairing : ∑ i, D i * (fan i).areaDiff = ∑ x, d x * r x) (pieces : Fin g.m → Finset (Fin fine.m))
+    (separate : (↑Finset.univ).PairwiseDisjoint pieces)
+    (telescope : ∀ (e : Fin g.m), g.jump d e = ∑ j ∈ pieces e, fine.jump D j)
+    (capacity : ∀ (e : Fin g.m), g.w e * ∑ j ∈ pieces e, 1 / fine.w j ≤ 1) : K3.Energy.Refinement g d r
+structure K3.Energy.Probe (g : K3.Energy.Graph) (x : Fin g.n) (h L C : ℝ) : Type
+number of parameters: 5
+fields:
+  K3.Energy.Probe.flow : Fin g.m → ℝ
+  K3.Energy.Probe.sink : Fin g.n → ℝ
+  K3.Energy.Probe.balance : ∀ (i : Fin g.n), g.div self.flow i = (if i = x then 1 else 0) + self.sink i
+  K3.Energy.Probe.size : ∀ (i : Fin g.n), |self.sink i| ≤ C * h ^ 2
+  K3.Energy.Probe.resistance : g.cost self.flow ≤ (C * L) ^ 2
+constructor:
+  K3.Energy.Probe.mk {g : K3.Energy.Graph} {x : Fin g.n} {h L C : ℝ} (flow : Fin g.m → ℝ) (sink : Fin g.n → ℝ)
+    (balance : ∀ (i : Fin g.n), g.div flow i = (if i = x then 1 else 0) + sink i)
+    (size : ∀ (i : Fin g.n), |sink i| ≤ C * h ^ 2) (resistance : g.cost flow ≤ (C * L) ^ 2) : K3.Energy.Probe g x h L C
+def K3.SampleInput : ℝ → Prop :=
+fun a => ∃ C, 0 ≤ C ∧ ∀ᶠ (r : ℕ) in Filter.atTop, Nonempty (K3.Diagram a C (K3.sample r))
+def K3.discrepancy : ℝ → ℕ → ℝ :=
+fun a r =>
+  K3.sampleScale r ^ 2 * (K3.atMid (K3.sample r) - a - 2 * K3.Green.value (K3.mesh (K3.sample r))) /
+    Real.log (K3.sampleScale r)
+K3.problem_one_of_geometry (h : K3.MissingBridge) : K3.ProblemOne
+K3.problem_one_of_sample {a : ℝ} (h : K3.SampleInput a) (ha : Filter.Tendsto K3.atMid Filter.atTop (nhds a)) :
+  K3.ProblemOne
+K3.problem_one_iff :
+  K3.ProblemOne ↔
+    Filter.Tendsto K3.atMid Filter.atTop (nhds K3.limitWeight) ∧
+      Filter.Tendsto (K3.discrepancy K3.limitWeight) Filter.atTop (nhds 0)
+K3.asymptotic_of_geometry (h : K3.MissingBridge) :
+  (fun n =>
+      K3.atMid n - K3.limitWeight - -(1 / (2 * Real.pi)) * Real.log (K3.scale n) / K3.scale n ^ 2) =O[Filter.atTop]
+    fun n => √(Real.log (K3.scale n)) / K3.scale n ^ 2
+K3.divergence_of_geometry (h : K3.MissingBridge) :
+  Filter.Tendsto (fun r => (6 * 2 ^ r) ^ 2 * (K3.atMid (K3.sample r) - K3.limitWeight)) Filter.atTop Filter.atBot
+K3.Green.value_eq {h : ℝ} (hh : 0 < h) : K3.Green.value h = h ^ 2 / (4 * Real.pi) * (Real.log (h / 4) + 1 / 2)
+K3.sample_green_limit : Filter.Tendsto K3.greenRate Filter.atTop (nhds (-(1 / (2 * Real.pi))))
+K3.SampleInput.convergence {a : ℝ} (H : K3.SampleInput a) : Filter.Tendsto (K3.atMid ∘ K3.sample) Filter.atTop (nhds a)
+K3.sample_limit_iff (a : ℝ) :
+  Filter.Tendsto (K3.sampledRate a) Filter.atTop (nhds (-(1 / (2 * Real.pi)))) ↔
+    Filter.Tendsto (K3.discrepancy a) Filter.atTop (nhds 0)
+K3.weight_unique {k : ℕ} [NeZero k] {v : K3.Point k → ℝ} (hv : K3.Normalized v) : v = K3.weight
+K3.weight_volume {k : ℕ} [NeZero k] (α : K3.Point k) : K3.μ.real (K3.cell K3.weight α) = 1 / (2 * ↑k ^ 2 + 2)
+K3.center_zero (r : ℕ) : K3.weight (K3.center r) = 0
+K3.pairing_nonneg {k : ℕ} {v : K3.Point k → ℝ} [NeZero k] (ht : K3.NoTies v) :
+  0 ≤ ∑ α, (K3.weight α - v α) / 2 * K3.residual v α
+K3.BoundaryTerm.integrated_ghost {h : ℝ} (hh : 0 < h) (v : ℝ) :
+  2 / Real.pi *
+      ∫ (ξ : ℝ) in Set.Ioi 0,
+        deriv (deriv (K3.Modes.mode h ξ 0)) v + 2 * (K3.Modes.mode h ξ 1 v - K3.Modes.mode h ξ 0 v) / h ^ 2 =
+    2 * |v| / h
+K3.midpoint_convergence : Filter.Tendsto K3.atMid Filter.atTop (nhds K3.limitWeight)
+K3.sample_convergence : Filter.Tendsto (K3.atMid ∘ K3.sample) Filter.atTop (nhds K3.limitWeight)
+K3.Convergence.weights_uniform {ε : ℝ} (he : 0 < ε) :
+  ∀ᶠ (k : ℕ) in Filter.atTop, ∀ (α : K3.Point k), |K3.weight α - K3.Convergence.limitPotential (K3.coord α)| < ε
+K3.Convergence.V_uniform : TendstoUniformly K3.Convergence.V K3.Convergence.limitPotential Filter.atTop
+K3.Convergence.gap_integral_bound (k m : ℕ) [NeZero k] [NeZero m] :
+  ∫ (y : Posture.SimplexBoundary (Fin 4)), K3.Convergence.gap k m y ∂K3.μ ≤ 12 * (1 / ↑k + 1 / ↑m)
+K3.weight_bound (k : ℕ) (hk : 10 ^ 6 ≤ k) (α : K3.Point k) :
+  |K3.weight α - K3.Convergence.limitPotential (K3.coord α)| ≤ 200 / ↑k ^ (1 / 6)
+K3.midpoint_bound (n : ℕ) (hn : 10 ^ 6 ≤ K3.degree n) : |K3.atMid n - K3.limitWeight| ≤ 200 / K3.scale n ^ (1 / 6)
+K3.sample_bound (r : ℕ) (hr : 10 ^ 6 ≤ 6 * 2 ^ r) :
+  |K3.atMid (K3.sample r) - K3.limitWeight| ≤ 200 / (6 * 2 ^ r) ^ (1 / 6)
+K3.problem_one_iff_discrepancy : K3.ProblemOne ↔ Filter.Tendsto (K3.discrepancy K3.limitWeight) Filter.atTop (nhds 0)
+K3.problem_one_of_sample_geometry {a : ℝ} (h : K3.SampleInput a) : K3.ProblemOne
+K3.Green.ghost_eq {h : ℝ} (hh : 0 < h) (v : ℝ) :
+  deriv (deriv (K3.Green.G h 0)) v + 2 * (K3.Green.G h 1 v - K3.Green.G h 0 v) / h ^ 2 = 2 * |v| / h
+K3.Green.interior_eq {h : ℝ} (hh : 0 < h) (j : ℕ) (v : ℝ) :
+  deriv (deriv (K3.Green.G h (j + 1))) v +
+      (K3.Green.G h (j + 2) v - 2 * K3.Green.G h (j + 1) v + K3.Green.G h j v) / h ^ 2 =
+    0
+K3.Green.mode_integrable {h : ℝ} (hh : 0 < h) (j : ℕ) (v : ℝ) :
+  MeasureTheory.IntegrableOn (fun ξ => K3.Modes.mode h ξ j v) (Set.Ioi 0) MeasureTheory.volume
+K3.Green.G_deriv2_continuous {h : ℝ} (hh : 0 < h) (j : ℕ) : Continuous (deriv (deriv (K3.Green.G h j)))
+K3.Green.G_midpoint {h : ℝ} (hh : 0 < h) : K3.Green.G h 0 0 = h ^ 2 / (4 * Real.pi) * (Real.log (h / 4) + 1 / 2)
+def K3.Dyadic.a : ℕ → ℝ :=
+fun r => K3.atMid (K3.sample r)
+def K3.Dyadic.B : ℕ → ℝ :=
+fun r => Real.log (K3.sampleScale r) / K3.sampleScale r ^ 2
+def K3.Dyadic.H : ℕ → ℝ :=
+fun r => K3.sampleScale r ^ 2 * (K3.Dyadic.a r - K3.Dyadic.a (r + 1))
+def K3.Dyadic.D : ℕ → ℝ :=
+fun r => (3 * Real.log (K3.sampleScale r) - Real.log 2) / 4
+def K3.Dyadic.E : ℕ → ℝ :=
+fun r => 4 / (3 * Real.log 2) * (K3.Dyadic.H (r + 1) - K3.Dyadic.H r)
+def K3.Dyadic.slope : ℕ → ℝ :=
+fun r => K3.Dyadic.H r / K3.Dyadic.D r
+K3.Dyadic.slope_eq (r : ℕ) :
+  K3.Dyadic.slope r = (K3.Dyadic.a r - K3.Dyadic.a (r + 1)) / (K3.Dyadic.B r - K3.Dyadic.B (r + 1))
+K3.Dyadic.slope_limit_iff (c : ℝ) :
+  Filter.Tendsto K3.Dyadic.slope Filter.atTop (nhds c) ↔
+    Filter.Tendsto (K3.sampledRate K3.limitWeight) Filter.atTop (nhds c)
+K3.Dyadic.problem_one_iff_slope : K3.ProblemOne ↔ Filter.Tendsto K3.Dyadic.slope Filter.atTop (nhds K3.lead)
+K3.Dyadic.problem_one_of_estimator (h : Filter.Tendsto K3.Dyadic.E Filter.atTop (nhds K3.lead)) : K3.ProblemOne
+K3.Dyadic.of_estimator_limit {c : ℝ} (h : Filter.Tendsto K3.Dyadic.E Filter.atTop (nhds c)) :
+  Filter.Tendsto (K3.sampledRate K3.limitWeight) Filter.atTop (nhds c)
+K3.Dyadic.rate_upper {c d : ℝ} (h : ∀ᶠ (j : ℕ) in Filter.atTop, K3.Dyadic.E j ≤ c) (hd : c < d) :
+  ∀ᶠ (j : ℕ) in Filter.atTop, K3.sampledRate K3.limitWeight j ≤ d
+K3.Dyadic.divergence_of_estimator {c : ℝ} (hc : c < 0) (h : ∀ᶠ (j : ℕ) in Filter.atTop, K3.Dyadic.E j ≤ c) :
+  Filter.Tendsto (fun r => K3.sampleScale r ^ 2 * (K3.Dyadic.a r - K3.limitWeight)) Filter.atTop Filter.atBot
+def K3.lead : ℝ :=
+-(1 / (2 * Real.pi))
+def K3.sampleScale : ℕ → ℝ :=
+fun r => 6 * 2 ^ r
+def K3.sampledRate : ℝ → ℕ → ℝ :=
+fun a r => K3.sampleScale r ^ 2 * (K3.atMid (K3.sample r) - a) / Real.log (K3.sampleScale r)
+def K3.Normalized : {k : ℕ} → (K3.Point k → ℝ) → Prop :=
+fun {k} v =>
+  (∀ (α : K3.Point k), K3.μ.real (K3.cell v α) = 1 / ↑(Fintype.card (K3.Point k))) ∧
+    (∀ (α : K3.Point k), 0 ≤ v α) ∧ ∃ α, v α = 0
+def Posture.cost.{u_1} : {ι : Type u_1} →
+  [inst : Fintype ι] → [inst_1 : DecidableEq ι] → {k : ℕ} → Posture.Site ι k → Posture.SimplexBoundary ι → ℝ :=
+fun {ι} [Fintype ι] [DecidableEq ι] {k} α y => α.costLinear ⇑y
+@[reducible] def K3.μ : MeasureTheory.Measure (Posture.SimplexBoundary (Fin 4)) :=
+Posture.uniformMeasure (Fin 4)
+def K3.Convergence.limitPotential : K3.Ambient → ℝ :=
+fun x => Filter.atTop.limUnder fun k => K3.Convergence.V k x
+def K3.Green.value : ℝ → ℝ :=
+fun h => 2 / Real.pi * ∫ (x : ℝ) in Set.Ioi 0, K3.Green.density h x
+K3.degree_sample (r : ℕ) : K3.degree (K3.sample r) = 6 * 2 ^ r
+K3.mid_cost (n : ℕ) (y : K3.Boundary) : Posture.cost (K3.mid n) y / K3.scale n = y 0 + y 1
+K3.weight_spec (k : ℕ) [NeZero k] : K3.Normalized K3.weight
+K3.Convergence.identify : K3.limitWeight = K3.Convergence.limitPotential K3.Convergence.midPoint
+Dyadic.problem_one_iff_slope : ProblemOne ↔ Tendsto Dyadic.slope atTop (nhds lead)
+K3.limit_ray_bound {N : ℕ} (hN : 0 < N) (x : K3.Ambient) (k : ℕ) [NeZero k] :
+  |K3.Convergence.V k x - K3.Convergence.limitPotential x| ≤ 16 / ↑N + 384 * ↑N ^ 2 / ↑k
+K3.cube_bound (x : K3.Ambient) (k : ℕ) (hk : 8000 ≤ k) :
+  |K3.Convergence.V k x - K3.Convergence.limitPotential x| ≤ 100 / ↑k ^ (1 / 3)
+K3.weight_cube_bound (k : ℕ) (hk : 8000 ≤ k) (a : K3.Point k) :
+  |K3.weight a - K3.Convergence.limitPotential (K3.coord a)| ≤ 100 / ↑k ^ (1 / 3)
+K3.midpoint_cube_bound (n : ℕ) (hn : 8000 ≤ K3.degree n) : |K3.atMid n - K3.limitWeight| ≤ 100 / K3.scale n ^ (1 / 3)
+K3.limitWeight_lower : 1 / 486 ≤ K3.limitWeight
+K3.limitWeight_upper : K3.limitWeight ≤ 1 / 3 - 2 / 8775
+K3.limitWeight_pos : 0 < K3.limitWeight
+K3.limitWeight_lt_third : K3.limitWeight < 1 / 3
+K3.Localization.localize_weights {O : Set (K3.Boundary × K3.Boundary)} (ho : IsOpen O)
+  (hc : K3.Localization.contact ⊆ O) :
+  ∀ᶠ (k : ℕ) in Filter.atTop,
+    ∀ [inst : NeZero k] (α : K3.Point k), ∀ y ∈ K3.cell K3.weight α, (K3.Localization.site α, y) ∈ O
+K3.Localization.mid_contact (n : ℕ) :
+  (K3.Localization.site (K3.mid n), K3.Localization.opposite) ∈ K3.Localization.contact
+K3.Localization.opposite_unique (n : ℕ) (α : K3.Point (K3.degree n))
+  (h : K3.Localization.opposite ∈ K3.cell K3.weight α) : α = K3.mid n
+K3.Hall.mass {A B : Set K3.Boundary} (ha : IsCompact A) (hb : IsCompact B)
+  (h : ∀ y ∈ A, ∀ (x : K3.Boundary), (x, y) ∈ K3.Localization.contact → x ∈ B) : K3.μ.real A ≤ K3.μ.real B
+K3.Hall.mass_source {A B : Set K3.Boundary} (ha : MeasurableSet A) (hb : MeasurableSet B)
+  (h : ∀ x ∈ A, ∀ (y : K3.Boundary), (x, y) ∈ K3.Localization.contact → y ∈ B) : K3.μ.real A ≤ K3.μ.real B
+K3.self_dual (y : K3.Boundary) : K3.Localization.dual y + K3.Convergence.limitPotential ⇑y = 2 * K3.limitWeight
+K3.contact_symm {x y : K3.Boundary} (h : (x, y) ∈ K3.Localization.contact) : (y, x) ∈ K3.Localization.contact
+K3.Strip.concentrate {a b : K3.Boundary} (c : K3.Boundary) {x : K3.Boundary} (hxa : (x, a) ∈ K3.Localization.contact)
+  (hxb : (x, b) ∈ K3.Localization.contact) :
+  ∃ q,
+    ∀ (δ : ℝ),
+      0 < δ →
+        ∀ᶠ (ε : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+          ∀ (s t : ℝ),
+            s ∈ Set.Icc (1 / 4) (3 / 4) →
+              t ∈ Set.Icc (ε / 2) ε →
+                ∀ (y : K3.Boundary),
+                  (∀ (i : Fin 4), y i = (1 - t) * ((1 - s) * a i + s * b i) + t * c i) →
+                    ∀ (u : K3.Boundary),
+                      (u, y) ∈ K3.Localization.contact →
+                        |K3.Strip.diff a b u - K3.Strip.diff a b x| ≤ 100 * ε ∧ |K3.Strip.diff c b u - q| ≤ δ
+K3.StripArea.upper (σ : Equiv.Perm (Fin 4)) {a b c : K3.Boundary} (ha : a (σ 0) = 0) (hb : b (σ 0) = 0)
+  (hc : c (σ 0) = 0)
+  (hd : K3.FacetArea.det (K3.FacetArea.coords σ b) (K3.FacetArea.coords σ a) (K3.FacetArea.coords σ c) ≠ 0) :
+  ∃ C,
+    0 < C ∧
+      ∀ (p q r s : ℝ),
+        0 < r →
+          0 < s →
+            K3.μ.real
+                {u |
+                  |K3.pairing (⇑a) u - K3.pairing (⇑b) u - p| ≤ r ∧ |K3.pairing (⇑c) u - K3.pairing (⇑b) u - q| ≤ s} ≤
+              C * r * s
+K3.StripArea.exists_third (σ : Equiv.Perm (Fin 4)) {a b : K3.Boundary} (ha : a (σ 0) = 0) (hb : b (σ 0) = 0)
+  (hne : a ≠ b) :
+  ∃ c, c (σ 0) = 0 ∧ K3.FacetArea.det (K3.FacetArea.coords σ b) (K3.FacetArea.coords σ a) (K3.FacetArea.coords σ c) ≠ 0
+K3.StripBase.area {a b c : K3.Boundary} {ε : ℝ} (σ : Equiv.Perm (Fin 4)) (ha : a (σ 0) = 0) (hb : b (σ 0) = 0)
+  (hc : c (σ 0) = 0) (hp : 0 < ε) (he : ε ≤ 1 / 4) :
+  K3.μ.real (K3.StripBase.region b a c ε) =
+    |K3.FacetArea.det (K3.FacetArea.coords σ b) (K3.FacetArea.coords σ a) (K3.FacetArea.coords σ c)| * ε / 16
+K3.same_face_unique {x a b : K3.Boundary} {i : Fin 4} (hxa : (x, a) ∈ K3.Localization.contact)
+  (hxb : (x, b) ∈ K3.Localization.contact) (hi : a i = 0) (hj : b i = 0) : a = b
+K3.contact_unique {x a b : K3.Boundary} (ha : (x, a) ∈ K3.Localization.contact)
+  (hb : (x, b) ∈ K3.Localization.contact) : a = b
+K3.contact_graph (x y : K3.Boundary) : (x, y) ∈ K3.Localization.contact ↔ K3.mirror x = y
+K3.mirror_involutive : Function.Involutive ⇑K3.mirror
+K3.mirror_preserves : MeasureTheory.MeasurePreserving (⇑K3.mirror) K3.μ K3.μ
+K3.mirror_order (x : K3.Boundary) (i j : Fin 4) : (K3.mirror x) j < (K3.mirror x) i ↔ x i < x j
+K3.mirror_zero (x : K3.Boundary) (i : Fin 4) : (K3.mirror x) i = 0 ↔ ∀ (j : Fin 4), x j ≤ x i
+K3.mirror_mid (n : ℕ) : K3.mirror (K3.Localization.site (K3.mid n)) = K3.Localization.opposite
+K3.mirror_center (r : ℕ) : K3.mirror (K3.Localization.site (K3.center r)) = Posture.SimplexBoundary.vertex 3
+K3.Derivative.uniform_error {ε : ℝ} (he : 0 < ε) :
+  ∃ δ,
+    0 < δ ∧
+      ∀ (x : K3.Boundary) (z w : K3.Ambient),
+        dist z ⇑x < δ →
+          dist w ⇑x < δ →
+            |K3.Convergence.limitPotential z - K3.Convergence.limitPotential w -
+                  (K3.Derivative.linear (K3.mirror x)) (z - w)| ≤
+              ε * ‖z - w‖
+K3.Derivative.hasStrictFDerivAt (x : K3.Boundary) :
+  HasStrictFDerivAt K3.Convergence.limitPotential (K3.Derivative.linear (K3.mirror x)) ⇑x
+K3.Derivative.fderiv_apply (x : K3.Boundary) (z : K3.Ambient) :
+  (fderiv ℝ K3.Convergence.limitPotential ⇑x) z = -K3.pairing z (K3.mirror x)
+K3.Derivative.continuous_fderiv : Continuous fun x => fderiv ℝ K3.Convergence.limitPotential ⇑x
+K3.Derivative.strict_support {x p : K3.Boundary} (h : K3.mirror x ≠ p) :
+  K3.Localization.dual p - K3.pairing (⇑x) p < K3.Convergence.limitPotential ⇑x
+K3.Derivative.strict_monotone {x z : K3.Boundary} (hne : x ≠ z) :
+  (K3.Derivative.linear (K3.mirror x)) (⇑z - ⇑x) < (K3.Derivative.linear (K3.mirror z)) (⇑z - ⇑x)
+K3.Derivative.convex : ConvexOn ℝ Set.univ K3.Convergence.limitPotential
+K3.Derivative.strict_chord {x z : K3.Boundary} (hne : x ≠ z) {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (hs : a + b = 1) :
+  K3.Convergence.limitPotential (a • ⇑x + b • ⇑z) <
+    a * K3.Convergence.limitPotential ⇑x + b * K3.Convergence.limitPotential ⇑z
+K3.Derivative.strict_facet (i : Fin 4) : StrictConvexOn ℝ (Posture.facetSet i) K3.Convergence.limitPotential
+def K3.Chart.bary : ℝ → ℝ → K3.Ambient :=
+fun u s => ![(1 - u) / 2 + s, (1 - u) / 2 - s, u, 0]
+def K3.Chart.F : ℝ → ℝ → ℝ :=
+fun u s => K3.Convergence.limitPotential ⇑(K3.Chart.x u s) / 2 + u / 2
+def K3.Partial.S : ℝ → ℝ → ℝ :=
+K3.Partial.inv K3.Chart.v
+def K3.Partial.W : ℝ → ℝ → ℝ :=
+fun u w => K3.Chart.F u (K3.Partial.S u w) - K3.Partial.S u w * w
+K3.Chart.support {u s w r : ℝ} (h : K3.Chart.good u s) (h' : K3.Chart.good w r) (hne : (u, s) ≠ (w, r)) :
+  K3.Chart.F u s + K3.Chart.v u s * (r - s) + K3.Chart.a u s * (w - u) < K3.Chart.F w r
+K3.ChartArea.x_mass {D : Set (ℝ × ℝ)} (hd : ∀ p ∈ D, K3.Chart.good p.1 p.2) :
+  K3.μ.real ((fun p => K3.Chart.x p.1 p.2) '' D) = MeasureTheory.volume.real D / 2
+K3.ChartArea.y_mass {A : Set K3.Boundary} (ha : ∀ y ∈ A, y 0 = 0) :
+  K3.μ.real A = MeasureTheory.volume.real (K3.ChartArea.ycoord '' A) / 2
+K3.ChartArea.map_mass_all {D : Set (ℝ × ℝ)} (hd : ∀ p ∈ D, K3.Chart.good p.1 p.2) :
+  MeasureTheory.volume.real ((fun p => (K3.Chart.v p.1 p.2, K3.Chart.a p.1 p.2)) '' D) = MeasureTheory.volume.real D
+K3.Partial.width_pos : 0 < K3.Partial.width
+K3.Partial.solve {u w : ℝ} (hu : u ∈ K3.Partial.I) (hw : w ∈ K3.Partial.band K3.Partial.width) :
+  K3.Chart.v u (K3.Partial.S u w) = w
+K3.Partial.W_u {u w : ℝ} (hu : u ∈ Set.Ioo 0 (1 / 8)) (hw : w ∈ K3.Partial.band K3.Partial.width) :
+  HasDerivAt (fun t => K3.Partial.W t w) (K3.Partial.normal u w) u
+K3.Partial.W_v {u w : ℝ} (hu : u ∈ K3.Partial.I) (hw : w ∈ Set.Ioo (-K3.Partial.width) K3.Partial.width) :
+  HasDerivAt (K3.Partial.W u) (-K3.Partial.S u w) w
+K3.Partial.W_boundary {w : ℝ} (hw : w ∈ K3.Partial.band K3.Partial.width) :
+  HasDerivWithinAt (fun t => K3.Partial.W t w) |w| (Set.Ici 0) 0
+K3.Partial.W_origin : K3.Partial.W 0 0 = K3.limitWeight / 2
+K3.Partial.boundary_trace {w : ℝ} (hw : w ∈ K3.Partial.band K3.Partial.width) : K3.Partial.trace w = |w|
+K3.Partial.trace_kink : ¬DifferentiableAt ℝ K3.Partial.trace 0
+K3.Partial.green_forcing {w h : ℝ} (hh : 0 < h) (hw : w ∈ K3.Partial.band K3.Partial.width) :
+  deriv (deriv (K3.Green.G h 0)) w + 2 * (K3.Green.G h 1 w - K3.Green.G h 0 w) / h ^ 2 = 2 * K3.Partial.trace w / h
+K3.Partial.trial_value {r : ℕ} (t : K3.Trial r) :
+  t.v (K3.mid (K3.sample r)) = 2 * (K3.Partial.W 0 0 + K3.Green.G (K3.mesh (K3.sample r)) 0 0)
+K3.Partial.first_closed {x y u v : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y ≤ 1 / 8) (hu : -K3.Partial.width ≤ u)
+  (huv : u ≤ v) (hv : v ≤ K3.Partial.width) :
+  ∫ (q : ℝ) in u..v, K3.Partial.normal y q - K3.Partial.normal x q =
+    ∫ (p : ℝ) in x..y, K3.Partial.S p v - K3.Partial.S p u
+K3.Partial.second_closed {x y u v : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y ≤ 1 / 8) (hu : -K3.Partial.width ≤ u)
+  (huv : u ≤ v) (hv : v ≤ K3.Partial.width) :
+  ∫ (q : ℝ) in u..v, K3.Partial.S y q - K3.Partial.S x q =
+    -∫ (p : ℝ) in x..y, K3.Partial.normal p v - K3.Partial.normal p u
+K3.Partial.complex_gradient {z : ℂ} (hx : z.re ∈ Set.Ioo 0 (1 / 8))
+  (hy : z.im ∈ Set.Ioo (-K3.Partial.width) K3.Partial.width) :
+  DifferentiableAt ℂ (K3.Rectangular.field K3.Partial.normal K3.Partial.S) z
+K3.Partial.second_derivatives {x y : ℝ} (hx : x ∈ Set.Ioo 0 (1 / 8))
+  (hy : y ∈ Set.Ioo (-K3.Partial.width) K3.Partial.width) :
+  ∃ d, HasDerivAt (deriv fun u => K3.Partial.W u y) d x ∧ HasDerivAt (deriv (K3.Partial.W x)) (-d) y
+K3.Partial.harmonic {x y : ℝ} (hx : x ∈ Set.Ioo 0 (1 / 8)) (hy : y ∈ Set.Ioo (-K3.Partial.width) K3.Partial.width) :
+  deriv (deriv fun u => K3.Partial.W u y) x + deriv (deriv (K3.Partial.W x)) y = 0
+def K3.LogField.L : ℂ → ℂ :=
+fun z => ↑(-(2 / Real.pi)) * (z * Complex.log z)
+def K3.LogField.J : ℂ → ℂ :=
+fun z => z * (K3.LogField.L z + z / ↑Real.pi) / 2
+K3.LogField.axis (y : ℝ) : (K3.LogField.L (↑y * Complex.I)).re = |y|
+K3.LogField.real_axis (x : ℝ) (hx : 0 < x) : (K3.LogField.L ↑x).re = -(2 / Real.pi) * x * Real.log x
+K3.LogField.holomorphic {z : ℂ} (hx : 0 < z.re) : DifferentiableAt ℂ K3.LogField.L z
+K3.LogField.cont : ContinuousOn K3.LogField.L {z | 0 ≤ z.re}
+K3.LogField.J_deriv {z : ℂ} (hz : 0 ≤ z.re) : HasDerivAt K3.LogField.J (K3.LogField.L z) z
+K3.Partial.continuation :
+  ∃ G, DifferentiableOn ℂ G K3.Partial.rectangle ∧ ∀ z ∈ K3.Partial.side, G z = K3.Partial.regular z
+K3.Partial.analytic_decomposition :
+  ∃ δ,
+    0 < δ ∧
+      ∃ H,
+        AnalyticOnNhd ℂ H (Metric.ball 0 δ) ∧
+          H 0 = ↑(K3.limitWeight / 2) ∧
+            (∀ z ∈ Metric.ball 0 δ, H (-(starRingEnd ℂ) z) = (starRingEnd ℂ) (H z)) ∧
+              ∀ (u v : ℝ),
+                0 ≤ u →
+                  ‖↑u + ↑v * Complex.I‖ < δ →
+                    K3.Partial.W u v = (H (↑u + ↑v * Complex.I) + K3.LogField.J (↑u + ↑v * Complex.I)).re
+K3.Partial.analytic_even_decomposition :
+  ∃ δ,
+    0 < δ ∧
+      ∃ H,
+        AnalyticOnNhd ℂ H (Metric.ball 0 δ) ∧
+          H 0 = ↑(K3.limitWeight / 2) ∧
+            (∀ z ∈ Metric.ball 0 δ, HasDerivAt H (K3.Partial.RegularPart.G z) z) ∧
+              (∀ z ∈ Metric.ball 0 δ, H (-z) = H z) ∧
+                (∀ z ∈ Metric.ball 0 δ, H ((starRingEnd ℂ) z) = (starRingEnd ℂ) (H z)) ∧
+                  (∀ z ∈ Metric.ball 0 δ, H (-(starRingEnd ℂ) z) = (starRingEnd ℂ) (H z)) ∧
+                    ∀ (u v : ℝ),
+                      0 ≤ u →
+                        ‖↑u + ↑v * Complex.I‖ < δ →
+                          K3.Partial.W u v = (H (↑u + ↑v * Complex.I) + K3.LogField.J (↑u + ↑v * Complex.I)).re
+K3.Partial.normal_error :
+  ∃ C, 0 ≤ C ∧ ∀ᶠ (u : ℝ) in nhdsWithin 0 (Set.Ioi 0), |K3.Partial.normal u 0 - -(2 / Real.pi) * u * Real.log u| ≤ C * u
+K3.Partial.normal_log_bound :
+  ∃ B,
+    0 ≤ B ∧
+      ∀ᶠ (u : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+        |K3.Partial.W u 0 - K3.Partial.W 0 0 - -(1 / Real.pi) * u ^ 2 * Real.log u| ≤ B * u ^ 2
+K3.Partial.normal_log_limit :
+  Filter.Tendsto (fun u => (K3.Partial.W u 0 - K3.Partial.W 0 0) / (u ^ 2 * Real.log u)) (nhdsWithin 0 (Set.Ioi 0))
+    (nhds (-(1 / Real.pi)))
+K3.Partial.tangent_error :
+  ∃ C, 0 ≤ C ∧ ∀ᶠ (v : ℝ) in nhdsWithin 0 (Set.Ioi 0), |K3.Partial.S 0 v - -(2 / Real.pi) * v * Real.log v| ≤ C * v
+K3.Partial.tangent_log_limit :
+  Filter.Tendsto (fun v => (K3.Partial.W 0 v - K3.Partial.W 0 0) / (v ^ 2 * Real.log v)) (nhdsWithin 0 (Set.Ioi 0))
+    (nhds (1 / Real.pi))
+K3.Partial.S_log_limit :
+  Filter.Tendsto (fun v => K3.Partial.S 0 v / (v * Real.log (1 / v))) (nhdsWithin 0 (Set.Ioi 0)) (nhds (2 / Real.pi))
+K3.Partial.S_ratio_limit :
+  Filter.Tendsto (fun v => Real.log (1 / K3.Partial.S 0 v) / Real.log (1 / v)) (nhdsWithin 0 (Set.Ioi 0)) (nhds 1)
+K3.Partial.tangent_v_limit :
+  Filter.Tendsto (fun s => K3.Chart.v 0 s * Real.log (1 / s) / s) (nhdsWithin 0 (Set.Ioi 0)) (nhds (Real.pi / 2))
+K3.Partial.tangent_F_limit :
+  Filter.Tendsto (fun s => (K3.Chart.F 0 s - K3.Chart.F 0 0) * Real.log (1 / s) / s ^ 2) (nhdsWithin 0 (Set.Ioi 0))
+    (nhds (Real.pi / 4))
+K3.Partial.tangent_potential_limit :
+  Filter.Tendsto
+    (fun s => (K3.Convergence.limitPotential (K3.Chart.bary 0 s) - K3.limitWeight) * Real.log (1 / s) / s ^ 2)
+    (nhdsWithin 0 (Set.Ioi 0)) (nhds (Real.pi / 2))
+def K3.FirstRow.score : {n : ℕ} → K3.Point (K3.degree n) → ℝ :=
+fun {n} α => (K3.atMid n - K3.weight α) / K3.coord α 2
+def K3.Edge.bend : ℝ → ℝ :=
+fun u => K3.Convergence.limitPotential (K3.Chart.bary u 0) - K3.limitWeight + u
+def K3.Edge.err : ℕ → ℝ → ℝ :=
+fun r u =>
+  K3.Convergence.V (K3.degree (K3.sample r)) (K3.Chart.bary u 0) - K3.Convergence.limitPotential (K3.Chart.bary u 0)
+def K3.Edge.factor : ℕ → ℝ :=
+fun r => K3.sampleScale r ^ 2 / Real.log (K3.sampleScale r)
+def K3.Edge.contrast : ℕ → ℝ :=
+fun r => (K3.Edge.err r 0 + K3.Edge.err r (K3.Edge.h r)) / 2 - K3.Edge.err r (K3.Edge.h r / 2)
+def K3.Edge.maxErr : ℕ → ℝ :=
+fun r => max |K3.Edge.err r 0| (max |K3.Edge.err r (K3.Edge.h r / 2)| |K3.Edge.err r (K3.Edge.h r)|)
+K3.FirstRow.affine_strict (r : ℕ) :
+  ∃ L,
+    0 < L ∧
+      L < 1 ∧
+        ∀ u ∈ Set.Icc 0 (K3.mesh (K3.sample r)),
+          K3.Convergence.V (K3.degree (K3.sample r)) (K3.Chart.bary u 0) = K3.atMid (K3.sample r) - L * u
+K3.FirstRow.slope_formula (r : ℕ) {u : ℝ} (hu : u ∈ Set.Icc 0 (K3.mesh (K3.sample r))) :
+  K3.Convergence.V (K3.degree (K3.sample r)) (K3.Chart.bary u 0) = K3.atMid (K3.sample r) - K3.FirstRow.slope r * u
+K3.FirstRow.slope_pos (r : ℕ) : 0 < K3.FirstRow.slope r
+K3.FirstRow.slope_lt (r : ℕ) : K3.FirstRow.slope r < 1
+K3.FirstRow.supportPoint_cell (r : ℕ) : K3.FirstRow.supportPoint r ∈ K3.cell K3.weight (K3.mid (K3.sample r))
+K3.FirstRow.supportPoint_shared (r : ℕ) : K3.FirstRow.supportPoint r ∈ K3.cell K3.weight (K3.FirstRow.maximizingSite r)
+K3.FirstRow.supportPoint_tendsto : Filter.Tendsto K3.FirstRow.supportPoint Filter.atTop (nhds K3.Localization.opposite)
+K3.FirstRow.slope_tendsto : Filter.Tendsto K3.FirstRow.slope Filter.atTop (nhds 1)
+K3.FirstRow.row_bound (r : ℕ) : (K3.FirstRow.maximizingSite r) 2 ≤ 2
+K3.FirstRow.first_or_second (r : ℕ) : (K3.FirstRow.maximizingSite r) 2 = 1 ∨ (K3.FirstRow.maximizingSite r) 2 = 2
+K3.Edge.expansion :
+  ∃ C, 0 ≤ C ∧ ∀ᶠ (u : ℝ) in nhdsWithin 0 (Set.Ioi 0), |K3.Edge.bend u + 2 / Real.pi * u ^ 2 * Real.log u| ≤ C * u ^ 2
+K3.Edge.normal_limit :
+  Filter.Tendsto (fun u => K3.Edge.bend u / (u ^ 2 * Real.log u)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (-(2 / Real.pi)))
+K3.Edge.sample_limit :
+  Filter.Tendsto (fun r => K3.Edge.factor r * K3.Edge.bend (K3.Edge.h r)) Filter.atTop (nhds (2 / Real.pi))
+K3.Edge.half_limit :
+  Filter.Tendsto (fun r => K3.Edge.factor r * K3.Edge.bend (K3.Edge.h r / 2)) Filter.atTop (nhds (1 / (2 * Real.pi)))
+K3.Edge.origin_grid (r : ℕ) : K3.Chart.bary 0 0 = K3.coord (K3.mid (K3.sample r))
+K3.Edge.end_off_grid (r : ℕ) (a : K3.Point (K3.degree (K3.sample r))) : K3.Chart.bary (K3.Edge.h r) 0 ≠ K3.coord a
+K3.Edge.half_off_grid (r : ℕ) (a : K3.Point (K3.degree (K3.sample r))) : K3.Chart.bary (K3.Edge.h r / 2) 0 ≠ K3.coord a
+K3.Edge.err_zero (r : ℕ) : K3.Edge.err r 0 = K3.atMid (K3.sample r) - K3.limitWeight
+K3.Edge.exact_contrast (r : ℕ) : K3.Edge.contrast r = K3.Edge.bend (K3.Edge.h r / 2) - K3.Edge.bend (K3.Edge.h r) / 2
+K3.Edge.contrast_limit :
+  Filter.Tendsto (fun r => K3.Edge.factor r * K3.Edge.contrast r) Filter.atTop (nhds (-(1 / (2 * Real.pi))))
+K3.Edge.log_lower {c : ℝ} (hc : c < 1 / (4 * Real.pi)) :
+  ∀ᶠ (r : ℕ) in Filter.atTop, c < K3.Edge.factor r * K3.Edge.maxErr r
+K3.Edge.boundary_lower {c : ℝ} (hc : c < 1 / (4 * Real.pi)) :
+  ∀ᶠ (r : ℕ) in Filter.atTop,
+    ∃ x,
+      c * Real.log (K3.sampleScale r) / K3.sampleScale r ^ 2 <
+        |K3.Convergence.V (K3.degree (K3.sample r)) ⇑x - K3.Convergence.limitPotential ⇑x|
+K3.Edge.max_divergence : Filter.Tendsto (fun r => K3.sampleScale r ^ 2 * K3.Edge.maxErr r) Filter.atTop Filter.atTop
+K3.Edge.problem_iff_height :
+  K3.ProblemOne ↔
+    Filter.Tendsto
+      (fun r =>
+        K3.Edge.factor r * ((K3.Edge.err r 0 - K3.Edge.err r (K3.Edge.h r)) / 2 + K3.Edge.err r (K3.Edge.h r / 2)))
+      Filter.atTop (nhds 0)
+K3.Cone.charge_at.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {ι : Type u_3} {q : α → β → ℝ} {d : α → ℝ} {x : β}
+  {start stop : α} (s : Finset ι) (A B : ι → α) (t : ι → ℝ) (z y : ι → β) (h₀ : K3.Cone.Active q d 0 x start)
+  (h₁ : K3.Cone.Active q d 1 x stop) (inside : ∀ e ∈ s, 0 < t e ∧ t e < 1)
+  (affine : ∀ e ∈ s, ∀ (i : α), q i x = (1 - t e) * q i (z e) + t e * q i (y e))
+  (base : ∀ e ∈ s, K3.Cone.Active q d 0 (z e) (A e) ∧ K3.Cone.Active q d 0 (z e) (B e))
+  (apex : ∀ e ∈ s, K3.Cone.Active q d 1 (y e) (A e) ∧ K3.Cone.Active q d 1 (y e) (B e))
+  (separate :
+    ∀ e ∈ s,
+      ∀ f ∈ s,
+        K3.Cone.Active q d 0 (z e) (A f) →
+          K3.Cone.Active q d 0 (z e) (B f) →
+            K3.Cone.Active q d 1 (y e) (A f) → K3.Cone.Active q d 1 (y e) (B f) → e = f) :
+  ∑ e ∈ s, |d (A e) - d (B e)| ≤ d start - d stop
+K3.Cone.Incidence.integrated {k : ℕ} {v : K3.Point k → ℝ} {α ι : Type} [Fintype ι] [NeZero k]
+  (I : K3.Cone.Incidence v α ι) (ht : K3.NoTies v) : ∑ e, I.paid e ≤ ∑ a, (K3.weight a - v a) / 2 * K3.residual v a
+K3.Cone.Subdivision.stable {k : ℕ} {v : K3.Point k → ℝ} {α ι : Type} {g : K3.Energy.Graph}
+  {label : Fin g.n ≃ K3.Point k} {I : K3.Cone.Incidence v α ι} [NeZero k] [Fintype ι]
+  (S : K3.Cone.Subdivision g label I) (ht : K3.NoTies v) :
+  g.energy (K3.difference v label) ≤ 2 * ∑ i, K3.difference v label i * K3.residual v (label i)
+K3.Cone.Interfaces.stable {k : ℕ} {v : K3.Point k → ℝ} {g : K3.Energy.Graph} {label : Fin g.n ≃ K3.Point k} [NeZero k]
+  (H : K3.Cone.Interfaces g label v) (ht : K3.NoTies v) :
+  g.energy (K3.difference v label) ≤ 2 * ∑ i, K3.difference v label i * K3.residual v (label i)
+K3.Cone.Sides.stable {k : ℕ} {v : K3.Point k → ℝ} {g : K3.Energy.Graph} {label : Fin g.n ≃ K3.Point k} [NeZero k]
+  (H : K3.Cone.Sides g label v) (ht : K3.NoTies v) :
+  g.energy (K3.difference v label) ≤ 2 * ∑ i, K3.difference v label i * K3.residual v (label i)
+K3.Canonical.covers_endpoints {k : ℕ} {v : K3.Point k → ℝ} {i j : K3.Point k} {a b : K3.Boundary} [NeZero k]
+  (hv : Posture.Site.IsSymmetric v) (hne : i ≠ j) (hab : a ≠ b) (σ : Equiv.Perm (Fin 4))
+  (hw : ∀ (p : K3.Point k), a ∈ K3.cell v p ∧ b ∈ K3.cell v p ↔ p = i ∨ p = j)
+  (ho : ∀ (m : Fin 4), a m = 0 ∧ b m = 0 ↔ m = σ 0) :
+  ∃ e,
+    K3.Canonical.Joins v e i j ∧
+      K3.Canonical.live v e ∧
+        K3.Canonical.face v e = σ 0 ∧
+          ∃ w,
+            0 < w ∧
+              w ≤ 2 * (K3.Canonical.graph v).w e ∧
+                (K3.Cone.Facet.xy σ b - K3.Cone.Facet.xy σ a = K3.Cone.Facet.rot (K3.Cone.Facet.grad σ i j) w ∨
+                  K3.Cone.Facet.xy σ a - K3.Cone.Facet.xy σ b = K3.Cone.Facet.rot (K3.Cone.Facet.grad σ i j) w)
+K3.Canonical.seam_covers {k : ℕ} {i j : K3.Point k} (v : K3.Point k → ℝ) (hne : i ≠ j) {σ : Equiv.Perm (Fin 4)}
+  (h : σ • i = j) : ∃ e, K3.Canonical.Joins v e i j ∧ ¬K3.Canonical.live v e ∧ (K3.Canonical.graph v).w e = 1
+K3.Canonical.conductance {k : ℕ} {v : K3.Point k → ℝ} {i j : K3.Point k} {a b : K3.Boundary} [NeZero k]
+  (hv : Posture.Site.IsSymmetric v) {e : Fin (K3.Canonical.graph v).m} (he : K3.Canonical.live v e)
+  (hj : K3.Canonical.Joins v e i j) (σ : Equiv.Perm (Fin 4)) (hf : K3.Canonical.face v e = σ 0)
+  (hw : ∀ (p : K3.Point k), a ∈ K3.cell v p ∧ b ∈ K3.cell v p ↔ p = i ∨ p = j)
+  (ho : ∀ (m : Fin 4), a m = 0 ∧ b m = 0 ↔ m = σ 0) {R H : ℝ} (hR : 0 ≤ R)
+  (hgrad :
+    (K3.Cone.Facet.grad σ i j).1 = 0 ∧ 2 * |(K3.Cone.Facet.grad σ i j).2| ≤ H ∨
+      R * (2 * |(K3.Cone.Facet.grad σ i j).2| + 2 * |(K3.Cone.Facet.grad σ i j).1|) ≤ H) :
+  a (σ 2) = b (σ 2) ∧ |a (σ 1) - b (σ 1)| ≤ H * (K3.Canonical.graph v).w e ∨
+    R * (|a (σ 1) - b (σ 1)| + |a (σ 2) - b (σ 2)|) ≤ H * (K3.Canonical.graph v).w e
+K3.Canonical.stable {k : ℕ} {v : K3.Point k → ℝ} [NeZero k] (hv : Posture.Site.IsSymmetric v)
+  (hc : ∀ (i : K3.Point k), (K3.cell v i).Nonempty) :
+  (K3.Canonical.graph v).energy (K3.difference v (K3.Canonical.label v)) ≤
+    2 * ∑ i, K3.difference v (K3.Canonical.label v) i * K3.residual v ((K3.Canonical.label v) i)
+K3.Activation.active {k : ℕ} (v : K3.Point k → ℝ) (i : K3.Point k) : (K3.cell (K3.Activation.close v) i).Nonempty
+K3.Activation.mass {k : ℕ} {v : K3.Point k → ℝ} [NeZero k] (hv : Posture.Site.IsSymmetric v) (i : K3.Point k) :
+  K3.μ.real (K3.cell (K3.Activation.close v) i) = K3.μ.real (K3.cell v i)
+K3.Trial.exists_near :
+  ∀ᶠ (r : ℕ) in Filter.atTop,
+    ∃ t,
+      ∀ (a : K3.Point (K3.degree (K3.sample r))),
+        K3.Convergence.limitPotential (K3.coord a) + K3.Anchored.amplitude r ≤ t.v a ∧
+          t.v a ≤ K3.Convergence.limitPotential (K3.coord a)
+K3.Trial.exists_stable :
+  ∀ᶠ (r : ℕ) in Filter.atTop,
+    ∃ t,
+      t.G.energy (K3.difference t.v t.lab) ≤ 2 * K3.Average.pairingLoss t.v ∧
+        ∀ (a : K3.Anchored.SiteR r), |t.v a - K3.Convergence.limitPotential (K3.coord a)| ≤ |K3.Anchored.amplitude r|
+K3.Trial.stable {r : ℕ} (t : K3.Trial r) : t.G.energy (K3.difference t.v t.lab) ≤ 2 * K3.Average.pairingLoss t.v
+structure K3.ApproxFlow (g : K3.Energy.Graph) (h : ℝ) (F : Fin g.n → ℝ) (A : ℝ) : Type
+number of parameters: 4
+fields:
+  K3.ApproxFlow.q : Fin g.m → ℝ
+  K3.ApproxFlow.defect : ∀ (i : Fin g.n), |F i - g.div self.q i| ≤ A * h ^ 2
+  K3.ApproxFlow.cost : g.cost self.q ≤ A ^ 2
+constructor:
+  K3.ApproxFlow.mk {g : K3.Energy.Graph} {h : ℝ} {F : Fin g.n → ℝ} {A : ℝ} (q : Fin g.m → ℝ)
+    (defect : ∀ (i : Fin g.n), |F i - g.div q i| ≤ A * h ^ 2) (cost : g.cost q ≤ A ^ 2) : K3.ApproxFlow g h F A
+structure K3.Trial.Bounds {r : ℕ} (t : K3.Trial r) (C : ℝ) : Type
+number of parameters: 3
+fields:
+  K3.Trial.Bounds.correct : K3.ApproxFlow t.G (K3.mesh (K3.sample r)) t.imbalance (C * K3.mesh (K3.sample r) ^ 2)
+  K3.Trial.Bounds.source : K3.ApproxFlow t.G (K3.mesh (K3.sample r)) (K3.dipole t.x t.z) (C * K3.rootLog (K3.sample r))
+constructor:
+  K3.Trial.Bounds.mk {r : ℕ} {t : K3.Trial r} {C : ℝ}
+    (correct : K3.ApproxFlow t.G (K3.mesh (K3.sample r)) t.imbalance (C * K3.mesh (K3.sample r) ^ 2))
+    (source : K3.ApproxFlow t.G (K3.mesh (K3.sample r)) (K3.dipole t.x t.z) (C * K3.rootLog (K3.sample r))) : t.Bounds C
+def K3.FlowBounds : Prop :=
+∃ C, 0 ≤ C ∧ ∀ᶠ (r : ℕ) in Filter.atTop, ∃ t, Nonempty (t.Bounds C)
+def K3.LocalBounds : Prop :=
+∃ A, 1 ≤ A ∧ ∀ᶠ (r : ℕ) in Filter.atTop, ∃ t, Nonempty (t.Local A)
+K3.Flow.estimate {k : ℕ} {g : K3.Energy.Graph} {label : Fin g.n ≃ K3.Point k} {v : K3.Point k → ℝ} {A : ℝ} [NeZero k]
+  (hv : Posture.Site.IsSymmetric v) (hs : g.energy (K3.difference v label) ≤ 2 * K3.Average.pairingLoss v) {B : ℝ}
+  (hA : 0 ≤ A) (hB : 0 ≤ B) (hsmall : 164 * A ≤ 1) (f : K3.ApproxFlow g (↑k)⁻¹ (fun i => K3.residual v (label i)) A)
+  {x z : Fin g.n} (p : K3.ApproxFlow g (↑k)⁻¹ (K3.dipole x z) B) :
+  |K3.difference v label x - K3.difference v label z| ≤ B * (24272 * A)
+K3.Flow.Tests.error {r : ℕ} {C : ℝ} (T : K3.Flow.Tests r C) (hc : 0 ≤ C)
+  (hsmall : 164 * (C * K3.mesh (K3.sample r) ^ 2) ≤ 1)
+  (hs : T.g.energy (K3.difference T.p.v T.label) ≤ 2 * K3.Average.pairingLoss T.p.v) :
+  |(K3.atMid (K3.sample r) - K3.limitWeight) / 2 - K3.closedKernel (K3.mesh (K3.sample r))| ≤
+    24272 * C ^ 2 * K3.mesh (K3.sample r) ^ 2 * K3.rootLog (K3.sample r)
+K3.Flow.via_tests {C : ℝ} (hc : 0 ≤ C)
+  (h : ∀ᶠ (r : ℕ) in Filter.atTop, ∃ T, T.g.energy (K3.difference T.p.v T.label) ≤ 2 * K3.Average.pairingLoss T.p.v) :
+  K3.ProblemOne
+K3.Trial.Bounds.energy {r : ℕ} {C : ℝ} {t : K3.Trial r} (B : t.Bounds C) :
+  B.toTests.g.energy (K3.difference B.toTests.p.v B.toTests.label) ≤ 2 * K3.Average.pairingLoss B.toTests.p.v
+K3.Trial.error {r : ℕ} {C : ℝ} {t : K3.Trial r} (B : t.Bounds C) (hc : 0 ≤ C)
+  (hsmall : 164 * (C * K3.mesh (K3.sample r) ^ 2) ≤ 1) :
+  |K3.atMid (K3.sample r) - K3.limitWeight - K3.Anchored.amplitude r| ≤
+    48544 * C ^ 2 * K3.mesh (K3.sample r) ^ 2 * K3.rootLog (K3.sample r)
+K3.LocalBounds.flows (H : K3.LocalBounds) : K3.FlowBounds
+K3.problem_one_of_flow_bounds (H : K3.FlowBounds) : K3.ProblemOne
+K3.problem_one_of_local_bounds (H : K3.LocalBounds) : K3.ProblemOne

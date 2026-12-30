@@ -1,0 +1,14 @@
+4차 K3 곡면의 모서리 중점 문제 · Lean 검증판 V3
+
+K3-midpoint-v3.pdf는 9쪽의 한국어 검증 보고서입니다.
+K3Lean/README.ko.md에서 각 결과의 원본 파일, 전제, 재검사 방법을 볼 수 있습니다.
+이산 확장 오차의 세 점 조합에 대해 로그 계수 −1/(2π)를 증명했습니다.
+세 점 중 두 곳은 해당 차수의 격자 밖에 있습니다. 중점 한 곳의 계수는 미해결입니다.
+K3-midpoint-v2.pdf는 이전 연구 증명안이며, notes/Shift.md는 미형식화한 보충 계산입니다.
+
+전체 묶음의 증명항을 재검사하려면 K3Lean에서 다음을 실행하세요.
+bash verify.sh --replay
+bash crosscheck.sh
+
+소스만 받은 경우 K3Lean에서 다음을 실행하세요.
+bash verify.sh

@@ -1,0 +1,6 @@
+/K3Lean/.lake/
+/K3-kernel.ndjson.gz
+/*.aux
+/*.log
+/*.out
+/*.synctex.gz

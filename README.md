@@ -92,6 +92,12 @@ For both $n=4k$ and $n=4k+1$, the normalized roots of the symmetric count and it
 
 [PDF](problems/n-queens-growth/proof.pdf) · [LaTeX](problems/n-queens-growth/main.tex) · [Lean](problems/n-queens-growth/lean/Main.lean) · [Kernel replay](problems/n-queens-growth/lean/verification.txt) · [한국어 해설](problems/n-queens-growth/README.ko.md) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/n-queens-growth/n-queens-growth.zip)
 
+**[Logarithmic error near an edge midpoint of the quartic K3 SYZ base](problems/k3-midpoint/)**
+
+Lean proves the coefficient $-1/(2\pi)$ for a three-point difference of the extension error. Two points lie off the grid. The single-point limit remains open.
+
+[PDF in Korean](problems/k3-midpoint/K3-midpoint-v3.pdf) · [Lean](problems/k3-midpoint/K3Lean/K3/Extension.lean) · [Kernel replay](problems/k3-midpoint/K3Lean/audit/status.txt) · [한국어 해설](problems/k3-midpoint/K3Lean/README.ko.md) · [ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/k3-midpoint/K3-Lean-v3.zip)
+
 ## Verify one result
 
 The [combined kernel report](verification/) covers the twelve Lean projects for manuscripts A–K. It includes the checked statements, source hashes, replay commands and remaining mathematical hypotheses. Each N-queens note has its own Lean 4.19.0 replay.
