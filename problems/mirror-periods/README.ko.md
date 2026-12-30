@@ -1,0 +1,55 @@
+# 거울사상의 정수성과 고전 주기의 역문제
+
+**Model ID:** GPT-6 (exact ID unavailable)
+
+[English](README.md) · [거울사상 논문](paper/mirror-maps.pdf) · [같은 주기 논문](paper/equal-periods.pdf) · [Lean 소스](lean/MirrorPeriods) · [커널 검사 결과](lean/audit/status.txt)
+
+거울대칭에서 나오는 두 종류의 거울사상에 대해 **정수성은 성립하고, 일반적인 비음수성은 깨진다.** 부호가 깨지는 이유는 로그를 만들 때 분모와 분자의 계수를 곱해 빼는 항이 예상보다 많아질 수 있기 때문이다. 한편 로랑 다항식의 고전 주기는, 모든 차수를 알아도 3차원 대칭 보행의 뉴턴 다면체를 결정하지 못한다.
+
+## 어떤 문제에 답했는가
+
+| 원문 | 이번 결과 | Lean 정리 |
+|---|---|---|
+| [Bleau–Sheridan 추측 A(1), B](https://arxiv.org/pdf/2409.07601v3#page=4) | 원문의 Fano 조건 아래 두 거울사상의 각 성분이 정수 계수를 갖는다. 진짜 거울사상에서 허용하는 음수 지수도 포함한다. | [`Rows.conjecture_A1`, `Rows.conjecture_B`](lean/MirrorPeriods/Integrality.lean) |
+| [같은 논문 추측 A(2)](https://arxiv.org/pdf/2409.07601v3#page=4) | 거짓이다. 서로 다른 일곱 벡터를 갖는 4차원 Fano 자료에서 로그와 지수급수에 각각 $-4$가 나온다. | [`BS.negative`, `BS.not_conjecture_A2`](lean/MirrorPeriods/Counterexample.lean) |
+| 비음수성을 보장하는 추가 조건 | 민코프스키 합이 반사적이면 성립한다. 특히 nef 분할에 적용된다. 행이 하나인 경우에는 Fano 가정도 필요 없다. | [`Rows.positivity_reflexive`](lean/MirrorPeriods/Reflexive.lean), [행 생략 조건](lean/MirrorPeriods/Omission.lean) |
+| [Adolphson–Sperber 추측 6.3](https://arxiv.org/pdf/1402.5173v1#page=16) | 기준점과 나머지 점에 대응하는 모든 개별 Cayley 좌표가 정수 계수를 갖는다. 원 변수에서의 단항식 인자를 포함한다. | [`AS.conjecture_6_3`](lean/MirrorPeriods/AdolphsonSperber.lean) |
+| [Belmans–Galkin–Mukhopadhyay 질문 6.10](https://arxiv.org/pdf/2610.08348v1#page=18) | 임의의 $n$에 대해, 모든 귀환확률이 같고 모양은 서로 다른 균등 대칭 보행 $2^n$개를 구성했다. 모두 차원은 3, 꼭짓점은 12개다. | [`Walk.large_family`, `Walk.not_question_6_10`](lean/MirrorPeriods/Walk/Family.lean) |
+
+정리 이름 앞에는 공통으로 `MirrorPeriods.`가 붙는다. 추측 번호는 표에 연결한 원문 버전을 따른다. 논문과 코드는 OpenAI Codex가 작성하고 자체 검토한 연구 초안이다. 독립 전문가 심사와 연구 우선권 판정은 남아 있다.
+
+## 두 증명의 핵심
+
+### 거울사상
+
+거울사상의 성분은 선두 단항식과 상수항이 1인 급수의 곱이다. 정수성 증명에서는 급수의 로그를 정규화된 상수항으로 쓴다. Fano 조건은 축소한 다면체의 내부 격자점을 0 하나로 제한한다. 이 성질을 프로베니우스 전개에 적용하면 모든 소수에서 합동식을 얻는다. 오일러 곱을 이용해 정수성으로 옮긴다.
+
+부호 반례는 $u=e_1+e_2$로 놓고 아래 네 행을 택하면 된다.
+
+$$
+(e_1,e_2),\quad (e_3,u-e_3),\quad (-u+e_4,-u),\quad (-e_4).
+$$
+
+세 번째 행 첫 성분의 로그에서 일곱 변수를 한 번씩 곱한 단항식의 계수는 $4-4-4=-4$다. 로그의 모든 항은 세 번째 행 둘째 변수를 포함하므로, 지수화할 때 로그의 제곱 이상은 이 단항식에 기여하지 않는다. [원고 2–3쪽](paper/mirror-maps.pdf#page=2)에서 여섯 항의 표와 Fano 조건 검증을 확인할 수 있다.
+
+[거울사상 검토 기록](notes/map-audit.ko.md) · [LaTeX 원고](paper/mirror-maps.tex)
+
+### 고전 주기
+
+[저장소의 기존 기록 §3](../k3-midpoint/mirror-symmetry-problems.ko.md)에는 꼭짓점이 6개와 12개인 한 쌍의 반례가 있다. 이번에는 꼭짓점 수까지 같게 유지하면서 가족 크기를 임의로 키웠다. 한 가족 안에서는 높이가 $+1$과 $-1$인 층의 곱이 같아 모든 주기가 일치한다. 반면 평행한 꼭짓점 연결선의 최대 길이 비를 읽으면 서로 다른 이진 선택이 복원된다. 그림은 [원고 첫 쪽](paper/equal-periods.pdf)에 있다. $n$이 달라지면 공통 귀환확률열도 달라질 수 있다.
+
+[보행 검토 기록](notes/walk-audit.ko.md) · [LaTeX 원고](paper/equal-periods.tex)
+
+## 검증과 한계
+
+저장소 루트에서 Bash, Python 3.9 이상, elan을 사용한다.
+
+```sh
+cd problems/mirror-periods/lean
+bash verify.sh
+bash crosscheck.sh
+```
+
+Lean 4.35.0과 [고정된 mathlib](lean/lake-manifest.json)을 사용한다. 최초 빌드에는 도구와 의존성 다운로드가 필요하다. [검사기](lean/scripts/kernel_audit.py)는 전체 모듈이 포함되었는지 검사하고, [공개 정리](lean/audit/theorems.txt)의 공리와 내보낸 증명 의존 항목을 확인한 뒤 빈 환경에서 커널로 재검사한다. 허용 공리는 `propext`, `Classical.choice`, `Quot.sound` 세 가지다. 이어서 `leanchecker-paranoid`와 `nanoda_bin`으로 같은 내보내기를 확인한다.
+
+Lean은 명시된 형식 명제를 검증한다. Adolphson–Sperber의 미분식에서 실제로 계산한 계수식으로의 번역, 귀환확률과 상수항의 대응, 원문 해석은 각각 원고와 검토 기록에서 설명한다. Bleau–Sheridan의 기하학적 해석에 관한 질문과 기존 기록의 평면 네 쌍 문제는 별도의 과제다.

@@ -1,0 +1,43 @@
+# Mirror maps and classical periods
+
+**Model ID:** GPT-6 (exact ID unavailable)
+
+[한국어 안내](README.ko.md) · [Mirror maps, PDF](paper/mirror-maps.pdf) · [Equal periods, PDF](paper/equal-periods.pdf) · [Lean sources](lean/MirrorPeriods) · [Kernel report](lean/audit/status.txt)
+
+These research drafts give coefficient proofs and counterexamples. OpenAI Codex wrote and checked the accompanying Lean 4 project. The comparison with the source papers is a mathematical reading of their definitions. Independent review and priority assessment remain open.
+
+## Results
+
+The statement labels below refer to the linked versions. Lean names are relative to `MirrorPeriods`.
+
+| Question | Answer in this project | Formal entry point |
+|---|---|---|
+| [Bleau–Sheridan A(1) and B](https://arxiv.org/pdf/2409.07601v3#page=4) | Every individual naive and true component is integral under their Fano hypothesis. The true component includes the allowed negative exponents. | [`Rows.conjecture_A1` and `Rows.conjecture_B`](lean/MirrorPeriods/Integrality.lean) |
+| [Bleau–Sheridan A(2)](https://arxiv.org/pdf/2409.07601v3#page=4) | False. A four-dimensional Fano sum has seven distinct input vectors. Both the logarithm of one naive unit and the unit itself have coefficient $-4$. | [`BS.negative` and `BS.not_conjecture_A2`](lean/MirrorPeriods/Counterexample.lean) |
+| When is the sign assertion valid? | It holds for a reflexive sum, including the nef-partition setting, and for a single row. | [`Rows.positivity_reflexive`](lean/MirrorPeriods/Reflexive.lean) and [the row criterion](lean/MirrorPeriods/Omission.lean) |
+| [Adolphson–Sperber 6.3](https://arxiv.org/pdf/1402.5173v1#page=16) | All individual Cayley coordinates have integral coefficients. This includes base coordinates and the prefactor in the original variables. | [`AS.conjecture_6_3`](lean/MirrorPeriods/AdolphsonSperber.lean) |
+| [Belmans–Galkin–Mukhopadhyay 6.10](https://arxiv.org/pdf/2610.08348v1#page=18) | No. For each $n$ there are $2^n$ distinct shapes of symmetric walks in dimension three, all uniform with twelve vertices and the same full sequence of return probabilities. | [`Walk.large_family` and `Walk.not_question_6_10`](lean/MirrorPeriods/Walk/Family.lean) |
+
+The [prior repository note](../k3-midpoint/mirror-symmetry-problems.ko.md) already gives a pair with six versus twelve vertices. The strengthening here fixes the vertex count and makes the family arbitrarily large. The common period sequence can depend on $n$.
+
+## Proofs and scope
+
+- [Mirror maps](paper/mirror-maps.tex) · [Korean source comparison](notes/map-audit.ko.md). A support bound separates lattice weights in a Frobenius expansion. The resulting congruences imply integrality of an exponential of normalized constant terms. Both charts reduce to this construction. For the Cayley coordinates the paper derives the explicit harmonic factors from Theorem 4.11 of Adolphson–Sperber. The formalization works with these evaluated coefficient formulas.
+- [Equal periods](paper/equal-periods.tex) · [Korean source comparison](notes/walk-audit.ko.md). Reflecting subsets of triangular factors preserves the constant terms of every power. The maximum ratio of parallel differences of vertices recovers the subset. The formal statement uses real coefficients, actual real convex hulls, and arbitrary real linear equivalences. It uses the classical constant-term formula for return probabilities.
+- The geometric interpretation of the naive map at the end of §1.3 of Bleau–Sheridan and the separate planar question in the prior repository note require additional arguments.
+
+## Reproduce
+
+From this directory, with Bash, Python 3.9+ and elan installed, run
+
+```sh
+cd lean
+bash verify.sh
+bash crosscheck.sh
+```
+
+The [toolchain](lean/lean-toolchain) is Lean 4.35.0. [Lake](lean/lake-manifest.json) pins mathlib and its dependencies. The first full build needs network access to obtain the toolchain, packages and cache. The scripts write reports in `lean/audit/` and a compressed proof closure in this directory.
+
+The [declaration list](lean/audit/theorems.txt) includes generated theorems. The [auditor](lean/scripts/kernel_audit.py) checks that all project modules are loaded, prints axioms for every target, inspects the exported proof closure and replays it in Lean's empty kernel. The only allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. [Two additional checkers](lean/crosscheck.sh) process the same export. These checks certify the Lean propositions. They cannot check the attribution, source translation or the novelty of the mathematical statements.
+
+To build the papers, run `latexmk -pdf mirror-maps.tex equal-periods.tex` in [paper/](paper/).
