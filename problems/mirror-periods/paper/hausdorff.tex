@@ -1,0 +1,1248 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,enumitem}
+\usepackage[margin=29mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15334B}
+\definecolor{sea}{HTML}{00615E}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Hausdorff moments for hypergeometric canonical coordinates},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{ink}\textsc{Hypergeometric canonical coordinates}}
+\fancyhead[R]{\footnotesize\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlist[itemize]{leftmargin=1.3em,nosep}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\D}{\Delta}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\intt}{\operatorname{int}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\sig}{\sigma}
+\newcommand{\F}{\mathcal F}
+\newcommand{\E}{\mathcal E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\ph}{\varphi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rf}[1]{\textup{(\ref{#1})}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.4em}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{sea} MIRROR SYMMETRY \quad / \quad RESEARCH DRAFT}\par
+\vspace{12pt}
+\noindent{\LARGE\bfseries\color{ink}Hausdorff moments for hypergeometric\\[3pt]canonical coordinates}\par
+\vspace{10pt}
+\noindent OpenAI Codex \hfill 30 December 2026
+\vspace{10pt}
+\begin{abstract}
+We prove Conjecture~1.9 of Krattenthaler and Rivoal and the preceding-degree
+alternation they observed experimentally. We give two proofs. The first,
+formalized in Lean, uses log-concave weights on a geometric grid. A bound
+on the coefficients of a finite orthogonal expansion produces interlacing
+rational approximations to the exponential of a quotient of series.
+The second proof compares products of beta variables with reference
+measures having the same complex transform at one point. It works for
+arbitrary lists of real parameters in $(0,1)$. It gives the sharp range
+of powers of the exponential with Hausdorff moments, strictly positive
+densities, and univalence in a half-plane.
+\end{abstract}
+
+\section{The sign problem}\label{sec:statement}
+
+Krattenthaler and Rivoal \cite{KR} consider a finite nonempty tuple
+$\mathbf N=(N_1,\ldots,N_r)$ of integers at least two. To each entry $N$
+attach the reduced fractions $j/N$, $1\le j<N$, $\gcd(j,N)=1$.
+Concatenate the lists, keeping all repetitions, and denote the resulting
+parameters by $a_1,\ldots,a_d$. The arithmetic scale is
+\[
+ C_{\mathbf N}=\prod_{i=1}^r C_{N_i},\qquad
+ C_N=N^{\varphi(N)}\prod_{p\mid N}p^{\varphi(N)/(p-1)}
+\]
+with $p$ prime. For any finite nonempty list in $(0,1)$ put
+\begin{equation}\label{eq:def}
+ F_m=\prod_{i=1}^d\frac{(a_i)_m}{m!},\qquad
+ G_m=F_m\sum_{i=1}^d\sum_{j=0}^{m-1}
+     \left(\frac{1}{a_i+j}-\frac{1}{1+j}\right).
+\end{equation}
+Here $(a)_m=\prod_{j=0}^{m-1}(a+j)$. Use ordinary generating functions
+$F,G$ with these coefficients, and write
+\[
+ H=G/F,\qquad A_\tau=\exp(\tau H),\qquad A=A_1,\qquad Q_\tau(z)=zA_\tau(z).
+\]
+In \cite[eqs.~(1.1), (1.3), (1.4)]{KR} the canonical coordinate is
+$q_{\mathbf N}(z)=z A(C_{\mathbf N} z)$. The name mirror map is reserved
+there for its compositional inverse. We address the former series.
+
+\begin{theorem}\label{thm:main}
+For all such $\mathbf N$, $k\geq0$ and $m\geq1$,
+\[
+ (-1)^{\max(0,k+1-m)}
+   [z^m](C_{\mathbf N}z-1)^k q_{\mathbf N}(z)>0.
+\]
+In particular the sign is positive from $m=k+1$ onward, as predicted by
+Conjecture~1.9 of \cite{KR}. The coefficient of degree zero vanishes.
+\end{theorem}
+
+For a series $L$ with coefficients $L_m$ let
+\[
+ D_{m,k}(L)=\sum_{i=0}^k(-1)^i\binom ki L_{m+i}
+           =[z^{m+k}](z-1)^k L(z),\qquad m,k\geq0.
+\]
+Thus $D_{m,k+1}=D_{m,k}-D_{m+1,k}$. We call $L$ completely monotone
+when all these differences are nonnegative. They are the integrals
+of $t^m(1-t)^k$ if $L_m$ are the moments of a positive measure on
+$[0,1]$. Hausdorff's theorem gives the converse \cite{Hau,LP}.
+
+\begin{lemma}\label{lem:signs}
+If all $D_{m,k}(A)>0$, Theorem~\ref{thm:main} follows for any positive scale.
+\end{lemma}
+\begin{proof}
+With $c=C_{\mathbf N}$ the coefficient in question is $c^{m-1}R_{m-1,k}$
+where $R_{j,k}=[z^j](z-1)^k A(z)$. For $j\ge k$ we have
+$R_{j,k}=D_{j-k,k}(A)>0$. For $0\leq j\leq k$ the sign is $(-1)^{k-j}$
+by induction on $k$. Indeed $R_{0,k+1}=-R_{0,k}$ and
+$R_{j+1,k+1}=R_{j,k}-R_{j+1,k}$. For $j<k$ the terms on the right
+have opposite signs before subtraction. The case $j=k$ in this
+recursion belongs to the positive range already proved.
+\end{proof}
+
+The reduced fractions are closed under $a\mapsto1-a$, since
+$\gcd(N-j,N)=\gcd(j,N)$. Unless the list is the singleton $(1/2)$,
+a minimum $\alpha$ and $1-\alpha$ occur at distinct positions. For
+$\alpha=1/2$ this follows because in that case all entries equal $1/2$.
+
+\begin{theorem}\label{thm:discrete}
+Suppose the list is $(1/2)$, or contains two entries $\alpha,1-\alpha$
+with every other entry at least $\alpha$. Then $D_{m,k}(A)>0$ for
+every $m,k\ge0$.
+\end{theorem}
+
+Sections~\ref{sec:grid}--\ref{sec:strict} give a proof matching the
+formalization. They do not require an integral representation of $A$.
+Sections~\ref{sec:kr-pick}--\ref{sec:kr-density} give an independent
+analytic proof and remove the restrictions on the list.
+
+
+\section{A finite expansion on a geometric grid}\label{sec:grid}
+
+Fix $0<q<1$. Let $p_0,\ldots,p_N>0$ be log-concave, meaning that
+$p_{i+1}/p_i$ is nonincreasing. We use a weighted sum over the grid
+$t_i=q^i$ and its first moment in the index,
+\[
+ F^*(z)=\sum_{i=0}^N\frac{p_i}{1-t_i z},\qquad
+ M^*(z)=\sum_{i=0}^N\frac{i p_i}{1-t_i z},\qquad
+ H^*=(1-q)\left(\frac{M^*(0)}{F^*(0)}-\frac{M^*}{F^*}\right).
+\]
+
+\begin{lemma}\label{lem:spec}
+There are numbers $q^{j+1}<\lambda_j<q^j$ and
+$0\le w_j\le 1$ for $0\le j<N$ such that
+\begin{equation}\label{eq:spec}
+ H^*(z)=(1-q)\sum_{j<N}w_j\left(\frac1{1-\lambda_j z}-1\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The function $\sum_i p_i/(\lambda-t_i)$ decreases from positive to
+negative infinity across each gap. Take its zero $\lambda_j$ in the
+$j$th gap and put $V_j(i)=\lambda_j/(\lambda_j-t_i)$.
+For $\langle f,g\rangle=\sum_i p_i f(i)g(i)$, each $V_j$ is orthogonal to
+the constant $1$. For $j\ne l$, partial fractions write $V_j V_l$ as a
+linear combination of $V_j,V_l$, so their inner product vanishes.
+These $N+1$ nonzero orthogonal vectors form a basis. Consequently
+\[
+ i=\frac{M^*(0)}{F^*(0)}+\sum_{j<N}w_j V_j(i),\qquad
+ w_j=\frac{\sum_i i p_i V_j(i)}{\sum_i p_i V_j(i)^2}.
+\]
+Using $t_iV_j(i)=\lambda_j(V_j(i)-1)$ and the zero weighted mean gives
+\[
+ (1-\lambda_j z)\sum_i\frac{p_iV_j(i)}{1-t_i z}
+   =-\lambda_j z F^*(z).
+\]
+This yields \eqref{eq:spec}. For $N=0$ the sum is empty. We prove the
+bounds on $w_j$ next.
+
+Fix $j$ and write $\lambda_j=q^j x$, $y=q/x$, so $x,y\in(0,1)$.
+For $0\le a\le R=N-j-1$ and $0\le b\le L=j$, set
+\[
+ r_a=p_{j+1+a}/x^a,\qquad l_b=p_{j-b}x^{b+1}.
+\]
+The sequence $l_L,\ldots,l_0,r_0,\ldots,r_R$ is log-concave,
+since it is obtained from $p$ by multiplying by a geometric progression.
+The absolute masses of $p_iV_j(i)$ to the right and left of the gap are
+\[
+ R_a=\frac{r_a x^a}{1-yq^a},\qquad
+ L_b=\frac{l_b y^b}{1-xq^b}.
+\]
+The right masses have positive sign and the left masses negative sign.
+Write $T=\sum_aR_a=\sum_bL_b>0$. Substituting gives
+\begin{align*}
+ \sum_i i p_iV_j(i)&=T+\sum_a aR_a+\sum_b bL_b,\\
+ \sum_i p_i V_j(i)^2
+ &=T+\sum_a\frac{yq^a}{1-yq^a} R_a+\sum_b\frac{xq^b}{1-xq^b}L_b .
+\end{align*}
+The numerator is positive. To bound it by the denominator it suffices
+to prove
+\begin{equation}\label{eq:crossing}
+ \sum_a a R_a\le\sum_b\frac{xq^b}{1-xq^b}L_b .
+\end{equation}
+The other comparison follows by reversing the log-concave sequence and
+interchanging $x,y$.
+
+
+For $a\ge0$ put
+\[
+ S_a=\sum_b (1-xq^b)L_b(xq^b)^a
+    =x^a\sum_b l_b(yq^a)^b .
+\]
+Extend $R_a$ by zero for $a>R$. Both sequences have mass $T$.
+We claim that after $R_i<S_i$ one has $R_a\leq S_a$ for $a\ge i$.
+Only $i\le a\le R$ requires proof. With $t=yq^i$, the hypothesis says
+\[
+ r_i<(1-t)\sum_{b=0}^{L}l_b t^b .
+\]
+Some $l_b$ must exceed $r_i$. A log-concave positive sequence has no
+interior value smaller than both endpoints of any subinterval. Thus
+$r_a\le r_i$ for $a\ge i$, and the sequence $l_b-r_i$, with $l_b=0$
+for $b>L$, changes sign at most once from nonnegative to nonpositive.
+Indeed, any $l_b$ above the level $r_i$ forces every entry between it
+and $r_i$ to be at least that level. Hence
+$\sum_{b\ge0}(l_b-r_i)t^b>0$ stays positive when $t$ is decreased
+within $(0,1)$. Divide by $t$ to the power of the first negative index
+and compare terms. Substitution of $yq^a$ in place of $t$ proves the
+claim. The infinite tail in this argument equals
+$-r_i t^{L+1}/(1-t)$ and can equally be kept in that form.
+
+Let $K$ be the first index at which $R_K<S_K$, necessarily at most $R+1$.
+Then $(a-K)R_a\le(a-K)S_a$ for every $a$. Summing and using the common
+mass bounds $\sum_a aR_a$ by $\sum_a aS_a$, precisely the right hand
+side of \eqref{eq:crossing} by the geometric series. This also explains
+why the uniform upper bound on $w_j$ survives truncation.
+\end{proof}
+
+\begin{lemma}\label{lem:limit}
+Suppose $q\to1$ from below and $H^*$ converges coefficientwise to
+$H$, allowing $N$ and the positive log-concave weights to vary.
+Then $\exp H$ is completely monotone.
+\end{lemma}
+\begin{proof}
+Write $b_j=q^j$ and $a'_j=b_j(1-(1-q)w_j)$, so $qb_j\le a'_j\le b_j$.
+Consider the rational function
+\[
+ P(z)=\prod_{j<N}\frac{1-a'_j z}{1-b_j z}.
+\]
+It is a convex combination of $(1-t z)^{-1}$ for $0\le t\le1$.
+Indeed, start with $t=0$ and multiply in decreasing order of $j$.
+At each step $0\le t\le a'_j<b_j$ or the new factor is $1$.
+In the former case use
+\[
+ \frac{1-a'_j z}{(1-b_j z)(1-t z)}
+ =\frac{b_j-a'_j}{b_j-t}\frac1{1-b_j z}
+   +\frac{a'_j-t}{b_j-t}\frac1{1-t z}.
+\]
+The resulting parameters are at most $b_j$, as required for the next
+factor. Thus $P$ is completely monotone.
+
+
+With $\vartheta=z\,d/dz$ let $D=(\vartheta P)/P$.
+For $m\ge1$, \eqref{eq:spec} gives the bounds
+\[
+ q^m m H^*_m\ \le\ D_m=\sum_{j<N}\bigl(b_j^m-(a'_j)^m\bigr)
+      \ \le\ q^{-m} m H^*_m .
+\]
+Indeed each difference of powers is between
+$m(1-q)w_j b_j^m q^{m-1}$ and $m(1-q)w_j b_j^m$,
+and $qb_j<\lambda_j<b_j$. Also $D_0=H^*_0=0$.
+Thus $D$ tends coefficientwise to $\vartheta H$.
+Since $P_0=1$ and $mP_m=\sum_{j=1}^m D_j P_{m-j}$, induction shows
+$P\to\exp H$ coefficientwise. Each finite difference passes to the limit.
+\end{proof}
+
+\section{Realizing the hypergeometric quotient}\label{sec:weights}
+
+For $q<u<1$ define $W_u(0)=1$ and
+\[
+ W_u(n+1)=\frac{u-q^{n+1}}{1-q^{n+1}}\, W_u(n).
+\]
+In particular $0<W_u(n)\le u^n$. Its generating function $P_u$ satisfies
+\begin{equation}\label{eq:functional}
+ (1-u z)P_u(z)=(1-q z)P_u(qz)
+\end{equation}
+by the recurrence. We take discrete convolutions of these sequences.
+For two sequences we use $(f*g)_n=\sum_{j=0}^n f_{n-j}g_j$.
+
+\begin{lemma}\label{lem:qpair}
+Let $q<u,v<1$, $uv=q$. Then $p=W_u*W_v$ is log-concave,
+and $p_n/u^n$ is nondecreasing. These properties persist after
+convolving with any finite list of $W_w$ with $q<w\le u$.
+\end{lemma}
+\begin{proof}
+Multiply two copies of \eqref{eq:functional} and compare coefficients.
+Setting $p_{-1}=0$ gives
+\[
+ (1-q^{n+1})p_{n+1}=(u+v-2q^{n+1})p_n-(q-q^{n+1})p_{n-1}.
+\]
+With $r_n=p_n/p_{n-1}$ for $n\ge1$, put
+\[
+ J(x,r)=\frac{u+v-2x-(q-x)/r}{1-x},\qquad
+ r_1=\frac{u+v-2q}{1-q}=1-\delta,\qquad
+ \delta=\frac{(1-u)(1-v)}{1-q}.
+\]
+Thus $r_{n+1}=J(q^{n+1},r_n)$ and $J(q,r)=r_1$. We have $r_1\ge u$
+since $r_1-u=v(1-u)^2/(1-q)$. For $0<x\le q$,
+$J(x,u)-u=x(1-u)^2/(u(1-x))\ge0$. The function $J$ is nondecreasing
+in $r>0$ for these $x$. For $0<r\le r_1$ it is nondecreasing in $x$
+as well, since the sign of its derivative is that of
+$(1-q)/r-(2-u-v)$, and
+\[
+ r_1=1-\delta\le\frac1{1+\delta}=\frac{1-q}{2-u-v}.
+\]
+Comparison first with $J(q,r_1)$ and then with $J(q^n,r_{n-1})$
+proves $u\le r_{n+1}\le r_n$ by induction.
+
+
+Tilting a sequence by $u^{-n}$ preserves log-concavity and commutes
+with convolution when applied to both factors. The tilted sequence
+$W_w(n)/u^n$ is nonincreasing. We show that convolution of a positive
+nondecreasing log-concave sequence $f$ with a positive nonincreasing
+sequence $g$ is nondecreasing and log-concave. Write $c=f*g$.
+The first property follows directly. The ratios $f_{n-j}/f_n$ for
+fixed $j$ are nondecreasing in $n$, interpreting negative subscripts
+as zero. This follows by multiplying adjacent inverse ratios.
+Consequently $c_n/f_n$ is nondecreasing and
+\[
+ \frac{c_{n+1}-c_n}{f_{n+1}}=
+ g_0-\sum_{j=0}^n(g_j-g_{j+1})\frac{f_{n-j}}{f_{n+1}}
+\]
+is nonnegative and nonincreasing. Dividing by $c_{n+1}/f_{n+1}$
+shows that $1-c_n/c_{n+1}$ is nonincreasing, as desired.
+\end{proof}
+
+\begin{lemma}\label{lem:pass}
+For a list containing $\alpha,1-\alpha$ as in
+Theorem~\ref{thm:discrete}, $A$ is completely monotone.
+\end{lemma}
+\begin{proof}
+Assign the two parameters
+\[
+ u=1-\alpha(1-q),\qquad v=q/u
+\]
+to this pair, and $1-a(1-q)$ to every other entry $a$.
+Denote all assigned parameters by $u_i$. By Lemma~\ref{lem:qpair}
+the convolution $p$ of the $W_{u_i}$ is log-concave. Its generating
+function $P=\prod_i P_{u_i}$ has radius greater than one.
+For fixed $q$, truncate at $N$ and form $F^*,M^*,H^*$ as in
+Section~\ref{sec:grid}. At each degree $m\ge0$,
+\[
+ F^*_m\longrightarrow f_m=P(q^m),\qquad
+ M^*_m\longrightarrow g_m=(\vartheta P)(q^m).
+\]
+Both limits follow by absolute convergence. In particular $f_0>0$.
+
+Write $L_m=g_0/f_0-g_m/f_m$. Iterating \eqref{eq:functional} and
+taking its logarithmic derivative before evaluation gives
+\begin{align*}
+ \frac{f_m}{f_0}
+ &=\prod_i\prod_{j<m}\frac{1-u_i q^j}{1-q^{j+1}},\\
+ L_m&=\sum_i\sum_{j<m}
+   \left(\frac1{1-u_i q^j}-\frac1{1-q^{j+1}}\right).
+\end{align*}
+Here and below $j<m$ starts at $0$. Thus $H^*$ tends coefficientwise
+as $N\to\infty$ to the quotient with numerator coefficients
+$(1-q)L_m f_m/f_0$ and denominator coefficients $f_m/f_0$.
+Indeed series division is continuous at a denominator with nonzero
+constant term by the triangular coefficient recurrence.
+
+
+For every entry, $(1-u_i)/(1-q)\to a_i$ as $q\uparrow1$.
+For the partner $v$ the ratio equals $(1-\alpha)/u$.
+Splitting $1-u_i q^j=1-q^j+(1-u_i)q^j$ yields
+$(1-u_i q^j)/(1-q)\to j+a_i$. The two coefficient lists therefore
+tend to $G_m$ and $F_m$ in \eqref{eq:def}. For instance, take
+$q=1-1/s$ for integers $s\ge2$, choosing $N$ large enough at each $s$
+to approximate the limiting quotient for that $q$ to within $1/s$
+in each of its first $s$ coefficients. We obtain $H^*\to G/F$.
+Lemma~\ref{lem:limit} completes the proof.
+\end{proof}
+
+\section{Strict inequalities and the singleton}\label{sec:strict}
+
+Nonnegativity survives a limit directly. For strict positivity one
+interior difference will suffice.
+
+\begin{lemma}\label{lem:strict}
+Suppose $d_{m,k}\ge0$ satisfies
+$d_{m,k}=d_{m+1,k}+d_{m,k+1}$ for $m,k\ge0$. If $d_{1,1}>0$,
+then every entry is positive.
+\end{lemma}
+\begin{proof}
+If $d_{m+2,k}=0$, then $d_{m+2,k+t}=0$ for all $t\ge0$, so
+$d_{m+1,k+t}=d_{m+1,k}$. Consequently
+$d_{m,k}=d_{m,k+t}+t d_{m+1,k}$ for all $t$, forcing
+$d_{m+1,k}=0$. Thus positivity at $(1,k)$ propagates to every
+$(m,k)$ including $m=0$. Interchanging the indices proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:discrete} for a pair and additional entries]
+Let $P=F_1$, $T=F_2$, $D=G_1$, $R=G_2$, and $f(x)=x-x^2/2$.
+Expansion to degree two gives
+\[
+ D_{1,1}(A)=f(D)-R+PD .
+\]
+We prove by induction starting with the pair that
+\begin{equation}\label{eq:invariant}
+ 0<P\le1/4,\qquad T\le P,\qquad 2P\le D\le1,\qquad f(D)>R .
+\end{equation}
+For $p=\alpha(1-\alpha)$ the pair gives
+\[
+ P=p,\quad T=p(2+p)/4,\quad D=1-2p,\quad R=(2-2p-3p^2)/4.
+\]
+In particular $f(D)-R=p(2-5p)/4>0$.
+Adding an entry $0<c<1$, set $w=(1+c)/2$, $h=(2+3c)/4$.
+By \eqref{eq:def} the updated data are
+\[
+ (P',T',D',R')=(cP,cwT,cD+(1-c)P,cwR+(1-c)hT).
+\]
+The first three bounds persist directly, while
+\begin{align*}
+ f(D')-R'
+ &=cw\bigl(f(D)-R\bigr)\\
+ &\quad +(1-c)\left(f(P)+\tfrac c2 f(D)-hT+\tfrac c2(D-P)^2\right).
+\end{align*}
+As $f(P)\ge7P/8$ and $f(D)\ge D/2\ge P$, the bracket is at least
+$(3/8-c/4)P>0$. This proves \eqref{eq:invariant}.
+Apply Lemmas~\ref{lem:pass} and~\ref{lem:strict} to the array $D_{m,k}(A)$.
+\end{proof}
+
+
+\begin{proof}[Proof for the singleton $(1/2)$]
+This is the Catalan case of \cite[eq.~(1.5)]{KR}. We include a formal
+derivation. Comparing coefficients in \eqref{eq:def} yields
+\[
+ 2(1-z)\vartheta F=zF,\qquad
+ 2(1-z)\vartheta G=zG+2\bigl(1-(1-z)F\bigr).
+\]
+It follows by differentiation that $(1-z)F^2=1$, hence
+$\vartheta H=F-1$. Put $U=4(2-z-2(1-z)F)$. The same relations give
+$\vartheta U=(F+1)U$, with $U=z^2+O(z^3)$. Therefore
+$U/z^2=A$, by uniqueness for $\vartheta A=(\vartheta H)A$ with
+constant term $1$. Coefficient comparison using
+$2(m+1)F_{m+1}=(2m+1)F_m$ gives
+\[
+ [z^m]A=\frac{4F_{m+1}}{m+2},\qquad
+ (2m+2k+6)D_{m+1,k}(A)=(2m+3)D_{m,k}(A).
+\]
+The second identity follows for $k=0$ from the first, and at the next
+$k$ by subtracting the identities at successive $m$. It shows inductively
+that each row is positive and strictly decreasing in $m$.
+\end{proof}
+
+Theorem~\ref{thm:main} now follows from Lemma~\ref{lem:signs} and the
+pairing of reduced fractions. In particular the proof uses the full
+arithmetic tuple, with no bound on the number of factors or on the order
+of the finite difference.
+
+\section{An analytic proof and a sharp range of powers}\label{sec:kr-pick}
+
+We now use the normalization and notation of \eqref{eq:def}. First we
+treat a singleton or a list containing two sufficiently small entries.
+Section~\ref{sec:kr-all} will remove this condition. Related Pick
+criteria and quotients of transforms occur in \cite{RRS,SW}.
+Here we must control the imaginary part of a logarithmically weighted
+quotient before exponentiating it.
+
+\begin{theorem}\label{thm:kr-pick}
+Suppose $d=1$, or that one can select two distinct indices with entries
+$\alpha=\min_i a_i$ and $\beta$ satisfying $\alpha+\beta\leq 1$.
+For real $\tau$, the Taylor coefficients of $A_\tau$ form a Hausdorff
+moment sequence if and only if $0\leq\tau\leq1$. For $0<\tau\leq1$ there is
+a probability measure $\eta_\tau$ on $(0,1)$ such that
+\begin{equation}\label{eq:kr-pick}
+ A_\tau(z)=\int_{(0,1)}\frac{d\eta_\tau(u)}{1-zu}
+ \qquad\bigl(z\in\Lambda=\mathbb C\setminus[1,\infty)\bigr).
+\end{equation}
+In particular, for all $m,k\geq0$,
+\[
+ \sum_{j=0}^k(-1)^j\binom{k}{j}[z^{m+j}]A_\tau(z)
+   =\int_{(0,1)}u^m(1-u)^k\,d\eta_\tau(u)>0.
+\]
+\end{theorem}
+
+The reduced residue lists in \cite{KR} are invariant under $a\mapsto1-a$.
+If their combined length is at least two, a minimum $\alpha$ has a partner
+$1-\alpha$ at a different index, including the case in which all entries
+are $1/2$. Thus the theorem at $\tau=1$ gives Conjecture~1.9 of \cite{KR}
+after rescaling. We prove the theorem in three steps.
+
+\subsection{A comparison on the positive half-line}
+
+For a random variable $0<X<1$ with $\mathbb E|\log X|<\infty$, define
+\begin{equation}\label{eq:kr-quotient}
+ W_z=(1-zX)^{-1},\qquad
+ H_X(z)=\frac{\mathbb E[(\log X) W_z]}{\mathbb E W_z}
+           -\mathbb E\log X .
+\end{equation}
+Both expectations involving $W_z$ are analytic on $\Lambda$, by uniform
+domination on compact subsets. The denominator is positive on $(-\infty,1)$
+and its imaginary part has the sign of $\operatorname{Im}z$ off the real
+line. Throughout we use the principal argument.
+
+\begin{lemma}\label{lem:kr-sector}
+If $\log X$ has a log-concave density, then
+\begin{equation}\label{eq:kr-sector}
+ 0<\operatorname{Im}H_X(z)<\pi-\arg z
+ \qquad(\operatorname{Im}z>0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $z=r e^{i\sigma}$ with $0<\sigma<\pi$, and let $\kappa=\pi-\sigma$.
+Write $\mu$ for the law of $t=rX$ and set
+\[
+ w(t)=\frac{1}{1+t e^{-i\kappa}},\qquad
+ D(t)=|1+t e^{-i\kappa}|^2,\qquad
+ f=\int w\,d\mu=|f|e^{i\delta}.
+\]
+As $0<\arg w(t)<\kappa$ for $t>0$, we have $0<\delta<\kappa$.
+We compare $\mu$ with a power density on the whole positive half-line.
+For $0<p<1$,
+\begin{equation}\label{eq:kr-beta-complex}
+ \int_0^\infty w(t)t^{p-1}\,dt
+     = B(p,1-p)e^{i\kappa p},
+\end{equation}
+where $B$ is Euler's beta function. In fact, replacing $e^{-i\kappa}$ by
+a positive constant $c$ gives $B(p,1-p)c^{-p}$ by substitution. Both
+sides continue analytically to $c\in\mathbb C\setminus(-\infty,0]$,
+since $|1+ct|$ is bounded below by a positive multiple of $1+t$ locally
+uniformly there. The same bound permits differentiation in $p$, including
+the extra factor $\log t$.
+
+Take $p=\delta/\kappa$ and $b=|f|/B(p,1-p)$. The measure
+$d\nu(t)=b t^{p-1}dt$ satisfies
+\begin{equation}\label{eq:kr-reference}
+ \int w\,d\nu=f,\qquad
+ \operatorname{Im}\frac{\int(\log t)w(t)\,d\nu(t)}{f}=\kappa,
+\end{equation}
+by \eqref{eq:kr-beta-complex} and its derivative with $b$ held fixed.
+The signed measure $d\omega=(d\mu-d\nu)/D$ has zero mass and zero first
+moment. Indeed $D w=1+t e^{i\kappa}$, so these two identities follow
+from the imaginary and real parts of $\int w\,(d\mu-d\nu)=0$.
+All the integrals here are absolutely convergent, including those against
+$(1+t)|\log t|\,d|\omega|$.
+
+The density $d\mu/d\nu$ is log-concave in $\log t$, since with respect
+to $d\log t$ the numerator is a translate of the density of $\log X$ and
+the denominator is $b t^p$. Consequently the set where $d\mu/d\nu>1$
+is an interval with endpoints $a<c$, up to null sets. It has positive
+length by the zero mass identity and the strictly negative tail of
+$\omega$ for $t>r$. Moreover $c\leq r$ and $a>0$. Indeed, if $a=0$
+then $\int(t-c)\,d\omega<0$, contrary to the moment identities.
+
+Define
+\[
+ L(t)=t\sin(\kappa-\delta)-\sin\delta,\qquad
+ \Phi(t)=L(t)\log t .
+\]
+We have $\operatorname{Im}(e^{-i\delta}w)=L/D$, and
+\[
+ \Phi''(t)=\frac{\sin(\kappa-\delta)}{t}
+             +\frac{\sin\delta}{t^2}>0 .
+\]
+Subtract from $\Phi$ the affine function interpolating it at $a$ and
+$c$. The difference is negative between these points and positive
+outside $[a,c]$. It follows that $\int\Phi\,d\omega<0$.
+Since $\log X=\log t-\log r$, this reads
+\[
+ |f|\bigl(\operatorname{Im}H_X(z)-\kappa\bigr)<0
+\]
+by \eqref{eq:kr-reference}. Finally $\int L\,d\mu/D=0$.
+If $t_0$ is the positive zero of $L$, then
+$L(t)(\log t-\log t_0)>0$ for $t\ne t_0$, proving the strict lower bound.
+\end{proof}
+
+\subsection{The density of a product of beta variables}
+
+Let $X=\prod_{i=1}^d X_i$, where the $X_i$ are independent and
+$X_i\sim\operatorname{Beta}(a_i,1-a_i)$. The density of $X_i$ on
+$(0,1)$ is $x^{a_i-1}(1-x)^{-a_i}/B(a_i,1-a_i)$. In particular
+$\mathbb E|\log X|<\infty$. For $s>-\min_i a_i$ the function
+$M(s)=\mathbb E X^s$ satisfies
+\[
+ \frac{M(s+1)}{M(s)}=\prod_{i=1}^d\frac{a_i+s}{1+s}.
+\]
+Iterating at $s=0$ and taking logarithmic derivatives gives
+\[
+ \mathbb E X^m=F_m,\qquad
+ \mathbb E[(\log X)X^m]=F_m\mathbb E\log X+G_m.
+\]
+Differentiation is justified by finiteness of $M$ in a neighbourhood
+of each $m\geq0$. Summing geometric series for $|z|<1$ identifies
+$F(z)=\mathbb E W_z$ and $H=H_X$. Thus \eqref{eq:kr-quotient}
+also gives their analytic continuation to $\Lambda$.
+
+We use convolution on the positive half-line, with functions extended by
+zero to the negative half-line. A single variable $-\log X_i$ has density
+\[
+ h_a(s)=\frac{(e^s-1)^{-a}}{B(a,1-a)},\qquad s>0,\quad a=a_i.
+\]
+Each such density has a singularity at the origin. The first pair of
+factors supplies a log-concave density to which the remaining factors
+can be added one at a time.
+
+\begin{lemma}\label{lem:kr-convolution}
+Let $g$ be continuous and nonnegative on $[0,\infty)$, positive,
+nondecreasing and log-concave on $(0,\infty)$. Let $v$ be positive,
+nonincreasing and continuously differentiable on $(0,\infty)$ with
+$\int_0^1 v(t)\,dt<\infty$. Then $g*v$ has the same properties as $g$.
+\end{lemma}
+\begin{proof}
+Continuity follows by dominated convergence on bounded intervals.
+Positivity and monotonicity follow by integrating $g(s-t)v(t)$ over
+$0<t<s$. First replace $v(t)$ by $v_\varepsilon(t)=v(t+\varepsilon)$,
+where $\varepsilon>0$, and set $J=g*v_\varepsilon$. For each $t>0$ the
+function
+\[
+ R_t(s)=\mathbf 1_{\{s>t\}}\,g(s-t)/g(s)
+\]
+is nondecreasing on $s>0$, by concavity of $\log g$. Hence
+$J(s)/g(s)=\int_0^\infty R_t(s)v_\varepsilon(t)\,dt$ is nondecreasing.
+Differentiating the convolution with the derivative on $v_\varepsilon$
+gives
+\[
+ \frac{J'(s)}{g(s)}
+    =v_\varepsilon(0)+\int_0^\infty R_t(s)v_\varepsilon'(t)\,dt .
+\]
+This expression is nonnegative since $J$ is nondecreasing, and
+nonincreasing since $v_\varepsilon'\leq0$. Dividing by $J/g$ shows
+that $(\log J)'$ is nonincreasing. As $\varepsilon\downarrow0$
+monotone convergence gives $J(s)\uparrow(g*v)(s)$, preserving the
+log-concavity inequality.
+\end{proof}
+
+\begin{lemma}\label{lem:kr-pair}
+Under the two-index hypothesis of Theorem~\ref{thm:kr-pick},
+the density of $-\log X$ is log-concave.
+\end{lemma}
+\begin{proof}
+Put $Z=1-e^{-s}$ and $\gamma=1-\alpha-\beta\geq0$. In the convolution
+of $h_\alpha(s-t)$ and $h_\beta(t)$ make the substitution
+$y=(1-e^{-t})/Z$. Up to a positive factor independent of $s$, we get
+\begin{align*}
+ e^{\alpha s}(h_\alpha*h_\beta)(s)
+ &\ \propto\ Z^\gamma\int_0^1
+  y^{-\beta}(1-y)^{-\alpha}(1-Zy)^{\beta-1}\,dy\\
+ &\ \propto\ Z^\gamma T(Z),\qquad
+ T(Z)=\sum_{n=0}^\infty t_n Z^n,\qquad
+ t_n=\frac{(1-\beta)_n^2}{(2-\alpha-\beta)_n\,n!}.
+\end{align*}
+The second line follows by the binomial series and beta integration.
+The resulting function of $s$ is continuous up to $s=0$ and increasing.
+To see its log-concavity, first note that $\log Z$ is concave in $s$.
+For the other factor,
+\[
+ \frac{d}{ds}\log T(Z)=\frac{(1-Z)T'(Z)}{T(Z)} .
+\]
+The coefficient of $Z^n$ in the numerator divided by $t_n$ is
+\[
+ d_n=\frac{(n+1-\beta)^2}{n+2-\alpha-\beta}-n
+     =\alpha-\beta+\frac{(1-\alpha)^2}{n+2-\alpha-\beta}.
+\]
+This decreases strictly with $n$. The quotient is the mean of $d_n$
+with probabilities $t_n Z^n/T(Z)$. Its derivative with respect to
+$\log Z$ is the covariance of $d_n$ and $n$, which is negative by
+pairing two independent copies. All differentiated series converge
+absolutely for $0<Z<1$.
+
+For each remaining entry $c\geq\alpha$, the function
+$e^{\alpha s}h_c(s)$ satisfies the assumptions on $v$ in
+Lemma~\ref{lem:kr-convolution}, as its logarithmic derivative is
+$\alpha-c/(1-e^{-s})<0$. Multiplication by $e^{\alpha s}$ commutes
+with convolution when applied to both factors. Repeated use of that
+lemma, followed by removal of the exponential factor, proves the claim.
+\end{proof}
+
+\subsection{Moments, endpoints and univalence}
+
+\begin{proof}[Proof of Theorem~\ref{thm:kr-pick}]
+If $d\geq2$, reflection preserves log-concavity, so
+Lemmas~\ref{lem:kr-pair} and~\ref{lem:kr-sector} give
+\eqref{eq:kr-sector} for $H$.
+
+For $d=1$, write $a=a_1$ and $\vartheta=z\,d/dz$. The coefficients give
+$F=(1-z)^{-a}$ and
+\[
+ (1-z)\vartheta G-azG=1-(1-z)F,\qquad
+ \vartheta H=(1-z)^{a-1}-1 .
+\]
+Taking $Y\sim\operatorname{Beta}(1-a,a)$, we obtain
+\[
+ H(z)=\mathbb E[-\log(1-zY)] .
+\]
+Indeed the two sides vanish at zero and have the same $\vartheta$
+derivative by the beta moments of $Y$. The identity continues to
+$\Lambda$ with the principal logarithm. In the upper half-plane,
+$0<-\arg(1-zY)<\pi-\arg z$, proving \eqref{eq:kr-sector} in this case too.
+
+For $0<\tau\leq1$, the angle $\arg z+\tau\operatorname{Im}H(z)$ lies
+strictly between $0$ and $\pi$ when $\operatorname{Im}z>0$. Thus $Q_\tau$
+is a Pick function, analytic and real on $(-\infty,1)$, with
+$Q_\tau(0)=0$ and $Q_\tau'(0)=1$. The upshifted criterion of Liu and
+Pego \cite[Theorem~1, (iii) $\Rightarrow$ (i), and Corollary~1]{LP}
+gives \eqref{eq:kr-pick} with a probability measure on $[0,1]$.
+For $0<x<1$, formula \eqref{eq:kr-quotient} yields
+$H(x)\leq-\mathbb E\log X$. Hence $A_\tau(x)$ stays bounded as
+$x\uparrow1$, ruling out an atom at $1$.
+
+We next prove $A_1(-R)=O(R^{-1})$ as $R\to\infty$. Weight the law of
+the $X_i$ by $W_{-R}/\mathbb E W_{-R}$ and denote expectation under this
+law by $\mathbb E_R$. Conditional on $X_2,\ldots,X_d$, put
+$u=R\prod_{i>1}X_i$ and $x=X_1$. The conditional density of $x$ is
+proportional to
+\[
+ \frac{x^{a_1-1}(1-x)^{-a_1}}{1+ux}\, .
+\]
+The substitution $y=(1+u)x/(1+ux)$ turns this expression times $dx$
+into $(1+u)^{-a_1}y^{a_1-1}(1-y)^{-a_1}\,dy$. Thus the conditional law
+of $y$ is $\operatorname{Beta}(a_1,1-a_1)$ independently of $u$.
+Since $RX=ux\leq y/(1-y)$, we obtain the uniform upper bound
+\[
+ \log R+H(-R)=\mathbb E_R\log(RX)-\mathbb E\log X
+ \ \leq\ \mathbb E_R\log\frac{y}{1-y}-\mathbb E\log X <\infty .
+\]
+In particular $A_\tau(-R)\to0$ for $\tau>0$. For $0<\tau\leq1$ this
+limit is exactly the mass at zero by dominated convergence. This proves
+the asserted support and the strict finite differences.
+
+For $\tau>1$, the same bound gives $R A_\tau(-R)\to0$, whereas every
+probability measure on $[0,1]$ gives $R A_\tau(-R)\geq R/(1+R)$ under
+the proposed representation. Any such representation of the Taylor
+coefficients would hold on all of $\Lambda$ by analytic continuation.
+For $\tau<0$, the coefficient $\tau G_1$ of $z$ is negative.
+Finally $A_0=1$ corresponds to the point mass at zero.
+\end{proof}
+
+\begin{corollary}\label{cor:kr-univ}
+For $0<\tau\leq1$ under the same hypotheses, $Q_\tau$ is univalent
+on $\operatorname{Re}z<1$. In particular $q_{\mathbf N}$ is univalent
+on $\operatorname{Re}z<1/C_{\mathbf N}$.
+\end{corollary}
+\begin{proof}
+The Pick property, reflection and reality on the real interval separate
+the upper, lower and real parts of the domain. For distinct points $z,w$
+in any one of those parts,
+\[
+ \frac{Q_\tau(z)-Q_\tau(w)}{z-w}
+ =\int_{(0,1)}\frac{d\eta_\tau(u)}{(1-uz)(1-uw)} .
+\]
+For two upper half-plane points, both reciprocals in the integrand
+lie in the open first quadrant, so their product has positive imaginary
+part. Reflection handles the lower half-plane. On the real interval
+the integrand is positive.
+\end{proof}
+
+\section{Arbitrary parameters in the unit interval}\label{sec:kr-all}
+
+The preceding proof uses the complementary entries in the mirror
+parameters at only one step. We now remove that hypothesis. A density
+which is singular at the origin requires a different reference measure
+in the angle comparison.
+
+\begin{theorem}\label{thm:kr-all}
+For every finite nonempty list $a_1,\ldots,a_d$ in $(0,1)$, all
+conclusions of Theorem~\ref{thm:kr-pick} and
+Corollary~\ref{cor:kr-univ} hold. In particular, for the product $X$
+of independent $\operatorname{Beta}(a_i,1-a_i)$ variables,
+\[
+ 0<\operatorname{Im}H_X(z)<\pi-\arg z
+ \qquad(\operatorname{Im}z>0).
+\]
+\end{theorem}
+
+\subsection{Removing the power at the origin}
+
+Put $b_i=1-a_i$ and reorder the list so that $b_1\geq\cdots\geq b_d$.
+Write $B=\sum_i b_i$, $\alpha=a_1$, and let $h$ be the density of
+$-\log X$. We use $B(p,q)$ with two arguments for Euler's beta function.
+
+\begin{lemma}\label{lem:kr-normalized}
+The function $g(s)=h(s)/(1-e^{-s})^{B-1}$ is log-concave on
+$(0,\infty)$ and satisfies
+\begin{equation}\label{eq:kr-slopes}
+ -\alpha\leq(\log g)'(s)\leq B-1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a density expansion at this endpoint see \cite[Theorem~1]{Du}
+with $u_i=a_i$, $v_i=1$. We also need control of successive coefficients
+after an exponential tilt. Write $Z=1-e^{-s}$. We prove inductively that for some $K>0$,
+\[
+ h(s)=K e^{-a_d s} Z^{B-1} T(Z),\qquad
+ T(Z)=\sum_{n\geq0} t_n Z^n,\qquad t_0=1 .
+\]
+For $d=1$ take $T=1$. For $d\geq2$ all coefficients are positive,
+the series converges for $|Z|<1$, and the numbers
+\begin{equation}\label{eq:kr-ratios}
+ r_n=(n+1)t_{n+1}/t_n-n
+\end{equation}
+are nonincreasing with
+$b_1-b_d\leq r_n\leq B-b_d$. In the case $T=1$ use $r_n=0$
+for every $n$, so $(1-Z)T'=\sum_n r_n t_n Z^n$ still holds.
+
+To append an entry $1-v$ with $0<v\leq w=b_d$, convolve $h(u)$
+with $h_{1-v}(s-u)$. Substitution of $x=(1-e^{-u})/Z$ gives the new
+density, up to a positive constant, as
+\[
+ e^{-(1-v)s}Z^{B+v-1}
+ \int_0^1 x^{B-1}(1-x)^{v-1}(1-xZ)^{-w}T(xZ)\,dx .
+\]
+Consequently, with $U(Z)=(1-Z)^{-w}T(Z)=\sum_n u_n Z^n$,
+the new coefficients are $\widetilde t_n=u_n(B)_n/(B+v)_n$.
+These series converge on $|Z|<1$ and have positive coefficients.
+To check the ratio assertion in the first operation, write
+$c_j=(w)_j/j!$. Differentiating the product gives
+\[
+ R_n=(n+1)u_{n+1}/u_n-n
+    =w+\sum_{j=0}^n r_j P_n(j),\qquad
+ P_n(j)=\frac{t_j c_{n-j}}{u_n}.
+\]
+The $P_n$ are probability weights. In particular $b_1\leq R_n\leq B$.
+Since $R_n\geq w$ and $0<w<1$, for $0\leq j\leq n$ we have
+\[
+ \frac{c_{n+1-j}}{c_{n-j}}
+ =\frac{n-j+w}{n-j+1}\leq\frac{n+w}{n+1}\leq\frac{u_{n+1}}{u_n}.
+\]
+Hence $P_{n+1}(j)\leq P_n(j)$ at each old index, with the lost mass
+assigned to $n+1$. This makes $R_n$ nonincreasing. The second operation
+gives
+\[
+ \widetilde r_n
+   =\frac{(n+B)R_n-nv}{n+B+v}
+   =R_n-v+\frac{v(B+v-R_n)}{n+B+v}.
+\]
+For fixed $n$ this increases with $R_n$, and for fixed $R_n\leq B$
+it decreases with $n$. Moreover
+$b_1-v\leq R_n-v\leq\widetilde r_n\leq R_n\leq B$, as required.
+
+Finally $(\log g)'(s)=-a_d+\sum_n r_n t_n Z^n/T(Z)$.
+The mean on the right is nonincreasing by the covariance calculation
+in Lemma~\ref{lem:kr-pair}. The two bounds on $r_n$ give
+\eqref{eq:kr-slopes}.
+\end{proof}
+
+\subsection{A comparison family of beta laws}
+
+We need a sector estimate for beta variables whose parameters may sum
+to more than one. The second parameter stays fixed when differentiating
+the first.
+
+\begin{lemma}\label{lem:kr-beta-sector}
+Let $0<B<1$ and $1-B\leq p<1$. If
+$Y\sim\operatorname{Beta}(p,B)$, then
+$0<\operatorname{Im}H_Y(z)<\pi-\arg z$ in the upper half-plane.
+\end{lemma}
+\begin{proof}
+The lower bound follows from the last argument of
+Lemma~\ref{lem:kr-sector}, which only uses nondegeneracy. For
+$p=1-B$ the singleton argument in Theorem~\ref{thm:kr-pick} applies.
+Assume $1-B<p<1$. Set $b=1-B$, $d_0=1-p$ and
+\[
+ f(z)=\mathbb E(1-zY)^{-1},\qquad
+ h_p(s)=\frac{e^{-ps}(1-e^{-s})^{B-1}}{B(p,B)} .
+\]
+Then $H_Y=\partial_p\log f$ by differentiation under the beta integral.
+The moments $(p)_m/(p+B)_m$ give the differential equation
+\begin{equation}\label{eq:kr-beta-ode}
+ (1-z)z f'(z)+(p-b-pz)f(z)=p-b .
+\end{equation}
+On the upper side of the cut, write
+\[
+ f(e^s+i0)=h_p(s)\bigl(R(s)+i\pi\bigr),\qquad s>0,
+\]
+with $R$ real. The imaginary part follows from the beta integral. For
+$t=e^sY$ the Lebesgue density at $1$ is $h_p(s)$. On a small symmetric
+interval about $1$ subtract its value at $1$ before integrating against
+$(1-te^{i\varepsilon})^{-1}$. The remainder converges to a real
+integral by domination, while the kernel alone integrates to $i\pi$ in
+the limit. This works locally uniformly in $s,p$ and also for the
+$p$-derivative. The densities and their $p$-derivatives are smooth
+near $1$ with integrable endpoint singularities.
+
+For use at infinity, the equation gives on $|z|>1$ in the slit plane
+\begin{align}
+ f(z)&=D(-z)^{-p}(1-1/z)^{B-1}+\sum_{m\geq1} c_m z^{-m},
+ \label{eq:kr-beta-infty}\\
+ c_1&=\frac{p-b}{1-p},\qquad
+ c_{m+1}=\frac{m+b-p}{m+1-p}c_m . \notag
+\end{align}
+Indeed the series is a particular solution by substitution, and the
+first term spans the homogeneous solutions. The constant $D$ is real by
+restriction to $z<-1$. The imaginary part on the upper side gives
+$D=\pi/(B(p,B)\sin(\pi p))$. Powers here and below use principal
+logarithms. The series and its $p$-derivative converge normally in
+$|z|>1$ by the displayed recurrence, locally uniformly in $p$.
+
+The boundary values of $f$ solve \eqref{eq:kr-beta-ode}, for instance
+by \eqref{eq:kr-beta-infty}. The factor $h_p(s)$ solves its homogeneous
+equation in the variable $s$. Therefore
+\[
+ R'(s)=-K e^{-d_0s}(1-e^{-s})^{-B},\qquad
+ K=(p-b)B(p,B)=\frac{\Gamma(p)\Gamma(B)}{\Gamma(p-b)} .
+\]
+By \eqref{eq:kr-beta-infty}, $R(s)\to r=\pi\cot(\pi p)$.
+It follows that
+\[
+ R(s)=r+T(s),\qquad
+ T(s)=K\int_s^\infty e^{-d_0t}(1-e^{-t})^{-B}\,dt .
+\]
+
+The desired bound on the cut is equivalent to
+\[
+ E(s)=R(s)^2+\pi^2+\partial_p R(s)>0 ,
+\]
+since $\operatorname{Im} H_Y(e^s+i0)=-\pi\partial_p R(s)/(R(s)^2+\pi^2)$.
+Put $\ell=\partial_p\log K$. Using $\partial_p r=-r^2-\pi^2$
+and differentiating the absolutely convergent tail integral yields
+\[
+ \frac{E(s)}{T(s)}=2r+\ell+s+T(s)
+                      +\frac{\int_s^\infty T(t)\,dt}{T(s)} .
+\]
+Indeed the last numerator is the integral defining $T(s)$ with the
+extra factor $t-s$. Since $(1-e^{-t})^{-B}\geq1$, this numerator
+is at least $K e^{-d_0s}/d_0^2$. By the arithmetic-geometric mean
+inequality,
+\[
+ \frac{E(s)}{T(s)}\geq
+    2r+\ell+s+\frac{2\sqrt K}{d_0}e^{-d_0s/2}.
+\]
+To see that the last expression is positive, the gamma product gives
+\[
+ \ell=\sum_{n=0}^\infty
+  \left(\frac{1}{n+p-b}-\frac{1}{n+p}\right)>0 ,
+\]
+a decreasing function of $p$. As $K(1)=1$, we have $K<1$ and
+$d_0\ell\geq-\log K\geq 2(1-\sqrt K)$. The lower bound is increasing
+in $s$, and at $s=0$ it is at least $2r+2/d_0>0$ because
+$\pi\cot(\pi d_0)<1/d_0$. This proves the strict inequality on the cut.
+
+For completeness we justify passage to the interior, including the
+ends of the cut. Equation \eqref{eq:kr-beta-infty} gives
+\[
+ H_Y(z)=\partial_p\log D-\log(-z)+o(1)
+ \qquad(|z|\to\infty)
+\]
+uniformly in the upper half-plane, since the relative error in $f$ is
+$O(|z|^{-d_0})$ with $p$-derivative $O(|z|^{-d_0}\log|z|)$. Near $1$
+the corresponding local expansion is
+\begin{align*}
+ f(z)&=D_1z^{b-p}(1-z)^{-b}+\sum_{m\geq0}e_m(1-z)^m,\\
+ e_0&=-\frac{p-b}{b},\qquad e_m=\frac{m-1+p}{m+b}e_{m-1}\quad(m\geq1).
+\end{align*}
+Substitution again proves the formula, and reality below $1$ followed
+by the imaginary part above the slit gives
+$D_1=\pi/(B(p,B)\sin(\pi b))$. Thus $H_Y(z)\to\partial_p\log D_1$,
+a real limit. At zero $H_Y(0)=0$.
+The harmonic function $\operatorname{Im}H_Y(z)+\arg z-\pi$
+now has nonpositive upper limits on the entire boundary, including
+infinity, and is strictly negative on $(0,1)$. The maximum principle
+gives strict negativity throughout the upper half-plane.
+\end{proof}
+
+\subsection{Matching the reference angle}
+
+\begin{proof}[Proof of Theorem~\ref{thm:kr-all}]
+If $B\geq1$, Lemma~\ref{lem:kr-normalized} implies log-concavity
+of $h$, since $\log(1-e^{-s})$ is concave. In this case
+Lemma~\ref{lem:kr-sector} applies directly. Assume $B<1$. As in
+that lemma, fix $z=re^{i\sigma}$ in the upper half-plane, write
+$\mu$ for the law of $t=rX$, and use
+$w(t)=(1+t e^{-i(\pi-\sigma)})^{-1}$. For
+$1-B\leq p\leq\alpha$, let $\nu_p$ be the law of $rY$ for
+$Y\sim\operatorname{Beta}(p,B)$. On $0<t<r$ we have
+\[
+ \frac{d\mu}{d\nu_p}(t)= B(p,B)e^{ps}g(s),\qquad
+ s=\log r-\log t .
+\]
+By \eqref{eq:kr-slopes} this ratio is nondecreasing in $t$ at
+$p=1-B$ and nonincreasing in $t$ at $p=\alpha$. Since
+$\arg w(t)$ is strictly increasing with values in $(0,\pi-\sigma)$,
+it follows that
+\[
+ \arg\int w\,d\nu_{1-B}\ \leq\ \arg\int w\,d\mu
+    \ \leq\ \arg\int w\,d\nu_\alpha.
+\]
+Indeed, putting $J=d\mu/d\nu_p$, the imaginary part of
+$(\int w\,d\mu)\overline{(\int w\,d\nu_p)}$ is
+\[
+ \frac12\iint (J(t)-J(u))
+    \operatorname{Im}\bigl(w(t)\overline{w(u)}\bigr)
+      \,d\nu_p(t)\,d\nu_p(u),
+\]
+with the indicated sign at either endpoint.
+
+By continuity choose $p$ giving equality of arguments and multiply
+$\nu_p$ by a positive constant to obtain $\nu$ with
+$\int w\,d\nu=\int w\,d\mu$. The ratio $d\mu/d\nu$ is log-concave
+in $\log t$ by Lemma~\ref{lem:kr-normalized}. The comparison with
+the convex function $\Phi$ in Lemma~\ref{lem:kr-sector} gives
+\[
+ \operatorname{Im}H_X(z)\leq\operatorname{Im}H_Y(z).
+\]
+In detail, $(d\mu-d\nu)/|1+t e^{-i(\pi-\sigma)}|^2$ has zero mass
+and first moment. If nonzero, its positive part lies between two
+negative parts, since the positive set is an interval and a single
+sign transition would contradict the two zero moments. Subtracting
+the chord between the two transition points gives the inequality.
+Scaling $\nu_p$ has no effect on the quotient in
+\eqref{eq:kr-quotient}. The upper bound now follows from
+Lemma~\ref{lem:kr-beta-sector}, and the strict lower bound again
+follows from nondegeneracy. The moment, endpoint, power and univalence
+arguments in Theorem~\ref{thm:kr-pick} and Corollary~\ref{cor:kr-univ}
+use only this sector bound and the original beta product structure.
+\end{proof}
+
+\section{Densities inside the entire moment interval}\label{sec:kr-density}
+
+The comparison in Lemma~\ref{lem:kr-sector} also controls the limiting
+angle on the slit. This gives a density for $\eta_\tau$ and one for the
+coefficients of the logarithm.
+
+\begin{corollary}\label{cor:kr-density}
+For any list as in Theorem~\ref{thm:kr-all}, there is a continuous
+function $\rho$ on $(0,1)$ with $0<\rho(u)<1$ such that
+\[
+ H(z)=\int_0^1\frac{z\rho(u)}{1-zu}\,du .
+\]
+For $0<\tau\leq1$, the measure $\eta_\tau$ is absolutely continuous
+with a strictly positive continuous density on $(0,1)$. More precisely,
+writing $H_+(x)=H(x+i0)$ for $x>1$, we have
+\begin{equation}\label{eq:kr-density}
+ \rho(u)=\frac{1}{\pi}\operatorname{Im}H_+(1/u),\qquad
+ \frac{d\eta_\tau}{du}(u)
+   =\frac{\exp(\tau\operatorname{Re}H_+(1/u))}{\pi u}
+       \sin\bigl(\pi\tau\rho(u)\bigr).
+\end{equation}
+\end{corollary}
+\begin{proof}
+The density $h$ of $-\log X$ is positive and smooth on $(0,\infty)$.
+Indeed $h_{a_i}(s)=s^{-a_i}v_i(s)$ with $v_i$ smooth and positive up
+to zero. Scaling the convolution variables by $s$ expresses $h(s)$
+as $s^{d-1-\sum_i a_i}$ times the integral of
+$\prod_i y_i^{-a_i}v_i(sy_i)$ over the standard simplex
+$\sum_i y_i=1$, $y_i\geq0$, with coordinates $y_1,\ldots,y_{d-1}$.
+The power weight is integrable since each $a_i<1$. We extend $h$ by
+zero on $(-\infty,0]$.
+
+For $x>1$ denote the law of $t=xX$ by
+$d\mu_x=h(\log x-\log t)\,dt/t$. Put
+\[
+ h_0=h(\log x),\quad
+ P=\operatorname{PV}\int\frac{d\mu_x(t)}{1-t},\quad
+ L=\int\frac{\log t}{1-t}\,d\mu_x(t),\quad f_+=P+i\pi h_0 .
+\]
+The integrand defining $L$ has a removable singularity and $L<0$.
+Taking boundary values in \eqref{eq:kr-quotient} gives
+\begin{equation}\label{eq:kr-cut}
+ F(x+i0)=f_+,\qquad
+ H_+(x)=L/f_+-\log x-\mathbb E\log X .
+\end{equation}
+For clarity, take $z=xe^{i\varepsilon}$ with $\varepsilon\downarrow0$.
+On a symmetric interval about $1$ contained in $(0,x)$, subtract the
+value at $1$ of the Lebesgue density in the numerator. The remainder
+is bounded by a constant times $|1-t|$, and
+$|1-te^{i\varepsilon}|\geq|1-t|$. The constant part integrates against
+$(1-te^{i\varepsilon})^{-1}$ to $i\pi$ times that constant in the limit,
+as follows from the principal logarithm. These limits hold locally
+uniformly in $x>1$, since the derivatives of the densities near $1$
+are locally uniformly bounded, and away from $1$ the difference of the
+kernels tends uniformly to zero on bounded $t$-intervals. The factors
+$1+|\log t|$ have locally uniformly bounded integrals against $\mu_x$.
+This also gives continuity of the upper boundary values.
+
+We compare $L$ with the corresponding quantity for a positive
+measure $\nu$ chosen to have the same density $h_0$ at $1$ and
+the same principal value $P$. First let $B=\sum_i(1-a_i)\ge1$.
+As in Theorem~\ref{thm:kr-all}, $h$ is log-concave. Set
+$p=\arg(f_+)/\pi$ and $d\nu=h_0t^{p-1}\,dt$ on $(0,\infty)$. Passing
+to the boundary in \eqref{eq:kr-beta-complex} and its $p$-derivative
+yields
+\[
+ \operatorname{PV}\int\frac{d\nu(t)}{1-t}
+   =\pi h_0\cot(\pi p)=P,\qquad
+ \int\frac{\log t}{1-t}\,d\nu(t)
+   =-\frac{\pi^2 h_0}{\sin^2(\pi p)}
+   =-\frac{|f_+|^2}{h_0}.
+\]
+Here we used $B(p,1-p)=\pi/\sin(\pi p)$ and the same local subtraction,
+with integrable tails because $0<p<1$.
+
+When $B<1$, choose a reference on $(0,x)$ instead. For
+$1-B\le p\le\alpha$ let $\nu_p$ be the law of $xY$ for
+$Y\sim\operatorname{Beta}(p,B)$, multiplied by a positive constant
+so its density at $1$ is $h_0$. Then $d\mu_x/d\nu_p$ equals $1$
+at that point. As shown in Section~\ref{sec:kr-all}, this ratio is
+nondecreasing at $p=1-B$ and nonincreasing at $p=\alpha$. Therefore
+\[
+ \int\frac{d\mu_x-d\nu_{1-B}}{1-t}\le0,\qquad
+ \int\frac{d\mu_x-d\nu_\alpha}{1-t}\ge0.
+\]
+These integrals are absolutely convergent and the corresponding
+difference is continuous in $p$ by subtraction near $1$ and integrable
+domination at $0,x$. Choose $\nu=\nu_p$ for which the difference
+vanishes. By the strict upper bound on the cut proved in
+Lemma~\ref{lem:kr-beta-sector}, we obtain
+\[
+ \int\frac{\log t}{1-t}\,d\nu(t)>-\frac{|f_+|^2}{h_0}.
+\]
+Indeed \eqref{eq:kr-cut} applies with $Y$ in place of $X$, and the
+quotient is unchanged by the positive multiplier. At $p=1-B$ the
+singleton formula in Theorem~\ref{thm:kr-pick} gives an angle
+$\pi\mathbb P(Y'>1/x)\in(0,\pi)$ for
+$Y'\sim\operatorname{Beta}(1-p,p)$ by bounded convergence.
+
+In both cases $d\omega=(d\mu_x-d\nu)/(1-t)$ has mass zero and is
+absolutely integrable even after multiplication by $\log t$, since the
+two smooth Lebesgue densities agree at $1$. Its sign can change only
+from negative to positive. In fact $d\mu_x/d\nu$ is log-concave in
+$\log t$ by Lemma~\ref{lem:kr-normalized} and has value $1$ at $t=1$.
+The set where this ratio exceeds $1$, if nonempty, is an interval
+on one side of $1$ with $1$ in its closure. Division by $1-t$ gives
+the asserted sign order. Thus $\int\log t\,d\omega\ge0$, strictly if
+$\omega\ne0$, by subtracting the logarithm of a sign transition point.
+For $B\ge1$ the tail $t>x$ guarantees strictness. For $B<1$ the
+reference already gives a strict lower bound. In either case
+\[
+ -|f_+|^2/h_0<L<0,\qquad
+ 0<\operatorname{Im}H_+(x)=-\pi h_0 L/|f_+|^2<\pi.
+\]
+
+It remains to justify inversion. By \eqref{eq:kr-sector}, $H$ is Pick
+and vanishes at $0$. Applying \cite[Theorem~1]{LP} to $H(z)/z$ gives
+$H(z)=\int_{[0,1]} z(1-zu)^{-1}\,d\lambda(u)$ with $\lambda$ finite
+and positive. Boundedness at $1$ excludes an atom there. At the other
+endpoint, $-\log(1+R)\leq H(-R)\leq0$ follows from
+\eqref{eq:kr-pick} at $\tau=1$, so $\lambda(\{0\})=\lim_{R\to\infty}
+H(-R)/(-R)=0$.
+
+For either $(J,\xi)=(H,\lambda)$ or $(Q_\tau,\eta_\tau)$ we have
+\[
+ \frac{1}{\pi}\operatorname{Im}J\bigl(1/(v-i\varepsilon)\bigr)
+    =\int_0^1\frac{\varepsilon/\pi}{(v-u)^2+\varepsilon^2}\,d\xi(u).
+\]
+Integration against a continuous test function compactly supported
+in $(0,1)$ and the Poisson approximate identity show that the locally
+uniform boundary value on the left is the density of $\xi$ there.
+Both measures give zero mass to the endpoints. Substitution of
+$Q_\tau(z)=z\exp(\tau H(z))$ now gives \eqref{eq:kr-density}.
+\end{proof}
+
+\begin{corollary}
+For $0<\tau\le1$ the Hankel matrices of the coefficients of $A_\tau$
+and $H(z)/z$ have every finite minor strictly positive when the row
+and column indices are strictly increasing. This remains true after
+any fixed number of forward differences with the convention above.
+\end{corollary}
+\begin{proof}
+After $k$ differences each moment measure is multiplied by $(1-u)^k$,
+so still has positive density on $(0,1)$. For any such measure $\xi$
+and increasing nonnegative integer lists $(i_a)_{a=1}^r,(j_a)_{a=1}^r$,
+expansion of the determinants and permutation of variables gives
+\[
+ \det\left(\int u^{i_a+j_b}d\xi(u)\right)_{a,b=1}^r
+  =\int_{0<u_1<\cdots<u_r<1}
+      \det(u_b^{i_a})\det(u_b^{j_a})\prod_{b=1}^r d\xi(u_b).
+\]
+Both generalized Vandermonde determinants are positive. They cannot
+vanish, by Descartes' rule of signs applied to a linear combination of
+$r$ distinct monomials at $r$ positive roots. Their sign is constant
+on the ordered simplex, and positive by expansion along the first column
+as $u_1\downarrow0$ and induction on $r$. This proves the result.
+\end{proof}
+
+\section{Verification and scope}
+The accompanying Lean project works over real formal power series.
+The theorem \texttt{MirrorPeriods.Moments.kr\_signs} is
+Theorem~\ref{thm:main}, with truncated natural subtraction.
+The specialization \texttt{kr\_conjecture\_1\_9} uses the lower bound
+$k+1\le m$. The file \texttt{Residues.lean} constructs the parameters
+and the positive arithmetic scale. The file \texttt{Scaling.lean}
+defines the original coordinate by formal exponential substitution
+and proves its rescaling formula. No assumption of complete monotonicity,
+integrality, or convergence of the original series is an input.
+
+The finite expansion, geometric comparisons, limits, strictness and
+singleton calculation are formalized. The limit proof uses an iterated
+filter, equivalent here to taking finite truncations before $q$ tends to
+one. The analytic comparisons in Sections~\ref{sec:kr-pick}--\ref{sec:kr-density},
+including the unrestricted list, density and minor statements, are
+mathematical arguments outside the Lean proof. This is an AI-generated
+research draft. The identification with the cited problem, the analytic
+arguments, and questions of priority require independent review.
+
+\medskip
+\noindent The formal argument can be read in the following order. File
+names refer to the \texttt{MirrorPeriods/Moments} directory.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Proof obligation & Selected declarations or files\\
+\midrule
+One change of sign & \texttt{Kernels.lean}, \texttt{comparison}\\
+Uniform projection bound & \texttt{Slope.lean}, \texttt{slope\_bounds}\\
+Finite decomposition & \texttt{Spectral.lean}, \texttt{spectral}\\
+Positive rational product & \texttt{Ladder.lean}, \texttt{ladder\_hausdorff}\\
+Squeeze and continuity & \texttt{GridLimit.lean}, \texttt{grid\_limit}\\
+Grid log-concavity & \texttt{PairRatios.lean}, \texttt{Partners.rising}\\
+Two limits & \texttt{Nonnegative.lean}, \texttt{Good.nonnegative}\\
+Strictness & \texttt{Strict.lean}, \texttt{Hausdorff.strict}\\
+Singleton & \texttt{Catalan.lean}, \texttt{Beta.lean}\\
+Parameter permutation & \texttt{Symmetry.lean}, \texttt{Balanced.positive}\\
+Final sign theorem & \texttt{Signs.lean}, \texttt{kr\_signs}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+From the project \texttt{lean} directory run \texttt{bash verify.sh}
+to rebuild, check the axiom lists and replay the exported declarations
+in an empty Lean kernel. The separate command \texttt{bash crosscheck.sh}
+passes the same export to two more checkers. The source snapshot
+for these results is
+\href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/2305911f3578f5d050fa4247ad30876f710ffff9/problems/mirror-periods/lean}{\texttt{2305911}}.
+
+\begin{thebibliography}{9}
+\bibitem{Hau} F. Hausdorff,
+Momentprobleme f\"ur ein endliches Intervall,
+\emph{Math. Z.} \textbf{16} (1923), 220--248.
+\bibitem{KR} C. Krattenthaler and T. Rivoal,
+Analytic properties of mirror maps,
+\emph{J. Aust. Math. Soc.} \textbf{92} (2012), 195--235.
+\href{https://doi.org/10.1017/S1446788712000122}{doi:10.1017/S1446788712000122}.
+We use the numbering of \arx{1102.5375v1}, pp.~2--3 and 7.
+\bibitem{LP} J.-G. Liu and R. L. Pego,
+On generating functions of Hausdorff moment sequences,
+\emph{Trans. Amer. Math. Soc.} \textbf{368} (2016), 8499--8518.
+\href{https://doi.org/10.1090/tran/6618}{doi:10.1090/tran/6618}.
+Corrigendum, ibid. \textbf{379} (2026), 3009--3010,
+\href{https://doi.org/10.1090/tran/9582}{doi:10.1090/tran/9582}.
+See \arx{1401.8052v4} for the combined text.
+\bibitem{Du} C. F. Dunkl, Products of Beta distributed random variables,
+\arx{1304.6671v1} (2013).
+\bibitem{RRS} O. Roth, S. Ruscheweyh and L. Salinas,
+A note on generating functions for Hausdorff moment sequences,
+\arx{0802.2475v1} (2008).
+\bibitem{SW} T. Sugawa and L.-M. Wang,
+Hausdorff moment sequences and hypergeometric functions,
+\arx{2411.04345v1} (2024).
+\end{thebibliography}
+\end{document}
