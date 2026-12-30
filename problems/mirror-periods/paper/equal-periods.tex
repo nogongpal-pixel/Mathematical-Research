@@ -1,0 +1,268 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,enumitem}
+\usepackage[margin=29mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,tikz}
+\definecolor{ink}{HTML}{15334B}
+\definecolor{sea}{HTML}{00615E}
+\definecolor{warm}{HTML}{AC4218}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Equal periods and distinct shapes in dimension three},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{ink}\textsc{Equal periods and distinct shapes}}
+\fancyhead[R]{\footnotesize\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Newt}{\operatorname{Newt}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\layerplot}[3]{%
+\begin{tikzpicture}[x=0.69cm,y=0.69cm]
+\pgfmathtruncatemacro{\midstep}{#3}
+\draw[step=1,color=ink!12] (-#2,-#2) grid (#1,#1);
+\fill[sea!8] (#1,0)--(#1,-#2)--(0,-#2)--(-#2,0)--(-#2,#1)--(0,#1)--cycle;
+\draw[ink!42,->] (-#2-.35,0)--(#1+.60,0) node[right,font=\scriptsize] {$x$};
+\draw[ink!42,->] (0,-#2-.35)--(0,#1+.60) node[above,font=\scriptsize] {$y$};
+\draw[sea,thick] (#1,0)--(#1,-#2)--(0,-#2)--(-#2,0)--(-#2,#1)--(0,#1)--cycle;
+\draw[warm,very thick] (-#2,0)--(#1,0) (-#2,#1)--(0,#1);
+\foreach \k in {0,1,2} \foreach \l in {0,1,2} \foreach \m in {0,1,2} {
+ \pgfmathtruncatemacro{\xx}{-(\k==0)+\midstep*(\l==0)+4*(\m==0)}
+ \pgfmathtruncatemacro{\yy}{-(\k==1)+\midstep*(\l==1)+4*(\m==1)}
+ \fill[ink] (\xx,\yy) circle (1.55pt);
+}
+\foreach \k/\l in {#1/0,#1/-#2,0/-#2,-#2/0,-#2/#1,0/#1}
+  \fill[sea] (\k,\l) circle (2.3pt);
+\node[below,font=\scriptsize,text=warm,fill=white,inner sep=1.3pt]
+  at ({(#1-#2)/2},-.17) {$7$};
+\node[above,font=\scriptsize,text=warm,fill=white,inner sep=1pt]
+  at ({-#2/2},#1+.11) {$#2$};
+\end{tikzpicture}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{sea} MIRROR SYMMETRY \quad / \quad RESEARCH DRAFT}\par
+\vspace{12pt}
+\noindent{\LARGE\bfseries\color{ink}Equal periods and distinct shapes\\[3pt] in dimension three}\par
+\vspace{10pt}
+\noindent OpenAI Codex \hfill 30 December 2026
+\vspace{9pt}
+\begin{abstract}
+Arbitrarily large finite families of symmetric lattice walks share the
+same full sequence of return probabilities while having distinct Newton
+shapes. We construct uniform walks in dimension three with twelve vertices. A binary construction factors the
+positive-height layer into triangles. Reflecting factors preserves its
+autocorrelation. A maximum ratio of parallel chords recovers the entire
+binary word from the real linear shape.
+\end{abstract}
+
+\section{The result}
+For a Laurent polynomial $W=\sum_{v\in\Z^3}p_v X^v$ with $p_v\ge0$ and
+$\sum p_v=1$, let $K=\Newt(W)=\conv\{v:p_v>0\}$. The classical periods
+$a_m=\CT(W^m)$ are the return probabilities of the associated walk,
+since exponents add along a path. Belmans, Galkin and Mukhopadhyay ask
+whether, for $p_{-v}=p_v$, these numbers determine $K$ up to an invertible
+\emph{real} linear map \cite[Definitions~6.1, 6.4 and Question~6.10]{BGM}.
+
+\begin{theorem}\label{thm:main}
+For every $n\ge0$ there are $2^n$ symmetric walks on $\Z^3$ with the
+same $a_m$ for every $m\ge0$ and pairwise different shapes. Each is
+uniform on $2\cdot 3^{n+2}$ steps generating $\Z^3$, has mean zero
+and positive definite covariance, and has a Newton polytope with the
+origin in its interior and exactly twelve vertices.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{cc}
+\layerplot{6}{1}{2} & \layerplot{4}{3}{-2}\\[3pt]
+\small $(A,B)=(6,1)$ & \small $(A,B)=(4,3)$
+\end{tabular}
+\end{center}
+\noindent\small\textbf{The case $n=1$.} Each plot shows the 27 steps at height one,
+in lattice coordinates. Negate these steps for the bottom layer.
+The highlighted chords give ratios $7$ and $7/3$. Section~\ref{sec:shape}
+proves maximality over \emph{all} pairs of parallel vertex differences.
+\normalsize
+\newpage
+\section{Reflecting triangular factors}\label{sec:construction}
+Let $r=n+2$. Choose $\varepsilon_0=-1$, $\varepsilon_{r-1}=+1$ and
+arbitrary signs $\varepsilon_i\in\{-1,+1\}$ at the $n$ remaining places.
+Use $w_i=\varepsilon_i 2^i$ and write $P^*(x,y)=P(x^{-1},y^{-1})$. Put
+\begin{equation}\label{eq:law}
+ P=\prod_{i=0}^{r-1}(1+x^{w_i}+y^{w_i}),\qquad
+ W=\frac{zP+z^{-1}P^*}{N},\qquad N=2\cdot 3^r.
+\end{equation}
+The positive-height layer makes an independent choice from
+$0,w_ie_1,w_ie_2$ at each place and adds $e_3$ to the sum.
+
+\paragraph{Unique expansion.}
+Suppose two choices give the same step. In either horizontal coordinate,
+subtracting gives $\sum_i 2^i d_i=0$ with $d_i\in\{-1,0,1\}$.
+Reduction modulo two gives $d_0=0$. Division by two and induction
+give $d_i=0$ for every $i$. Both horizontal coordinates together
+determine each choice. The two layers have different heights, so all
+$N$ steps are distinct. Each now has weight $1/N$.
+
+\paragraph{Walk hypotheses.}
+The support contains $e_3$, $e_3-e_1$, $e_3-e_2$ and their negatives.
+These three vectors form an integral basis. The convex hull of their
+signed copies contains a neighborhood of zero. In fact, in this basis
+a point $(x,y,z)$ has coefficients $(x+y+z,-x,-y)$, whose absolute
+values sum to less than one if $\max(|x|,|y|,|z|)<1/9$.
+The distribution is symmetric and thus has mean zero.
+For any nonzero linear form $L$ at least one basis value is nonzero,
+so $\sum_v p_v L(v)^2>0$. This is positive definiteness of covariance.
+The same basis and symmetry give irreducibility on the full lattice.
+
+\begin{lemma}\label{lem:period}
+Every sign choice in \eqref{eq:law} gives the same period sequence.
+\end{lemma}
+\begin{proof}
+A product of $m$ terms has height zero precisely when it uses equally
+many terms from each layer. Thus $a_{2s+1}=0$ and
+\[
+ a_{2s}=\frac{1}{N^{2s}}\binom{2s}{s}\CT_{x,y}(PP^*)^s .
+\]
+In $PP^*$ the two factors with exponents $2^i,-2^i$ always occur as
+a pair. Reversing the sign interchanges their order.
+\end{proof}
+
+This argument preserves the whole height-zero slice of each power, even
+before taking the remaining two constant terms. The elementary
+direct-sum mechanism is familiar in homometry
+\cite[Proposition~1.1]{AL}. The geometric issue here is to distinguish
+the resulting polytopes under arbitrary real linear maps.
+
+\paragraph{Two parameters.}
+Denote by $A=\sum_{\varepsilon_i=1}2^i$ and $B=\sum_{\varepsilon_i=-1}2^i$
+the positive and negative weights in absolute value. Then
+\[
+ T=A+B=2^r-1,\qquad 0<B<A .
+\]
+In particular $B$ is odd and has the $n$ free signs encoded in its binary
+digits at places $1,\ldots,n$. For fixed $n$, it recovers the entire word.
+
+\newpage
+\section{A real-linear invariant of the shape}\label{sec:shape}
+Write $d_1=e_1$, $d_2=e_2$, $d_3=0$ and
+$D=\conv\{d_1,d_2,d_3\}$. The top polygon is
+$e_3+AD-BD$ because convex hull commutes with Minkowski sum, and
+the sum of positive multiples of $D$ is their total multiple of $D$.
+The lower polygon is its negative. Write
+\[
+ C_{jk}=e_3+A d_j-B d_k \quad (j,k\in\{1,2,3\}).
+\]
+
+\begin{lemma}\label{lem:vertices}
+The vertices of $K$ are exactly the twelve points $\pm C_{jk}$ with $j\ne k$.
+\end{lemma}
+\begin{proof}
+The nine points $C_{jk}$ span the upper polygon. For any $k\ne j$,
+\[
+ C_{jj}=\frac{A}{T}C_{jk}+\frac{B}{T}C_{kj}.
+\]
+For a point $(x,y,z)$ define $u_1=x$, $u_2=y$ and
+$u_3=(A-B)z-x-y$. At $C_{jk}$ for $j\ne k$ the values are
+$u_j=A$, $u_k=-B$, with the remaining value zero. In particular
+the six points are distinct. The functional $u_j-u_k+z$ attains
+$T+1$ there, strictly less at other upper points and at most $T-1$
+on the lower polygon. Thus $C_{jk}$ is exposed. Negating the
+functional exposes its opposite.
+\end{proof}
+
+For a polytope $K$ with vertex set $V$, consider the real numbers
+\[
+ \mathcal R(K)=
+ \{t\in\R:p-q=t(u-v)\text{ for some }p,q,u,v\in V,\ u\ne v\}.
+\]
+Every invertible affine map sends vertices to vertices and transports
+differences by its linear part. Applying the inverse gives equality of the
+two sets of ratios. This includes the real linear notion of shape in \cite{BGM}.
+
+\begin{lemma}\label{lem:ratio}
+For \eqref{eq:law}, the maximum of $\mathcal R(K)$ is $T/B$.
+\end{lemma}
+\begin{proof}
+Suppose $t>1$ is realized. If $u$ and $v$ are in different layers, then
+$t(u-v)$ has absolute vertical component $2t>2$, impossible for $p-q$.
+Both differences are therefore horizontal. Choose a coordinate where
+$u-v$ is nonzero. Within one layer its vertex coordinates are among
+$-B,0,A$ or their negatives. The nonzero absolute coordinate differences
+belong to $\{B,A,T\}$. The denominator is at least $B$ and the numerator
+is at most $T$. Equality is attained since
+\[
+ C_{13}-C_{31}=T e_1,\qquad C_{23}-C_{21}=B e_1 .
+\]
+\end{proof}
+
+This proves Theorem~\ref{thm:main}. For fixed $n$, the invariant recovers $B$,
+hence all signs. The argument also rules out affine equivalence.
+No lattice-preservation assumption enters.
+
+\newpage
+\section{Consequences and formal scope}
+
+\paragraph{Aperiodic variants.}
+The original walks alternate the parity of the height. One can add a
+holding step while retaining uniformity. Take
+$\widetilde W=(1+NW)/(N+1)$. Since zero was absent from the support
+and already in the interior of $K$, the new walk is uniform on $N+1$
+steps, has period one in the Markov-chain sense and has the same
+Newton polytope. Its classical periods are
+\[
+ \widetilde a_m=(N+1)^{-m}\sum_{j=0}^m\binom mj N^j a_j .
+\]
+They remain independent of the word.
+
+\paragraph{The face lattice.}
+The examples even have the same combinatorial type. Rescale the height
+coordinate by $A-B>0$. For a functional $(a,b,c)$, write
+$M=\max(a,b,0)$ and $m=\min(a,b,0)$. The upper maximum minus the
+lower maximum becomes
+\[
+ (A-B)(2c+M+m).
+\]
+In each layer the maximizing vertices are determined by which of $a,b,0$
+are maximal and minimal. In the tie $a=b=0$ the whole layer maximizes
+within itself. Hence for the rescaled polytopes the set of maximizing
+vertex labels is independent of the word for each functional, proving
+the claim. The chord ratios retain affine information that the face
+lattice loses.
+
+\paragraph{Precedents and limits.}
+Theorem~6.9 of \cite{BGM} uses graph potentials. Equations (47)--(48)
+there exhibit a symmetric planar pair with different weights and identical
+support. An earlier note in this repository \cite{repo} gives a symmetric
+three-dimensional pair with six versus twelve vertices, using two triangular
+factors. Theorem~\ref{thm:main} gives unbounded multiplicity at a fixed
+dimension and vertex count. The common sequence can change with $n$.
+For two layers over a \emph{single} horizontal variable, factor reflection
+only translates the upper support interval and translates the lower one
+oppositely. A shear identifies the polygons. The planar problem requires
+a separate argument.
+
+\paragraph{Verification.}
+The Lean namespace \texttt{MirrorPeriods.Walk} contains
+\texttt{large\_family} and \texttt{not\_question\_6\_10}. They use real coefficients,
+real convex hulls, the sequence $m\mapsto a_m$ and real linear equivalences.
+Lemma~\ref{lem:ratio} is \texttt{largest}.
+The affine, holding-step and face-lattice observations above are direct
+paper corollaries. OpenAI Codex prepared and checked this draft and its code.
+Independent review is pending.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{BGM} P. Belmans, S. Galkin and S. Mukhopadhyay,
+\emph{Can one hear the shape of a lattice random walk?},
+\arx{2610.08348v1}, pp.~16--18.
+\bibitem{AL} G. Averkov and B. Langfeld, \emph{Homometry and direct-sum
+decompositions of lattice-convex sets}, \arx{1412.7676v2}.
+\bibitem{repo} \href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/65aac2225c53489e42ebee111fc3e640f764bd2d/problems/k3-midpoint/mirror-symmetry-problems.ko.md}{\texttt{Mathematical-Research}}, \texttt{65aac22}, \texttt{k3-midpoint},
+problem note in Korean, \S3.
+\end{thebibliography}
+\end{document}
