@@ -1,3 +1,8 @@
-✔ [2602/2604] Built MirrorPeriods.AdolphsonSperber (2.2s)
-✔ [2603/2604] Built MirrorPeriods (1.7s)
-Build completed successfully (2604 jobs).
+✔ [2604/2618] Built MirrorPeriods.Walk.Binary (2.3s)
+✔ [2605/2618] Built MirrorPeriods.Walk.Steps (1.8s)
+✔ [2606/2618] Built MirrorPeriods.Walk.Polynomial (1.0s)
+✔ [2614/2618] Built MirrorPeriods.Walk.Shape (2.1s)
+✔ [2615/2618] Built MirrorPeriods.Walk.Real (1.9s)
+✔ [2616/2618] Built MirrorPeriods.Walk.Family (1.8s)
+✔ [2617/2618] Built MirrorPeriods (3.3s)
+Build completed successfully (2618 jobs).
