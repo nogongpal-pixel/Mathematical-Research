@@ -1,4 +1,4 @@
 module
 
 public import MirrorPeriods.Exponential
-public import MirrorPeriods.Master
+public import MirrorPeriods.Integrality
