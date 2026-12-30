@@ -1,3 +1,6 @@
-✔ [2589/2591] Built MirrorPeriods.Integrality (4.0s)
-✔ [2590/2591] Built MirrorPeriods (1.9s)
-Build completed successfully (2591 jobs).
+✔ [2590/2595] Built MirrorPeriods.Positive (3.1s)
+✔ [2591/2595] Built MirrorPeriods.Omission (2.2s)
+✔ [2592/2595] Built MirrorPeriods.Reflexive (2.6s)
+✔ [2593/2595] Built MirrorPeriods.Counterexample (3.7s)
+✔ [2594/2595] Built MirrorPeriods (2.0s)
+Build completed successfully (2595 jobs).
