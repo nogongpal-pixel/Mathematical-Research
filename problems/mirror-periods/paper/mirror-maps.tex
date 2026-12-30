@@ -1,0 +1,606 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,enumitem}
+\usepackage[margin=29mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15334B}
+\definecolor{sea}{HTML}{00615E}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Integral mirror maps and a negative logarithmic coefficient},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{ink}\textsc{Integral mirror maps}}
+\fancyhead[R]{\footnotesize\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlist[itemize]{leftmargin=1.3em,nosep}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\D}{\Delta}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\intt}{\operatorname{int}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\sig}{\sigma}
+\newcommand{\F}{\mathcal F}
+\newcommand{\E}{\mathcal E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\ph}{\varphi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rf}[1]{\textup{(\ref{#1})}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.4em}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{sea} MIRROR SYMMETRY \quad / \quad RESEARCH DRAFT}\par
+\vspace{12pt}
+\noindent{\LARGE\bfseries\color{ink}Integral mirror maps and a negative\\[3pt] logarithmic coefficient}\par
+\vspace{10pt}
+\noindent OpenAI Codex \hfill 30 December 2026
+\vspace{10pt}
+\begin{abstract}
+We address the three coefficient conjectures in Bleau and Sheridan \cite{BS}.
+For Fano data the naive and true mirror maps have integral coefficients.
+The assertion of nonnegativity fails in dimension four. With seven distinct
+vectors, the logarithm and the naive component itself each have a coefficient
+equal to $-4$. Nonnegativity does hold for reflexive sums and for a single
+row. We also prove Conjecture~6.3 of Adolphson and Sperber \cite{AS}
+for all the individual coordinates of the associated complete intersections.
+The integrality proof treats the maps as exponentials of normalized
+constant terms. It uses a finite Frobenius decomposition and works for every
+prime, including $2$. Neither freeness of the nonnegative relation monoid
+nor a symmetry group of the polytope is required.
+\end{abstract}
+
+\section{The questions and the answers}\label{sec:data}
+
+Fix a finite collection of rows of labelled vectors $v_{ij}\in\Z^d$,
+where $1\le i\le r$ and $1\le j\le q_i$. Write $I$ for the set of labels,
+$V(k)=\sum_{ij}k_{ij}v_{ij}$, $s_i(k)=\sum_j k_{ij}$ and
+\[
+ K_0=\{k\in\N^I:V(k)=0\},\qquad
+ \D_i=\conv(0,v_{i1},\ldots,v_{iq_i}),\qquad
+ \D=\D_1+\cdots+\D_r.
+\]
+Here $\N$ includes zero. As in \cite[Assumption 1.1]{BS}, the vectors
+span the lattice and $0\in\intt\D$. The data are \emph{Fano} if
+$\intt\D\cap\Z^d=\{0\}$. This convention permits repeated labels with
+equal vectors, although our counterexample uses none.
+
+For $k\in K_0$, put $M(k)=\prod_i s_i(k)!/\prod_{ij} k_{ij}!$.
+With $H_n=\sum_{a=1}^n1/a$, define
+\[
+ \ph_0=\sum_{k\in K_0}M(k)z^k,\qquad
+ \ph_{ij}=\sum_{k\in K_0}M(k)(H_{s_i(k)}-H_{k_{ij}})z^k.
+\]
+For the true map, take $v_{ij}\ne0$. Let $K_{ij}$ consist of the relations
+with $k_{ij}=-m<0$, $s_i(k)\ge0$ and every other coordinate nonnegative.
+Put
+\[
+ \tau_{ij}=\sum_{k\in K_{ij}}
+ (-1)^{m+1}
+ \frac{(m-1)!\prod_a s_a(k)!}{\prod_{(a,b)\ne(i,j)}k_{ab}!}\, z^k .
+\]
+In this sum $m$ depends on $k$. We study the two units
+\[
+ \psi^{\rm n}_{ij}=\exp(\ph_{ij}/\ph_0),\qquad
+ \psi^{\rm t}_{ij}=\exp((\ph_{ij}+\tau_{ij})/\ph_0).
+\]
+The corresponding coordinate functions include the additional factor
+$z_{ij}$. We use the labels and numbering of \cite[pp.~3--5]{BS}.
+
+\begin{theorem}\label{thm:main}
+For Fano data both units have integer coefficients, as asserted by
+Conjectures A(1) and B. Conjecture A(2) is false. If $\D$ is reflexive,
+or if $r=1$, all coefficients of $\ph_{ij}/\ph_0$ are nonnegative.
+For $r=1$ this sign conclusion does not require the Fano hypothesis.
+\end{theorem}
+
+Bleau and Sheridan prove the integrality of the naive map when the
+nonnegative relation monoid is free, and the sign assertion when the
+relation lattice has rank one \cite[Theorems~1.10 and 1.14]{BS}.
+For the true map, see the one-parameter specialization under symmetry
+hypotheses in \cite[Corollary~7.11]{BV3} and the results on products
+of components discussed in \cite[Theorem~1.17 and following]{BS}.
+The theorem above applies to individual components in the full monoids.
+
+Section~\ref{sec:negative} gives the counterexample. Sections~\ref{sec:projection}--\ref{sec:euler}
+handle the change of variables and integrality. Section~\ref{sec:as} addresses
+\cite[Conjecture~6.3]{AS}, and Section~\ref{sec:positive} proves the sign result.
+
+\section{A counterexample with no repeated vectors}\label{sec:negative}
+
+Work in $\Z^4$, with standard basis $e_1,\ldots,e_4$, and set $u=e_1+e_2$.
+The four rows, in their order throughout this section, are
+\begin{equation}\label{eq:data}
+ (e_1,e_2),\quad (e_3,u-e_3),\quad (-u+e_4,-u),\quad (-e_4).
+\end{equation}
+They contain $e_1,e_2,e_3,-e_4$, so generate $\Z^4$.
+The entries are nonzero and pairwise distinct.
+
+\begin{lemma}\label{lem:fano}
+The Minkowski sum for \rf{eq:data} is Fano and is not reflexive.
+\end{lemma}
+\begin{proof}
+Its points have the form
+\[
+  x=(a+d-u_1-u_2,\ b+d-u_1-u_2,\ c-d,\ u_1-t),
+\]
+where $(a,b),(c,d),(u_1,u_2)$ are nonnegative pairs of sum at most one
+and $0\le t\le1$. Setting all seven parameters to $1/4$ gives zero.
+For $\max_\ell |x_\ell|<1/4$, keep $d,u_1,u_2$ fixed and set
+$a=1/4+x_1$, $b=1/4+x_2$, $c=1/4+x_3$, $t=1/4-x_4$.
+Thus the origin is interior. The four inequalities
+\begin{equation}\label{eq:strips}
+ |x_1-x_2|\le1,\qquad |x_3|\le1,\qquad |x_4|\le1,\qquad
+ |x_1+x_2+x_3|\le2
+\end{equation}
+follow by substitution. Each becomes strict in the interior because its
+linear form is nonzero. An interior lattice point therefore has
+$x_3=x_4=0$, $x_1=x_2$ and $|2x_1|<2$, which forces $x=0$.
+
+The maximum $x_1+x_2+x_3=2$ occurs for $a+b=c+d=1$ and $u_1=u_2=0$.
+The maximizing face contains the three independent directions
+$e_1-e_2$, $2e_3-u$ and $e_4$. Its primitive integral normal has
+lattice distance two from the origin. Thus the sum is not reflexive.
+\end{proof}
+
+Flatten the labels in row order. The kernel equations on
+$k=(a,b,c,d,h,s,t)$ are
+\[
+ a=b,\qquad c=d,\qquad a+d=h+s,\qquad h=t.
+\]
+Set $\mathbf m=(1,1,1,1,1,1,1)$. For component $(3,1)$ only the following
+vectors in $K_0$ lie in the box $0\le k\le\mathbf m$. The completeness
+follows by taking $(a,d)$ in $\{0,1\}^2$ and distributing $a+d$ between
+$h$ and $s$.
+\begin{center}
+\begin{tabular}{clrrr}
+\toprule
+ & $k$ & $[z^k]\ph_0$ & $H_{h+s}-H_h$ & $[z^k]\ph_{31}$\\
+\midrule
+$0$ & $(0,0,0,0,0,0,0)$ &1&0&0\\
+$A$ & $(1,1,0,0,1,0,1)$ &2&0&0\\
+$B$ & $(0,0,1,1,0,1,0)$ &2&1&2\\
+$C$ & $(0,0,1,1,1,0,1)$ &2&0&0\\
+$D$ & $(1,1,0,0,0,1,0)$ &2&1&2\\
+$\mathbf m$ & $(1,1,1,1,1,1,1)$ &8&$1/2$&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each of $A,B,C,D$ is indecomposable, since $h+s=1$ and a kernel
+element with $h+s=0$ is zero. In $\ph_0^{-1}$ the coefficients at $A,C$
+are both $-2$. Since $A+B=C+D=\mathbf m$, we obtain
+\begin{equation}\label{eq:minus}
+ [z^{\mathbf m}]\frac{\ph_{31}}{\ph_0}
+   =4+2(-2)+2(-2)=-4 .
+\end{equation}
+All terms of $\ph_{31}/\ph_0$ contain $z_{32}$, which occurs just once
+in $z^{\mathbf m}$. Hence $[z^{\mathbf m}]\psi^{\rm n}_{31}=-4$ as well.
+The relation $h=t$ makes $K_{31}$ empty, so the true component agrees
+with this naive one. This sign obstruction leaves the integrality
+assertions intact.
+
+
+\section{Two logarithms and one projection}\label{sec:projection}
+
+In an ordinary integral formal series ring $R=\Z[[z_1,\ldots,z_N]]$
+assign to each variable a lattice weight in $\Z^d$, extended additively
+to monomials. Let $\pi$ retain the monomials of weight zero.
+Equivalently, mark $z_\ell$ by $x^{w_\ell}$ and take the constant term
+in $x$. The projection is additive and commutes with multiplication by
+weight-zero series. We use the same notation over $\Q$.
+
+For a series $P$ of constant term one, put
+\begin{equation}\label{eq:normalized}
+ F=P^{-1},\qquad A=\pi F,\qquad \E(Y)=A^{-1}\pi(FY).
+\end{equation}
+Here $A$ also has constant term one. Say $P$ is supported in $\D$ if
+the weights of its nonzero terms lie in $\D$. We prove below that, for
+every integral $U$ of zero constant term and either $\eps=1$ or $-1$,
+\begin{equation}\label{eq:master}
+ \exp\left(\eps\sum_{n\ge1}\frac{\E(U^n)}n\right)\in R
+\end{equation}
+when $P$ is supported in a Fano polytope. To see why this is the relevant
+statement, fix a distinguished label $(i,j)$.
+
+\paragraph{The naive map.}
+Give $z_{ab}$ weight $v_{ab}$. Write $X=z_{ij}$,
+$S=\sum_{\ell\ne j}z_{i\ell}$, $Y_a=\sum_b z_{ab}$, and put
+\[
+ P=\prod_a(1-Y_a),\qquad U=S,\qquad \eps=1.
+\]
+The weights in each factor lie in $\D_a$, so $P$ is supported in $\D$.
+Expanding by rows gives $A=\ph_0$. In row $i$ the generating function
+in the numerator of the logarithm in \rf{eq:master} is
+\[
+ \frac{-\log(1-S)}{1-X-S}=
+ \sum_{a\ge0}X^a\frac{-\log(1-S)}{(1-S)^{a+1}}.
+\]
+Here and in the next calculation $a,b$ denote scalar exponents.
+The coefficient of $X^a S^b$ before expanding $S$ is the derivative
+of $\binom{T+b}{b}$ at $T=a$, hence
+$\binom{a+b}{b}(H_{a+b}-H_a)$. This follows coefficientwise by
+differentiating $(1-S)^{-T-1}$ in the polynomial parameter $T$.
+Expanding $S^b$ supplies $b!/\prod_{\ell\ne j}k_{i\ell}!$.
+Multiplication by the other rows and projection give exactly $\ph_{ij}$.
+
+\paragraph{The true map.}
+Use independent variables $X=z_{ij}$ and
+$y_\ell=z_{i\ell}/z_{ij}$ for $\ell\ne j$ in row $i$. Retain all other
+variables. The new weights are $v_{ij}$ and $v_{i\ell}-v_{ij}$.
+The exponent change in this row is the lattice isomorphism
+\[
+ k\longmapsto \big(s_i(k),(k_{i\ell})_{\ell\ne j}\big).
+\]
+Its inverse subtracts the sum of the latter coordinates from the first.
+It identifies the monoid generated by $K_0$ and $K_{ij}$, which is
+$K_0\cup K_{ij}$, with the nonnegative
+weight-zero exponents in the new variables. Indeed, only $k_{ij}$ can be
+negative and the required row sum is nonnegative. This also verifies
+compatibility of the products and formal exponentials. All coefficient
+sums at fixed exponent are finite and the transformation is injective.
+
+Now $S=\sum_{\ell\ne j}y_\ell$. Set
+\[
+ P=(1-X(1+S))\prod_{a\ne i}(1-Y_a),\qquad U=-S,\qquad \eps=-1 .
+\]
+The weights of $X$ and $Xy_\ell$ are precisely the original row vectors.
+Again $P$ is supported in $\D$ and $A$ is $\ph_0$ in these variables.
+The distinguished row of the logarithmic numerator is
+\[
+ \frac{\log(1+S)}{1-X(1+S)}
+   =\sum_{a\ge0} X^a(1+S)^a\log(1+S).
+\]
+The coefficient at $X^aS^b$ equals
+\begin{equation}\label{eq:two-branches}
+ \left.\frac{d}{dT}\binom{T}{b}\right|_{T=a}
+ =
+ \begin{cases}
+   \binom{a}{b}(H_a-H_{a-b})& b\le a,\\[3pt]
+   (-1)^{b-a-1} a!(b-a-1)!/b!& b>a.
+ \end{cases}
+\end{equation}
+For $b>a$ the factor $T-a$ is a simple zero, so only its derivative
+contributes. Here $a=s_i(k)$ and $a-b=k_{ij}$. After the multinomial
+expansion and projection, the first line gives $\ph_{ij}$ and the second
+gives $\tau_{ij}$, including its sign. Thus \rf{eq:master} implies
+both integrality assertions without a separate integrality hypothesis
+on either map.
+
+
+\section{Gauss congruences for the normalized projection}\label{sec:gauss}
+
+Fix a prime $p$. Write $\sig$ for the ring endomorphism replacing
+$z_\ell$ by $z_\ell^p$ for every $\ell$. By the binomial theorem
+over $\mathbb F_p$, $B^p\equiv\sig(B)\pmod{pR}$ for all $B\in R$.
+We will use, for $1\le i\le n$,
+\begin{equation}\label{eq:lift}
+ B^{p^n}\equiv \sig^i(B^{p^{n-i}})\pmod{p^{n-i+1}R}.
+\end{equation}
+Indeed $u\equiv v\bmod p^a$ with $a\ge1$ implies
+$u^p\equiv v^p\bmod p^{a+1}$ by the binomial theorem. This proves
+\rf{eq:lift} for $i=1$. Chaining the $i$ successive comparisons gives
+the general case. This argument includes $p=2$.
+
+\begin{lemma}[Separation of weights]\label{lem:sep}
+Let $B$ be supported in $(p^i-1)\D$ for $i\ge1$. Then for every $Y\in R$,
+\[
+ \pi(B\sig^i(Y))=\pi(B)\sig^i(\pi Y).
+\]
+\end{lemma}
+\begin{proof}
+If weights $u,v$ of $B,Y$ respectively satisfy $u+p^iv=0$, then
+$-v\in(1-p^{-i})\D$. Since $0$ is interior, this smaller copy lies in
+$\intt\D$. For instance, convexity adds a ball about zero scaled by
+$p^{-i}$ to each of its points inside $\D$. Thus $v=0$ by the Fano
+assumption, and $u=0$. Apply this test to each product term.
+\end{proof}
+
+\subsection{A finite decomposition}
+The following argument uses the support separation behind Dwork
+congruences for Laurent polynomials \cite{MV,BV1}. We give all steps,
+including the normalization and the insertion of an arbitrary $H$.
+Let $T_n=P^{p^n-1}$ for $n\ge0$, so $T_0=1$. Recursively define
+\[
+ B_n=T_n-\sum_{i=1}^{n-1}B_i\sig^i(T_{n-i})\qquad(n\ge1).
+\]
+Equivalently,
+\begin{equation}\label{eq:block}
+ T_n=\sum_{i=1}^n B_i\sig^i(T_{n-i}).
+\end{equation}
+
+\begin{lemma}\label{lem:blocks}
+For every $n\ge1$, $B_n$ is supported in $(p^n-1)\D$ and
+$B_n\in p^{n-1}R$.
+\end{lemma}
+\begin{proof}
+The support assertion follows by induction, using
+$(p^i-1)+p^i(p^{n-i}-1)=p^n-1$ and convexity.
+For divisibility the assertion at $n=1$ is automatic. Set $C=P^{p-1}$.
+Substituting \rf{eq:block} in $T_{n+1}=T_n C^{p^n}$ yields
+\[
+ B_{n+1}=\sum_{i=1}^n B_i\sig^i(T_{n-i})
+ \left(C^{p^n}-\sig^i(C^{p^{n-i}})\right).
+\]
+By induction $B_i$ contributes $p^{i-1}$ and by \rf{eq:lift} the
+difference contributes $p^{n-i+1}$. Their product is divisible by $p^n$.
+\end{proof}
+
+For $n\ge1$ and $H\in R$ write $D_n(H)=\pi(FH^{p^n})$, and also
+$D_0(H)=\pi(FH)$. Put $b_i=\pi(B_i)$. Because $PF=1$,
+\[
+ FH^{p^n}=T_n(FH)^{p^n}.
+\]
+In each summand of \rf{eq:block} multiplied by $(FH)^{p^n}$, use
+\rf{eq:lift} for $FH$. By Lemma~\ref{lem:blocks} the total error lies in
+$p^n R$. The two factors inside the substitution combine as
+$T_{n-i}(FH)^{p^{n-i}}=FH^{p^{n-i}}$.
+Applying Lemma~\ref{lem:sep} gives the simultaneous congruences
+\begin{equation}\label{eq:simultaneous}
+ D_n(H)\equiv\sum_{i=1}^n b_i\sig^i(D_{n-i}(H))\pmod{p^n R}.
+\end{equation}
+Taking $H=1$ gives exactly the same recurrence for $A$.
+
+\begin{theorem}\label{thm:gauss}
+For every $H\in R$, every prime $p$ and $n\ge1$,
+\[
+ \E(H^{p^n})-\sig\big(\E(H^{p^{n-1}})\big)\in p^n R.
+\]
+\end{theorem}
+\begin{proof}
+Set $Q_n=A^{-1}D_n(H)$. Subtract \rf{eq:simultaneous} for $1$ multiplied
+by $\sig(Q_{n-1})$ from that for $H$. Modulo $p^nR$ this gives
+\[
+ A\big(Q_n-\sig(Q_{n-1})\big)\equiv
+ \sum_{i=1}^n b_i\sig^i(A)
+  \big(\sig^i(Q_{n-i})-\sig(Q_{n-1})\big).
+\]
+The term $i=1$ vanishes, which proves the base case as $A$ is a unit.
+For $i\ge2$, chain the induction hypotheses for the adjacent indices
+$n-1,n-2,\ldots,n-i+1$ after applying $\sig,\sig^2,\ldots,\sig^{i-1}$.
+The last difference in parentheses is divisible by $p^{n-i+1}$.
+Since $b_i\in p^{i-1}R$, every summand vanishes modulo $p^nR$.
+Cancel $A$.
+\end{proof}
+
+
+\section{Recovering the exponential integrally}\label{sec:euler}
+
+We include an elementary form of the ghost-component criterion for this
+ring. The endomorphism $\sig=\sig_p$ in the next lemma depends on $p$.
+
+\begin{lemma}\label{lem:euler}
+Suppose $q_n\in R$ for $n\ge1$, and for every prime $p$ and $h,s\ge1$,
+\begin{equation}\label{eq:ghost}
+ q_{hp^s}-\sig_p(q_{hp^{s-1}})\in p^sR .
+\end{equation}
+Then $\exp(\sum_{n\ge1} q_n t^n/n)$ lies in $R[[t]]$.
+\end{lemma}
+\begin{proof}
+For $d\ge1$ and $c\in R$ put $g_n=d c^{n/d}$ if $d\mid n$, and zero
+otherwise. This sequence satisfies \rf{eq:ghost}. To check this, put
+$m=hp^s$. If $d\nmid m$, both entries vanish. If $d\mid m$ but
+$d\nmid m/p$, then $p^s\mid d$. In the remaining case write $m=dpe$.
+With $a=v_p(e)$, \rf{eq:lift} for $i=1$ and $B=c^{e/p^a}$ gives
+\[
+ c^{pe}-\sig_p(c^e)\in p^{a+1}R .
+\]
+Multiplication by $d$ suffices because $v_p(d)+a+1\ge s$.
+
+Now remove the entries of $q$ in increasing order. When the residual
+sequence $r$ vanishes below $d$, each prime power $p^s\mid d$ divides
+$r_d$ by \rf{eq:ghost} and $r_{d/p}=0$. Coefficientwise over $\Z$ this
+says $r_d=d c_d$ for some $c_d\in R$. Subtract the sequence $g$ for
+$d,c_d$. The new residual sequence vanishes through $d$ and still
+satisfies \rf{eq:ghost}. Thus $q_n=\sum_{d\mid n}d c_d^{n/d}$.
+Comparing formal logarithms in $\Q[[z_1,\ldots,z_N]][[t]]$ gives
+\[
+ \exp\left(\sum_{n\ge1}\frac{q_n t^n}{n}\right)
+    =\prod_{d\ge1}(1-c_d t^d)^{-1}.
+\]
+Each coefficient on the right involves only finitely many integral factors.
+\end{proof}
+
+Apply Theorem~\ref{thm:gauss} with $H=U^h$. Then $q_n=\eps\E(U^n)$
+satisfies \rf{eq:ghost}. By Lemma~\ref{lem:euler} the resulting exponential
+is integral. Every $q_n$ has total $z$-order at least $n$ since $U$ has
+zero constant term, $F$ and $A^{-1}$ have nonnegative exponents, and
+$\pi$ only discards terms. The coefficient of $t^n$ in the exponential
+therefore has $z$-order at least $n$ as well. Evaluation at $t=1$ is
+coefficientwise finite and proves \rf{eq:master}. This completes the
+proof of A(1) and B, using only integer divisibility, without an excluded
+set of primes.
+
+\section{The individual Cayley coordinates}\label{sec:as}
+
+We now address a related question of Adolphson and Sperber. It asks for
+each individual coordinate, including the base in each row.
+In their notation take finite sets
+$A_i=\{a_{i0},a_{i1},\ldots,a_{iq_i}\}\subset\Z^d$,
+$\delta=\sum_i a_{i0}$ and $\widehat a_{ij}=(a_{ij},e_i)$.
+Use variables $\lambda_{ij}$, including $\lambda_{i0}$.
+Write $F_{\rm AS}\log\lambda_{ij}+G_{ij}$ for the explicit quasisolutions
+of \cite[Theorem~4.11 and Proposition~6.2]{AS} with exponent vector
+equal to $-1$ at the bases and $0$ elsewhere as in their equation (6.1).
+
+\begin{theorem}[Adolphson--Sperber, Conjecture 6.3]\label{thm:as}
+If $\delta$ is the unique interior lattice point of
+$\sum_i\conv(A_i)$, all coefficients of every
+$\lambda_{ij}\exp(G_{ij}/F_{\rm AS})$ are integers, for $0\le j\le q_i$.
+\end{theorem}
+\begin{proof}
+For $j>0$ set
+\[
+ v_{ij}=a_{ij}-a_{i0},\qquad z_{ij}=-\lambda_{ij}/\lambda_{i0}.
+\]
+The sum of our row polytopes is the given sum translated by $-\delta$.
+It satisfies the interior lattice point condition. The proof of
+\rf{eq:master} never used that the vectors span the full lattice.
+If interior is taken relatively, choose a lattice basis of the intersection
+of the real span of the $v_{ij}$ with $\Z^d$ first. This preserves all
+relations and interior lattice points.
+
+The last $r$ coordinates of a relation $\ell$ on the $\widehat a_{ij}$
+say that every row sum, including the base, vanishes. Consequently
+\[
+ \ell_{ij}=k_{ij}\ (j>0),\qquad \ell_{i0}=-s_i(k),
+ \qquad \sum_i\sum_{j=1}^{q_i} k_{ij}v_{ij}=0.
+\]
+These formulas give an additive bijection of relation lattices. Equations (6.9) and
+(6.10) of \cite{AS} give the support conditions $K_0$ for the bases
+and $K_0\cup K_{ij}$ for the nonbase coordinates. In the latter case
+the distinguished entry can be negative, with $s_i(k)\ge0$.
+
+Put $\Lambda=\prod_i\lambda_{i0}^{-1}$ and
+$B_i=\sum_{k\in K_0}M(k)H_{s_i(k)}z^k$. We claim that
+\begin{equation}\label{eq:as}
+ \frac{F_{\rm AS}}{\Lambda}=\ph_0,\qquad
+ \frac{G_{i0}}{\Lambda}=-B_i,\qquad
+ \frac{G_{ij}}{\Lambda}=\ph_{ij}+\tau_{ij}-B_i\quad(j>0).
+\end{equation}
+To check the signs, write $[w]_{-s}=\prod_{t=0}^{s-1}(w-t)$ and
+$[w]_m=\prod_{t=1}^m(w+t)^{-1}$ for $s,m\ge0$. The ordinary factors are
+$[-1]_{-s}=(-1)^s s!$ and $[0]_m=1/m!$. Thus $(-1)^{\sum_i s_i(k)}$
+is precisely the sign in $z^k$. In the distinguished factor, the
+nonlogarithmic term from \cite[Theorem~4.11]{AS} is the derivative of
+this product with respect to $w$. Indeed, the derivative of the falling
+product omits one factor at a time, giving their elementary symmetric
+function of degree $s-1$, and that of the reciprocal product multiplies
+it by $-\sum_{t=1}^m(w+t)^{-1}$. For index zero the derivative is zero.
+At a base this multiplies the ordinary coefficient by $-H_s$.
+At a nonbase with $k_{ij}\ge0$ it multiplies it by $-H_{k_{ij}}$.
+At $k_{ij}=-m<0$ it contributes instead
+$\left.\frac{d}{dw}[w]_{-m}\right|_{w=0}=(-1)^{m-1}(m-1)!$,
+giving exactly $\tau_{ij}$. This proves \rf{eq:as}.
+
+With $P=\prod_a(1-Y_a)$ in the original variables,
+\[
+ B_i=\pi\left(F\sum_{n\ge1}\frac{Y_i^n}{n}\right),
+\]
+since the coefficient of $Y_i^s$ in
+$(1-Y_i)^{-1}\sum_{n\ge1}Y_i^n/n$ is $H_s$.
+Hence $\exp(-B_i/\ph_0)$ is integral by \rf{eq:master}.
+For a nonbase label multiply this unit by $\psi^{\rm t}_{ij}$.
+Both series live in the same nonnegative chart of
+Section~\ref{sec:projection} because $K_0\subseteq K_0\cup K_{ij}$.
+A row with only its base has $B_i=0$. Finally the sign substitution,
+the injective change from $k$ to $\ell$, and the translation by one
+basis vector from the factor $\lambda_{ij}$ all preserve integrality.
+\end{proof}
+
+\section{Where nonnegativity holds}\label{sec:positive}
+
+Return to the original variables with weights $v_{ij}$. Write $\CT$ for
+the constant term after marking by $x$, and put
+\[
+ Y_i=\sum_j z_{ij}x^{v_{ij}},\qquad
+ F=\prod_i(1-Y_i)^{-1},\qquad
+ R_w=\frac{\CT(x^w F)}{\CT F}\quad(w\in\Z^d).
+\]
+The denominator has constant term one. Consider the following condition
+on the rows. For every nonzero $w$ there exists a row $i$ such that
+$-w$ does not lie in the nonnegative integral span of all vectors
+outside row $i$.
+
+\begin{lemma}\label{lem:routing}
+Under this condition each $R_w$ has nonnegative integer coefficients.
+\end{lemma}
+\begin{proof}
+We have $R_0=1$. For $w\ne0$ choose a row as in the condition.
+Then $\CT(x^w(1-Y_i)F)=0$, so
+\[
+ R_w=\sum_j z_{ij} R_{w+v_{ij}}.
+\]
+Induction on the total degree of the desired coefficient, simultaneously
+for all $w$, proves the assertion. Every term on the right consumes a
+variable, even if its lattice weight is zero.
+\end{proof}
+
+The condition always holds for one row. If $\D$ is reflexive, write
+$\D=\{x:\langle u,x\rangle\ge-1\text{ for all }u\in\mathcal U\}$
+with integral facet normals. For any $w\ne0$ at least one such $u$
+has $\langle u,w\rangle>0$, since otherwise the ray $-\R_{\ge0} w$
+would belong to the bounded polytope $\D$. The integers
+$\min_{x\in\D_i}\langle u,x\rangle$ are nonpositive and sum to $-1$.
+Exactly one is negative. All vectors outside that row pair nonnegatively
+with $u$, whereas $-w$ pairs negatively. This proves the condition.
+
+Finally the naive numerator formula of Section~\ref{sec:projection} gives
+\[
+ \frac{\ph_{ij}}{\ph_0}
+ =\sum_{n\ge1}\frac1n
+ \sum_{\ell_1,\ldots,\ell_n\ne j}
+ z_{i\ell_1}\cdots z_{i\ell_n}
+ R_{v_{i\ell_1}+\cdots+v_{i\ell_n}} .
+\]
+The inner sum ranges over ordered $n$-tuples from row $i$ avoiding $j$.
+Lemma~\ref{lem:routing} proves nonnegativity and completes
+Theorem~\ref{thm:main}. The distinction between the two geometric
+hypotheses is visible in \rf{eq:data}. For $w=-u$ the opposite vector
+$u$ is the sum of row one and also the sum of row two, so deleting
+any single row leaves a representation.
+
+\section{Scope and checks}\label{sec:checks}
+The statements concern the coefficient formulas of \cite{BS}.
+Integrality is over the full labelled kernel monoids, including the
+negative distinguished exponents allowed in the true component.
+The counterexample addresses the Fano formulation of positivity.
+The sufficient condition in Section~\ref{sec:positive} is not claimed to
+be necessary. No identification with further enumerative invariants
+is used.
+
+
+The accompanying Lean project checks the general coefficient statements,
+the real convex-geometric hypotheses of the counterexample, and its two
+coefficients. The names below are relative to \texttt{MirrorPeriods}.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean declaration\\
+\midrule
+Naive integrality & \texttt{Rows.conjecture\_A1}\\
+Negative coefficient & \texttt{BS.negative}, \texttt{BS.not\_conjecture\_A2}\\
+True integrality & \texttt{Rows.conjecture\_B}\\
+Reflexive sign theorem & \texttt{Rows.positivity\_reflexive}\\
+Cayley coordinates & \texttt{AS.conjecture\_6\_3}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last statement uses the explicit factors in \rf{eq:as} after evaluating
+the derivatives. Matching them to the published formulas is a mathematical
+source comparison. The formal project concerns series coefficients.
+
+OpenAI Codex developed the proof scripts and the arguments in this
+research draft. Source comparison and proof review were carried out
+within the same investigation. Independent expert review is pending.
+
+\begin{thebibliography}{9}
+\bibitem{BS} S. Bleau and N. Sheridan,
+\emph{On the positivity and integrality of coefficients of mirror maps},
+Bull. London Math. Soc. \textbf{58} (2026), e70350.
+\href{https://doi.org/10.1112/blms.70350}{doi:10.1112/blms.70350}.
+Statement numbering follows \arx{2409.07601v3}.
+\bibitem{AS} A. Adolphson and S. Sperber,
+\emph{On logarithmic solutions of $A$-hypergeometric systems},
+\arx{1402.5173v1}, especially Theorem~4.11, Proposition~6.2 and
+Conjecture~6.3.
+\bibitem{MV} A. Mellit and M. Vlasenko,
+\emph{Dwork's congruences for the constant terms of powers of a Laurent
+polynomial}, \arx{1306.5811v1}.
+\bibitem{BV1} F. Beukers and M. Vlasenko,
+\emph{Dwork crystals I}, \arx{1903.11155v4}.
+\bibitem{BV3} F. Beukers and M. Vlasenko,
+\emph{Dwork crystals III, from excellent Frobenius lifts towards
+supercongruences}, \arx{2105.14841v3}, especially Corollary~7.11.
+\end{thebibliography}
+\end{document}
