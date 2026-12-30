@@ -5,4 +5,4 @@ public import MirrorPeriods.AdolphsonSperber
 public import MirrorPeriods.Walk.Family
 
 public import MirrorPeriods.Moments.Signs
-public import MirrorPeriods.Index.Growth
+public import MirrorPeriods.Index.Charges
