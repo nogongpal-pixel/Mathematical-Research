@@ -98,7 +98,7 @@ theorem logarithm_eq (w : Wt α ι) (P : Ring α) (hS : constantCoeff S = 0) (s 
   simp only [scaled_term, coeff_mul_C, coeff_rational, div_eq_mul_inv, one_mul]
 
 /-- Specialize to the signed logarithmic insertion before projecting. -/
-theorem signed_integral {D : Set (ι → ℝ)} (hD : Fano D) (hP : Supported w D P)
+theorem signed_integral_contracting {D : Set (ι → ℝ)} (hD : Contracting D) (hP : Supported w D P)
     (hc : constantCoeff P = 1) (hF : rational P * F = 1)
     (hS : constantCoeff S = 0) (s : ℤ) :
     Integral (expSeries (part w 0 (F * PowerSeries.subst (rational S) (signedLog s)) *
@@ -106,6 +106,13 @@ theorem signed_integral {D : Set (ι → ℝ)} (hD : Fano D) (hP : Supported w D
   have hF' : rational (inv1 P) = F := by
     rw [← one_mul F, ← map_one rational, ← unit hc, map_mul, mul_comm (rational P), mul_assoc, hF, mul_one]
   rw [← hF', mul_comm, ← logarithm_eq w P hS]
-  exact master hD hP hc (by simp [hS]) s
+  exact master_contracting hD hP hc (by simp [hS]) s
+
+theorem signed_integral {D : Set (ι → ℝ)} (hD : Fano D) (hP : Supported w D P)
+    (hc : constantCoeff P = 1) (hF : rational P * F = 1)
+    (hS : constantCoeff S = 0) (s : ℤ) :
+    Integral (expSeries (part w 0 (F * PowerSeries.subst (rational S) (signedLog s)) *
+      (part w 0 F)⁻¹)) :=
+  signed_integral_contracting hD.contracting hP hc hF hS s
 
 end MirrorPeriods.Lattice

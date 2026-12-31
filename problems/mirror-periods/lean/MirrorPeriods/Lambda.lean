@@ -38,14 +38,20 @@ theorem unit_eq (c : Coordinate) (v : α → ι → ℤ) (ρ : α → β) (j : �
   rw [coordinateUnit, F, G, twist_exp _ (quotient_const _ _ _ _), quotient, map_mul,
     twist_inv _ (period_const _ _ _ _)]
 
-theorem unit_integral {v : α → ι → ℤ} {ρ : α → β} (hD : Fano (delta v ρ))
+theorem unit_integral_contracting {v : α → ι → ℤ} {ρ : α → β} (hD : Contracting (delta v ρ))
     (c : Coordinate) (j : α) :
     Integral (coordinateUnit c v ρ j) ∧ Pure (weight .trueMap v ρ j) (coordinateUnit c v ρ j) ∧
     constantCoeff (coordinateUnit c v ρ j) = 1 := by
   rw [unit_eq]
-  exact ⟨twist_integral _ (exp_quotient_integral hD c j),
+  exact ⟨twist_integral _ (exp_quotient_integral_contracting hD c j),
     twist_pure _ ((quotient_pure c v ρ j).exp (quotient_const _ _ _ _)),
     (const_twist _ _).trans (exp_const (quotient_const _ _ _ _))⟩
+
+theorem unit_integral {v : α → ι → ℤ} {ρ : α → β} (hD : Fano (delta v ρ))
+    (c : Coordinate) (j : α) :
+    Integral (coordinateUnit c v ρ j) ∧ Pure (weight .trueMap v ρ j) (coordinateUnit c v ρ j) ∧
+    constantCoeff (coordinateUnit c v ρ j) = 1 :=
+  unit_integral_contracting hD.contracting c j
 
 def adjoin (ρ : α → β) : (α → ℤ) →+ (β ⊕ α → ℤ) where
   toFun m := Sum.elim (fun i => -∑ x ∈ row ρ i, m x) m
@@ -84,11 +90,15 @@ theorem qCoeff_at (c : Coordinate) (v : α → ι → ℤ) (ρ : α → β) (j :
   have h : ∃ l, qExp c ρ j l = qExp c ρ j k := ⟨k, rfl⟩
   rw [qCoeff, dite_eq_left h, qExp_injective c ρ j h.choose_spec]
 
-theorem integral_coordinate {v : α → ι → ℤ} {ρ : α → β} (hD : Fano (delta v ρ))
+theorem integral_coordinate_contracting {v : α → ι → ℤ} {ρ : α → β} (hD : Contracting (delta v ρ))
     (c : Coordinate) (j : α) (e : β ⊕ α → ℤ) : ∃ n : ℤ, (n:ℚ) = qCoeff c v ρ j e := by
   by_cases he : ∃ k, qExp c ρ j k = e
   · obtain ⟨k, rfl⟩ := he
-    simpa only [qCoeff_at] using (unit_integral hD c j).1 k
+    simpa only [qCoeff_at] using (unit_integral_contracting hD c j).1 k
   · exact ⟨0, by simp [qCoeff, he]⟩
+
+theorem integral_coordinate {v : α → ι → ℤ} {ρ : α → β} (hD : Fano (delta v ρ))
+    (c : Coordinate) (j : α) (e : β ⊕ α → ℤ) : ∃ n : ℤ, (n:ℚ) = qCoeff c v ρ j e :=
+  integral_coordinate_contracting hD.contracting c j e
 
 end MirrorPeriods.AS

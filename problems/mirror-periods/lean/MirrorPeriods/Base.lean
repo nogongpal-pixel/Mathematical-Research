@@ -71,10 +71,14 @@ theorem totalLog_const (v : α → ι → ℤ) (ρ : α → β) (j : α) :
   rw [totalLog, map_mul, ← coeff_zero_eq_constantCoeff_apply]
   simp [coeff_apply, harmonicWeight]
 
-theorem totalLog_integral {v : α → ι → ℤ} {ρ : α → β} (hD : Fano (delta v ρ)) (j : α) :
+theorem totalLog_integral_contracting {v : α → ι → ℤ} {ρ : α → β} (hD : Contracting (delta v ρ)) (j : α) :
     Integral (expSeries (totalLog v ρ j)) := by
   rw [totalLog, total_insertion, period_eq]
-  exact signed_integral hD (support_denom .trueMap v ρ j)
+  exact signed_integral_contracting hD (support_denom .trueMap v ρ j)
     (denom_const _ _ _) (inverse _ _ _) (flag_const _ _) 1
+
+theorem totalLog_integral {v : α → ι → ℤ} {ρ : α → β} (hD : Fano (delta v ρ)) (j : α) :
+    Integral (expSeries (totalLog v ρ j)) :=
+  totalLog_integral_contracting hD.contracting j
 
 end MirrorPeriods.Rows

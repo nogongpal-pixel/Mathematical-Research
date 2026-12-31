@@ -99,11 +99,15 @@ theorem mirror_pure (c : Chart) (v : α → ι → ℤ) (ρ : α → β) (j : α
 /-- Simultaneous theorem for A(1) and B in ordinary power series variables.
 The map into original integer exponents is additive, and `relationEquiv`
 is the inverse correspondence on all the admissible relations. -/
-theorem integrality (hD : Fano (delta v ρ)) (c : Chart) (j : α) :
+theorem integrality_contracting (hD : Contracting (delta v ρ)) (c : Chart) (j : α) :
     Integral (mirror c v ρ j) := by
   rw [mirror, logMirror, numerator_eq, period_eq, sub_apply]
-  simpa only [rational_vars] using signed_integral hD (support_denom c v ρ j)
+  simpa only [rational_vars] using signed_integral_contracting hD (support_denom c v ρ j)
     (denom_const c ρ j) (inverse c ρ j) (const_vars ℤ (peers ρ j)) c.sign
+
+theorem integrality (hD : Fano (delta v ρ)) (c : Chart) (j : α) :
+    Integral (mirror c v ρ j) :=
+  integrality_contracting hD.contracting c j
 
 /-- A(1), naive components, with the relation lattice condition. -/
 theorem conjecture_A1 (hD : Fano (delta v ρ)) (j : α) :

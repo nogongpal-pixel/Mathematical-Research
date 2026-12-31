@@ -1,7 +1,7 @@
 module
 
 public import MirrorPeriods.Counterexample
-public import MirrorPeriods.Absolute.Compatibility
+public import MirrorPeriods.Absolute.Pointed
 public import MirrorPeriods.Walk.Planar
 
 public import MirrorPeriods.Moments.Signs

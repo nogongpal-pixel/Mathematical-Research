@@ -76,15 +76,19 @@ theorem quotient_pure (c : Coordinate) (v : α → ι → ℤ) (ρ : α → β) 
   intro k hk
   exact by_contra fun he => hk (ite_eq_right he)
 
-theorem exp_quotient_integral (hD : Fano (delta v ρ)) (c : Coordinate) (j : α) :
+theorem exp_quotient_integral_contracting (hD : Contracting (delta v ρ)) (c : Coordinate) (j : α) :
     Integral (expSeries (quotient c v ρ j)) := by
   cases c with
   | base =>
     rw [base_eq, exp_neg (totalLog_const _ _ _)]
-    exact (totalLog_integral hD j).inv (exp_const (totalLog_const _ _ _))
+    exact (totalLog_integral_contracting hD j).inv (exp_const (totalLog_const _ _ _))
   | label =>
     rw [label_eq]
     exact integral_exp_sub (log_const _ _ _ _) (totalLog_const _ _ _)
-      (conjecture_B hD j).1 (totalLog_integral hD j)
+      (integrality_contracting hD .trueMap j) (totalLog_integral_contracting hD j)
+
+theorem exp_quotient_integral (hD : Fano (delta v ρ)) (c : Coordinate) (j : α) :
+    Integral (expSeries (quotient c v ρ j)) :=
+  exp_quotient_integral_contracting hD.contracting c j
 
 end MirrorPeriods.AS

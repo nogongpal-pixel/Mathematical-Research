@@ -60,13 +60,17 @@ theorem const_proj (w : Wt α ι) (P : Ring α) :
     constantCoeff (proj w P) = constantCoeff P := by
   simp only [← coeff_zero_eq_constantCoeff_apply, proj, coeff_pick, map_zero, ite_true]
 
-theorem good_moments (hD : Fano D) (hP : Supported w D P) (hc : constantCoeff P = 1)
+theorem good_moments_contracting (hD : Contracting D) (hP : Supported w D P) (hc : constantCoeff P = 1)
     (U : Ring α) (a : ℤ) : Good (moments w P U a) := by
   refine Good.scale (q := fun n => expect w P (U^n)) ?_ a
   intro p hp
   refine ⟨_, lift hp, normalized_congruences hp.pos (lift hp) (unit hc)
-    (unit ?_) (separated hp.pos hD hP) U⟩
+    (unit ?_) (separated_contracting hp.pos hD hP) U⟩
   simp [const_proj, inv1, constantCoeff_invOfUnit]
+
+theorem good_moments (hD : Fano D) (hP : Supported w D P) (hc : constantCoeff P = 1)
+    (U : Ring α) (a : ℤ) : Good (moments w P U a) :=
+  good_moments_contracting hD.contracting hP hc U a
 
 theorem order_proj (w : Wt α ι) (P : Ring α) : P.order ≤ (proj w P).order :=
   le_order fun k hk => by simp [proj, coeff_pick, coeff_of_lt_order hk]

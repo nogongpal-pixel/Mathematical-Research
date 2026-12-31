@@ -58,13 +58,18 @@ theorem exp_eq (w : Wt α ι) (P : Ring α) (hu : constantCoeff U = 0) (a : ℤ)
   simpa only [PowerSeries.map_exp, Euler.exponential, logarithm, expSeries] using
     subst_atOne (filtered_log w P hu a) (Euler.logSeries_zero _ _) (PowerSeries.exp ℚ)
 
-theorem master (hD : Fano D) (hP : Supported w D P) (hc : constantCoeff P = 1)
+theorem master_contracting (hD : Contracting D) (hP : Supported w D P) (hc : constantCoeff P = 1)
     (hu : constantCoeff U = 0) (a : ℤ) :
     Integral (expSeries (logarithm w P U a)) := by
   rw [← exp_eq w P hu a]
   refine integral_atOne fun n k => ?_
-  obtain ⟨x, hx⟩ := Euler.integral rational (glue α) (good_moments hD hP hc U a) n
+  obtain ⟨x, hx⟩ := Euler.integral rational (glue α) (good_moments_contracting hD hP hc U a) n
   exact ⟨coeff k x, by rw [← hx, coeff_rational]⟩
+
+theorem master (hD : Fano D) (hP : Supported w D P) (hc : constantCoeff P = 1)
+    (hu : constantCoeff U = 0) (a : ℤ) :
+    Integral (expSeries (logarithm w P U a)) :=
+  master_contracting hD.contracting hP hc hu a
 
 theorem logarithm_zero (w : Wt α ι) (P U : Ring α) (a : ℤ) :
     constantCoeff (logarithm w P U a) = 0 :=
