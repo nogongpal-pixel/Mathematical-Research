@@ -2,7 +2,7 @@
 
 **Model ID:** GPT-6 (exact ID unavailable)
 
-[English](README.md) · [거울사상 논문](paper/mirror-maps.pdf) · [같은 주기 논문](paper/equal-periods.pdf) · [하우스도르프 모멘트 논문](paper/hausdorff.pdf) · [칼라비–야우 지수](paper/index.pdf) · [선셋 적분](paper/sunset-radius.pdf) · [격자 삼각형](paper/triangles.pdf) · [조사 기록](survey/README.ko.md) · [Lean 소스](lean/MirrorPeriods) · [커널 검사 결과](lean/audit/status.txt)
+[English](README.md) · [거울사상 논문](paper/mirror-maps.pdf) · [같은 주기 논문](paper/equal-periods.pdf) · [하우스도르프 모멘트 논문](paper/hausdorff.pdf) · [칼라비–야우 지수](paper/index.pdf) · [선셋 적분](paper/sunset-radius.pdf) · [격자 삼각형](paper/triangles.pdf) · [조사 기록](survey/README.ko.md) · [Lean 소스](lean/MirrorPeriods) · [커널 검사 결과](lean/audit/status.txt) · [원고별 검증 범위](notes/kernel-coverage.ko.md)
 
 거울대칭에서 나오는 두 종류의 거울사상에 대해 **정수성은 성립하고, 일반적인 비음수성은 깨진다.** 부호가 깨지는 이유는 로그를 만들 때 분모와 분자의 계수를 곱해 빼는 항이 예상보다 많아질 수 있기 때문이다. 한편 로랑 다항식의 고전 주기는, 모든 차수를 알아도 3차원 대칭 보행의 뉴턴 다면체를 결정하지 못한다.
 
@@ -17,7 +17,7 @@
 | [Belmans–Galkin–Mukhopadhyay 질문 6.10](https://arxiv.org/pdf/2610.08348v1#page=18) | 임의의 $n$에 대해, 모든 귀환확률이 같고 모양은 서로 다른 균등 대칭 보행 $2^n$개를 구성했다. 모두 차원은 3, 꼭짓점은 12개다. | [`Walk.large_family`, `Walk.not_question_6_10`](lean/MirrorPeriods/Walk/Family.lean) |
 | [Krattenthaler–Rivoal arXiv판 추측 1.9](https://arxiv.org/pdf/1102.5375v1#page=7) | 정준좌표의 모든 차수에서 부호를 결정했다. | [`Moments.kr_signs`](lean/MirrorPeriods/Moments/Signs.lean) |
 | [Esser–Totaro 추측 7.4](https://arxiv.org/abs/2308.08034v4) | 159, 254, 764, 892차원에서 공약수가 있다. 약분 뒤에도 실베스터 수열에 대한 로그 성장 지수는 정확히 2다. | [`Index.four_losses`, `Index.quotient_order`](lean/MirrorPeriods/Index/Charges.lean), [성장 하한](lean/MirrorPeriods/Index/Growth.lean), [극한](lean/MirrorPeriods/Index/IndexLimit.lean) |
-| [Maennel–Vanhove 식 (11.5)](https://arxiv.org/pdf/2610.10828v2#page=44) | 모든 $n\ge4$에서 로그 퍼텐셜은 $u=n^2$에서만 최대다. 원문 정리 11.4에 따라 역함수 반경이 결정된다. | [`Sunset.condition_11_5`, `Sunset.cutRadius_eq_rho`](lean/MirrorPeriods/Sunset/Potential.lean) |
+| [Maennel–Vanhove 식 (11.5)](https://arxiv.org/pdf/2610.10828v2#page=44) | 모든 $n\ge4$에서 로그 퍼텐셜은 $u=n^2$에서만 최대다. 역함수 반경을 해석적으로 결정했다. | [`Sunset.condition_11_5`](lean/MirrorPeriods/Sunset/Potential.lean), [`Sunset.mirrorInverse_radius`](lean/MirrorPeriods/SunsetExtra/Radius.lean) |
 | [Gräfnitz 추측 1.46](https://arxiv.org/pdf/2503.18661v1#page=22) | 변 하나를 고정하거나 두 변의 차이를 고정할 때 분할쌍 개수의 주기성과 최적 범위를 구했다. | [고정된 변](lean/MirrorPeriods/Triangles/Insertion.lean), [고정된 차이](lean/MirrorPeriods/Triangles/Diagonal.lean), [최적성](lean/MirrorPeriods/Triangles/Sharp.lean) |
 | [Gräfnitz 추측 1.32](https://arxiv.org/pdf/2503.18661v1#page=16) | $t≥1$일 때 변 길이 $4,4t+5$에서 실현할 수 없는 분할쌍이 있다. | [`Triangles.nonrealizable`](lean/MirrorPeriods/Triangles/Obstruction.lean) |
 
@@ -29,7 +29,7 @@
 
 ### 격자 삼각형
 
-[6번째 원고](paper/triangles.pdf)에서 수치 조건을 만족하는 분할쌍과 실제 다항식 수를 비교한다. $a≥5$일 때 변의 길이가 $a,2a+1$인 경우 실제 다항식은 4개다. 후보 수는 $a$의 제곱근에 대해 지수적으로 늘어난다. 실제 다항식 분류는 원고의 증명이며 Lean 검증 범위는 [검토 기록](notes/triangles-audit.ko.md)에 정리했다.
+[6번째 원고](paper/triangles.pdf)에서 수치 조건을 만족하는 분할쌍과 실제 다항식 수를 비교한다. $a≥5$일 때 변의 길이가 $a,2a+1$인 경우 실제 다항식은 4개다. 후보 수는 $a$의 제곱근에 대해 지수적으로 늘어난다. [후보 수의 로그 성장률](lean/MirrorPeriods/TrianglesExtra/Colors.lean)을 Lean으로 증명했다. 실제 다항식 분류는 [검증 범위](notes/kernel-coverage.ko.md)를 참고한다.
 
 [LaTeX 원고](paper/triangles.tex) · [선행 문헌 점검](notes/triangles-literature.ko.md)
 
@@ -41,13 +41,13 @@
 
 ### 칼라비–야우 몫의 지수
 
-Esser–Totaro–Wang의 몫에서 체적 형식에 대한 군 작용의 핵 크기를 공약수로 표현한다. 이 공약수가 1보다 클 수 있어도 실제 지수 $I_n$은 $\log I_n/\log(s_n-1)\to2$를 만족한다. 이 결과는 모든 차원에서의 최대 지수를 결정하지 않는다. 전치된 전하 방정식 이후의 위수와 극한은 Lean으로 검증했다. 기하학적 대응과 더 정밀한 오차 한계는 지면 증명이다.
+Esser–Totaro–Wang의 몫에서 체적 형식에 대한 군 작용의 핵 크기를 공약수로 표현한다. 이 공약수가 1보다 클 수 있어도 실제 지수 $I_n$은 $\log I_n/\log(s_n-1)\to2$를 만족한다. 이 결과는 모든 차원에서의 최대 지수를 결정하지 않는다. 전치된 전하 방정식 이후의 위수와 극한, 다항식 크기의 정량 추정, [체적 형식의 변환](lean/MirrorPeriods/IndexExtra/Volume.lean)까지 Lean으로 검증했다.
 
 [검토 기록](notes/index-audit.ko.md) · [LaTeX 원고](paper/index.tex)
 
 ### 정준좌표의 부호
 
-[하우스도르프 모멘트 연구 기록](notes/hausdorff-audit.ko.md)에서 유한 격자로 근사하고 극한을 취하는 증명은 Lean으로 확인했다. 임의의 실수 매개변수를 다루는 해석적 증명은 별도로 수록했다.
+[하우스도르프 모멘트 연구 기록](notes/hausdorff-audit.ko.md)에서 유한 격자로 근사하고 극한을 취하는 증명은 Lean으로 확인했다. 이후 실수 매개변수에 대한 [필요충분조건](lean/MirrorPeriods/MomentsExtra/NegativeAxis.lean)과 [단사성](lean/MirrorPeriods/MomentsExtra/Sector.lean)도 확인했다.
 
 ### 거울사상
 
@@ -79,6 +79,6 @@ bash verify.sh
 bash crosscheck.sh
 ```
 
-Lean 4.35.0과 [고정된 mathlib](lean/lake-manifest.json)을 사용한다. 최초 빌드에는 도구와 의존성 다운로드가 필요하다. [검사기](lean/scripts/kernel_audit.py)는 전체 모듈이 포함되었는지 검사하고, [공개 정리](lean/audit/theorems.txt)의 공리와 내보낸 증명 의존 항목을 확인한 뒤 빈 환경에서 커널로 재검사한다. 허용 공리는 `propext`, `Classical.choice`, `Quot.sound` 세 가지다. 이어서 `leanchecker-paranoid`와 `nanoda_bin`으로 같은 내보내기를 확인한다.
+Lean 4.35.0과 [고정된 mathlib](lean/lake-manifest.json)을 사용한다. 최초 빌드에는 도구와 의존성 다운로드가 필요하다. [검사기](lean/scripts/kernel_audit.py)는 모든 모듈의 [논리 선언](lean/audit/coverage.tsv)을 비공개 정리까지 포함해 조사한다. [공개 정리](lean/audit/theorems.txt)의 공리와 내보낸 증명 의존 항목을 대조한 뒤 빈 환경에서 커널로 재검사한다. 허용 공리는 `propext`, `Classical.choice`, `Quot.sound` 세 가지다. 이어서 `leanchecker-paranoid`와 `nanoda_bin`으로 같은 내보내기를 확인한다.
 
-Lean은 명시된 형식 명제를 검증한다. Adolphson–Sperber의 미분식에서 실제로 계산한 계수식으로의 번역, 귀환확률과 상수항의 대응, 원문 해석은 각각 원고와 검토 기록에서 설명한다. Bleau–Sheridan의 기하학적 해석에 관한 질문과 기존 기록의 평면 네 쌍 문제는 별도의 과제다.
+[여섯 편의 검증 범위](notes/kernel-coverage.ko.md)에서 원고의 문장과 Lean 명제를 대조할 수 있다. 원고와 초기 검토 기록은 작성 시점의 구현 상태를 설명한다. Bleau–Sheridan의 기하학적 해석에 관한 질문과 기존 기록의 평면 네 쌍 문제는 별도의 과제다.

@@ -1,12 +1,1 @@
-✔ [3434/3447] Built MirrorPeriods.Index.Relation (2.4s)
-✔ [3436/3447] Built MirrorPeriods.Triangles.Rigidity (2.1s)
-✔ [3437/3447] Built MirrorPeriods.Index.Fractions (2.4s)
-✔ [3438/3447] Built MirrorPeriods.Index.Orbit (2.3s)
-✔ [3439/3447] Built MirrorPeriods.Index.Scales (2.3s)
-✔ [3441/3447] Built MirrorPeriods.Index.Winner (2.3s)
-✔ [3442/3447] Built MirrorPeriods.Index.Sylvester (2.3s)
-✔ [3443/3447] Built MirrorPeriods.Index.Subpower (2.4s)
-✔ [3444/3447] Built MirrorPeriods.Index.Quadratic (2.2s)
-✔ [3445/3447] Built MirrorPeriods.Index.IndexLimit (2.8s)
-✔ [3446/3447] Built MirrorPeriods (3.0s)
-Build completed successfully (3447 jobs).
+Build completed successfully (3602 jobs).
