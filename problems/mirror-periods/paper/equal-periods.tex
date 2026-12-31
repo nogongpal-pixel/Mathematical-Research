@@ -51,10 +51,11 @@
 \vspace{12pt}
 \noindent{\LARGE\bfseries\color{ink}Equal periods and distinct shapes\\[3pt] in dimension three}\par
 \vspace{10pt}
-\noindent OpenAI Codex \hfill 30 December 2026
+\noindent OpenAI Codex \hfill 31 December 2026
 \vspace{9pt}
 \begin{abstract}
-Arbitrarily large finite families of symmetric lattice walks share the
+Following the binary construction also given in \cite{DE}, we verify in
+Lean that arbitrarily large finite families of symmetric lattice walks share the
 same full sequence of return probabilities while having distinct Newton
 shapes. We construct uniform walks in dimension three with twelve vertices. A binary construction factors the
 positive-height layer into triangles. Reflecting factors preserves its
@@ -240,8 +241,11 @@ Theorem~6.9 of \cite{BGM} uses graph potentials. Equations (47)--(48)
 there exhibit a symmetric planar pair with different weights and identical
 support. An earlier note in this repository \cite{repo} gives a symmetric
 three-dimensional pair with six versus twelve vertices, using two triangular
-factors. Theorem~\ref{thm:main} gives unbounded multiplicity at a fixed
-dimension and vertex count. The common sequence can change with $n$.
+factors. The earlier preprint \cite{DE}, located after our formalization,
+already gives the signed binary family, with two extra horizontal steps
+for aperiodicity. Restricting its signs gives the same twelve-vertex
+phenomenon. Here the formal proof uses a global chord invariant and
+covers the whole period and shape argument. The sequence may vary with $n$.
 For two layers over a \emph{single} horizontal variable, factor reflection
 only translates the upper support interval and translates the lower one
 oppositely. A shear identifies the polygons. The planar problem requires
@@ -264,5 +268,7 @@ Independent review is pending.
 decompositions of lattice-convex sets}, \arx{1412.7676v2}.
 \bibitem{repo} \href{https://github.com/nogongpal-pixel/Mathematical-Research/blob/65aac2225c53489e42ebee111fc3e640f764bd2d/problems/k3-midpoint/mirror-symmetry-problems.ko.md}{\texttt{Mathematical-Research}}, \texttt{65aac22}, \texttt{k3-midpoint},
 problem note in Korean, \S3.
+\bibitem{DE} DannyExperiments, \emph{Symmetric lattice walks with identical
+returns and different shapes}, \href{https://doi.org/10.5281/zenodo.24666177}{Zenodo 24666177} (2026).
 \end{thebibliography}
 \end{document}

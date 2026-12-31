@@ -49,7 +49,7 @@ $$
 
 [Krattenthaler–Rivoal 2012](https://doi.org/10.1017/S1446788712000122)의 명시적 추측에 대한 판정이다. [Roth–Ruscheweyh–Salinas](https://arxiv.org/abs/0802.2475v1) 정리 1.5–1.6의 변환 비, [Sugawa–Wang](https://arxiv.org/abs/2411.04345v1) 보조정리 2.3의 Pick 판정법과 [Dunkl](https://arxiv.org/abs/1304.6671v1) 정리 1의 베타변수 곱 밀도 전개는 인접 결과다. 정준좌표와 역함수를 구분하고 기하급수에 대한 가중 변환의 지수화까지 비교했다.
 
-여섯 arXiv 검색식 `KRpick`, `KRanalytic`, `KRauthors`, `KRmoments`, `KRbeta`, `KRcoordinate`에서 버전 ID 중복을 제거한 282건의 제목과 초록을 선별했다. Crossref와 Semantic Scholar의 인용 정보도 보조적으로 확인했다. 이 범위에서 추측 1.9의 선행 완전 증명은 확인하지 못했다. 외부 심사, 모든 언어와 매체의 선행 연구 포괄, 우선권 판정은 이루어지지 않았다.
+여섯 arXiv 검색식 `KRpick`, `KRanalytic`, `KRauthors`, `KRmoments`, `KRbeta`, `KRcoordinate`에서 버전 ID 중복을 제거한 282건의 제목과 초록을 선별했다. Crossref와 Semantic Scholar의 인용 정보도 보조적으로 확인했다. 이후 arXiv 밖의 자료까지 넓혀 2026-12-29 공개된 [S. Pineda Montoya의 원고](https://aixiv.online/abs/2612.12004)를 확인했다. 정리 A와 따름정리 2.9에 같은 부호 결론과 소행렬식의 양성이 있다. §§12–13은 거듭제곱 범위와 일반 매개변수까지 다룬다. 원고의 추측 1.10, 1.8, 1.9는 각각 Krattenthaler–Rivoal arXiv판의 1.9, 1.7, 1.8에 대응한다. 해당 원고의 식 (1.5)에서 $Q$는 여기서 쓰는 $Q_1$을 $C_{\mathbf N}$으로 나눈 값이다. 이 비교에 따라 이 연구의 주된 기여는 별개의 유한 격자 증명과 그 형식화로 분류했다. 외부 심사, 모든 언어와 매체의 선행 연구 포괄, 우선권 판정은 이루어지지 않았다.
 
 | 확인한 원문 | PDF SHA-256 |
 |---|---|

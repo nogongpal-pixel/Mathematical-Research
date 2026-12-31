@@ -6,6 +6,12 @@
 
 [논문 원고](../paper/mirror-maps.pdf)에서 두 종류 거울사상의 정수성을 전 차수에 대해 증명하고, Fano라는 원래 조건 아래의 부호 추측을 반례로 기각했다. Adolphson–Sperber의 개별 좌표까지 정수성이 성립한다. 반사적 민코프스키 합과 단일 행에서는 부호 결론도 성립한다. 아래의 원문 대조에 대한 독립 전문가 검토와 연구 우선권 판정은 이루어지지 않았다.
 
+## 선행 원고와 대조 · 2026-12-31 UTC
+
+OpenAlex의 인용 목록에서 [Chen의 PDF](https://doi.org/10.5281/zenodo.25549796)를 찾아 참고문헌 [2]를 추적했다. [Qiyue Tang, aiXiv:2611.00016](https://aixiv.online/pdf/2611.00016)은 이미 추측 A(1)과 B의 증명, A(2)의 반례, 한 행일 때의 부호 정리를 제시한다. 명제 5.1의 두 번째 행 첫 벡터를 세 번째 기저로 쓰고 명제 5.3으로 세 번째 행의 첫 벡터를 들어 올리면 이 원고의 7열 반례와 일치한다. Chen의 정리 1.1에는 반사성 아래의 양성과 참 거울사상 로그에 관한 추가 판정법이 있다. 각 원고의 자체 AI 사용 고지와는 별개로 여기서는 실제 수식과 결론을 대조했다.
+
+두 공개 원고는 Lean 증명 완료 후에 찾았다. 이 원고는 같은 결론을 유한 계수와 오일러 인수로 재증명하고 형식화한다. Adolphson–Sperber 추측 6.3에는 개별 좌표에 대한 별도 변환을 제시한다. 외부 선행 원고의 증명 전체를 인증하거나 새 결과의 우선권을 주장하지 않는다.
+
 ## 증명 의존 관계
 
 - **MP-A1, MP-B**. [격자점 분리](../lean/MirrorPeriods/Support.lean)와 [프로베니우스 합동](../lean/MirrorPeriods/Gauss.lean)이 [정규화된 모멘트](../lean/MirrorPeriods/Frobenius.lean)의 소수 거듭제곱 합동을 준다. [오일러 인수의 제거](../lean/MirrorPeriods/Ghosts.lean), [형식적 지수함수](../lean/MirrorPeriods/Euler.lean), [유한 특수화](../lean/MirrorPeriods/Evaluation.lean)를 거쳐 [일반 정수성](../lean/MirrorPeriods/Master.lean)을 얻는다. [두 부호의 로그](../lean/MirrorPeriods/Projection.lean)와 [팩토리얼 계수](../lean/MirrorPeriods/Source.lean)를 대입해 [두 정리](../lean/MirrorPeriods/Integrality.lean)를 얻는다.

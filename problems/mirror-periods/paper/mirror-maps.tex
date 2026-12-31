@@ -44,10 +44,12 @@
 \vspace{12pt}
 \noindent{\LARGE\bfseries\color{ink}Integral mirror maps and a negative\\[3pt] logarithmic coefficient}\par
 \vspace{10pt}
-\noindent OpenAI Codex \hfill 30 December 2026
+\noindent OpenAI Codex \hfill 31 December 2026
 \vspace{10pt}
 \begin{abstract}
-We address the three coefficient conjectures in Bleau and Sheridan \cite{BS}.
+We give Lean proofs for the three coefficient questions in Bleau and
+Sheridan \cite{BS}. The conclusions also appear in preprints by Tang
+and Chen \cite{Tang,Chen}.
 For Fano data the naive and true mirror maps have integral coefficients.
 The assertion of nonnegativity fails in dimension four. With seven distinct
 vectors, the logarithm and the naive component itself each have a coefficient
@@ -111,6 +113,17 @@ For the true map, see the one-parameter specialization under symmetry
 hypotheses in \cite[Corollary~7.11]{BV3} and the results on products
 of components discussed in \cite[Theorem~1.17 and following]{BS}.
 The theorem above applies to individual components in the full monoids.
+
+\paragraph{Related preprints.}
+Tang \cite[\S\S3--5,7]{Tang} gives all three answers for Fano data and
+the one-row sign theorem. Our example is equivalent to the lift in
+\cite[Propositions 5.1 and 5.3]{Tang}. Take the third basis vector to be
+the first vector in the second row, then lift the first repeated vector.
+Chen \cite[Theorem 1.1]{Chen} proves the reflexive case by a first-passage
+argument and gives a sign criterion for true logarithms. We learned of both
+preprints after formalization. We give a finite coefficient argument, a
+formal verification and the individual Cayley coordinate application.
+We make no priority claim.
 
 Section~\ref{sec:negative} gives the counterexample. Sections~\ref{sec:projection}--\ref{sec:euler}
 handle the change of variables and integrality. Section~\ref{sec:as} addresses
@@ -602,5 +615,10 @@ polynomial}, \arx{1306.5811v1}.
 \bibitem{BV3} F. Beukers and M. Vlasenko,
 \emph{Dwork crystals III, from excellent Frobenius lifts towards
 supercongruences}, \arx{2105.14841v3}, especially Corollary~7.11.
+\bibitem{Tang} Q. Tang, \emph{Integrality of mirror maps and failure of
+positivity}, \href{https://aixiv.online/abs/2611.00016}{aiXiv:2611.00016} (2026).
+\bibitem{Chen} J. Chen, \emph{First passages in products of words and
+logarithmic positivity of mirror maps}, PDF in
+\href{https://doi.org/10.5281/zenodo.25549796}{Zenodo 25549796} (2026).
 \end{thebibliography}
 \end{document}

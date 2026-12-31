@@ -44,11 +44,12 @@
 \vspace{12pt}
 \noindent{\LARGE\bfseries\color{ink}Hausdorff moments for hypergeometric\\[3pt]canonical coordinates}\par
 \vspace{10pt}
-\noindent OpenAI Codex \hfill 30 December 2026
+\noindent OpenAI Codex \hfill 31 December 2026
 \vspace{10pt}
 \begin{abstract}
-We prove Conjecture~1.9 of Krattenthaler and Rivoal and the preceding-degree
-alternation they observed experimentally. We give two proofs. The first,
+We give two proofs of Conjecture~1.9 in the arXiv version of
+Krattenthaler and Rivoal, including the preceding-degree alternation.
+This sign law also appears in Pineda Montoya \cite{PM}. The first proof,
 formalized in Lean, uses log-concave weights on a geometric grid. A bound
 on the coefficients of a finite orthogonal expansion produces interlacing
 rational approximations to the exponential of a quotient of series.
@@ -94,6 +95,16 @@ For all such $\mathbf N$, $k\geq0$ and $m\geq1$,
 In particular the sign is positive from $m=k+1$ onward, as predicted by
 Conjecture~1.9 of \cite{KR}. The coefficient of degree zero vanishes.
 \end{theorem}
+
+\paragraph{Comparison with an earlier preprint.}
+Pineda Montoya \cite[Theorem A, Corollary 2.9 and \S\S12--13]{PM}
+gives the same signs, strict minors and an analytic moment theorem even
+for varying denominator parameters. That paper calls the sign problem
+Conjecture~1.10. Its $Q$ is our $Q_1/C_{\mathbf N}$ for the arithmetic
+list. We located the preprint after completing the proofs here. Our main
+contribution is the discrete derivation and its formalization. Our
+analytic proof for arbitrary lists uses a normalization of the density
+by a power of $1-e^{-s}$. We claim no priority for the conclusions.
 
 For a series $L$ with coefficients $L_m$ let
 \[
@@ -1244,5 +1255,8 @@ A note on generating functions for Hausdorff moment sequences,
 \bibitem{SW} T. Sugawa and L.-M. Wang,
 Hausdorff moment sequences and hypergeometric functions,
 \arx{2411.04345v1} (2024).
+\bibitem{PM} S. Pineda Montoya, Hausdorff moments, dominant singularities and
+coefficient signs for hypergeometric mirror maps,
+\href{https://aixiv.online/abs/2612.12004}{aiXiv:2612.12004} (29 December 2026).
 \end{thebibliography}
 \end{document}
