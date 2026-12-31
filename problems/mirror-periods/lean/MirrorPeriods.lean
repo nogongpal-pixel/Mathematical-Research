@@ -1,17 +1,14 @@
 module
 
-public import MirrorPeriods.Absolute.Facet
 public import MirrorPeriods.Absolute.Box
-public import MirrorPeriods.Walk.Planar
-
-public import MirrorPeriods.TrianglesExtra.Colors
-public import MirrorPeriods.Triangles.Rigidity
-public import MirrorPeriods.IndexExtra.Lattice
-public import MirrorPeriods.IndexExtra.Quantitative
-public import MirrorPeriods.SunsetExtra.Dimension
+public import MirrorPeriods.Absolute.Facet
+public import MirrorPeriods.IndexExtra.IndexTheorem
 public import MirrorPeriods.MomentsExtra.Hankel
-public import MirrorPeriods.IndexExtra.Gluing
-public import MirrorPeriods.IndexExtra.KrullDimension
+public import MirrorPeriods.SunsetExtra.AmbientDesc
+public import MirrorPeriods.SunsetExtra.AmbientMatch
+public import MirrorPeriods.SunsetExtra.Dimension
 public import MirrorPeriods.SunsetExtra.PrimaryWeight
-public import MirrorPeriods.TrianglesExtra.Candidates
-public import MirrorPeriods.SunsetExtra.AmbientSeries
+public import MirrorPeriods.SunsetExtra.ReflectionHalf
+public import MirrorPeriods.TrianglesExtra.Colors
+public import MirrorPeriods.TrianglesExtra.Enumeration
+public import MirrorPeriods.Walk.Planar
