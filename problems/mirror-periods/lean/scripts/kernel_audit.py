@@ -144,7 +144,7 @@ def discover():
 
 def check_axioms(names):
     src = AUDIT / "Axioms.lean"
-    src.write_text("import MirrorPeriods\nset_option pp.width 100000\n" +
+    src.write_text("import MirrorPeriods\n" +
                    "".join(f"#print axioms {n}\n" for n in names))
     run("axioms.log", "lake", "env", "lean", str(src))
     seen = []
