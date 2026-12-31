@@ -194,6 +194,7 @@
 'MirrorPeriods.Index.B.eq_2' depends on axioms: [propext]
 'MirrorPeriods.Index.B.eq_def' depends on axioms: [propext]
 'MirrorPeriods.Index.B_append' depends on axioms: [propext, Quot.sound]
+'MirrorPeriods.Index.B_single' depends on axioms: [propext, Quot.sound]
 'MirrorPeriods.Index.Bounds.P' does not depend on any axioms
 'MirrorPeriods.Index.Bounds.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Index.Bounds.backward' does not depend on any axioms
@@ -207,6 +208,7 @@
 'MirrorPeriods.Index.Bounds.upper'' does not depend on any axioms
 'MirrorPeriods.Index.Bounds.w' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Index.Bounds.weaken' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorPeriods.Index.Clears.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Index.Congr.E' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Index.Congr.back' does not depend on any axioms
 'MirrorPeriods.Index.Congr.fold' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -215,7 +217,13 @@
 'MirrorPeriods.Index.Congr.prod' does not depend on any axioms
 'MirrorPeriods.Index.Congr.step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Index.E.eq_1' depends on axioms: [propext]
+'MirrorPeriods.Index.E_U' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Index.E_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorPeriods.Index.F.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorPeriods.Index.F.eq_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorPeriods.Index.F.eq_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorPeriods.Index.F_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorPeriods.Index.F_value' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Index.Feasible.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Index.Feasible.square' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Index.Fits.Apos' depends on axioms: [propext]
@@ -237,6 +245,7 @@
 'MirrorPeriods.Index.Fits.step_size' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Index.Fits.sub' depends on axioms: [propext]
 'MirrorPeriods.Index.Fits.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorPeriods.Index.P_v' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Index.Row.b.eq_1' does not depend on any axioms
 'MirrorPeriods.Index.Row.m.eq_1' does not depend on any axioms
 'MirrorPeriods.Index.Row.mk.inj' does not depend on any axioms
@@ -245,20 +254,38 @@
 'MirrorPeriods.Index.State.mk.inj' does not depend on any axioms
 'MirrorPeriods.Index.State.mk.injEq' depends on axioms: [propext]
 'MirrorPeriods.Index.State.mk.sizeOf_spec' does not depend on any axioms
+'MirrorPeriods.Index.T.eq_1' depends on axioms: [propext]
+'MirrorPeriods.Index.T.eq_2' depends on axioms: [propext]
+'MirrorPeriods.Index.T.eq_def' depends on axioms: [propext]
+'MirrorPeriods.Index.T_append' depends on axioms: [propext, Quot.sound]
+'MirrorPeriods.Index.U.eq_1' depends on axioms: [propext]
+'MirrorPeriods.Index.U_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Index.alternating_m' depends on axioms: [propext, Quot.sound]
 'MirrorPeriods.Index.bPrime.eq_1' depends on axioms: [propext]
+'MirrorPeriods.Index.b_U' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Index.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorPeriods.Index.character_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorPeriods.Index.charges.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorPeriods.Index.charges.eq_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorPeriods.Index.charges.eq_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorPeriods.Index.clear_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorPeriods.Index.clears_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Index.constant.eq_1' does not depend on any axioms
 'MirrorPeriods.Index.count.eq_1' does not depend on any axioms
 'MirrorPeriods.Index.data.eq_1' depends on axioms: [propext]
+'MirrorPeriods.Index.defect.eq_1' depends on axioms: [propext]
 'MirrorPeriods.Index.defect_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorPeriods.Index.denominator_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorPeriods.Index.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Index.div_mod' depends on axioms: [propext]
 'MirrorPeriods.Index.divides_alt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Index.divides_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Index.divisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorPeriods.Index.double_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Index.even.eq_1' does not depend on any axioms
 'MirrorPeriods.Index.even_length' depends on axioms: [propext, Quot.sound]
 'MirrorPeriods.Index.even_pair' depends on axioms: [propext]
+'MirrorPeriods.Index.even_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Index.exactState.eq_1' depends on axioms: [propext]
 'MirrorPeriods.Index.exact_succ' depends on axioms: [propext, Quot.sound]
 'MirrorPeriods.Index.exponents.eq_1' depends on axioms: [propext]
@@ -269,8 +296,13 @@
 'MirrorPeriods.Index.factor_892' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Index.fits_even' depends on axioms: [propext]
 'MirrorPeriods.Index.fits_odd' depends on axioms: [propext]
+'MirrorPeriods.Index.four_losses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorPeriods.Index.gcd_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Index.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorPeriods.Index.index.eq_1' depends on axioms: [propext]
 'MirrorPeriods.Index.index_mul' depends on axioms: [propext, Quot.sound]
+'MirrorPeriods.Index.index_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorPeriods.Index.index_smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Index.initial.eq_1' does not depend on any axioms
 'MirrorPeriods.Index.initial_cases' depends on axioms: [propext]
 'MirrorPeriods.Index.input_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -281,16 +313,30 @@
 'MirrorPeriods.Index.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Index.integral_b' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Index.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorPeriods.Index.loop.eq_1' depends on axioms: [propext]
+'MirrorPeriods.Index.loop_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorPeriods.Index.loop_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorPeriods.Index.loop_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorPeriods.Index.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Index.mPrime.eq_1' depends on axioms: [propext]
 'MirrorPeriods.Index.m_formula' depends on axioms: [propext, Quot.sound]
+'MirrorPeriods.Index.m_loop' depends on axioms: [propext, Quot.sound]
+'MirrorPeriods.Index.m_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Index.machine.eq_1' depends on axioms: [propext]
 'MirrorPeriods.Index.machine_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorPeriods.Index.mem_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorPeriods.Index.mirrorCharges.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorPeriods.Index.mirror_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorPeriods.Index.multiplier.eq_1' does not depend on any axioms
+'MirrorPeriods.Index.multiplier_pos' depends on axioms: [propext]
 'MirrorPeriods.Index.next.eq_1' does not depend on any axioms
 'MirrorPeriods.Index.next_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Index.not_conjecture_7_4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Index.odd.eq_1' does not depend on any axioms
 'MirrorPeriods.Index.pair.eq_1' depends on axioms: [propext]
 'MirrorPeriods.Index.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorPeriods.Index.product_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorPeriods.Index.quotient_order' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Index.readWord.eq_1' depends on axioms: [propext]
 'MirrorPeriods.Index.read_exponents' depends on axioms: [propext, Quot.sound]
 'MirrorPeriods.Index.read_fold' depends on axioms: [propext, Quot.sound]
@@ -298,6 +344,7 @@
 'MirrorPeriods.Index.read_word' depends on axioms: [propext, Quot.sound]
 'MirrorPeriods.Index.recover_divisor' depends on axioms: [propext]
 'MirrorPeriods.Index.reduce.eq_1' does not depend on any axioms
+'MirrorPeriods.Index.root.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Index.row.eq_1' does not depend on any axioms
 'MirrorPeriods.Index.row_cases' depends on axioms: [propext]
 'MirrorPeriods.Index.row_den' depends on axioms: [propext]
@@ -306,6 +353,7 @@
 'MirrorPeriods.Index.short_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Index.small_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Index.startX.eq_1' does not depend on any axioms
+'MirrorPeriods.Index.start_identity' depends on axioms: [propext]
 'MirrorPeriods.Index.state_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Index.step.eq_1' depends on axioms: [propext]
 'MirrorPeriods.Index.step_one' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -318,7 +366,11 @@
 'MirrorPeriods.Index.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Index.two_step_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Index.two_steps' depends on axioms: [propext, Quot.sound]
+'MirrorPeriods.Index.vPrime.eq_1' depends on axioms: [propext]
+'MirrorPeriods.Index.w.eq_1' depends on axioms: [propext]
+'MirrorPeriods.Index.w_pair' depends on axioms: [propext, Quot.sound]
 'MirrorPeriods.Index.word.eq_1' depends on axioms: [propext]
+'MirrorPeriods.Index.word_succ' depends on axioms: [propext, Quot.sound]
 'MirrorPeriods.Lattice.Fano.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Lattice.Fano.convex' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MirrorPeriods.Lattice.Fano.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
