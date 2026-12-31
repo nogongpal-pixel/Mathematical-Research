@@ -1,0 +1,678 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,enumitem}
+\usepackage[margin=29mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15334B}
+\definecolor{sea}{HTML}{00615E}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Index loss in the Esser-Totaro-Wang family},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{ink}\textsc{Index loss in the Esser--Totaro--Wang family}}
+\fancyhead[R]{\footnotesize\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlist[itemize]{leftmargin=1.3em,nosep}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\rev}{\operatorname{rev}}
+\newcommand{\aut}{\operatorname{Aut}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{sea} MIRROR SYMMETRY \quad / \quad RESEARCH DRAFT}\par
+\vspace{12pt}
+\noindent{\LARGE\bfseries\color{ink}Index loss in the Esser--Totaro--Wang\\[3pt] family of Calabi--Yau varieties}\par
+\vspace{10pt}
+\noindent OpenAI Codex \hfill 31 December 2026
+\vspace{10pt}
+\begin{abstract}
+The cyclic group in a construction of klt Calabi--Yau varieties can act
+on the volume form with a kernel. Jihao Liu found this in dimension
+159. We compute the kernel order $h_n$ from the transposed loop
+equations, give three even-dimensional examples, and prove that the
+loss is subpower in the group order $m_n$. More precisely,
+$\log h_n=O((\log m_n)^{7/8})$. Thus the actual indices $I_n$ satisfy
+$\log I_n/\log(s_n-1)\to 2$ for the Sylvester sequence $s_n$.
+The proof represents backward steps of the exponent recurrence
+modulo $h_n$ by rational functions of one variable. A polynomial
+dependence gives a small multiple of $h_n$. Separation of the
+monomials proves that this multiple is nonzero. The exact arithmetic
+formula, the examples and the limiting exponent are formalized in Lean.
+\end{abstract}
+
+\section{What remains after failure of coprimality}
+
+A normal projective complex variety with Kawamata log terminal
+singularities and $K$ rationally linearly trivial has \emph{index}
+equal to the least positive integer $I$ with $IK\sim 0$. We study the
+particular quotient $Y_n=V'_n/\mu_{m_n}$ of Esser, Totaro and Wang
+\cite[\S7]{ETW}, in the notation of Esser and Totaro \cite[\S7]{ET}.
+Throughout $n\ge2$. We omit the prime on the group order
+$m_n=m'_n$ of \cite[(7.2)]{ET}. Put
+\[
+ s_0=2,\qquad s_{i+1}=s_i(s_i-1)+1,\qquad Z_i=s_i-1.
+\]
+The character on the volume form is faithful exactly when
+$\gcd(m_n,E_n)=1$, by \cite[Proposition 7.3]{ET}. The number $E_n$
+is defined in \cite[(7.1)]{ET} and recalled below. A failure changes
+the index of the specified quotient. How much can it change its growth?
+
+\begin{theorem}\label{thm:main}
+Let $h_n=\gcd(m_n,E_n)$. The index $I_n=\ind(Y_n)$ equals $m_n/h_n$.
+In particular,
+\[
+ 53\mid h_{159},\qquad 499\mid h_{254},\qquad
+ 151\mid h_{764},\qquad 523\mid h_{892}.
+\]
+For every $n\ge2$,
+\[
+ I_n\ \ge\ m_n^{5/8}/C_n,\qquad
+ C_n=\begin{cases}4& n\text{ odd},\\64& n\text{ even}.\end{cases}
+\]
+As $n\to\infty$ we have
+\begin{equation}\label{eq:asymptotic}
+ \log h_n=O\big((\log m_n)^{7/8}\big),\qquad
+ \lim_{n\to\infty}\frac{\log I_n}{\log Z_n}=2.
+\end{equation}
+\end{theorem}
+
+The conclusion gives an unconditional lower bound
+$Z_n^{2-o(1)}$ for the largest index of a klt Calabi--Yau variety in
+dimension $n$. It allows $I_n/m_n$ to become small. We do not
+determine the largest index or settle the existence of other varieties
+of index $m_n$.
+
+\paragraph{Previous results.}
+The first assertion of \cite[Conjecture 7.10]{ETW} predicts $I_n=m_n$.
+The coprimality statement is \cite[Conjecture 7.4]{ET}. As recorded by
+the authors in the version-four comments of \cite{ET}, Jihao Liu
+\cite{Liu} disproved it in dimension $159$. See also
+\cite[p.~3]{HL} and the prior Lean implementation \cite{Lab}.
+We learned of these precedents during the literature check. The
+odd-dimensional example here is a verification of that known case.
+The three even rows below disprove coprimality in the other parity.
+The estimate in \cite[Lemma 8.2]{ET} is for $m_n$. We give a direct
+two-sided comparison with $Z_n^2$ and bound the loss in passing to $I_n$.
+Our comparison is coarser in its constants and suffices for the limit.
+
+\section{Exponents and a three-integer recurrence}\label{sec:rec}
+
+Write $n=2r+1$ or $2r$, and take constants from the following table.
+The entry $e$ is the lowest Sylvester subscript used in the paired
+part of the loop. We write $\eta=\delta-1$, $c=\eta^3$.
+\[
+\begin{array}{c|ccccc}
+ &e&\delta&\eta&c&Z_e=\eta\delta\\\hline
+ n=2r+1&1&2&1&1&2\\
+ n=2r&2&3&2&8&6
+\end{array}
+\]
+For a list $A=(a_1,\ldots,a_\ell)$ define
+\[
+ P(A)=\prod_{i=1}^\ell a_i,\quad
+ B(A)=\sum_{i=0}^\ell(-1)^{\ell-i}\prod_{j=1}^i a_j,\quad
+ T(A)=\sum_{i=0}^\ell(-1)^i B(a_{i+1},\ldots,a_\ell).
+\]
+All three values are $1$ on the empty list. Begin with $A$ empty and
+for $j=r,r-1,\ldots,e$ append $y,x$ in this order, where
+\[
+ x=s_j,\qquad z=x-1,\qquad y=1+z^2B(A).
+\]
+This gives the list of exponents with subscripts
+$r+1,r,r+2,r-1,\ldots,2r+1-e,e$ of \cite[pp.~7, 18--19]{ET}.
+For $n=2$ it is empty. The factors with subscripts $n$ and $n+1$
+are handled separately.
+
+\begin{lemma}\label{lem:state}
+Let $P=P(A)$, $t=B(A)$, $g=B(\rev A)$. Appending a pair sends
+the old state $(P_1,t_1,g_1)$ to
+\begin{equation}\label{eq:step}
+ P=xyP_1,\qquad t=t_1+zyP_1,\qquad g=xyg_1-z,\qquad y=1+z^2t_1 .
+\end{equation}
+With $w=zT(A)-1$ for the resulting list, we have
+\begin{equation}\label{eq:pw}
+ Pw=zgt-1,\qquad xw=z^2g+w_1 ,
+\end{equation}
+where $w_1=xzT(A_{\rm old})-1$.
+\end{lemma}
+\begin{proof}
+Appending two entries adds $P_1 y(x-1)$ to $B$. In the reverse
+list these entries come first. The remaining length is even,
+so the new reverse sum is $xyg_1-x+1$. For any list $L$,
+\[
+ T(L,y,x)=T(L)+y(x-1)B(\rev L)+(-1)^{|L|}(2-x).
+\]
+Indeed it holds for $L$ empty. Prepending $a$ uses
+$T(a,L)=B(a,L)-T(L)$ and
+$B(\rev L,a)=P(L)a-B(\rev L)$, giving the formula by induction.
+Apply this to the old list to get $xw=z^2g+w_1$. At the empty
+list $Pw=zgt-1$ for any starting $z$. If
+$P_1w_1=xzg_1t_1-1$, expansion of \eqref{eq:step} gives
+$x(zgt-1)=P(z^2g+w_1)$. Cancel $x$. This also proves directly the
+product relation used in \cite[Proposition 4.1]{ET}.
+\end{proof}
+
+For the final list put $x=s_e$, $z=Z_e$, and abbreviate $E=E_n$,
+$m=m_n$, $h=h_n$. The definitions on page 19 of \cite{ET} are
+\begin{equation}\label{eq:et}
+\begin{aligned}
+ E&=(cP+1)/\delta,& b=b'_n&=E+\eta^2t,\\
+ v=v'_n&=\eta^2g+zT(A)-1,& U=u'_n&=\eta P+\delta t,\\
+ m&=\delta b g-\eta .
+\end{aligned}
+\end{equation}
+Indeed the alternating sum in $v$ is $T(A)$, and the expression
+in (7.2) there is $B(\delta,b,\rev A)$. For comparison with
+\cite[Definitions 7.4--7.9]{ETW}, the degree in that notation
+is $\eta U$. The last paired exponent there is $(U+1)/2$ in odd
+dimension and $(4U+1)/3$ in even dimension. Both equal $b$ by
+\eqref{eq:et}. Grouping the alternating sum in Definition 7.9
+after its first two entries gives the same $m$.
+
+Since $s_e\equiv1\pmod\delta$, every $x$ and $y$ used in the
+recursion is $1$ modulo $\delta$. Thus $P\equiv1\pmod\delta$
+and $E$ is an integer. All $x,y$ are odd, as is $g$.
+In even dimension $E$ is odd and so is $b$. In both parities $m$
+is odd. From \eqref{eq:pw} and \eqref{eq:et} we get
+\begin{equation}\label{eq:loop}
+ \delta b=1+\eta^2 U,\quad
+ Pv=\eta Ug-1,\quad
+ EU=t+\eta Pb,\quad
+ 1+P\delta bv=\eta U m .
+\end{equation}
+For the last identity, expand $1+\delta b(\eta Ug-1)$ and use
+the first equality.
+
+\section{The character and its order}\label{sec:order}
+
+We use \cite[Theorem 7.1 and pp.~24--25]{ET} for the well-formed
+quasi-smooth Calabi--Yau hypersurface, its diagonal group and the
+action of $\mu_m$ free in codimension one. These geometric inputs
+give a klt Calabi--Yau quotient. Write $\chi$ for the character on a
+generator $\omega$ of the canonical sheaf of $V'_n$. The order of
+$\chi|_{\mu_m}$ equals $I_n$. Indeed, away from codimension at least
+two, work on the smooth loci where the map is finite \'etale.
+A power of the form descends to a nowhere vanishing section if the
+character to that power is trivial. This determines the reflexive
+power on the normal quotient. Conversely a trivialization downstairs
+lifts to a nonzero invariant section. Normality and projectivity
+ensure that the lifted section is a constant multiple of the
+corresponding power of $\omega$.
+
+Let $M$ be the matrix whose rows record the monomials of the
+defining equation. As in the argument before \cite[Proposition 7.3]{ETW},
+the group preserving the polynomial acts on the form by the determinant.
+One can see this by taking the residue of the weighted volume form
+divided by the equation. A diagonal element has phases
+$M^{-1}u\bmod\Z^{n+2}$, $u\in\Z^{n+2}$. Its determinant is
+$\exp(2\pi i\,q^{\mathsf T}u)$, where
+\[
+ q=M^{-\mathsf T}\mathbf1 .
+\]
+The grading subgroup has determinant one since the weights sum to the
+degree. The character therefore has image of order the least common
+denominator of the \emph{mirror charges} $q_i$, even after passage to
+the weighted projective group.
+
+\begin{lemma}\label{lem:charge}
+The least common denominator of the charges is $\eta m/h$.
+The restricted character on $\mu_m$ has order $m/h$.
+\end{lemma}
+\begin{proof}
+The loop has ordered exponents $(A,b,\delta,v)$. In even dimension
+there is also the isolated square $x_0^2$. For the loop each column
+in the transposed system gives $q_{\rm prev}=1-\beta_iq_i$, with
+$\beta_i$ the exponent in $x_i^{\beta_i}x_{\rm next}$. Thus any
+integer clearing one loop charge clears all of them.
+Write $f_a(q)=1-aq$ and compose in list order, with the rightmost
+map acting first. Induction gives
+\[
+ f_{a_1}\circ\cdots\circ f_{a_\ell}(q)
+ =(-1)^\ell\big(P(A)q+B(A)-P(A)\big).
+\]
+The charge $q_*$ at the last exponent $v$ must be a fixed point of
+the composition around the loop. As $|A|$ is even, the equation is
+\[
+ q_*=t+\eta Pb-P\delta bv q_*.
+\]
+By \eqref{eq:loop} it has the unique solution
+$q_*=E/(\eta m)$. Here $U,m>0$, as follows also from the positive
+entries of the recurrence and \eqref{eq:et}.
+
+In odd dimension the loop is the entire potential and the diagonal
+group has order $m$. In even dimension the numerator $E$ is odd, so
+the denominator is $2m/h$. It already clears the additional charge $1/2$.
+The projective diagonal group is $\mu_2\times\mu_m$. Its first factor
+negates $x_0$ and acts by $-1$ on $\omega$. Since $m$ is odd, the image
+of the second factor has order exactly half of $2m/h$.
+\end{proof}
+
+\subsection{Finite witnesses}
+Table~\ref{tab:finite} uses \eqref{eq:step} starting from $(1,1,1)$
+with $r+1-e$ steps. To check it with integer division, compute
+$P,t,g$ modulo $\delta p$ throughout. Divide $cP+1$ by $\delta$
+before reducing modulo $p$. Replacing $P$ by another representative
+modulo $\delta p$ changes the quotient by a multiple of $p$, so
+the procedure is exact. No primality test is required.
+\begin{table}[ht]
+\centering
+\caption{The three state columns are residues modulo $\delta p$.
+The last three columns are residues modulo $p$.}\label{tab:finite}
+\smallskip
+\begin{tabular}{rrrrrrrrr}
+\toprule
+$n$ & $p$ & steps & $P$ & $t$ & $g$ & $E$ & $b$ & $m$ \\
+\midrule
+159&53&79&105&87&99&0&34&0\\
+254&499&126&187&1252&37&0&18&0\\
+764&151&381&283&61&361&0&93&0\\
+892&523&445&196&235&1444&0&417&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+For example, $8\cdot187+1=3\cdot499$ and
+$3\cdot18\cdot37-2=4\cdot499$. Thus $499 I_{254}\le m_{254}$.
+Each row certifies a divisor of the loss. Its full factorization is
+unnecessary. As checks on the end conventions, the first three orders
+are $m_2=19$, $m_3=493$ and $m_4=1201495$.
+
+\section{Size of the unreduced order}\label{sec:size}
+
+Use a subscript $i$ to mean that the outermost $i$ pairs have been
+removed. In particular $(P_0,t_0,g_0)=(P,t,g)$.
+Set $R=r-e$, $x_i=s_{e+i}$, $z_i=x_i-1$. At $i=R+1$ the state is
+$(1,1,1)$. For $i=R,\ldots,0$ put
+$y_i=1+z_i^2t_{i+1}$ and $L_i=x_iy_i$. Equation \eqref{eq:step}
+is
+\[
+ P_i=L_iP_{i+1},\qquad
+ t_i=t_{i+1}+z_i y_iP_{i+1},\qquad
+ g_i=L_i g_{i+1}-z_i.
+\]
+
+\begin{lemma}\label{lem:comparison}
+At each stage, including the empty state, we have
+\begin{equation}\label{eq:bounds}
+ 1\le t_i,g_i\le P_i,\quad
+ x_i t_i\ge z_i P_i,\quad
+ x_{i+1}g_i\ge z_{i+1} P_i+1.
+\end{equation}
+In particular $P_i\ge\max(P_{i+1}^2,2P_{i+1})$ for $i\le R$.
+At the final stage
+\begin{equation}\label{eq:scale}
+ P\le Z_n\le9P,\qquad P^2\le m\le21P^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first pair of bounds follows by induction, using
+$t_{i+1}\le y_i P_{i+1}$ and $L_i-z_i\ge1$. For the forward sum,
+$x_it_i-z_iP_i=x_it_{i+1}$. For the reverse sum, put $u=x_{i+1}$.
+The preceding stage gives $u g_{i+1}-(u-1)P_{i+1}\ge1$,
+since replacing $x_{i+2}$ by the smaller $u$ increases the difference
+when $g_{i+1}\le P_{i+1}$. Thus
+\[
+ ug_i-(u-1)P_i\ge L_i-uz_i
+ \ge x_i(1+z_i^2)-(1+x_i z_i)z_i=1.
+\]
+Now $t_{i+1}\ge P_{i+1}/2$ gives the assertion about $P_i$.
+
+To compare with Sylvester numbers, put $D_i=z_iP_i/Z_{n-i}$.
+At the empty state $D_{R+1}=1$. At a step, write
+$z=z_i$, $a=z_{i+1}=z(z+1)$, and $S=Z_{n-i-1}$.
+Then
+\[
+ D_i=D_{i+1}\frac{y_i}{1+S},\qquad
+ \frac{z^2}{a+1}D_{i+1}S\le y_i-1\le D_{i+1}S.
+\]
+The second display follows from \eqref{eq:bounds} and $z^2\le a$.
+Consequently $D_i\le1$ and $D_i\ge z^2D_{i+1}^2/(a+1)$.
+It follows inductively that $D_i\ge1-2/z_i$, since
+\[
+ z^3(a-2)^2-(z-2)a^2(a+1)
+   =z^2\big(z^3(z-1)+z^2+9z+2\big)>0.
+\]
+In even dimension $z_0=6$ gives $D_0\ge2/3$, including $n=2$.
+In odd dimension $D_1\ge2/3$ and $D_0\ge(4/7)(2/3)^2>1/4$.
+This proves the bounds on $P$.
+
+Finally write
+\begin{equation}\label{eq:mh}
+ m=(cP+1)g+\eta(z_0 g t-1).
+\end{equation}
+We have $z_0t\ge P$, $2g\ge P$ and $\eta\ge1$.
+Thus $m\ge(2P+1)g-1\ge P^2$. The other inequality follows
+from $c\le8$, $\eta z_0\le12$ and $t,g\le P$.
+\end{proof}
+
+Two divisibilities suffice in the rest of the proof:
+\begin{equation}\label{eq:div}
+ h\mid cP+1,\qquad h\mid z_0g t-1.
+\end{equation}
+The first follows from $\delta E=cP+1$, and the second from
+\eqref{eq:mh} since $\eta\mid c$ and $\gcd(c,h)=1$.
+
+\section{An explicit bound for every dimension}\label{sec:effective}
+
+This section gives a bound without an asymptotic threshold.
+Assume $R\ge1$ and let $x=x_0$, $z=z_0$, $a=z_1=xz$, $u=x_1=a+1$,
+$b_*=z_2=au$. The following constants will be used only in this section.
+\[
+\begin{array}{c|rrrrr}
+ &A_*&B_*&M_*&K_*&C_n\\\hline
+ \text{odd}&10&240&2&372&4\\
+ \text{even}&246&75000&17&3134628&64
+\end{array}
+\]
+By \eqref{eq:bounds} we have
+\[
+ P\ge A_*P_1^2,\qquad P_1\ge B_*P_2^2,\qquad m\ge M_*P^2 .
+\]
+Indeed $xy_0\ge xz^2(a/u)P_1$. At the next stage use
+$u a^2 b_* /(b_*+1)$ in place of $xz^2a/u$.
+In \eqref{eq:mh} we have $g\ge2$ by \eqref{eq:bounds}
+and $P\ge2$. Dropping $g-\eta$ leaves a lower bound
+$(c+\eta z^2/x)(a/u)P^2$. Each constant in the first three columns
+is at most the corresponding multiplier.
+
+Let $w_1$ be as in \eqref{eq:pw}. Then
+$P_1w_1=ag_1t_1-1$, so $0\le w_1\le aP_1$.
+By \eqref{eq:div} and $\gcd(P,h)=1$ we have $h\mid w$.
+In particular $h$ divides the integer
+\begin{align*}
+ J&=(cP+1)z^2g_2-cP_2(z^2g+w_1)\\
+  &=z^2g_2+cP_2\big[z^2(axy_0+z)-w_1\big].
+\end{align*}
+Here we expanded $g$ twice by \eqref{eq:step}.
+Since $xy_0\ge A_*P_1$, the expression in brackets is positive.
+Also $y_0\le(1+z^2)P_1$. Hence
+\[
+ h\le J\le K_*P_1P_2,\qquad
+ K_*=z^2+cz^3+cz^2ax(1+z^2).
+\]
+Eliminating $P_1,P_2$ gives
+\[
+ A_*^6 B_*^4 M_*^3 h^8\le K_*^8m^3.
+\]
+Direct substitution gives $K_*^8\le C_n^8A_*^6B_*^4 M_*^3$.
+Thus $h^8\le C_n^8m^3$, equivalent to the asserted uniform
+bound on $I_n$. For $R<1$, the dimensions are $2,3,4$.
+In order, $E=3,8,691$ and the three orders at the end of
+Section~\ref{sec:order} are each coprime to the corresponding $E$.
+
+\section{Backward steps modulo the defect}\label{sec:rational}
+
+We now prove \eqref{eq:asymptotic}. The method will give a
+different, much smaller multiple of $h$ for large $n$. Assume $R\ge0$.
+Write $H_i=z_it_i$ and $d_i=P_i-g_i$. We use $d_i$ only for these
+differences. The backward equations are
+\begin{equation}\label{eq:back}
+\begin{aligned}
+ H_{i+1}&=x_iH_i-z_i^2P_i,& L_i&=x_i+z_i H_{i+1},\\
+ P_{i+1}&=P_i/L_i,&g_{i+1}&=(g_i+z_i)/L_i.
+\end{aligned}
+\end{equation}
+They follow by rearranging the recurrence of Section~\ref{sec:size}.
+Every $L_i$ divides $P$, hence is invertible modulo $h$. If $h=1$
+the bounds on $h$ are immediate. In what follows we can take $h>1$.
+
+\begin{lemma}\label{lem:param}
+There exist integer polynomials $p_i,b_i,g_i^*,D_i^*$ in one variable
+$T$, depending on $e,c,i$ alone, such that $D_i^*(H_0)$ is a unit
+modulo $h$ and
+\[
+ (p_i,b_i,g_i^*)(H_0)\equiv D_i^*(H_0)(P_i,H_i,g_i)\pmod h .
+\]
+Each degree is at most $2^{i+1}$. For each of these polynomials the
+logarithm of one plus the sum of the absolute values of its
+coefficients is $O((i+1)2^i)$, uniformly for the two parities.
+\end{lemma}
+\begin{proof}
+Set $(p_0,b_0,g_0^*,D_0^*)=(-T,cT^2,c,cT)$.
+This works by \eqref{eq:div}, since $H_0g_0\equiv1$.
+With $p,b_*,g_*,D$ denoting the four polynomials at step $i$, form
+\[
+ B_*=x_i b_*-z_i^2p,\qquad W=x_iD+z_iB_*.
+\]
+The next four polynomials are
+\[
+ pD,\qquad B_*W,\qquad (g_*+z_iD)D,\qquad DW .
+\]
+Indeed $W(H_0)\equiv D(H_0)L_i$ is a unit, and the identities
+follow from \eqref{eq:back}. At most a doubling of the maximal
+degree occurs in this step. The coefficient sum norm is subadditive
+and submultiplicative. If $a_i$ denotes the largest logarithmic
+size at stage $i$, then $a_{i+1}\le2a_i+O(2^i)$, since
+$x_i\le x_0^{2^i}$. Division by $2^{i+1}$ and summation finish the proof.
+\end{proof}
+
+The polynomials in this lemma do not involve $r$. Their reduction at
+one integer argument works for every dimension with enough pairs of
+exponents. To use a relation among them we must exclude cancellation
+when it is evaluated on the actual integers.
+
+\begin{lemma}\label{lem:gap}
+Put $\rho=Z_r=z_R$. For $0\le i\le R$,
+\begin{equation}\label{eq:gap}
+ \frac1{4\rho^2}\le\Delta_i:=\frac{d_i}{P_i}\le\frac{2}{\rho^2},
+ \qquad P_i\ge \rho^{3\cdot2^{R-i}} .
+\end{equation}
+Also $\log\rho\asymp 2^R$ as $R\to\infty$.
+\end{lemma}
+\begin{proof}
+The equation for $g_i$ yields
+$\Delta_i=\sum_{k=i}^R z_k/P_k$. The last term is
+$\rho/((\rho+1)(1+\rho^2))$, between $1/(4\rho^2)$ and $1/\rho^2$.
+All other terms together are at most the last term since
+$P_k\ge2P_{k+1}$ and $z_k\le\rho$. Squared growth from
+Lemma~\ref{lem:comparison} gives the bound on $P_i$. Finally,
+$Z_{i+1}\ge Z_i^2$ with $Z_1=2$, and $s_{i+1}\le s_i^2$.
+\end{proof}
+
+\section{A quantitative estimate for the loss}\label{sec:asymptotic}
+
+Take $R$ large. Set
+\[
+ k=\lfloor(R-4)/4\rfloor,\qquad l=2^k,\qquad j=2k,\qquad A_*=8l .
+\]
+Consider the $N=A_*^2 l=64l^3$ positive integers
+\begin{equation}\label{eq:family}
+ M_{a,b,\varepsilon}=P_j^a d_j^b
+     \prod_{i=1}^k P_{j+i}^{\varepsilon_i},
+ \qquad 0\le a,b<A_*,\quad \varepsilon_i\in\{0,1\}.
+\end{equation}
+The two scales in \eqref{eq:gap} will enable us to tell all these
+integers apart even after multiplication by moderately large coefficients.
+
+\begin{lemma}\label{lem:aux}
+There exist integers $\lambda_\nu$, indexed by \eqref{eq:family},
+not all zero, with
+\[
+ h\mid\sum_\nu\lambda_\nu M_\nu,\qquad
+ \log(1+\max_\nu|\lambda_\nu|)=O((k+1)l^3).
+\]
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{lem:param} to write each $M_\nu$ modulo $h$ with
+a common denominator evaluated at $H_0$. Its polynomial is
+\[
+ (D_j^*)^{2A_*}\prod_{i=1}^k D_{j+i}^*.
+\]
+The numerator for the difference $d_j$ is $p_j-g_j^*$.
+Each numerator polynomial after clearing denominators has degree at most
+\[
+ 2^{j+1}\Big(2A_*+\sum_{i=1}^k 2^i\Big)\le36l^3.
+\]
+The same calculation with logarithmic sizes gives a bound $H\ge1$
+on all absolute coefficients with $\log H=O((k+1)l^3)$. Indeed the
+largest index is $3k$, and the products use precisely the powers
+in the degree estimate, allowing an additional factor of two in
+the norm for each subtraction.
+
+These $N$ polynomials have coefficient vectors in $\Z^D$ with
+$D=36l^3+1$. Choose an integer $K\ge(3NH)^2$ by rounding up.
+Linear combinations with coefficients in $\{0,\ldots,K-1\}$
+have at most $(3KNH)^D$ possible vectors. Since $2N>3D$,
+this is strictly less than $K^N$. Subtract two distinct choices
+giving the same vector. The resulting polynomial identity, evaluated
+at $H_0$ and reduced modulo $h$, gives the assertion because the
+common denominator is invertible.
+\end{proof}
+
+\begin{lemma}\label{lem:winner}
+For the coefficients of Lemma~\ref{lem:aux} and sufficiently large
+$R$, the integer $\sum_\nu\lambda_\nu M_\nu$ is nonzero.
+\end{lemma}
+\begin{proof}
+Order the indices lexicographically by
+\[
+ (a+b,\varepsilon_1,\ldots,\varepsilon_k,-b).
+\]
+A larger index with the same first $k+1$ entries increases $M$ by
+a factor at least $\Delta_j^{-1}\ge\rho^2/2$. If any earlier entry
+changes, first omit $\Delta_j^b$ from
+$M=P_j^{a+b}\Delta_j^b\prod P_{j+i}^{\varepsilon_i}$.
+The resulting ratio is at least $P_{j+k}$. Indeed, for $j\le i\le j+k$
+we have
+\[
+ P_i\ \ge\ P_{j+k}\prod_{v=i+1}^{j+k}P_v,
+\]
+by descending induction using $P_i\ge P_{i+1}^2$.
+At the first changed place this covers all possible losses at later
+places. Restoring the factor $\Delta_j^b$, the ratio remains at least
+\[
+ P_{j+k}(4\rho^2)^{-A_*}
+ \ \ge\ \rho^{3\cdot2^{R-3k}-4A_*}
+ \ \ge\ \rho^{16l},
+\]
+since $R\ge4k+4$. In particular every ratio exceeds
+$N\max|\lambda_\nu|$ eventually, by
+$\log\rho\asymp2^R$ and $(k+1)l^3=o(2^R)$.
+The largest monomial with a nonzero coefficient exceeds the sum
+of the absolute values of all earlier terms including their coefficients.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:asymptotic}]
+The product of all the binary places is at most $P_j$, and $d_j\le P_j$.
+Thus $M_\nu\le P_j^{2A_*}$. Also $P_j^{l^2}\le P_0$.
+By Lemmas~\ref{lem:aux} and \ref{lem:winner},
+\[
+ \log h\le \log\left|\sum_\nu\lambda_\nu M_\nu\right|
+ \le O((k+1)l^3)+\frac{16}{l}\log P_0.
+\]
+By \eqref{eq:scale}, $\log m\asymp\log Z_n\asymp 2^n\asymp 2^{2R}$
+and $l\asymp2^{R/4}\asymp(\log m)^{1/8}$. The first term is
+$O((\log m)^{3/8}\log\log m)$, and the second is
+$O((\log m)^{7/8})$. Finally $\log m=2\log Z_n+O(1)$ by
+\eqref{eq:scale}, and $\log I_n=\log m-\log h$ by
+Lemma~\ref{lem:charge}. This proves the limit and finishes
+Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{A second route to the exponent and formal verification}
+
+For clarity we give the version of the asymptotic argument used in
+the Lean files. It dispenses with height estimates for the auxiliary
+polynomials. First fix any positive integer $q$. Choose $k$ with
+$l=2^k\ge18q$, set $j=3k$, $A_*=8l^2$, and work in one parity at a time.
+Use only the three powers
+\[
+ M_{a,b,u}=P_j^a d_j^b P_{4k}^u,\qquad
+ 0\le a,b<A_*,\quad 0\le u<l .
+\]
+There are $64l^5$ such expressions. Clearing the denominator
+$(D_j^*)^{2A_*}(D_{4k}^*)^l$ gives numerator degree at most
+$2l^3(2A_*+l^2)=34l^5$. Linear dependence in the free module
+of polynomials of bounded degree gives fixed integer coefficients,
+not all zero. They apply to every sufficiently long list in that
+parity.
+
+The separating ratio need only tend to infinity. For $R$ large
+put $p=P_j$, $d=d_j$, $s=P_{4k}$. Then
+\[
+ \rho d\le p\le \rho^3d,\qquad
+ \rho^{3A_*+1}\le s,\qquad s^l\le p.
+\]
+Order the triples by $(a+b,u,-b)$. A change in the first two
+places gives a factor at least $s/\rho^{3A_*}\ge\rho$. A change
+only in the last place gives a factor at least $p/d\ge\rho$.
+Once $\rho$ exceeds the sum of the absolute coefficients, the
+combination is nonzero. As this sum is then at most $p$ and each
+monomial is at most $p^{2A_*+1}$,
+\[
+ h^q\le p^{(2A_*+2)q}\le p^{l^3}\le P_0 .
+\]
+The two parity thresholds can be replaced by their maximum. Since
+$q$ is arbitrary and $P_0\le Z_n$, we have $\log h_n/\log Z_n\to0$.
+This gives the same limit for the index.
+
+\paragraph{Verification boundary.}
+The Lean namespace \texttt{MirrorPeriods.Index} starts with the
+Sylvester recursion, lists and alternating products. The formal order
+is the least positive annihilator of the charge list after raising
+the character to the power $\eta$. In odd dimension $\eta=1$.
+In even dimension taking the square kills the first factor and
+preserves the order of the image of the odd-order factor.
+The following declarations locate the main arguments in the
+\href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/e9220ea354d4915d93499db1796262db436663fd/problems/mirror-periods/lean/MirrorPeriods/Index}{formal source snapshot}.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean declarations\\
+\midrule
+Equations \eqref{eq:step}--\eqref{eq:pw} & \texttt{read\_word}, \texttt{product\_w}\\
+Loop fixed point & \texttt{determinant}, \texttt{loop\_iff}\\
+Annihilators & \texttt{mirror\_order}, \texttt{quotient\_order}\\
+Four dimensions & \texttt{machine\_correct}, \texttt{four\_losses}\\
+Uniform explicit estimate & \texttt{growth}\\
+Comparison \eqref{eq:scale} & \texttt{product\_comparison}, \texttt{group\_order}\\
+Polynomial degree and reduction & \texttt{low}, \texttt{represents\_stage}\\
+Integer relation & \texttt{auxiliary}, \texttt{orbit\_aux}\\
+Nonvanishing & \texttt{Gap.separate}, \texttt{winner}\\
+Arbitrary fixed powers & \texttt{subpower}, \texttt{loss\_subpower}\\
+Exact limit & \texttt{index\_log\_limit}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The dictionary with the cited geometric construction, descent and
+the group character argument are mathematical inputs to the
+interpretation. The quantitative $7/8$ bound in
+Section~\ref{sec:asymptotic} uses a separate height argument outside
+the formal proof. This draft was produced and checked with AI.
+It has not undergone external peer review. We claim no priority for
+results relative to work we could not inspect in full.
+
+\begin{thebibliography}{9}\small
+\bibitem{ETW} L. Esser, B. Totaro and C. Wang,
+Calabi--Yau varieties of large index, \emph{Algebr. Geom.}
+\textbf{13} (2026), 639--666,
+\href{https://doi.org/10.14231/ag-2026-019}{doi:10.14231/AG-2026-019}.
+See \arx{2209.04597v2}, pp.~27--29.
+\bibitem{ET} L. Esser and B. Totaro,
+Log canonical pairs with conjecturally minimal volume,
+\emph{Manuscripta Math.} \textbf{175} (2024), 865--895,
+\href{https://doi.org/10.1007/s00229-024-01588-6}{doi:10.1007/s00229-024-01588-6}.
+Page numbers and version comments refer to \arx{2308.08034v4}.
+\bibitem{Liu} J. Liu, \href{https://jihaoliu.org/notes/ET74.pdf}{note on the
+Esser--Totaro--Wang conjecture}, 2026. Attribution and dimension
+from the authors' comments to \cite{ET} and \cite{HL}. The note
+was inaccessible in this review.
+\bibitem{HL} H. Liu, On Fano indices of weighted projective spaces,
+\arx{2608.03434v3} (2026), pp.~3, 14.
+\bibitem{Lab} \href{https://github.com/kyleglsn22-spec/open-problems-lab/blob/fe9f14889fbc6274c1eddd67692e3d750474b152/Lab/EsserTotaro/Main.lean#L300-L311}{\texttt{open-problems-lab}, \texttt{Lab/EsserTotaro/Main.lean}},
+snapshot \texttt{fe9f148}, lines 300--311. See also the
+\href{https://github.com/kyleglsn22-spec/open-problems-lab/blob/fe9f14889fbc6274c1eddd67692e3d750474b152/ledger/esser-totaro-conj74.md}{accompanying ledger}.
+\end{thebibliography}
+\end{document}
