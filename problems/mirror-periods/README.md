@@ -2,7 +2,7 @@
 
 **Model ID:** GPT-6 (exact ID unavailable)
 
-[한국어 안내](README.ko.md) · [Mirror maps, PDF](paper/mirror-maps.pdf) · [Equal periods, PDF](paper/equal-periods.pdf) · [Hausdorff moments, PDF](paper/hausdorff.pdf) · [Calabi–Yau index, PDF](paper/index.pdf) · [Sunset integrals, PDF](paper/sunset-radius.pdf) · [Lean sources](lean/MirrorPeriods) · [Kernel report](lean/audit/status.txt)
+[한국어 안내](README.ko.md) · [Mirror maps, PDF](paper/mirror-maps.pdf) · [Equal periods, PDF](paper/equal-periods.pdf) · [Hausdorff moments, PDF](paper/hausdorff.pdf) · [Calabi–Yau index, PDF](paper/index.pdf) · [Sunset integrals, PDF](paper/sunset-radius.pdf) · [Triangles, PDF](paper/triangles.pdf) · [Survey in Korean](survey/README.ko.md) · [Lean sources](lean/MirrorPeriods) · [Kernel report](lean/audit/status.txt)
 
 These research drafts give coefficient proofs and counterexamples. OpenAI Codex wrote and checked the accompanying Lean 4 project. The comparison with the source papers is a mathematical reading of their definitions. Independent review and priority assessment remain open.
 
@@ -20,12 +20,16 @@ The statement labels below refer to the linked versions. Lean names are relative
 | [Krattenthaler–Rivoal, arXiv Conjecture 1.9](https://arxiv.org/pdf/1102.5375v1#page=7) | The direct series has the full predicted sign pattern, including all earlier degrees. | [`Moments.kr_signs`](lean/MirrorPeriods/Moments/Signs.lean) |
 | [Esser–Totaro 7.4](https://arxiv.org/abs/2308.08034v4) | The arithmetic defect is nontrivial in dimensions 159, 254, 764 and 892. After reduction the logarithmic growth exponent relative to the Sylvester sequence is 2. | [`Index.four_losses` and `Index.quotient_order`](lean/MirrorPeriods/Index/Charges.lean), [growth](lean/MirrorPeriods/Index/Growth.lean), [limit](lean/MirrorPeriods/Index/IndexLimit.lean) |
 | [Maennel–Vanhove (11.5)](https://arxiv.org/pdf/2610.10828v2#page=44) | For every $n\ge4$ the logarithmic potential has a unique maximum at $u=n^2$. Their Theorem 11.4 gives the inverse Taylor radius. | [`Sunset.condition_11_5` and `Sunset.cutRadius_eq_rho`](lean/MirrorPeriods/Sunset/Potential.lean) |
+| [Gräfnitz 1.46](https://arxiv.org/pdf/2503.18661v1#page=22) | Both periodicity predictions hold with explicit thresholds. | [Fixed side](lean/MirrorPeriods/Triangles/Insertion.lean), [fixed difference](lean/MirrorPeriods/Triangles/Diagonal.lean), [sharpness](lean/MirrorPeriods/Triangles/Sharp.lean) |
+| [Gräfnitz 1.32](https://arxiv.org/pdf/2503.18661v1#page=16) | An admissible pair at sides $4,4t+5$ has impossible layer conditions for each $t≥1$. | [`Triangles.nonrealizable`](lean/MirrorPeriods/Triangles/Obstruction.lean) |
 
 The [prior repository note](../k3-midpoint/mirror-symmetry-problems.ko.md) already gives a pair with six versus twelve vertices. The strengthening here fixes the vertex count and makes the family arbitrarily large. The common period sequence can depend on $n$.
 
 Several answers have precedents. See [Tang](https://aixiv.online/abs/2611.00016) and [Chen](https://doi.org/10.5281/zenodo.25549796) for the two mirror maps, [DannyExperiments](https://doi.org/10.5281/zenodo.24666177) for the binary walk family, and [Pineda Montoya, Theorem A](https://aixiv.online/abs/2612.12004) for the moment problem. The 159-dimensional obstruction is due to Jihao Liu as noted in the [authors’ update](https://arxiv.org/abs/2308.08034v4). These files give our own proofs and formal checks.
 
 ## Proofs and scope
+
+- [Zero-mutable triangles](paper/triangles.tex) · [Korean source comparison](notes/triangles-audit.ko.md). Lean proves the numerical periods, the polynomial obstruction and the exponential lower bound. The paper gives the geometric transport argument and the classification for residues $1$ and $-1$.
 
 - [Sunset integrals](paper/sunset-radius.tex) · [Korean source comparison](notes/sunset-audit.ko.md). Product Haar integration, logarithmic integrability, the potential bound and the cut infimum are formalized. The analytic proof of the exact radii and eventual alternation for all diagonal descendants uses a separate [finite interval certificate](checks/sunset/README.md).
 - [Index loss](paper/index.tex) · [Korean source comparison](notes/index-audit.ko.md). The charge equations give the exact reduced order. The uniform lower bound and the limiting logarithmic exponent are formalized. Geometric descent and the quantitative bound on the logarithm of the loss are paper arguments.

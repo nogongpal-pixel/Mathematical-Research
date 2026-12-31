@@ -2,7 +2,7 @@
 
 **Model ID:** GPT-6 (exact ID unavailable)
 
-[English](README.md) · [거울사상 논문](paper/mirror-maps.pdf) · [같은 주기 논문](paper/equal-periods.pdf) · [하우스도르프 모멘트 논문](paper/hausdorff.pdf) · [칼라비–야우 지수](paper/index.pdf) · [선셋 적분](paper/sunset-radius.pdf) · [Lean 소스](lean/MirrorPeriods) · [커널 검사 결과](lean/audit/status.txt)
+[English](README.md) · [거울사상 논문](paper/mirror-maps.pdf) · [같은 주기 논문](paper/equal-periods.pdf) · [하우스도르프 모멘트 논문](paper/hausdorff.pdf) · [칼라비–야우 지수](paper/index.pdf) · [선셋 적분](paper/sunset-radius.pdf) · [격자 삼각형](paper/triangles.pdf) · [조사 기록](survey/README.ko.md) · [Lean 소스](lean/MirrorPeriods) · [커널 검사 결과](lean/audit/status.txt)
 
 거울대칭에서 나오는 두 종류의 거울사상에 대해 **정수성은 성립하고, 일반적인 비음수성은 깨진다.** 부호가 깨지는 이유는 로그를 만들 때 분모와 분자의 계수를 곱해 빼는 항이 예상보다 많아질 수 있기 때문이다. 한편 로랑 다항식의 고전 주기는, 모든 차수를 알아도 3차원 대칭 보행의 뉴턴 다면체를 결정하지 못한다.
 
@@ -18,12 +18,20 @@
 | [Krattenthaler–Rivoal arXiv판 추측 1.9](https://arxiv.org/pdf/1102.5375v1#page=7) | 정준좌표의 모든 차수에서 부호를 결정했다. | [`Moments.kr_signs`](lean/MirrorPeriods/Moments/Signs.lean) |
 | [Esser–Totaro 추측 7.4](https://arxiv.org/abs/2308.08034v4) | 159, 254, 764, 892차원에서 공약수가 있다. 약분 뒤에도 실베스터 수열에 대한 로그 성장 지수는 정확히 2다. | [`Index.four_losses`, `Index.quotient_order`](lean/MirrorPeriods/Index/Charges.lean), [성장 하한](lean/MirrorPeriods/Index/Growth.lean), [극한](lean/MirrorPeriods/Index/IndexLimit.lean) |
 | [Maennel–Vanhove 식 (11.5)](https://arxiv.org/pdf/2610.10828v2#page=44) | 모든 $n\ge4$에서 로그 퍼텐셜은 $u=n^2$에서만 최대다. 원문 정리 11.4에 따라 역함수 반경이 결정된다. | [`Sunset.condition_11_5`, `Sunset.cutRadius_eq_rho`](lean/MirrorPeriods/Sunset/Potential.lean) |
+| [Gräfnitz 추측 1.46](https://arxiv.org/pdf/2503.18661v1#page=22) | 변 하나를 고정하거나 두 변의 차이를 고정할 때 분할쌍 개수의 주기성과 최적 범위를 구했다. | [고정된 변](lean/MirrorPeriods/Triangles/Insertion.lean), [고정된 차이](lean/MirrorPeriods/Triangles/Diagonal.lean), [최적성](lean/MirrorPeriods/Triangles/Sharp.lean) |
+| [Gräfnitz 추측 1.32](https://arxiv.org/pdf/2503.18661v1#page=16) | $t≥1$일 때 변 길이 $4,4t+5$에서 실현할 수 없는 분할쌍이 있다. | [`Triangles.nonrealizable`](lean/MirrorPeriods/Triangles/Obstruction.lean) |
 
 정리 이름 앞에는 공통으로 `MirrorPeriods.`가 붙는다. 추측 번호는 표에 연결한 원문 버전을 따른다. 논문과 코드는 OpenAI Codex가 작성하고 자체 검토한 연구 초안이다. 독립 전문가 심사와 연구 우선권 판정은 남아 있다.
 
 **선행 연구**도 확인했다. 거울사상은 [Tang](https://aixiv.online/abs/2611.00016)과 [Chen](https://doi.org/10.5281/zenodo.25549796), 대칭 보행은 [DannyExperiments](https://doi.org/10.5281/zenodo.24666177), 모멘트 부호는 [Pineda Montoya 정리 A](https://aixiv.online/abs/2612.12004)에 대응하는 결과가 있다. 159차원 반례는 [Esser–Totaro의 갱신 기록](https://arxiv.org/abs/2308.08034v4)이 명시한 Jihao Liu의 결과다. 아래 원고는 자체 증명과 Lean 검증을 제공한다.
 
 ## 증명의 핵심
+
+### 격자 삼각형
+
+[6번째 원고](paper/triangles.pdf)에서 수치 조건을 만족하는 분할쌍과 실제 다항식 수를 비교한다. $a≥5$일 때 변의 길이가 $a,2a+1$인 경우 실제 다항식은 4개다. 후보 수는 $a$의 제곱근에 대해 지수적으로 늘어난다. 실제 다항식 분류는 원고의 증명이며 Lean 검증 범위는 [검토 기록](notes/triangles-audit.ko.md)에 정리했다.
+
+[LaTeX 원고](paper/triangles.tex) · [선행 문헌 점검](notes/triangles-literature.ko.md)
 
 ### 선셋 적분의 거울좌표
 

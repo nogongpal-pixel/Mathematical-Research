@@ -1,0 +1,878 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,enumitem}
+\usepackage[margin=29mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15334B}
+\definecolor{sea}{HTML}{00615E}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Partitions and zero-mutable triangles},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{ink}\textsc{Partitions and zero-mutable triangles}}
+\fancyhead[R]{\footnotesize\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlist[itemize]{leftmargin=1.3em,nosep}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\parts}{\mathcal C}
+\newcommand{\zm}{\mathcal Z}
+\newcommand{\cmp}{\mathcal F}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\half}[1]{H(#1)}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ch}{\chi}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{sea} MIRROR SYMMETRY \quad / \quad RESEARCH DRAFT}\par
+\vspace{12pt}
+\noindent{\LARGE\bfseries\color{ink}Partitions and zero-mutable triangles}\\[4pt]
+{\large\color{ink}Sharp periodicity and an exponential gap in realization}\par
+\vspace{10pt}
+\noindent OpenAI Codex \hfill 31 December 2026
+\vspace{10pt}
+\begin{abstract}
+For a primitive right triangle, how many of the proposed pairs of
+partitions come from a zero-mutable Laurent polynomial?
+We prove both periodicity statements of Gr\"afnitz's Conjecture 1.46
+with explicit sharp ranges. We give infinitely many counterexamples to
+the realization prediction in Conjecture 1.32. The first has intercepts
+$4,9$. Three column equations already contradict the row conditions over
+every integral domain. We also recover periodicity for the polynomials
+themselves using orders of vanishing intrinsic to the polynomial.
+For $a\ge5$ the triangle with intercepts $a,2a+1$ has exactly four
+such polynomials, while the number of candidate pairs grows as
+$\exp(\Theta(\sqrt a))$. Lean verifies the numerical periodicity,
+the sharp examples, the polynomial obstruction and key bounds.
+\end{abstract}
+
+\section{The two counting problems}
+Write $T(a,b)=\conv\{(0,0),(b,0),(0,a)\}$ for positive integers $a,b$.
+We draw the side of length $b$ horizontally. A partition is a multiset
+of positive integers. Write $|\lambda|$ for its sum,
+$Q(\lambda)=\sum_{p\in\lambda}p^2$ and
+$\half a=(\lceil a/2\rceil,\lfloor a/2\rfloor)$ for $a\ge2$.
+Consider the set $\parts(a,b)$ of pairs $\lambda\vdash a,\ \mu\vdash b$
+with $x=\max\lambda,\ y=\max\mu$ satisfying
+\begin{equation}\label{eq:conditions}
+ Q(\lambda)+Q(\mu)=ab+1,\qquad x\le b,\quad y\le a,\quad
+ x+y\le\max(a,b).
+\end{equation}
+These are exactly the numerical candidates in
+\cite[Definition 1.30]{G}. Put $C(a,b)=\#\parts(a,b)$ and let $F(a,b)$
+count the subset $\cmp(a,b)$ with $\lambda=(a)$.
+
+
+\begin{theorem}\label{thm:periods}
+Without coprimality restrictions the following statements hold.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item For $b\ge\max(2a,a(a-1))$,
+\[
+ (C,F)(a,b+a)=(C,F)(a,b).
+\]
+For $a\ge3$ the bound for $C$ is optimal.
+\item For $k\ge1$ and $a>(k+1)^2$,
+\begin{equation}\label{eq:diag}
+ C(a,a+k)=C(k,a)+F(k,a)+{\bf1}_{k=1}.
+\end{equation}
+In particular $C(a+k,a+2k)=C(a,a+k)$.
+For $k\ge2$ the range for this equality is optimal.
+\end{enumerate}
+Both failures one step before the thresholds occur at coprime arguments.
+\end{theorem}
+
+This proves \cite[Conjecture 1.46]{G}. Iteration gives dependence
+only on the stated residue. For the second problem, an edge partition
+$\eta$ imposes the following multiplicity in the layer at distance $i$:
+\begin{equation}\label{eq:needs}
+ d_i(\eta)=\sum_{p\in\eta}(p-i)_+,\qquad z_+=\max(z,0).
+\end{equation}
+Specifically, for $f=\sum_iY^iR_i(X)=\sum_j X^jS_j(Y)$, require
+\begin{equation}\label{eq:layers}
+ (1+X)^{d_i(\mu)}\mid R_i(X),\qquad
+ (1+Y)^{d_j(\lambda)}\mid S_j(Y).
+\end{equation}
+Indeed the steps in \cite[Definitions 1.12, 1.24--1.26]{G} are
+$\eta^\vee_j=\#\{p\in\eta:p\ge j\}$.
+Summing them after $i$ gives \eqref{eq:needs} by
+\cite[Lemma 1.22]{G}. Multiplying by a Laurent monomial does not affect
+these orders. We discuss minimality in Section~\ref{sec:jets}.
+
+\begin{theorem}\label{thm:bad}
+For every $t\ge1$, the pair
+\[
+ \lambda=(3,1),\qquad \mu=(4^{[t]},3,1,1)
+\]
+belongs to $\parts(4,4t+5)$. Here $p^{[t]}$ denotes $t$ copies of $p$.
+Over every integral domain, conditions \eqref{eq:layers} force
+$f(0,0)=0$ for every polynomial supported inside $T(4,4t+5)$.
+Thus this pair cannot be realized with the prescribed divisibilities.
+\end{theorem}
+
+We also count polynomials directly. Let $\zm(a,b)$ consist of all
+complex zero-mutable Laurent polynomials with Newton polygon exactly
+$T(a,b)$, in the fixed coordinates of \cite[Definitions 1.1--1.3]{G}.
+Let $Z$ be its size. Define $Z_*$ by requiring a singleton intrinsic
+vertical partition, as defined in Section~\ref{sec:profiles}.
+All assertions about $Z,Z_*$ concern coprime inputs.
+
+\begin{theorem}\label{thm:actual}
+Theorem~\ref{thm:periods} holds with $(Z,Z_*)$ in place of $(C,F)$,
+including the stated sharpness. For $a\ge4$ and $b\equiv\pm1\bmod a$,
+Table~\ref{tab:cores} gives the exact counts. The stable pair is $(6,3)$.
+In contrast,
+\[
+ Z(a,2a+1)=4\quad(a\ge5),\qquad
+ \log C(a,2a+1)=\Theta(\sqrt a)\quad(a\to\infty).
+\]
+\end{theorem}
+
+The distinction matters for the proposed link between mutations and
+smoothings. Our obstruction addresses the partition test. It does not
+decide the correspondence with smoothing components proposed in
+\cite[Conjecture A]{CFP}.
+
+\section{Sharp numerical periodicity}\label{sec:numeric}
+
+\subsection{A fixed side}
+When $a\le b$, adjoining a part $a$ to $\mu$ injects $\parts(a,b)$
+into $\parts(a,b+a)$. The square sum increases by $a^2$ and the new
+sum of maxima is at most $2a$. A pair at the target missing this part
+would have
+\[
+ Q(\lambda)+Q(\mu)\le a^2+(a-1)(b+a)<a(b+a)+1
+\]
+as soon as $b\ge a(a-1)$. If also $b\ge2a$, deletion preserves the
+joint bound and gives the inverse. The first partition is unchanged.
+For $a\ge3$ and $b=a(a-1)-1$, the injection misses
+$((a),((a-1)^{[a+1]}))$. Direct substitution gives \eqref{eq:conditions},
+and $\gcd(a,b)=1$.
+
+
+\subsection{Near the diagonal}
+Take $b=a+k$, $a\ge(k+1)^2$, $k\ge1$. There are two disjoint classes
+on the boundary.
+\[
+\begin{array}{ccl}
+ x=a &:& ((k),\nu)\in\cmp(k,a)\ \longmapsto\
+               ((a),\{k\}\sqcup\nu),\\
+ y=a &:& (\rho,\sigma)\in\parts(k,a)\ \longmapsto\
+               (\sigma,\{a\}\sqcup\rho).
+\end{array}
+\]
+The images satisfy \eqref{eq:conditions} by addition of squares.
+In the first class $y\le k$, and $y\le k-1$ would give
+$a^2+(k-1)(a+k)<a(a+k)+1$. Hence one can remove $k$.
+In the second class $x\le k$, so one can remove $a$ and interchange
+the partitions. In both cases the recovered maxima sum to at most $2k\le a$.
+This proves both bijections. They are disjoint since $2a>a+k$.
+
+\begin{lemma}\label{lem:middle}
+For $a>(k+1)^2$, a pair outside these classes exists precisely for
+$k=1$. It is then $(\half a,\half{a+1})$.
+\end{lemma}
+\begin{proof}
+Write $U=Q(\lambda)$, $V=Q(\mu)$, and put
+\[
+ s=a-x,\quad d=a-y,\quad u=2x-a,\quad v=2y-b.
+\]
+Here $s,d$ are positive. We have
+\[
+ U\le ax,\quad V\le by,\qquad
+ U\le x^2+s^2,\quad V\le y^2+(b-y)^2.
+\]
+The last two bounds follow by removing one largest part.
+Combining each with the opposite linear bound and using $x+y\le b$
+gives
+\[
+ s(a-k-2s)<k^2,\qquad d(a-2k-2d)<k^2.
+\]
+If $m\ge1,\ A\ge k^2+2$ and $m(A-2m)<k^2$, then $A-2m\le1$.
+Otherwise $2m<k^2$ and
+$m(A-2m)\ge k^2+(m-1)(k^2-2m)\ge k^2$.
+Thus $u,v\le k+1$, while $u+v\le k$.
+
+If the remainder after removing the largest part has sum $r$ and
+at least two parts, its square sum is at most $(r-1)^2+1$.
+Indeed, merging all but one part can only increase the sum, and
+$p(r-p)\ge r-1$ for $1\le p<r$. We call $2(r-1)$ the loss.
+If $u<0$ this loss occurs on the first side, since $s>x$.
+The preceding bounds yield
+\[
+ 2\le k^2+au+bv,\qquad 2\le k^2+au+v^2.
+\]
+The first forces $v\ge0$, and the second forces $u=-1$ since
+$k^2+(k+1)^2-2<2a$. With the loss included, the two quadratic
+bounds now give
+\[
+ 2\le k^2+u^2+v^2-2(a-u-2)
+ \le k^2+1+(k+1)^2-2(a-1)<2.
+\]
+This contradiction also excludes $v<0$ by interchanging the two
+sides in the argument, using $b\ge a$.
+
+Thus $u,v\ge0$ and $u^2+v^2\le k^2$. Any loss on either side is at
+least $a-k-2\ge k^2$. Doubling the energy equation would then give
+$2\le k^2+u^2+v^2-2k^2\le0$.
+Both partitions have exactly two parts. We obtain $k^2+u^2+v^2=2$,
+so $k=1$ and both partitions are balanced. Conversely the two
+balanced partitions for consecutive totals have square sum $ab+1$
+and satisfy all bounds.
+\end{proof}
+
+
+\begin{proof}[Completion of Theorem~\ref{thm:periods}]
+The two boundary classes and Lemma~\ref{lem:middle} give
+\eqref{eq:diag}. The fixed-side bijections for $(k,a)$ apply already
+at $a=(k+1)^2$. At that endpoint there is an extra pair
+\begin{equation}\label{eq:extra}
+ \lambda=((k+1)^{[k+1]}),\qquad \mu=(a-1,k+1).
+\end{equation}
+Its maxima add to $b$ and its energy is $(k+1)^3+(a-1)^2+(k+1)^2=ab+1$.
+For $k\ge2$ the next step has just the two boundary classes, hence
+strictly fewer pairs. Here $\gcd(a,k)=1$.
+\end{proof}
+
+\begin{remark}[A numerical check of Table 2 in \cite{G}]
+Removing all parts $a$ from $\mu$ leaves a partition $\rho$ with
+\begin{equation}\label{eq:deficit}
+ \sum_{p\in\rho}p(a-p)=Q(\lambda)-1,\qquad |\rho|\equiv b\pmod a.
+\end{equation}
+Conversely these conditions with all $p<a$ suffice when
+$b\ge\max(2a,a^2)$, as $|\rho|\le a^2-1$.
+For $a=4$, the deficits for the five partitions are $15,9,7,5,3$.
+If $u$ counts the ones and threes together and $v$ the twos,
+one solves $3u+4v=D$. Each solution has $u$ odd and contributes
+$(u+1)/2$ choices per odd residue by varying the number of threes.
+The respective contributions are $4,2,1,0,1$. Hence $(C,F)=(8,4)$
+for large odd second argument. The stable diagonal count at difference
+four is $12$ for odd first argument, where the table prints $15$.
+For even arguments it is zero by parity.
+\end{remark}
+
+\section{A polynomial obstruction}\label{sec:jets}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bad}]
+Write $n=4t+5$. Then $\gcd(4,n)=1$, the maxima are $3,4$ and the
+energy is $10+16t+11=4n+1$. In rows $0,1,2,3$ the required powers
+are $n,3t+2,2t+1,t$. The upper bounds on their degrees are respectively
+$n,3t+3,2t+2,t+1$ from $in+4j\le4n$.
+In columns $0,1,2$ the required powers are $4,2,1$ and the degree
+bounds are $4,3,3$.
+
+Let $c=f(0,0)$. Row and column zero therefore equal $c(1+X)^n$
+and $c(1+Y)^4$. The next three rows must be
+\[
+ (1+X)^{3t+2}(4c+uX),\quad
+ (1+X)^{2t+1}(6c+vX),\quad
+ (1+X)^t(4c+wX)
+\]
+for some $u,v,w$. Thus
+\begin{align*}
+ A&=S_1(-1)=3c-u+v-w,\\
+ B&=S'_1(-1)=-4c+u-2v+3w,\\
+ E&=S_2(-1)=(8t+6)c-(3t+2)u+(2t+1)v-tw.
+\end{align*}
+For example the quadratic coefficient in
+$(1+X)^d(q+zX)$ is $\binom d2 q+dz$.
+The displayed identities hold integrally by computing the binomial
+coefficients in $\Z$ before mapping into the domain.
+Column divisibility gives $A=B=E=0$, but
+\[
+ E-(4t+3)A-(t+1)B=c.
+\]
+This proves the claim, including characteristic two.
+\end{proof}
+
+
+\paragraph{What is refuted.}
+The two legs alone prevent the predicted realization in
+\cite[Conjecture 1.32]{G}. The triple of step partitions is
+$(2,1,1),(t+3,t+1,t+1,t),(1)$.
+The sum of the entries weighted by their one-based indices equals
+$10t+16$, the number of lattice points of the triangle. Hence the
+realization reading of \cite[Conjecture 1.23]{G} also fails.
+There is a subtlety in \cite[Definition 1.11]{G}. The proposed
+smallest tuple of sufficient bounds is formulated by an implication
+about all polynomials satisfying those bounds. On the usual reading,
+the polynomial being described satisfies them itself. On a literal
+reading permitting a vacuous implication, the two legs here already
+make the premise impossible. Lowering the required order on the
+primitive hypotenuse from one to zero keeps it impossible, contradicting
+minimality of the predicted triple. In what follows we use orders
+defined directly from a polynomial. We need no smallest presentation
+of a system of linear equations.
+
+\section{Orders along the boundary}\label{sec:profiles}
+
+Here and below the field is $\C$. We give the details of the invariant
+that we use to count actual polynomials. In particular we explain why
+linear independence need not be assumed in a count of conditions.
+
+\subsection{Reduction of a single irreducible factor}
+For a primitive integral covector $n$, choose monomials $x,y$ with
+$n$-heights zero and one, with $x$ primitive. Write
+$f=\sum_{j=A}^B y^j f_j(x)$, using the extreme nonzero layers.
+We may take $x=\ch^{(n_2,-n_1)}$. Up to an integral affine change
+and a monomial factor, a nonconstant-height mutation in two variables
+has the form
+\begin{equation}\label{eq:move}
+ f_j(x)\longmapsto (1+x)^{c+pj}f_j(x),\qquad c,p\in\Z .
+\end{equation}
+In fact its one-variable factor is a monomial times a power of $1+x$.
+Monomials act by a shear and translation, and the power scales the
+affine function. A change from $x$ to $x^{-1}$ is absorbed in a shear
+and translation as well. The operation is allowed exactly when all
+output layers are Laurent polynomials. The inverse uses opposite
+exponents.
+
+For an irreducible Laurent polynomial other than $1+x$ up to units,
+choose the constant $c$ to make the minimum output order at $x=-1$
+zero. This is the \emph{strict transform}. It is irreducible.
+Indeed in the Laurent ring localized at $1+x$, the substitution
+$y\mapsto y(1+x)^p$ is invertible. Unique factorization and removal
+of the power of $1+x$ give the assertion in the original ring.
+If the original factor divides a larger polynomial undergoing a
+mutation, its strict transform divides the output by the same argument.
+
+Every nonunit irreducible factor of a zero-mutable polynomial has a
+path of strict transforms to a primitive binomial $1+\ch^\gamma$,
+up to units. To see this, induct on a finite derivation in
+\cite[Definition 1.3]{G}. Products and the one-variable rule are
+immediate. For the sequence reducing an irreducible polynomial to
+one, follow the factor through each localization. It must disappear
+at some step. At a nonconstant-height step this can happen only for
+the indicated binomial. If constant affine functions are allowed,
+a constant step multiplies or divides by a power of a previously
+constructed zero-mutable polynomial. Disappearance then puts the
+factor in that earlier polynomial, so the induction applies.
+Conversely a path of allowed strict mutations to the normalized
+binomial gives zero mutability for an irreducible input with
+normalized vertex coefficients. Affine changes can be carried through
+a path by conjugating the mutations, as in \cite[Remark 1.6]{G}.
+The binomial itself reduces by dividing out its only edge factor.
+If a translation leaves a monomial $\ch^{r\gamma}$, multiply it by
+$1+\ch^\gamma$ and then divide by
+$\ch^{r\gamma}(1+\ch^\gamma)$. One may use heights constant on
+the supporting line with a nonzero linear part transverse to it.
+
+
+For clarity, normalization is preserved at all vertices. If the slices
+of the Newton polygon have real endpoints $L(j),R(j)$ in the $x$
+coordinate, their new endpoints are
+\[
+ L(j),\qquad R(j)+c+pj.
+\]
+Indeed each occupied integer layer has its leftmost exponent unchanged
+and its rightmost exponent shifted by $c+pj$. The lower convex and
+upper concave envelopes therefore change by these same rules, including
+at heights where a layer is zero. Endpoint coefficients are unchanged,
+since $1+x$ is monic with constant coefficient one. In particular a
+vertex on either chain retains its coefficient, including when two
+endpoints merge. The reverse operation gives the converse.
+Products preserve normalization by considering a generic exposing
+direction, and so does division by a normalized factor when the product
+is normalized. Starting at one, this proves that vertex coefficients
+are one under the recursive rules.
+
+\subsection{Integer slopes}
+Let $D_j=\ord_{x=-1} f_j$, with order $+\infty$ for zero. Define
+\[
+ G(s)=\min_{A\le j\le B}(D_j+sj),\qquad s\in\Z .
+\]
+For a nonsegment irreducible polynomial $G(0)=0$. At the oriented
+normal $n$ record the partition, omitting zero parts,
+\begin{equation}\label{eq:profile}
+ \pi_n(i)=G(i)-G(i-1)-A,\qquad i=1,2,\dots .
+\end{equation}
+Reversing the normal gives
+$\pi_{-n}(i)=B-G(1-i)+G(-i)$.
+These numbers are independent of the height-one monomial chosen,
+the sign of the tangent, and monomial translation. They are
+nonnegative, weakly decreasing and eventually zero, by concavity and
+the two linear tails of $G$. Their sums are $D_A,D_B$, respectively.
+In particular only edge normals can contribute. Put $w=B-A$.
+Concavity at zero gives
+\begin{equation}\label{eq:width}
+ \pi_n(1)+\pi_{-n}(1)\le w
+\end{equation}
+with absent parts read as zero.
+
+The orders recoverable from integer slopes are
+\begin{equation}\label{eq:dual}
+ E_j=\max_{s\in\Z}(G(s)-sj)
+ = d_{j-A}(\pi_n)+d_{B-j}(\pi_{-n})\le D_j .
+\end{equation}
+Indeed the maximum over nonnegative $s$ is the sum of positive
+increments $\pi_n(i)-(j-A)$. Negative slopes give the analogous
+expression for $-n$, and \eqref{eq:width} prevents simultaneous
+positivity. Summing over $j$ gives the sum of the two partition
+weights, where $\wt(\eta)=\sum_{p\in\eta}p(p+1)/2$.
+
+For a primitive binomial segment assign $(1)$ at each of its two
+perpendicular normals and the empty partition elsewhere. Equivalently
+use $G(0)=0$ by convention when the segment is parallel to $x$, leaving
+$G(s)$ unchanged for $s\ne0$. Its two weights sum to its two lattice
+points. Formula \eqref{eq:width} and the double-sided formula
+\eqref{eq:dual} are used only at positive width.
+
+
+\subsection{Transport and uniqueness}
+
+\begin{lemma}\label{lem:transport}
+Suppose an irreducible polynomial has a path of strict transforms to
+a primitive binomial. For its polygon $P$ the following assertions hold.
+\begin{enumerate}[leftmargin=2em,label=\textup{(\alph*)}]
+\item At every primitive inward normal $m$, $|\pi_m|$ is the lattice
+length of the corresponding face, with length zero for a vertex.
+\item $\sum_m\wt(\pi_m)=\#(P\cap\Z^2)$.
+\item The polynomials supported inside $P$ satisfying all the one-sided
+bounds $D_{A+i}\ge d_i(\pi_m)$ for every $m$ form a one-dimensional
+complex vector space.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We prove invariance along one step of \eqref{eq:move}, with $w>0$.
+A strict step of width zero on a binomial can be omitted.
+Parallel to the moving layers the formula is
+\[
+ G'(s)=c+G(s+p),\qquad E'_j=E_j+c+pj.
+\]
+Here primes refer to the new polynomial. The orders and lengths on
+each end layer change by the same amount. The sum of weights changes
+by $\sum_{j=A}^B(c+pj)$. The lattice count does too, since the count
+on a closed real slice at integer height is
+$\lfloor R(j)\rfloor-\lceil L(j)\rceil+1$,
+also for an empty set of lattice points.
+
+For another normal $m$ write $\gamma=(n_2,-n_1)$. If $m(\gamma)>0$,
+use monomials $z,t$ of $m$-heights zero and one, with $z$ primitive.
+Then $x=z^e t^q$, $q>0$. In the completion at $t=0,z=-1$, assign
+weights $s,1$ to $t,z+1$ for a positive integer $s$. After removing the
+lowest $t$-power, the weighted order is exactly $G_m(s)-sA_m$.
+Different $t$-degrees cannot cancel. The substitution in
+\eqref{eq:move} sends $t$ to $t$ times a unit and $z+1$ to
+$z+1+O(t^q)$. It and its inverse preserve the filtration, as $sq\ge1$.
+The affine prefactor is a unit. The initial $t$-layer is unchanged,
+so the face length and all the weighted orders are preserved. This
+includes the binomial convention when an endpoint of the path is a
+segment, since only positive $s$ enter and the value at zero is set to zero.
+
+If $m(\gamma)<0$, first extract $x^{c+pj}$ and use $1+x^{-1}$.
+The extracted monomial on each layer acts by the shear
+$u\mapsto u+p\,n(u)\gamma$ and a translation. The corresponding normal
+is $m-p\,m(\gamma)n$ and the same argument applies.
+These maps permute the nonparallel normals bijectively, preserving
+the sign of $m(\gamma)$.
+
+
+For (c), apply the same operations to a test polynomial with possibly
+smaller support. Use the endpoints and minima of $P$ throughout.
+The two parallel bounds say exactly that each order is at least $E_j$.
+Thus even a negative exponent in \eqref{eq:move} is allowed since
+$E'_j\ge0$. The image lies in the new polygon by the endpoint formula.
+For each other $m$ the one-sided inequalities are equivalent to having
+weighted orders at least $G_m(s)-sA_m$ for all $s\ge1$, after division
+by $t^{A_m}$. This equivalence follows from the positive-slope part
+of \eqref{eq:dual}, also directly for a segment. Hence those
+inequalities are preserved as well. The inverse proves that the two
+spaces are isomorphic. At the terminal segment the order-one condition
+cuts its two coefficients down to a line. Parts (a) and (b) also hold
+there, finishing the proof.
+\end{proof}
+
+An explicit mutation rule will be useful. At normal $n$ with largest
+part $x_0$ (zero for the empty partition), use exponent $j-A-x_0$.
+This is legal by \eqref{eq:dual}, and strict since $G(1)=A+x_0$.
+By the shift of $G$, remove $x_0$ and prepend $w-x_0$ to the opposite
+partition, ignoring zeros. Transport all other normals by
+\begin{equation}\label{eq:fan}
+ m\longmapsto m+\det(n,m)_+\,n,\qquad
+ w=\sum_m\det(n,m)_+|\pi_m|.
+\end{equation}
+The width formula adds the positive changes in height along the oriented
+polygon boundary. It works also for the segment with two orientations.
+Using the prescribed tangent convention in both directions leaves a
+shear. More precisely, the steps at $n$ then $-n$ send every
+other $m$ to $m+\det(n,m)n$. This unimodular change can be undone, or
+one may reverse the tangent choice in the inverse step. In particular the
+largest part at the inverse step is $w-x_0$ by \eqref{eq:width}.
+A formal chain with this rule that ends in the decorated primitive
+segment and satisfies \eqref{eq:width} at each two-dimensional stage
+constructs a polynomial by reversal. Starting from the binomial, the
+reverse moves are legal by the same order formula, and give the
+recorded data. The normals with positive lengths determine the polygon
+up to translation by concatenating its edge vectors.
+
+\subsection{Primitive right triangles}
+Every polynomial whose Newton polygon is $T(a,b)$ with $\gcd(a,b)=1$
+is irreducible in the Laurent ring. Its top weighted part for weights
+$a,b$ on $X,Y$ is $A_0 X^b+B_0 Y^a$, with nonzero coefficients.
+It is irreducible. After choosing $\zeta^a=-A_0/B_0$ the kernel of
+$X\mapsto t^a,\ Y\mapsto\zeta t^b$ is generated by this binomial,
+since the terms of a remainder of $Y$-degree below $a$ have distinct
+residue classes modulo $a$ for distinct $Y$-degrees. Weighted top parts
+multiply, proving irreducibility before localization. Neither variable
+divides the polynomial.
+
+
+Apply Lemma~\ref{lem:transport} to a zero-mutable polynomial.
+The hypotenuse partition is $(1)$. The other two are $\lambda,\mu$
+of sizes $a,b$, and \eqref{eq:dual} implies \eqref{eq:layers}.
+The lattice count by Pick's formula is $(ab+a+b+3)/2$. Equating this
+to the three weights gives the energy in \eqref{eq:conditions}.
+The first two maximum bounds follow from \eqref{eq:width}.
+For the joint bound suppose $a<b$. In column $j$ apply the exponent
+$j-x$ with factor $1+Y$. This is a strict step by the formula for $G(1)$.
+The upper endpoint becomes $a-x+(1-a/b)j$ and the lower endpoint
+stays zero. Hence the new vertical width is $b-x$.
+The normal $(0,1)$ is unchanged since it is positive on the chosen
+tangent $(0,1)$. Thus $y\le b-x$. Swapping axes covers $b<a$.
+The normalized polynomial is uniquely determined by the two
+partitions by Lemma~\ref{lem:transport}(c). In particular $Z\le C$
+except at $(1,1)$. At that unit triangle $1+X+Y$ is zero mutable,
+but the joint bound fails. We never use it there.
+
+\section{Periodicity for polynomials}
+
+For clarity we specify triangular operations by their layer exponents,
+in the spirit of \cite[Section 1.3]{G}. On rows, multiplication by
+$(1+X)^{a-i}$ sends $T(a,b)$ to $T(a,b+a)$. It prepends a part $a$
+to $\mu$ and preserves $\lambda$. Indeed the uppermost row is a point,
+so $G(-1)=-a$, and the profile formula shifts by one.
+Its inverse is legal when a part $a$ occurs, since then
+$d_i(\mu)\ge a-i$ for $0\le i\le a$ and $G(1)=a$.
+We only remove the part when a positive base length remains.
+Both operations preserve zero mutability since the triangles are
+primitive and the mutations are invertible.
+
+A second operation, when $\mu$ has $\ell$ parts all strictly less than
+$a$, uses exponent $\ell i-b$ followed by $i\mapsto a-i$.
+It is legal and strict since $d_i(\mu)\ge b-\ell i$ and $G(\ell)=b$.
+It sends
+\[
+ b\longmapsto a\ell-b,\qquad
+ \mu\longmapsto (a-p:p\in\mu)
+\]
+with the parts reordered. Indeed the shift by $\ell$ followed by reversal
+reads the original $\ell$ increments backwards, subtracting each from
+$a$. The formula for the slice endpoints gives the new triangle.
+The operation is involutive. Both row operations keep $\lambda$ by
+positive-tangent transport at $(1,0)$. Use transposition for the
+corresponding column operations.
+
+\begin{proposition}\label{prop:actualsteps}
+The equalities of Theorem~\ref{thm:periods} hold for $(Z,Z_*)$.
+\end{proposition}
+\begin{proof}
+In the fixed-side case the numerical argument forces a part $a$ in
+every target. Thus row insertion and deletion give inverse bijections,
+also for the singleton subset.
+For the diagonal boundary $y=a$, delete $a$ and exchange the axes.
+For $x=a$, complement the singleton vertical partition in the width
+$a+k$, obtaining the singleton $(k)$, then delete a horizontal part
+$k$. The numerical proof already forces this part. The reverse starts
+from the singleton subset for $(k,a)$, inserts $k$, then complements
+the singleton. This works even for $a=(k+1)^2$.
+
+
+For $k=1$ the balanced pair occurs exactly once. Indeed horizontal
+complement and transposition take it from sides $(a,a+1)$ to the
+preceding balanced case $(a-1,a)$ when $a\ge3$. At $(2,3)$, deleting
+a part two gives $(2,1)$ as side lengths, with the polynomial
+$(1+Y)^2+X$. In general $(1+Y)^a+X$ has partitions $(1^{[a]}),(1)$
+and reduces to $1+X$ by dividing its constant column by $(1+Y)^a$.
+Here and in these reductions the two elementary operations can be
+read backwards as constructions. Uniqueness follows from
+Lemma~\ref{lem:transport}. Lemma~\ref{lem:middle} excludes all further
+possibilities in the required range.
+\end{proof}
+
+\begin{lemma}\label{lem:actualsharp}
+The extra pair \eqref{eq:extra} is realized.
+\end{lemma}
+\begin{proof}
+Put $t=k+1$. Use notation $n:\eta$ for an oriented normal with its
+parts, suppressing parentheses for singletons. Apply \eqref{eq:fan}
+at $(0,1)$, of width $t^2$. The data become
+\[
+ (1,0):t^{[t]},\quad (0,1):t,\quad(0,-1):1,\quad(-t^2,1-t):1 .
+\]
+After $i$ steps at $(1,0)$, $0\le i\le t$, its remaining multiplicity
+is $t-i$ and $(0,1):t$ has moved to $(i,1):t$.
+Each of these steps has width $t$. A final step at $(t,1)$ of width
+$t$ sends the last normal to $(0,1)$ and leaves a primitive segment.
+All selected parts plus their opposite maxima are at most the indicated
+width, so the steps reverse from the segment. This proves sharpness
+on the diagonal for $k\ge2$ by the boundary bijections.
+\end{proof}
+
+\section{Six families in two residue classes}\label{sec:six}
+
+For any $a>1$ call a pair a \emph{core} if $\mu$ contains no $a$.
+Successive horizontal deletions reach a unique core for every
+coprime triangle. Horizontal complement pairs the cores for residues
+$r$ and $-r$ and preserves the vertical partition.
+
+\begin{table}[ht]
+\centering
+\caption{All realized cores for $a\ge4$ in residue $1$ and their
+complements in residue $-1$. The last column gives the base length
+after complementing each horizontal part in $a$.}\label{tab:cores}
+\smallskip
+\begin{tabular}{cllrr}
+\toprule
+ & $\lambda$ & $\mu$ & $b_+$ & $b_-$\\
+\midrule
+A & $(1^{[a]})$ & $(1)$ & $1$ & $a-1$\\
+B & $\half a$ & $\half{a+1}$ & $a+1$ & $a-1$\\
+C & $(a-1,1)$ & $((a-1)^{[a-1]})$ & $(a-1)^2$ & $a-1$\\
+D & $(a)$ & $(1^{[a+1]})$ & $a+1$ & $a^2-1$\\
+E & $(a)$ & $((a-1)^{[a]},1)$ & $a^2-a+1$ & $2a-1$\\
+F & $(a)$ & $(t+1-\epsilon,t,t,t-\epsilon)$ & $2a+1$ & $2a-1$\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize In F, $a=2t-\epsilon$ with $\epsilon\in\{0,1\}$.}
+\end{table}
+
+\begin{theorem}\label{thm:six}
+For $a\ge4$ and $b\equiv \pm1\bmod a$, $Z(a,b)$ is the number of
+rows of Table~\ref{tab:cores} with $b_\pm\le b$ for the indicated sign.
+For $Z_*$ count only rows D through F.
+\end{theorem}
+
+
+\subsection{An equality of level counts}
+
+Consider a core of residue one, with $b=La+1$ for $L\ge0$. Put
+\[
+ T_i=\sum_{p\in\mu}\min(i,p)-Li,\qquad
+ d_j=d_j(\lambda).
+\]
+The sequence $T_0,\ldots,T_a$ is concave and integral with
+$T_0=0,T_a=1$. Thus $T_i\ge1$ for $i\ge1$.
+Transform the polynomial by
+\[
+ P(z,u)=(1-z)^{La+1}
+     f\left(\frac{z}{1-z},\frac{u}{(1-z)^L}\right)
+   =\sum_{j\ge0} z^j P_j(u).
+\]
+Its constant row in $u$ is one. Each row $i\ge1$ has degree in $z$
+at most $T_i$ and vanishes at $z=1$. Indeed the old degree bound
+is $\lfloor b(a-i)/a\rfloor=L(a-i)$. Removing $(1+X)^{d_i(\mu)}$
+leaves degree at most $T_i-1$, and the substitution multiplies this
+quotient by $(1-z)^{T_i}$. In particular $P(1,u)=1$.
+
+Furthermore $(1+u)^{d_j}\mid P_j$. To see this, expand in formal
+powers of $z$. Column $r\le j$ contributes a multiple of $z^r$
+and a factor $((1+u)+O(z))^{d_r}$. When $d_j>0$ one has
+$d_r-d_j\ge j-r$ since a part of $\lambda$ exceeds $j$.
+Thus even after taking the coefficient of $z^j$ the required order
+survives.
+
+Set $I_j=\{1\le i\le a:T_i\ge j\}$ for $j\ge1$. The tail
+$H_j(u)=\sum_{r\ge j}P_r(u)$ satisfies
+\[
+ \operatorname{supp} H_j\subseteq I_j,\qquad
+ H_j\equiv 1\pmod{(1+u)^{d_{j-1}}}.
+\]
+In characteristic zero a polynomial with nonzero constant term and
+order at least $d$ at $-1$ has at least $d+1$ nonzero terms.
+Indeed for $d>0$ it has some positive degree $n$, and the operation
+$Q\mapsto uQ'-nQ$ kills the term of degree $n$, preserves a nonzero
+constant and loses at most one unit of order. Induct on $d$.
+Applying this to $H_j-1$ gives $|I_j|\ge d_{j-1}$.
+But the two totals agree:
+\[
+ \sum_{j\ge1}|I_j|=\sum_{i=1}^a T_i
+ =ab+\frac{b-Q(\mu)}2-\frac{La(a+1)}2
+ =\frac{Q(\lambda)+a}2=\sum_{j\ge1}d_{j-1}.
+\]
+Thus equality holds at every level and subtraction gives
+\begin{equation}\label{eq:levels}
+ \#\{i:T_i=j\}=\#\{p\in\lambda:p\ge j\}\qquad(j\ge1).
+\end{equation}
+
+
+\subsection{Classifying the possible sequences}
+The core requirement implies $L=T_{a-1}-1$, because $\mu$ has no
+part $a$. Furthermore
+\begin{equation}\label{eq:rebuild}
+ \mu^\vee_i=T_i-T_{i-1}+L .
+\end{equation}
+So each sequence determines both partitions. If the maximum of
+$T_i$ is one, we obtain A. Otherwise the value one occurs at most
+twice, and only at $1$ and $a$. Indeed there is strict ascent before
+the maximum plateau and strict descent after it.
+
+If one occurs twice, the ascent has unit increments. The multiplicities
+of the successive levels are nonincreasing by \eqref{eq:levels}.
+There is consequently at most one flat step at the peak.
+If level two also occurs twice, the last slope is $-1$ and all
+descending steps are $-1$. This gives B by \eqref{eq:rebuild}.
+Otherwise each level above one occurs once, giving
+$(T_1,\ldots,T_a)=(1,2,\ldots,a-1,1)$ and C.
+
+If one occurs just once, \eqref{eq:levels} forces $\lambda=(a)$
+and $T_1,\ldots,T_a$ to be a permutation of $1,\ldots,a$.
+From its peak read the gaps $a-T_i$ to the left, including $i=0$,
+and to the right. The resulting two strictly increasing lists
+partition $1,\ldots,a$, terminating at $a$ and $a-1$ respectively.
+Their successive differences starting from zero are nondecreasing.
+Let $l$ start the list which does not contain one.
+If $3\le l\le a-2$, the next entry in that list is at least $2l$.
+Hence $l+1,l+2$ both belong to the first list. The jump from
+$l-1$ to $l+1$ followed by a unit step is impossible.
+Thus $l=a,a-1$ or $2$. The first two choices give respectively
+\[
+ (a,a-1,\ldots,1),\qquad (2,3,\ldots,a,1).
+\]
+If $l=2$ the lists must alternate odd and even numbers, since
+neither list can then have consecutive entries. The sequence consists
+of the increasing even numbers up to $a$ and then the decreasing odd
+numbers up to $a$, including $a$ only once. Substitution in
+\eqref{eq:rebuild} gives D, E and F respectively.
+
+\subsection{Existence}
+
+A and B were constructed in Proposition~\ref{prop:actualsteps}.
+For C, horizontal complement gives $(1^{[a-1]})$ horizontally,
+then deleting $a-1$ vertically gives the transpose of A.
+For D, vertical complement gives the transpose of A.
+For E, horizontal complement gives $(a-1,1^{[a]})$ horizontally,
+with base $2a-1$. Vertical complement changes $(a)$ to $(a-1)$.
+Horizontal deletion of $a-1$ now leaves D at size $a-1$.
+
+For F we give the intermediate directions to verify a construction
+which leaves triangles. Use \eqref{eq:fan} at $(0,1)$ and $(1,0)$.
+The first width is $a$ and the second is $a+t$.
+The result is
+\[
+ (1,1):(t,t,t-\epsilon),\quad (-1,0):t,\quad
+ (0,-1):t-1,\quad (-a,-a-1):1 .
+\]
+Apply three steps at $(1,1)$, each of width $t$. The normal
+$(-1,0)$ moves successively to $(0,1),(1,2),(2,3)$.
+The data now read
+\begin{equation}\label{eq:state}
+ U:t,\quad V:t-1,\quad W:\epsilon,\quad
+ -tU-(t-1)V-\epsilon W:1 ,
+\end{equation}
+where $U=(2,3)$, $V=(0,-1)$, $W=-(U+V)/2$, with zero entries
+omitted. In particular $\det(U,V)=-2$ and $(U,W)$ is a lattice basis.
+
+
+For $t\ge2$, the width at $U$ is $2t-2$ by \eqref{eq:fan}.
+The step there leaves $t-2$ at $-U$, takes $W$ to $W+U$ and
+gives precisely \eqref{eq:state} with $(U,V,t)$ replaced by
+$(V,-U,t-1)$. The fourth normal follows also by the sum of the
+normals weighted by their lengths being zero. The displayed steps
+have no opposing part at the moving normal before removal, and the
+removed part does not exceed the width. At $t=1$ this is a primitive
+segment for $\epsilon=0$ and a unimodular triangle for $\epsilon=1$.
+Both are realized, so reversing proves existence for F.
+
+This completes Theorem~\ref{thm:six}. In particular for $b=2a+1$
+the rows are A, B, D, F if $a\ge5$. At $a=4$ there is also C.
+For large $b\equiv\pm1\bmod a$ all six occur. It follows also that
+$Z(a,a+k)=9$ for $k\ge4$, $a>(k+1)^2$, $a\equiv\pm1\bmod k$.
+Finally the missed pair in the fixed-side sharpness proof is the
+horizontal complement of D, a construction valid for every $a\ge3$.
+It has no part $a$ in its second partition. This proves the remaining
+sharpness assertion for actual counts.
+
+\section{Size of the discrepancy}
+
+For $b\ge a$ the deficit identity \eqref{eq:deficit} implies
+\[
+ \sum_{p\in\rho}\min(p,a-p)\le 2(Q(\lambda)-1)/a\le2a .
+\]
+Record the smaller of $p,a-p$ and one of two colors indicating which
+was used, breaking ties consistently. The two partitions obtained
+have sizes at most $2a$. The multiplicity of $a$ then follows from $b$.
+Together with $\lambda$, this gives an upper bound $\exp(O(\sqrt a))$.
+For completeness, the number of partitions of sizes at most $N$ is
+bounded by $e^{sN}\prod_{j\ge1}(1-e^{-sj})^{-1}$ for $s>0$. The
+logarithm of the product is
+$\sum_{m\ge1}1/(m(e^{sm}-1))\le s^{-1}\sum_{m\ge1}m^{-2}$.
+Take $s=N^{-1/2}$.
+
+For the lower bound let $h\ge3$ and $64h^2\le a$. Choose any subset
+$S\subseteq\{3,\ldots,h\}$. Take $\lambda=(a)$ and let $\mu$ have
+one part $a-h$, the elements of $S$, and $u,v,w$ copies of $4h,2,1$
+respectively. Write
+\[
+ D=ah-\binom{h+1}{2}-\sum_{i\in S}\binom i2,\qquad
+ D=u\binom{4h}2+v,\qquad 0\le v<\binom{4h}2 .
+\]
+Here $D\ge0$ since the subtracted terms sum to at most
+$(h+1)^2+h^3$. Choose $w$ to make $|\mu|=2a+1$. This is possible
+because
+\[
+ 4hu\le 2a/3,\qquad 2v<16h^2,\qquad \sum_{i\in S}i\le h^2 .
+\]
+For the first inequality use $4h-1\ge3h$.
+By $p^2=p+2\binom p2$ the required energy follows from
+\[
+ \binom{a-h}{2}+D+\sum_{i\in S}\binom i2
+ =\binom{a-h}{2}+ah-\binom{h+1}{2}=\binom a2.
+\]
+The maxima satisfy \eqref{eq:conditions} and restricting the parts of
+$\mu$ to $[3,h]$ recovers $S$. Consequently
+\[
+ 2^{h-2}\le F(a,2a+1)\le C(a,2a+1).
+\]
+Taking $h=\lfloor\sqrt a/8\rfloor$ finishes Theorem~\ref{thm:actual}.
+
+
+\clearpage
+\section{Formal verification and scope}
+The accompanying Lean 4 sources are under
+\texttt{MirrorPeriods/Triangles}. The namespace is
+\texttt{MirrorPeriods.Triangles}. The following are entry points.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Declaration & Content\\
+\midrule
+\texttt{fixed\_side}, \texttt{fixed\_difference} & both residue laws\\
+\texttt{diagonal\_count} & exact boundary decomposition in cardinalities\\
+\texttt{side\_sharp}, \texttt{diagonal\_sharp} & strict inequalities and coprimality\\
+\texttt{nonrealizable} & admissible pairs and polynomial impossibility\\
+\texttt{sparse}, \texttt{histogram} & sparse multiplicity and tail equality\\
+\texttt{exponential\_lower} & injection bound $2^{h-2}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The polynomial statement uses two arrays of univariate polynomials with
+equal cross-coefficients and the triangular support inequality. It
+requires only a nonzero origin coefficient. The histogram statement
+takes the tail bounds, divisibility and equality of totals as inputs.
+The interpretation of the source definitions, transport under mutations,
+classification of the six cores, upper asymptotic estimate and geometric
+consequences are paper proofs. No enumeration or numerical approximation
+is needed. This is a research draft without a priority claim.
+
+\begin{thebibliography}{9}
+\bibitem{CFP} A. Corti, M. Filip and A. Petracci,
+\emph{Mirror symmetry and smoothing Gorenstein toric affine $3$-folds},
+\arx{2006.16885v2} (2020).
+\bibitem{G} T. Gr\"afnitz,
+\emph{Smoothings from zero mutable Laurent polynomials via log
+resolutions and divisorial extractions}, \arx{2503.18661v1} (2025),
+especially pp.~5, 8--9, 14--18, 21--22.
+\end{thebibliography}
+\end{document}
