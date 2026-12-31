@@ -7,4 +7,5 @@ public import MirrorPeriods.Walk.Family
 public import MirrorPeriods.Moments.Signs
 public import MirrorPeriods.Index.IndexLimit
 public import MirrorPeriods.Sunset.Potential
-public import MirrorPeriods.Triangles.Obstruction
+public import MirrorPeriods.Triangles.Growth
+public import MirrorPeriods.Triangles.Rigidity
