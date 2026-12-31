@@ -2,7 +2,7 @@ module
 
 public import MirrorPeriods.Counterexample
 public import MirrorPeriods.AdolphsonSperber
-public import MirrorPeriods.Walk.Family
+public import MirrorPeriods.Walk.Planar
 
 public import MirrorPeriods.Moments.Signs
 public import MirrorPeriods.Index.IndexLimit
