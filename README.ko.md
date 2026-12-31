@@ -77,6 +77,10 @@ Hexagon 18번 2항을 다룹니다. $n=4k,4k+1$에서 해의 개수와 이를 $2
 
 [영문 논문](problems/k3-midpoint/K3-midpoint-v3-en.pdf) · [한국어 보고서](problems/k3-midpoint/K3-midpoint-v3.pdf) · [영문 LaTeX](problems/k3-midpoint/K3-midpoint-v3-en.tex) · [한국어 LaTeX](problems/k3-midpoint/K3-midpoint-v3.tex) · [Lean](problems/k3-midpoint/K3Lean/K3/Extension.lean) · [검증 기록](problems/k3-midpoint/K3Lean/audit/status.txt) · [한영 소스 ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/k3-midpoint/K3-Lean-v3-bilingual-source.zip) · [증명항 ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/k3-midpoint/K3-Lean-v3.zip)
 
+## 거울대칭과 Lean 4
+
+[연구 초안 6편과 검증 범위](problems/mirror-periods/README.ko.md) · [격자 삼각형 논문](problems/mirror-periods/paper/triangles.pdf) · [문헌 조사 기록](problems/mirror-periods/survey/README.ko.md) · [검증 기록](problems/mirror-periods/lean/audit/status.txt)
+
 ## 한 문제만 다시 검증하기
 
 [전체 커널 검증 기록](verification/)에서 12개 프로젝트의 검증 범위, 소스 해시, 재현 명령 및 남은 가정을 확인할 수 있습니다.

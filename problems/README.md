@@ -46,6 +46,10 @@ For Hexagon Problem 18(2), run `bash problems/check.sh n-queens-growth` at the r
 
 The three-point limit is unconditional. The [single-point result](k3-midpoint/K3Lean/audit/conclusions.log) still requires estimates. This project uses Lean 4.35.0 and its own [verification scripts](k3-midpoint/#downloads-and-verification). Run `bash K3Lean/verify.sh --replay` in the extracted full ZIP or `bash problems/k3-midpoint/K3Lean/verify.sh` from a clone.
 
+## Mirror symmetry
+
+[Six drafts and Lean sources](mirror-periods/) · [한국어 안내](mirror-periods/README.ko.md) · [Zero-mutable triangles](mirror-periods/paper/triangles.pdf) · [Verification](mirror-periods/lean/audit/status.txt)
+
 ## Recheck a single ZIP
 
 Install Git, [elan](https://github.com/leanprover/elan) and Bash. Download one ZIP from the [index](../README.md) and extract it into a new folder. For **Dousse–Kim 7.2** use the following commands in the extracted folder on Linux. For the Lean-only ZIP, omit `cd Lean`.

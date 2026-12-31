@@ -98,6 +98,10 @@ Lean proves the coefficient $-1/(2\pi)$ for a three-point difference of the exte
 
 [English paper](problems/k3-midpoint/K3-midpoint-v3-en.pdf) · [Korean report](problems/k3-midpoint/K3-midpoint-v3.pdf) · [Lean](problems/k3-midpoint/K3Lean/K3/Extension.lean) · [Kernel replay](problems/k3-midpoint/K3Lean/audit/status.txt) · [한국어 해설](problems/k3-midpoint/K3Lean/README.ko.md) · [Bilingual sources](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/k3-midpoint/K3-Lean-v3-bilingual-source.zip) · [Kernel ZIP](https://github.com/nogongpal-pixel/Mathematical-Research/raw/main/problems/k3-midpoint/K3-Lean-v3.zip)
 
+## Mirror symmetry and Lean 4
+
+[Six research drafts](problems/mirror-periods/) · [Zero-mutable triangles](problems/mirror-periods/paper/triangles.pdf) · [Korean survey](problems/mirror-periods/survey/README.ko.md) · [Verification](problems/mirror-periods/lean/audit/status.txt)
+
 ## Verify one result
 
 The [combined kernel report](verification/) covers the twelve Lean projects for manuscripts A–K. It includes the checked statements, source hashes, replay commands and remaining mathematical hypotheses. Each N-queens note has its own Lean 4.19.0 replay.
