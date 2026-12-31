@@ -1,0 +1,44 @@
+{
+  "model_id": "GPT-6 (exact ID unavailable)",
+  "claim_id": "SUNSET_CONVOLUTION_RECHECK",
+  "mathematics": {
+    "assertion_tested": "Recompute nonvanishing of the 1890 shifted derivative intervals by direct coefficient convolution and an independent Arb gamma-series calculation. Compare the output strings with the integer run separately.",
+    "coefficient_domain": "Real ball arithmetic in python-flint, varying precision 128+10n bits. No sampled points replace the v-interval.",
+    "conventions": "The harmonic and ordinary modified Bessel power series give each symmetrized square-free coefficient by product convolution. The full ellipsoid bound is used in place of a rounded dyadic delta. Stirling approximations are unnecessary.",
+    "inputs": [
+      "recompute.py only. Python dependency python-flint 0.9.0 distributed wheel cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64."
+    ],
+    "bounds": {
+      "min_n": 6,
+      "max_n": 122,
+      "step_n": 4,
+      "min_r": 1,
+      "max_r": "n-1",
+      "total": 1890,
+      "tail_start_min": 486,
+      "tail_start_max": 1830
+    },
+    "non_claims": [
+      "Separate implementation with a common analytic reduction. It cannot verify that reduction independently.",
+      "The signs pertain to derivative intervals only."
+    ]
+  },
+  "execution_artifacts": [
+    "recompute.py"
+  ],
+  "software": [
+    {
+      "name": "python-flint",
+      "version": "0.9.0"
+    },
+    {
+      "name": "FLINT",
+      "version": "3.6.0"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

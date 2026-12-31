@@ -36,3 +36,25 @@ python3 -I -S ambient-review.py
 다른 Codex 에이전트가 [독립 보조 코드](ambient-review.py)에서 순서 있는 합성들을 직접 열거했다. $n=6$에서 $0\le m<7$, $n=10$에서 $0\le m<5$를 검사해 구간의 양 끝과 중점의 정확한 유리수 값이 모두 계산 구간에 포함됨을 확인했다. 상수 검산의 첫 시도에서는 오일러 상수의 하한 $0.577$을 보이기에 조화수 2,000항의 오차가 컸다. 3,000항을 써서 구간을 좁혔으며 [수정 실행 기록](ambient-review-002/manifest.json)과 [출력](ambient-review-002/stdout.txt)을 남겼다. 본 계산은 이 오일러 상수 근사를 사용하지 않는다. 이 상수는 원고 6절의 해석적 추정에만 쓰인다.
 
 정수 알고리즘, 유한 범위의 축약 및 원문 번역에는 구현·해석 오류 가능성이 남는다. 구간 검산은 Lean 커널 증명과 별개의 증거다. [원문 (11.5)의 Lean 증명](../../lean/MirrorPeriods/Sunset/Potential.lean)은 이 계산에 의존하지 않는다.
+
+## 다른 구현으로 전체 구간 대조
+
+[두 번째 계산](recompute.py)은 위의 정수 프로그램을 불러오지 않는다. 마디마다 다른 정밀도로 Arb의 실수 구간을 쓰고, (30)의 전달식 대신 두 급수의 곱으로 $B_m(h)$를 만든다. 구체적으로
+
+$$
+F(s)=\sum_{\ell\ge0}\frac{s^\ell}{(\ell!)^2},\qquad
+G(s)=\sum_{\ell\ge0}H_\ell\frac{s^\ell}{(\ell!)^2}
+$$
+
+라 두고 $[s^m]F^{n-j}G^j$에 $(m!/n^m)^2(-2)^j/j!$을 곱해 $h^j$의 계수를 구한 뒤 공통인자 $\prod_{\ell\le m}(1+h/\ell)^2$를 곱한다. 이 식은 정한 $j$개 위치에 조화수 인자를 붙인 다음 대칭성을 쓰면 나온다. 부피 상한은 타원체에서 직접 계산하고, 감마함수 역수는 Arb의 급수 연산으로 처리한다. 무한 꼬리는 $3^n$ 대신 $e^n$을 쓰며 비의 상한으로 $ze^\delta(1+1/N)^n(1+\beta/(N+1))^2$를 쓴다.
+
+Python 환경에 `python-flint==0.9.0`이 있으면 아래 방법으로 비교할 수 있다. 확인할 때 FLINT 3.6.0을 사용했다.
+
+```sh
+python3 recompute.py > convolution.tsv
+cut -f1,5 run-001/stdout.txt | tail -n +2 | cmp - convolution.tsv
+```
+
+[별도 명세](recompute.json) · [실행 기록](convolution-001/manifest.json) · [두 번째 부호 전체](convolution-001/stdout.txt)
+
+상태는 `completed`이며 약 551초가 걸렸다. 30개 차원의 1,890개 부호가 모두 일치했다. 첫 번째 실행과 두 번째 실행의 계산 방법은 다르며, 부호 검사로 환원하는 수학적 논증은 공유한다. 두 코드는 같은 AI가 작성했다. 외부 전문가의 독립 검토는 남아 있다.
