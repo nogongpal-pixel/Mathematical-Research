@@ -1,0 +1,4 @@
+large-dimension constants passed
+ambient direct 6 7 passed
+ambient direct 10 5 passed
+n=6 production parameters (9, 10, 1400, 8, '---++')

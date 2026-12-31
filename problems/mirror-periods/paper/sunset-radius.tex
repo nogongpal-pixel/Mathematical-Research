@@ -1,0 +1,1034 @@
+% Model ID: GPT-6 (exact ID unavailable).
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs}
+\usepackage[hmargin=28mm,vmargin=27mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15334B}
+\definecolor{sea}{HTML}{00615E}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={The inverse sunset mirror map},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{ink}\textsc{The inverse sunset mirror map}}
+\fancyhead[R]{\footnotesize\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\BN}{\mathbf N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\setlength{\emergencystretch}{1.4em}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{sea} MIRROR SYMMETRY \quad / \quad RESEARCH DRAFT}\par
+\vspace{12pt}
+\noindent{\LARGE\bfseries\color{ink}The inverse sunset mirror map and its\\[3pt] diagonal descendants}\par
+\vspace{10pt}
+\noindent OpenAI Codex \hfill 31 December 2026
+\vspace{10pt}
+\begin{abstract}
+For the equal-mass sunset mirror coordinate we prove the logarithmic
+potential inequality in Maennel and Vanhove's condition~(11.5).
+A bound on the mean of a single reciprocal gap suffices. We obtain
+the exact Taylor radius, the unique dominant singularity and a coefficient
+equivalent for the inverse mirror map and for the diagonal primary
+potential in every dimension $n\ge4$. We also prove the exact radius
+and eventual strict sign alternation for all diagonal descendants.
+The final parity class uses a real-rooted polynomial estimate and
+a finite calculation with rigorous integer intervals.
+\end{abstract}
+
+\section{The mirror coordinate}
+
+Let $n\ge4$ be an integer. For independent uniform points $w_1,\ldots,w_n$
+on the unit circle, set
+\begin{equation}\label{eq:law}
+ q=|w_1+\cdots+w_n|^2,\qquad X=q/n^2,\qquad A=\E(1-X)^{-1}.
+\end{equation}
+In the notation of Maennel and Vanhove \cite[(6.7), \S11]{MV}, the
+equal-mass sunset mirror coordinate, its inverse germ, and the proposed
+radius are
+\begin{equation}\label{eq:original}
+ Q(y)=y\exp\{-\E\log(1+yq)\},\quad y(Q)=Q+O(Q^2),\quad
+ \rho_n=\exp\{-\E\log(n^2-q)\}.
+\end{equation}
+Indeed, expansion of $q^m$ and integration over the circle give
+\begin{equation}\label{eq:mult}
+ p_m=\E X^m=n^{-2m}\sum_{d_1+\cdots+d_n=m}
+       \binom{m}{d_1,\ldots,d_n}^{\!2}.
+\end{equation}
+Here and below the inverse is compositional at zero. Put
+\[
+ d=n-1,\qquad \alpha=d/2,\qquad
+ C_n=\frac{n^{n/2}}{(4\pi)^\alpha A^{\alpha+1}} .
+\]
+\begin{theorem}\label{thm:main}
+For $0\le u<n^2$ one has
+\begin{equation}\label{eq:potential}
+ \E\log|q-u|-\E\log(n^2-q)
+ \le\log\!\left(1-\frac{2227}{65536}(1-u/n^2)\right)<0 .
+\end{equation}
+The Taylor series of $y(Q)$ has radius $\rho_n$. The only singularity
+on its circle of convergence is $-\rho_n$, and
+\begin{equation}\label{eq:inversecoeff}
+ \rho_n^m[Q^m]y(Q)\sim (-1)^m\,\frac{C_n}{n^2 m^{\alpha+1}} .
+\end{equation}
+As $n\to\infty$, the quantity $n(n-1)\rho_n$ admits an asymptotic expansion
+to all orders in $1/n$, beginning with
+\[
+ 1+\frac{1}{2n^2}+\frac{7}{6n^3}+\frac{23}{8n^4}+O(n^{-5}).
+\]
+\end{theorem}
+
+In \cite[Theorems 11.3--11.4]{MV} the authors prove global univalence
+and two-sided bounds for the inverse Taylor radius. They give the
+condition $\E\log|q-u|\le\E\log(n^2-q)$ on $0\le u\le n^2$ as a
+sufficient hypothesis for equality with $\rho_n$. This is their
+condition~(11.5). They report numerical tests in Remark~11.6 and
+suggest the first correction to $n(n-1)\rho_n$. Theorem~\ref{thm:main}
+proves the condition with a unique maximizing endpoint and resolves
+the inverse radius. We give the analytic argument as well, to identify
+the coefficient constant and prepare for the descendants.
+
+Write $\mathcal D_a^\Delta$ for the diagonal germs
+of \cite[(6.8)--(6.9)]{MV}, with $0\le a\le n-2$, so
+$\mathcal D_0^\Delta$ is the primary one-point potential.
+Their geometry is that of
+$\operatorname{Tot}(K_{F_n})$, where $F_n$ is a smooth hypersurface of
+multidegree $(1,\ldots,1)$ in $(\mathbb P^1)^n$.
+We work with their hypergeometric formulas, recalled in
+Section~\ref{sec:bessel}. The geometric interpretation uses the
+mirror theorem in \cite[Theorem~6.9]{MV}.
+
+\begin{theorem}\label{thm:desc}
+Every $\mathcal D_a^\Delta$ has Taylor radius $\rho_n$, with
+$-\rho_n$ as its only dominant singularity. Its coefficients
+eventually alternate strictly in sign.
+There are explicit real constants $D_r$, given by \eqref{eq:D}, such that
+\begin{equation}\label{eq:desccoeff}
+ (-1)^{m+1}m^{\alpha+1}\rho_n^m [Q^m]\mathcal D_a^\Delta
+ \longrightarrow \frac{n!}{(n-2-a)!}\,C_n D_{a+1}.
+\end{equation}
+Here $D_1>0$. The sign-alternation conclusion holds even if the
+displayed limit vanishes.
+\end{theorem}
+
+This gives the behavior indicated by the ratio tests at $n=4,5$ in
+\cite[Remark~11.6]{MV}. For earlier bounds in these two dimensions
+see also \cite{MVlow}. The argument first isolates the only possible
+dominant singularity. We then exclude complete cancellation by
+studying the two branches at the threshold. We leave open whether
+the leading constants $D_r$ for $r>1$ can vanish.
+The constants studied by Matuzas \cite{M4,M5,Mall,Mwalk} concern the
+endpoint $y=\infty$. Our endpoint $y=-n^{-2}$ uses the other end of
+the random-walk distribution. In particular, the local reflection
+of the two densities in \cite[Theorem~9]{Mwalk} will enter the argument
+against cancellation.
+
+\section{A reciprocal gap and the potential}
+
+\begin{lemma}\label{lem:gap}
+One has $A\le 128845/65536<2$.
+\end{lemma}
+\begin{proof}
+For fixed $m\ge1$, convexity of $z\mapsto |z|^{2m}$ on the plane and
+the identity
+\[
+ \frac1n\sum_{j=1}^n w_j
+ =\frac1n\sum_{i=1}^n \left(\frac1{n-1}\sum_{j\ne i}w_j\right)
+\]
+show that $p_m$ decreases weakly with $n$. It suffices to bound
+$\sum_{m\ge0}p_m$ for $n=4$, by monotone convergence.
+
+Set $c_j=4^{-j}\binom{2j}{j}$ and $B_{mk}=2^{-m}\binom{m}{k}$.
+Partition the four indices into two pairs and sum at fixed
+$k=d_1+d_2$. The two inner sums of squared binomial coefficients
+give the Domb-number formula
+\[
+ p_m=\sum_{k=0}^m B_{mk}^2 c_k c_{m-k}.
+\]
+The recurrence $c_{k+1}/c_k=(2k+1)/(2k+2)$ gives
+$c_k^2\le1/(3k+1)$ by induction, since
+$(2k+2)^2(3k+1)-(2k+1)^2(3k+4)=k$.
+We use $2ab\le a^2+b^2$ together with
+\[
+ \frac1{3k+1}\le\frac1{3(k+1)}+\frac2{3(k+1)^2}.
+\]
+Apply the inequalities termwise and use the symmetry in $k$ and $m-k$ to get
+\[
+ p_m\le
+ \frac13\sum_{k=0}^m\frac{B_{mk}^2}{k+1}
+ +\frac23\sum_{k=0}^m\frac{B_{mk}^2}{(k+1)^2}.
+\]
+Using $\binom{m}{k}/(k+1)=\binom{m+1}{k+1}/(m+1)$, the respective sums
+before their multipliers are
+\[
+ \frac{4^{-m}}{m+1}\binom{2m+1}{m},\qquad
+ \frac{4^{-m}}{(m+1)^2}\left(\binom{2m+2}{m+1}-1\right).
+\]
+Bound these by $2c_m/(m+1)$ and $4c_m/(m+1)^2$. Thus
+\begin{equation}\label{eq:telescoping}
+ p_m\le\left(\frac43+\frac{16}{3(m+1)}\right)(c_m-c_{m+1}).
+\end{equation}
+For $m=0,\ldots,5$ the integers $16^m p_m$ are
+$1,4,28,256,2716,31504$. Hence
+\[
+ A\le\frac{97869}{65536}+\frac{44}{21}c_6
+   =\frac{128845}{65536}.
+\]
+\end{proof}
+
+For $u\in[0,n^2]$ the random variable $\log|q-u|$ is integrable.
+For example, condition on the first $n-1$ steps, whose sum has length
+$R$. The circle average of $\log|R^2+1-u+2R\cos\theta|$ is at least
+$\log R$ by Jensen's formula applied to a quadratic polynomial. Another
+circle average gives $\E\log R\ge0$ and the positive parts are bounded.
+Put $Y=1/(1-X)$ and $v=1-u/n^2$. Then $Y\ge1$ and
+\begin{equation}\label{eq:jensen}
+ \frac{|q-u|}{n^2-q}=|1-vY|
+ \le (1-v)+v(Y-1).
+\end{equation}
+Taking expectations and applying Jensen to the logarithm proves
+\eqref{eq:potential} by Lemma~\ref{lem:gap}.
+
+\paragraph{Dependence on dimension.}
+For any fixed $k\ge1$,
+\begin{equation}\label{eq:remainder}
+ \sum_{m\ge k}p_m=\E\frac{X^k}{1-X}=O_k(n^{-k}).
+\end{equation}
+Indeed $p_k\le k!/n^k$ by \eqref{eq:mult}. Split the $n$ steps into two
+independent groups of sizes $\lfloor n/2\rfloor,\lceil n/2\rceil$, each
+at least four for $n\ge8$. If $X_1,X_2$ are the squared lengths of
+the two sample means and $\lambda$ is the first group's share of $n$,
+then $X\le\lambda X_1+(1-\lambda)X_2$. Bound $X^k$ by the corresponding
+convex combination of $X_i^k$. In the term containing $X_1^k$, bound
+$1-X$ below by $(1-\lambda)(1-X_2)$, and conversely. Independence
+and Lemma~\ref{lem:gap} give \eqref{eq:remainder}. Each $p_m$ is a
+polynomial in $1/n$ by grouping the tuples in \eqref{eq:mult} by the
+number of nonzero entries. We obtain
+\[
+ \log(n^2\rho_n)=\sum_{m\ge1}\frac{p_m}m
+ = \frac1n+\frac1{n^2}+\frac{3}{2n^3}+\frac3{n^4}+O(n^{-5}),
+\]
+with all further terms obtainable in the same way. This proves the
+expansion in Theorem~\ref{thm:main}.
+
+\section{The inverse and the threshold}
+
+Use the normalized variables
+\begin{gather*}
+ z=-n^2y,\qquad w=-n^2Q,\qquad
+ H(z)=-\E\log(1-zX),\qquad f(z)=z e^{H(z)},\\
+ W=f(1)=n^2\rho_n,\qquad u_*=\log W,\qquad g=f^{\langle-1\rangle}.
+\end{gather*}
+Thus $Q(y)=-f(-n^2y)/n^2$ and $y(Q)=-g(-n^2 Q)/n^2$.
+We take principal logarithms on
+$\Omega=\C\setminus[1,\infty)$ in the definition of $H$. The defining
+integral is locally uniformly holomorphic there.
+
+\paragraph{The image of the slit plane.}
+We include the argument of \cite[Theorem~11.3]{MV} in these variables.
+With $\zeta=1/z$ the map on the upper $\zeta$ half-plane is
+\[
+ \exp R(\zeta),\qquad R(\zeta)=-\E\log(\zeta-X).
+\]
+Then $-\pi<\Im R<0$ and $\Im R'>0$. Integration along segments shows
+that $R$ is injective, and the exponential is injective on this strip.
+The lower half-plane gives the conjugate image. On the real interval
+$z<1$,
+\begin{equation}\label{eq:A}
+ f'(z)=e^{H(z)} A(z),\qquad A(z)=1+zH'(z)=\E(1-zX)^{-1},
+\end{equation}
+so the real map is strictly increasing. This proves univalence.
+
+If $\zeta$ approaches a real $b\in[0,1]$ off the slit, the upper
+bound on $\log|\zeta-X|$ and reverse Fatou give
+\[
+ \liminf |f(1/\zeta)|\ge e^{-\E\log|b-X|}\ge W,
+\]
+strictly for $b<1$ by \eqref{eq:potential}. At $b=1$ the pointwise
+phase also converges to zero almost surely and is bounded, so any
+limit of modulus $W$ there must equal $W$. Compactness of the sphere
+now shows that the image $f(\Omega)$ has no boundary point in
+$|w|\le W$ except possibly $W$. Since the image contains zero,
+$g$ extends holomorphically through that whole region apart from $W$.
+
+\subsection{Reflection of the endpoint law}
+
+Put $T=-\log X$ and $\Delta(s)=\Pr(T<s)$. We use the following
+logarithmic-coordinate form of the local reflection law of
+Matuzas \cite[Theorem~9 and \S8]{Mwalk}. We give a direct radial proof
+for the cumulative distribution, including the continuation needed
+on the positive real axis.
+
+\begin{lemma}\label{lem:reflection}
+For small positive $s$, $\Delta(s)=s^\alpha b(s)$ with $b$ real analytic
+at zero and
+\[
+ b(0)=\frac{n^{n/2}}{(4\pi)^\alpha\Gamma(\alpha+1)}.
+\]
+The germ $t^\alpha b(-t)$ for $t>0$ continues real analytically to
+all $t>0$ as $V(t)/(2\pi)^d$, where
+\[
+ V(t)=\operatorname{vol}_{d}
+ \left\{r\in\mathbb R^d\ \bigg|\,
+ \log\!\left(\frac{(\sum e^{r_i})(\sum e^{-r_i})}{n^2}\right)<t\right\}
+\]
+and the sums include $r_n=0$. In particular $V(t)\sim n t^d$ at infinity.
+\end{lemma}
+\begin{proof}
+Fix the last step at $1$ by rotation. The only maximum of $X$ on the
+angle torus is the origin. There $T(\theta)$ is even and real analytic,
+with quadratic part $\theta^{\mathsf T}B\theta$ where
+$B=(nI-\mathbf1\mathbf1^{\mathsf T})/n^2$ and $\det B=n^{-n}$.
+In polar coordinates $\theta=r\omega$, solve $T(r\omega)=s$
+for $r^2=s\,a(s,\omega)$ by analytic inversion in $r^2$.
+The radius of validity is uniform on the sphere by compactness, and
+$a(0,\omega)=(\omega^{\mathsf T}B\omega)^{-1}$. Integrating the radial
+volumes gives the asserted analytic factor. Its leading constant is
+the volume of the unit ellipsoid divided by $(2\pi)^d$.
+
+The function defining $V$ is $-T(i r)$ near the origin. Its radial
+solution therefore uses $r^2=t\,a(-t,\omega)$, giving the reflection.
+On each ray this function is strictly increasing for positive radius,
+since the sum of exponentials in the logarithm is a sum of hyperbolic
+cosines with at least one nonconstant term. It is proper, as it lies
+between
+$\max r_i-\min r_i-2\log n$ and $\max r_i-\min r_i$.
+The radial inversion on compact spheres therefore gives a real-analytic
+volume for every $t>0$. Finally the region $\max r_i-\min r_i<t$
+has volume $nt^d$, by partitioning according to the index of the
+minimum and measuring the other coordinates relative to it. The
+coordinate change has absolute determinant one. The two bounds give
+the asserted asymptotic.
+\end{proof}
+
+\subsection{The local inverse}
+
+Put $t=-\log z$ near $z=1$ and $u(t)=-t+H(e^{-t})=\log f(e^{-t})$.
+In a neighborhood of zero slit along the negative ray, write
+\begin{equation}\label{eq:branch}
+ u(t)=h(t)+\kappa t^\alpha b(-t)\mathcal L(t),\qquad
+ (\kappa,\mathcal L(t))=
+ \begin{cases}
+ (-\pi/\sin(\pi\alpha),1), &\alpha\notin\mathbb Z,\\
+ ((-1)^{\alpha+1},\log t),&\alpha\in\mathbb Z.
+ \end{cases}
+\end{equation}
+Here $h$ is analytic, $h(0)=u_*$ and $h'(0)=-A$.
+Indeed the jump $u(-s-i0)-u(-s+i0)$ is $2\pi i\Delta(s)$, exactly
+the jump of the term displayed. To justify continuity up to both
+rims, split the $T$-integral at a small fixed positive number.
+The distant part is analytic near zero. In the near part the
+integrand differs from $-\log(T+t)$ by an analytic function.
+The density of $T$ is bounded there by Lemma~\ref{lem:reflection},
+so the integral over an interval of length $\delta$ around a possible
+logarithmic singularity is $O(\delta(1+|\log\delta|))$ uniformly
+on either side. The difference across the cut thus glues by Morera,
+and the bounded singularity at zero is removable. Equation~\eqref{eq:A}
+and monotone convergence give the derivative.
+
+Set $\eta=u_*-u=-\log(w/W)$. Inverting \eqref{eq:branch} gives
+\begin{equation}\label{eq:ift}
+ t=\eta\,P\bigl(\eta,\eta^{\alpha-1}\mathcal L(\eta)\bigr),\qquad
+ P(0,0)=A^{-1},\qquad
+ \partial_2 P(0,0)=\kappa b(0) A^{-\alpha-1}.
+\end{equation}
+Here $P$ is analytic in two variables. To see this, put $t=\eta P$
+and divide $u_*-u(t)=\eta$ by $\eta$. The resulting equation is analytic
+in $\eta,P$ and the independent second variable of \eqref{eq:ift}.
+For integral $\alpha$, use $\log t=\log\eta+\log P$, retaining
+$\eta^{\alpha-1}\log P$ as an analytic term. The derivative in $P$ of
+the divided left side at the indicated point is $A>0$.
+The solution agrees with the principal inverse on the real interval
+by strict increase of $f$. This provides a holomorphic continuation
+in every sufficiently small sector $|\arg\eta|<\pi-\eps$ for fixed
+$0<\eps<\pi/2$.
+
+\paragraph{Extraction of coefficients.}
+Write $\xi=1-w/W$, so $\eta=\xi+O(\xi^2)$.
+For a function analytic on the closed disk except at $W$ and continued
+to such a sector, a leading nonanalytic term
+$c\,\xi^\beta(\log\xi)^k$ gives an eventually nonzero coefficient
+of constant sign for real $c\ne0$, when the remaining nonanalytic terms
+have higher exponents or lower logarithmic degree at the same exponent.
+Here $\beta>0$, with $k\ge1$ if $\beta$ is an integer. We use this rule
+only for convergent expansions from \eqref{eq:ift}, with exponent set
+contained in the positive half-integers and finitely many logarithmic
+powers at each exponent. In detail, the coefficient of $(w/W)^m$ in
+$\xi^\beta$ is
+\[
+ \frac{\Gamma(m-\beta)}{\Gamma(m+1)\Gamma(-\beta)}
+ =\frac{m^{-\beta-1}}{\Gamma(-\beta)}(1+O(m^{-1})).
+\]
+The identity for large $m$ and the uniform gamma-ratio estimate hold
+locally in $\beta$ by analytic continuation and Stirling's formula.
+Differentiate $k$ times, using the simple zero of $1/\Gamma(-\beta)$
+at every nonnegative integer. This gives a nonzero leading multiple of
+$m^{-\beta-1}(\log m)^{k}$ for nonintegral $\beta$, with power $k-1$
+in the integral case. A remainder of order
+$O(|\xi|^\gamma(1+|\log\xi|)^l)$, $\gamma>\beta$, contributes
+$O(m^{-\gamma-1}(1+\log m)^l)$ in the same normalization.
+Indeed, deform Cauchy's contour to the two rays
+$\arg\xi=\pm\theta$, $\pi/2<\theta<\pi-\eps$, joined by
+$|\xi|=1/m$ around the tip. The rays have the bound
+$|1-\xi|^{-m-1}\le e^{-c_0m|\xi|}$ locally for some $c_0>0$.
+The rest of the contour lies a fixed distance outside the unit circle
+in $w/W$, by compactness. Integer analytic terms can be subtracted as
+a polynomial to the required order.
+
+For $t$ the first nonanalytic term has coefficient
+$\kappa b(0) A^{-\alpha-1}$ at $\xi^\alpha\mathcal L(\xi)$.
+The gamma reflection formula, or the derivative of $1/\Gamma(-\beta)$
+at $\alpha$ in the integral case, gives the multiplier
+$\kappa\,[(w/W)^m]\xi^\alpha\mathcal L(\xi)
+\sim\Gamma(\alpha+1)m^{-\alpha-1}$.
+Thus $g(w)=e^{-t}$ satisfies
+\[
+ W^m[w^m]g(w)\sim-C_n\,m^{-\alpha-1}.
+\]
+This proves the remaining assertions of Theorem~\ref{thm:main}.
+
+\section{An analytic remainder for the diagonal descendants}\label{sec:bessel}
+
+\subsection{The hypergeometric normalization}
+
+Work in the square-free algebra generated by commuting $h_i$,
+$1\le i\le n$, with $h_i^2=0$. Put $h=\sum h_i$. The permutation invariants are identified with
+$\C[h]/(h^{n+1})$ by the elementary symmetric polynomials.
+Let $H_k=\sum_{\ell=1}^k1/\ell$ and
+\[
+ B_m(h)=\frac1{n^{2m}}\prod_{\ell=1}^m(1+h/\ell)^2
+ \sum_{d_1+\cdots+d_n=m}\binom{m}{d_1,\ldots,d_n}^{\!2}
+ \exp\!\left(-2\sum_i h_iH_{d_i}\right).
+\]
+All expressions involving $h$ below are truncated in this ring.
+The signed ambient series, with divisor logarithm removed, and the
+normalized local series are
+\begin{align}
+ B(z,h)&=\sum_{m\ge0} B_m(h)z^m,\notag\\
+ J(z,h)&=e^{-hH(z)}\left(1+\sum_{m\ge1}\frac{h B_m(h)}{m+h}z^m\right)
+     =1+\sum_{j=2}^n h^j K_j(-z/n^2).\label{eq:local}
+\end{align}
+These are \cite[(7.1), (6.8)]{MV} after substituting $-n^2y=z$
+and taking the grading variable to be one. In the denominator
+$(1+h_i/\ell)^{-2}=\exp(-2h_i/\ell)$, and the two numerator products
+differ by the factor $h/(m+h)$ in positive degree. The linear term
+in \eqref{eq:local} cancels by \eqref{eq:mult}.
+The descendant normalization is
+\begin{equation}\label{eq:descdef}
+ \mathcal D_a^\Delta(Q)=-\frac{n!}{(n-2-a)!}\,[h^{a+2}]J(g(-n^2Q),h)
+\end{equation}
+by \cite[(6.9)]{MV}. Differentiating \eqref{eq:local} gives
+\begin{equation}\label{eq:der}
+ z\frac{d}{dz}\left(e^{h\log f(z)}J(z,h)\right)=h z^h B(z,h).
+\end{equation}
+
+\subsection{Bessel factors}
+
+For $\Re r>0$ use the usual functions
+\[
+ I_0(r)=\frac1\pi\int_0^\pi e^{r\cos\theta}\dd\theta,\qquad
+ K_0(r)=\int_0^\infty e^{-r\cosh v}\dd v .
+\]
+The expansions needed here are
+\begin{align*}
+ I_0(r)&=\sum_{k\ge0}\frac{(r/2)^{2k}}{(k!)^2},\\
+ K_0(r)&=-(\log(r/2)+\gamma) I_0(r)
+            +\sum_{k\ge0} H_k \frac{(r/2)^{2k}}{(k!)^2}.
+\end{align*}
+The first follows by expanding the circle integral. For the second,
+the substitution $v\mapsto (r/2)e^v$ for positive $r$ gives
+$K_0(r)=\int_{r/2}^\infty e^{-s-r^2/(4s)}\dd s/s$,
+so $K_0(r)+\log(r/2)\to-\gamma$. Here $\gamma$ is Euler's constant,
+as also follows by subtracting the pole from the defining integral
+for $\Gamma(x)$ at zero. The difference between this integral for $K_0$
+and $\int_{r/2}^\infty e^{-s}\dd s/s$ is $O(r)$.
+Both the integral and the claimed series solve
+$(r\,d/dr)^2 K_0=r^2 K_0$, by integration by parts and substitution,
+respectively. Their difference tends to zero at the origin and must
+therefore vanish, since reduction of order shows that the bounded
+local solutions are multiples of $I_0$. Continuation gives the formula on the right half-plane.
+
+For $0<z<1$ let $r=2\sqrt{zxy}/n$ and set
+\begin{align}
+ M_j(z)&=\int_0^\infty\!\int_0^\infty e^{-x-y}
+        I_0(r)^{n-j} K_0(r)^j \dd x\dd y,\label{eq:Mj}\\
+ L(h)&=\frac{n^{2h}e^{-2\gamma h}}{\Gamma(1+h)^2}.\notag
+\end{align}
+In particular $M_0(z)=A(z)$.
+\begin{lemma}\label{lem:bessel}
+The identity
+\begin{equation}\label{eq:bessel}
+ z^h B(z,h)= L(h)\sum_{j=0}^n\frac{(-2h)^j}{j!}M_j(z)
+\end{equation}
+holds for $0<z<1$. For $1\le j\le n$, $M_j$ is analytic at one,
+$M_j(1)>0$ and $M_j(e^{-t})\sim(t/2)^j$ as $t\to+\infty$.
+Both $B(z,h)$ and $J(z,h)$ extend holomorphically to $\Omega$.
+\end{lemma}
+\begin{proof}
+Insert the two gamma integrals
+$\Gamma(m+1+h)^2$ into $B(z,h)$, using
+$\prod_{\ell=1}^m(1+h/\ell)=\Gamma(m+1+h)/(m!\Gamma(1+h))$.
+The factor belonging to $h_i$ in the resulting integrand is
+\[
+ \sum_{k\ge0}\frac{(r/2)^{2k}}{(k!)^2}(1-2h_i H_k)
+ =I_0(r)(1-2h_i(\log(r/2)+\gamma))-2h_i K_0(r).
+\]
+Multiplication and the factor $(zxy)^h/\Gamma(1+h)^2$ give
+\eqref{eq:bessel}. Termwise integration is justified by exponential
+decay for $z<1$, using $2\sqrt{xy}\le x+y$. Absolute values of the
+logarithms and harmonic weights add only logarithmic or polynomial
+factors.
+
+For positive $a$, $K_0(a)\le C e^{-a}(1+|\log a|)$ by the local
+expansion and $\cosh v\ge1+v^2/2$. For complex $r$ in the right
+half-plane we have $|K_0(r)|\le K_0(\Re r)$ and
+$|I_0(r)|\le e^{\Re r}$. Thus a factor $K_0$ gives an exponential
+margin near $z=1$, as $n-2j<n$, proving analyticity. Strict positivity
+is immediate from the integrals. For $z=e^{-t}$ and fixed $x,y>0$,
+$I_0(r)\to1$ and $K_0(r)/(t/2)\to1$. Dominated convergence follows
+from the same bounds, since for $t$ large the exponential growth
+can be absorbed into $e^{(x+y)/2}$ and the other factors, after
+division by $(t/2)^j$, are bounded by a polynomial in
+$|\log x|+|\log y|$.
+
+For global continuation one can use \cite[Theorem~8.2]{MV}.
+Here is a direct check of the required domain. Substitute
+$x=s v$, $y=s(1-v)$ in \eqref{eq:Mj}, with $0<v<1$ and Jacobian $s$.
+Then $r=2s\sqrt{v(1-v)}\sqrt z/n$. In the upper $z$ half-plane choose
+a ray $\arg s=\delta$ so that
+\begin{equation}\label{eq:ray}
+ 0<\Re(e^{i\delta}\sqrt z)<\cos\delta,\qquad |\delta|<\pi/2.
+\end{equation}
+This is possible by taking $\delta$ slightly less than
+$\pi/2-\arg\sqrt z$. On compact subregions where one $\delta$ works,
+the estimates just proved give uniform exponential decay in $|s|$
+at infinity. The only other factors needed for domination are
+polynomials in $|\log |s||$ and $|\log(v(1-v))|$, which are integrable
+at the finite endpoints with the given weights.
+The allowed angles form an interval, as is clear by dividing
+\eqref{eq:ray} by $\cos\delta$. Cauchy's theorem rotates one such ray
+into any other. Hence these integrals continue those at $0<z<1$.
+They continue across each negative $z$ by choosing $\delta$ slightly
+negative there and keeping the upper choice of $\sqrt z$ and $\log z$
+locally. The reflected lower continuation of $B$ agrees along the
+negative axis, first near zero by the original series, then everywhere
+by uniqueness of continuation along that axis. This gives $B$ on
+$\Omega$. Equation~\eqref{eq:der} now continues $J$ on the same
+domain, using its regular germ at zero and the fact that a loop there
+generates the fundamental group of $\Omega\setminus\{0\}$.
+\end{proof}
+
+\subsection{The first possible singular coefficient}
+
+Write
+\[
+ N_j(t)=\int_0^t M_j(e^{-v})\dd v,\qquad
+ F_r(u,t)=[h^r]e^{-uh}L(h)
+       \sum_{j=1}^{r}\frac{(-2h)^j N_j(t)}{j!}.
+\]
+These are analytic at $t=0$ and along $t>0$. By
+\eqref{eq:A}, \eqref{eq:der} and \eqref{eq:bessel}, integration in $t$
+gives
+\begin{equation}\label{eq:analytic}
+ [h^{r+1}]J(e^{-t},h)=\Phi_{r+1}(u(t))-F_r(u(t),t),
+ \qquad 1\le r\le n-1 ,
+\end{equation}
+where $\Phi_{r+1}$ is a polynomial. Indeed the term $M_0$ integrates
+to $hL(h)u(t)$ before multiplying by $e^{-u(t)h}$, and the integration
+constant also gives a polynomial after coefficient extraction.
+Define
+\begin{equation}\label{eq:D}
+ D_r=-\partial_t F_r(u_*,0)=
+ -[h^r]e^{-u_*h}L(h)\sum_{j=1}^r\frac{(-2h)^j}{j!}M_j(1).
+\end{equation}
+Thus $D_1=2M_1(1)>0$.
+
+After substituting the inverse, $u=\log w$ in \eqref{eq:analytic}
+is analytic at $W$. Consequently the first possible nonanalytic term
+from \eqref{eq:ift} is that for $t$ multiplied by $D_r$. Inserting
+\eqref{eq:descdef} gives \eqref{eq:desccoeff}, with a zero limit
+allowed when $D_r=0$. Lemma~\ref{lem:bessel} gives the asserted
+holomorphy away from $-\rho_n$. Whenever $D_r\ne0$ this proves all
+the assertions for $a=r-1$, in particular for the primary series.
+
+\section{Excluding complete cancellation}
+
+It remains to find a nonanalytic term even when the first one cancels.
+Fix $1\le r\le n-1$. The polynomial $F_r(u,t)$ in $u$ has degree
+$r-1$, with highest coefficient
+$-2(-1)^{r-1}N_1(t)/(r-1)!$. In particular it depends on $t$.
+
+\paragraph{Odd dimension.}
+Here $\alpha$ is an integer at least two.
+Consider the convergent two-variable Taylor series
+\[
+ F_r\bigl(u_*-\eta,\eta P(\eta,\lambda)\bigr).
+\]
+On putting $\lambda=\eta^{\alpha-1}\log\eta$, distinct monomials
+give distinct pairs of powers of $\eta$ and $\log\eta$.
+If all logarithmic terms vanished, the Taylor series would be
+independent of $\lambda$. For small nonzero $\eta$ this would make
+$F_r(u_*-\eta,t)$ constant in $t$ on an open set, since
+$\partial_2 P(0,0)\ne0$. Analyticity would then give independence
+of $t$ identically, a contradiction.
+
+\paragraph{Dimension divisible by four.}
+Here $\alpha$ is a half-integer and $\sin(\pi\alpha)=-1$.
+Going around $t=0$ in \eqref{eq:branch} once and returning to
+positive $t$ gives the second value
+\begin{equation}\label{eq:second}
+ \widetilde u(t)=u(t)-\frac{V(t)}{(2\pi)^{d-1}}
+\end{equation}
+by Lemma~\ref{lem:reflection}. The right side is real analytic for
+all $t>0$. We have $\widetilde u(t)<u(t)<u_*$, and $u'(t)=-A(e^{-t})<0$
+with $u(t)=-t+o(1)$ at infinity. There is a unique real-analytic function
+$t_1(t)>t$ satisfying $u(t_1(t))=\widetilde u(t)$.
+
+Suppose all nonintegral powers of $\eta$ in \eqref{eq:analytic} vanished
+after inversion. The convergent series in $\sqrt\eta$ would then give
+an analytic function at $\eta=0$ with the same value on both branches.
+Composing with $\eta=u_*-u(t)$ and continuing once around $t=0$
+gives, for small positive $t$,
+\begin{equation}\label{eq:collision}
+ F_r\bigl(\widetilde u(t),t\bigr)
+    =F_r\bigl(\widetilde u(t),t_1(t)\bigr).
+\end{equation}
+Indeed the left side uses continuation in $t$, and the right side
+evaluates the same analytic function using its principal inverse
+at the real argument $u_*-\widetilde u(t)$. By real analyticity
+\eqref{eq:collision} holds for every $t>0$.
+
+At infinity, \eqref{eq:second} gives
+$t_1\sim-\widetilde u(t)\sim n t^d/(2\pi)^{d-1}$.
+Lemma~\ref{lem:bessel} yields
+$N_j(t)\sim t^{j+1}/(2^j(j+1))$. Divide \eqref{eq:collision} by
+$t_1^{r+1}$. On the left every term tends to zero since $t/t_1\to0$.
+On the right the limit is
+\[
+ \sum_{j=1}^r\frac{(-1)^j}{(j+1)!(r-j)!}
+ =-\frac{r}{(r+1)!}\ne0 .
+\]
+This contradiction excludes complete cancellation for $4\mid n$.
+
+\section{The reflected branch in dimension \texorpdfstring{$4b+2$}{4b+2}}\label{sec:barrier}
+
+Let $n\equiv2\pmod4$, so $n\ge6$ and $\sin(\pi\alpha)=1$.
+Write $M(t)=V(t)/(2\pi)^{n-2}$, distinguished from the integrals
+$M_j(z)$ by the absence of a subscript. The other branch now has
+\[
+ \widetilde u(t)=u(t)+M(t).
+\]
+Suppose that complete cancellation holds for a fixed $r$. Whenever
+$\widetilde u(s)<u_*$ for every $0<s\le t$, the argument giving
+\eqref{eq:collision} applies throughout this interval. This time
+$u(t_1)=U:=\widetilde u(t)$ has a unique solution $0<t_1<t$. Since
+$-u'\ge1$, we have $t-t_1\le M(t)$. Thus Rolle's theorem gives
+\begin{equation}\label{eq:rolle}
+ \partial_v F_r(U,v)=0
+ \quad\text{for some }v\in[t-M(t),t]\cap(0,\infty).
+\end{equation}
+We will choose $t$ and rule this out, using a bound for large $n$
+and integer intervals for the remaining dimensions.
+
+Define the Appell coefficients
+\[
+ \mathcal C_j(x)=[h^j]\frac{\exp((x-2\gamma)h)}{\Gamma(1+h)^2},
+ \qquad x=2\log n-U .
+\]
+By \eqref{eq:bessel} we have
+\begin{equation}\label{eq:derivative}
+ \partial_v F_r(U,v)
+ =[h^r]e^{-(U+v)h}B(e^{-v},h)-A(e^{-v}) \mathcal C_r(x).
+\end{equation}
+
+\subsection{A small volume for large dimension}
+
+Assume $n\ge126$, and take $t=1.85$.
+For any $a>0$ we have
+\begin{equation}\label{eq:volume}
+ 2 K_0(ane^{t/2}) V(t)\le (2K_0(a))^n.
+\end{equation}
+Indeed integrate $\exp(-a\sum\cosh r_i)$ over $\mathbb R^n$.
+Use $r_i-r_n$ for the first $n-1$ coordinates, leaving $r_n$ free.
+With these differences fixed the integral in the free coordinate
+is $2 K_0(a\sqrt{(\sum e^{r_i})(\sum e^{-r_i})})$, by translation
+of the variable of integration. The product inside the square root
+depends only on the differences. Restrict to the region defining
+$V(t)$ and use monotonicity.
+
+Choose $a=0.23$. Then $K_0(a)<1.621$ and
+$\exp(a\exp(0.925))<1.79$. For the first bound put $b=a^2/4$ in
+the Bessel series, use $I_0(a)\le e^b$,
+$\sum H_k b^k/(k!)^2\le b e^b$ and $\gamma>0.577$. The rough bounds $0.577<\gamma<0.578$ follow,
+for example, by comparing $H_{3000}$ with $\log3001$ and $\log3000$.
+For $y\ge1$, integrating up to $y^{-1/2}$ gives
+$K_0(y)\ge (2/3)e^{-y}/\sqrt y$ by
+$\cosh s\le1+s^2$ for $0\le s\le1$ and $e^{-w}\ge1-w$.
+It follows from \eqref{eq:volume} that
+\[
+ M(t)\le25\sqrt n\,(0.925)^n<0.02 .
+\]
+The right side decreases for $n\ge126$.
+
+To check continuation up to this choice of $t$, consider a unit
+ray and write $L(\rho)$ for the logarithm defining $V$ at distance
+$\rho$ from zero. Let $D$ be the largest difference of coordinates
+there, including the anchored zero. Then $D\le2\log n+L$.
+Writing $e^L$ as the average of the hyperbolic cosines of these
+differences and using
+$y\sinh y\le(2+y)(\cosh y-1)$ for $y\ge0$ gives
+\[
+ \rho L'(\rho)\le(2+D)(1-e^{-L})\le(4+2\log n)L
+ \quad \text{when }L\le2 .
+\]
+The scalar inequality follows from $2y\le2(e^y-1)$ after
+multiplying out. Integrating the inequality for the inverse radius
+and then taking radial volumes gives
+$M(s)\le (s/t)^{(n-1)/(4+2\log n)}M(t)<s$ for $0<s\le t$.
+Consequently $\widetilde u(s)<u_*$ throughout, as required.
+
+Since $p_m\le p_1=1/n$ for $m\ge1$ we have
+$0\le H(e^{-t})\le-\log(1-e^{-t})/n<0.002$.
+In particular for $t-M(t)\le v\le t$,
+\begin{equation}\label{eq:uniform}
+ x>2\log n+1.82,\qquad v>1.82,\qquad 0\le U+v<0.03 .
+\end{equation}
+\subsection{A bound for the logarithmic derivative}
+
+\begin{lemma}\label{lem:appell}
+For $j\ge1$ and $\beta>0$, if
+\[
+ x> j/\beta+2\sum_{\ell=1}^\infty
+                   \left(\frac1\ell-\frac1{\ell+\beta}\right),
+\]
+then $\mathcal C_j(x)>0$ and $\mathcal C_{j-1}(x)/\mathcal C_j(x)\le\beta$.
+\end{lemma}
+\begin{proof}
+By the Euler product for the reciprocal gamma function,
+$j! \mathcal C_j(X)$ is the coefficientwise limit of monic polynomials obtained
+from $X^j$ by applying
+$(1+\partial_X/\ell)e^{-\partial_X/\ell}$ twice at each
+$\ell=1,2,\ldots$. The polynomials have real roots only.
+Indeed $P+P'/\ell$ has this property whenever $P$ does, by interlacing
+or the partial fractions of $P'/P$.
+
+Track a point $X$ to the right of the roots of the current polynomial
+$P$, with $\Phi(X)=P'(X)/P(X)\le\beta$, starting at $j/\beta$.
+Put $a=1/(\ell+\beta)$, $Y=X-a$ and $Q=P+P'/\ell$.
+For the roots $r_i$ of $P$ counted with multiplicities, write
+$v_i=(X-r_i)^{-1}$ and $u_i=(Y-r_i)^{-1}$.
+They are all positive since $a\sum v_i<1$. In particular $Y$ is also
+to the right of every root of $Q$. We claim
+\[
+ \frac{Q'(Y)}{Q(Y)}=\Phi(Y)+\frac{\Phi'(Y)}{\ell+\Phi(Y)}
+ \le\Phi(X).
+\]
+Using $u_i-v_i=a u_i v_i$ and $a(\ell+\sum v_i)\le1$,
+we obtain
+\[
+ a(\ell+\textstyle\sum u_i)\sum u_i v_i
+ \le \sum u_i v_i+a^2\left(\sum u_i v_i\right)^2
+ \le \sum u_i v_i+a\sum u_i^2v_i=\sum u_i^2 .
+\]
+The second step is Cauchy--Schwarz and $a\sum v_i<1$.
+This is exactly the claim. Translation shifts the point back by
+$1/\ell$ to the right. The net increment per operator is therefore
+$1/\ell-a$. On the right of the roots the logarithmic derivative
+is decreasing. The strict inequality in the hypothesis puts $x$
+a uniform positive distance to the right of all roots, so the monic
+polynomials remain uniformly positive there. Pass to the limit and
+use $\mathcal C_j'=\mathcal C_{j-1}$.
+\end{proof}
+
+The sum in the lemma equals $\psi(1+\beta)+\gamma$, with
+$\psi=\Gamma'/\Gamma$. Jensen's inequality for the logarithm of a
+gamma random variable with shape $1+\beta$ and rate one gives
+$\psi(1+\beta)\le\log(1+\beta)$.
+For $j\le n-1$ take $\beta=j/2.25$, since
+\[
+ 2.25+2\log(1+(n-1)/2.25)+2\gamma<2\log n+1.82
+ \quad(n\ge126).
+\]
+For $j\le49$ we may take $\beta=j/5.6$, since
+$5.6+2\log(1+49/5.6)+2\gamma<2\log126+1.82$.
+Apply the lemma successively at the same $x$ in \eqref{eq:uniform}:
+\begin{equation}\label{eq:lowerc}
+ \mathcal C_r(x)\ge\frac{2.25^r}{r!}\quad(1\le r<n),\qquad
+ \mathcal C_r(x)\ge\frac{5.6^r}{r!}\quad(1\le r\le49).
+\end{equation}
+
+\subsection{Excluding the zero in large dimension}
+
+Let $\beta>0$ with $2\beta/n<v$. The absolute value of the first
+term on the right of \eqref{eq:derivative}, multiplied by $\beta^r$,
+is at most
+\begin{align}
+ e^{0.03\beta}\sum_{m\ge0} p_m
+       \binom{m+\beta}{m}^2 e^{-(v-2\beta/n)m}
+ &\le e^{0.03\beta}
+       (1-e^{-(v-2\beta/n)/2})^{-2\beta-2}.
+ \label{eq:upperb}
+\end{align}
+Indeed after symmetrization, the absolute coefficient of $h^j$ in
+the exponential in the definition of $B_m$ is $2^j/j!$ times the
+mean product of $j$ distinct entries of $(H_{d_1},\ldots,H_{d_n})$.
+This follows by expanding the square-free product and using
+$h^j=j!\,e_j(h_1,\ldots,h_n)$. Maclaurin's inequality bounds the mean
+product by $(m/n)^j$. Evaluate the resulting nonnegative majorant at
+$\beta$. For the last inequality use $p_m\le1$ and the square of
+the binomial series.
+
+If $r\ge50$ take $\beta=r/3$. The logarithm of the right side of
+\eqref{eq:upperb} is at most
+$0.01r+0.83(2r/3+2)$. By \eqref{eq:lowerc} and
+$\log(r!)\le r\log r-r+1+\log r$, we have
+\[
+ \log(\beta^r \mathcal C_r(x))\ge r(1+\log(3/4))-1-\log r
+ >0.01r+0.83(2r/3+2).
+\]
+The last difference is positive at 50 and increasing.
+For $2\le r\le49$ take $\beta=r/2$. The logarithmic upper bound is
+$0.015r+0.675(r+2)\le1.365r$, while
+$\log(\beta^r \mathcal C_r(x))\ge r\log(5.6)-\log2>1.37r$,
+since $r^r/r!\ge2^{r-1}$ by induction.
+As $A(e^{-v})\ge1$, the derivative in \eqref{eq:derivative} is
+strictly negative. For $r=1$ it is directly $-2M_1(e^{-v})<0$.
+This contradicts \eqref{eq:rolle} and finishes the case $n\ge126$.
+\section{Finite interval certificate}\label{sec:cert}
+
+Here we prove that \eqref{eq:rolle} is impossible for the remaining
+$n=6,10,\ldots,122$. We give the reduction, the truncation bounds
+and an integer algorithm. The accompanying files are
+\texttt{checks/sunset/ambient.cpp} and
+\texttt{checks/sunset/certificate.py}. Only this section uses a finite
+computer-assisted estimate.
+
+\paragraph{Volume and shifts.}
+Let $z=e^{-t}$. Replacing every $\cosh y$ by its lower bound
+$1+y^2/2$ places the sublevel region in Lemma~\ref{lem:reflection}
+inside the ellipsoid $r^{\mathsf T}Br<e^t-1$ with the matrix $B$
+from that lemma. Since $\det B=n^{-n}$, the volume bound for even $n$ is
+\begin{equation}\label{eq:ellipsoid}
+ M(t)^2 \le
+ \frac{16n^n}{\pi^{n-2}}\left(\frac{(n/2)!}{n!}\right)^2
+                  (z^{-1}-1)^{n-1}.
+\end{equation}
+Use the rational lower bound $3.14$ for $\pi$.
+Choose the largest integer $\kappa\ge0$ for which the resulting
+right side is strictly less than $4^{-\kappa}$, and put
+$\delta=2^{-\kappa}$. Table~\ref{tab:ranges} lists the inputs and the
+numbers of tests. In every row $\delta<1-z\le t$.
+For $0<s\le t$, convexity gives
+$e^s-1\le (s/t)(e^t-1)$. By the same ellipsoid bound,
+$M(s)<\delta(s/t)^\alpha\le s$.
+Thus $U=\widetilde u(t)$ is admissible in \eqref{eq:rolle} and
+\[
+ U=-t+H(z)+\mu,\qquad U+v=H(z)+\lambda,\qquad
+ 0\le\mu,\lambda\le\delta,\qquad z\le e^{-v}\le Z:=\frac{z}{1-\delta}.
+\]
+Independently enclosing both shifts is safe because the estimates
+will hold on the entire rectangle.
+
+\begin{table}[ht]
+\centering
+\caption{Each progression has step four. $N$ is the first omitted
+degree. We check all $1\le r<n$ at the indicated $z$.}\label{tab:ranges}
+\smallskip
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$n$ & $z$ & $N$ & tests \\
+\midrule
+$6$ & $9/10$ & $1400$ & 5 \\
+$10$ & $3/4$ & $600$ & 9 \\
+$14$ & $2/3$ & $560$ & 13 \\
+$18,22$ & $3/5$ & $27n$ & 38 \\
+$26,\ldots,42$ & $1/2$ & $20n$ & 165 \\
+$46,\ldots,58$ & $9/20$ & $17n$ & 204 \\
+$62,\ldots,122$ & $2/5$ & $15n$ & 1456 \\
+\midrule
+All 30 dimensions &&& 1890 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Generating the coefficients.}
+The following symmetric power recurrence is a coefficient form of
+the argument in \cite[Theorem~8.2]{MV}. Work modulo $h^n$. Put
+\[
+ b_{k,0}=\frac{(n-k)!}{n!}h^k\quad(0\le k\le n).
+\]
+For $m\ge1$, compute in descending order $k=n,n-1,\ldots,0$ by
+\begin{equation}\label{eq:transfer}
+ (m+h)b_{k,m}=(n-k)b_{k+1,m}
+              +\frac{k}{n^2}(m+h)^2 b_{k-1,m-1},
+\end{equation}
+with out-of-range terms zero. Then $b_{0,m}=B_m(h)$.
+
+To verify the rule, use the series
+\[
+ f_i(w)=w^{h_i}\sum_{\ell\ge0}
+      \frac{w^\ell}{(\ell!)^2}(1-2h_iH_\ell),
+ \qquad \theta=w\,d/dw.
+\]
+Since $h_i^2=0$, these satisfy $\theta^2 f_i=w f_i$.
+In the product of the $n$ series replace $k$ factors by $\theta f_i$,
+and average over all choices. Call this average $V_k$.
+Then $\theta V_k=(n-k)V_{k+1}+kwV_{k-1}$. Extract the coefficient
+of $w^{m+h}$ and multiply by
+$n^{-2m}\prod_{\ell=1}^{m}(\ell+h)^2$. This gives the recurrence,
+the initial values and the equality for $k=0$.
+In particular the transfer computes the full symmetric average.
+
+\paragraph{Tail bounds.}
+For $H$ the omitted part has absolute value at most $z^N/(1-z)$.
+For $B$ take $\beta=n/2$. When $m\ge N\ge n$, the mean of
+$H_{d_i}$ is at most $1+\log(m/n)$. Indeed the piecewise function
+equal to $s$ for $0\le s\le1$ and $1+\log s$ for $s\ge1$ is concave
+and bounds the harmonic numbers from above at integer arguments.
+Repeating the argument of \eqref{eq:upperb} gives an absolute bound
+on the omitted coefficient of $h^j$ in $B(e^{-v},h)$ of
+\begin{equation}\label{eq:tail}
+ \frac{\beta^{-j}}{1-\lambda_*}
+ 3^n(N/n)^n\binom{N+\beta}{\beta}^2 Z^N,
+ \qquad \lambda_*=\frac{Z}{1-2n/N}<1.
+\end{equation}
+Indeed $e^n<3^n$, and the ratio of successive term bounds is at most
+$Z\exp(2n/N)\le\lambda_*$. The strict inequality $\lambda_*<1$
+is checked using integers in every dimension. The constant coefficient
+of $B$ also supplies the interval for $A$.
+\paragraph{The elementary constants.}
+Let $x_0=\log(n^2/z)-H(z)$. Compute $\mathcal C_j(x_0)$ up to $j=n-1$ using
+$\mathcal C_0=1$ and
+\begin{equation}\label{eq:appell}
+ j\mathcal C_j=x_0 \mathcal C_{j-1}
+        +2\sum_{i=2}^j(-1)^{i+1}\zeta(i)\mathcal C_{j-i}.
+\end{equation}
+This follows by logarithmic differentiation. Let $P=1792$.
+After binary range reduction, logarithms on $1\le a\le2$ use
+$2\operatorname{arctanh}((a-1)/(a+1))$ with $P/2$ terms.
+The tail is between zero and $2^{-P}$ by comparison with a geometric
+series of ratio $1/9$. To bound $\zeta(j)$ for $j\ge2$ use
+\[
+ (1-2^{1-j})\zeta(j)
+  =\sum_{a=0}^{P-1}2^{-a-1}
+       \sum_{b=0}^{a}\frac{(-1)^b\binom ab}{(b+1)^j}+\epsilon,
+ \qquad 0\le\epsilon\le2^{-P}.
+\]
+Indeed $(b+1)^{-j}$ is the integral of $x^b$ on $[0,1]$ against
+the probability density $(-\log x)^{j-1}/(j-1)!$. The inner sum
+integrates $(1-x)^a$, and the infinite outer sum integrates
+$1/(1+x)$, giving the alternating zeta series.
+The coefficient of $(-1)^b/(b+1)^j$ in the finite sum, multiplied by
+$2^P$, is $\sum_{l=b+1}^P\binom Pl$ by Pascal's rule.
+
+\paragraph{Interval calculation.}
+All interval endpoints are integer multiples of $2^{-P}$.
+At every division round the lower endpoint down and the upper endpoint
+up. In \eqref{eq:transfer}, multiply by $n^2$ and solve for coefficients
+of increasing degree by division by $mn^2$. Sum $B_m(h)$ against
+$[z,Z]^m$ and $p_m/m$ against $z^m$ for $m<N$ with $m>0$ in the
+second sum. Add the tail intervals. With $E(h)=\exp(-[0,\delta]h)$,
+the required interval for the derivative is the coefficient of $h^r$ in
+\[
+ B(e^{-v},h)e^{-H(z)h}E(h)
+       - B(e^{-v},0)\left(\sum_{j=0}^{n-1}\mathcal C_j(x_0)h^j\right)E(h).
+\]
+Products are ordinary truncated interval convolutions.
+In the first term multiply from the left, and in the second expand
+the product in parentheses with $E$ before scaling. This keeps the
+enclosures narrow when the coefficients are small.
+
+All 1890 intervals exclude zero. For instance the signs in increasing
+$r$ for $n=6$ are $-,-,-,+,+$. The sign at the chosen interval
+is used only to contradict \eqref{eq:rolle}. It does not specify
+the sign of $D_r$ at the endpoint.
+The full sign strings, source code and reproduction instructions
+are supplied with the draft.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:desc}]
+Complete cancellation is impossible in all three cases. In each
+case a first nonanalytic term exists, so the extraction argument
+in Section~3 gives eventually nonzero coefficients of constant sign
+in the variable $w$. Their radius is $W$, with $W$ the unique
+dominant singularity. The substitution $w=-n^2Q$ gives the stated
+radius, singularity and sign alternation in $Q$.
+\end{proof}
+\section{Formal verification and scope}
+
+The following table identifies the
+\href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/aca1a0289fde289331137621d3f47301190680f4/problems/mirror-periods/lean/MirrorPeriods/Sunset}{Lean source snapshot}
+for condition (11.5). The common namespace is
+\texttt{MirrorPeriods.Sunset}. The phase space is the additive circle
+$\mathbb R/\mathbb Z$ with Haar probability. The law in \eqref{eq:law}
+uses the product of these measures and the character
+$s\mapsto\exp(2\pi i s)$. This fixes the same normalization as in
+\cite[\S11]{MV}.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Declarations\\
+\midrule
+Two-pair integral & \texttt{integral\_height\_four}, \texttt{moment\_four}\\
+Domb tail & \texttt{domb\_tail\_bound}, \texttt{domb\_partial}\\
+Comparison in $n$ & \texttt{moment\_step}, \texttt{moment\_domb}\\
+Finite reciprocal mean & \texttt{reciprocal\_integrable}, \texttt{reciprocal\_bound}\\
+Levels and logarithms & \texttt{height\_avoid}, \texttt{height\_log\_integrable}\\
+Strict inequality \eqref{eq:potential} & \texttt{potential\_estimate}, \texttt{potential\_lt}\\
+Condition and cut radius & \texttt{condition\_11\_5}, \texttt{cutRadius\_eq\_rho}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Integrability and the almost sure exclusions at the zeros of the
+logarithms and the reciprocal are explicit in the formal proof.
+The logarithmic estimate uses the tangent line at the upper
+bound for the mean in \eqref{eq:jensen}. The infimum in (11.3) of
+\cite{MV} is formalized as \texttt{cutRadius}. Its identification with
+the inverse Taylor radius uses \cite[Theorem~11.4]{MV} or Section~3.
+The dimension expansion, complex continuation, singularity analysis
+and results on descendants are paper proofs, with the integer
+certificate in Section~\ref{sec:cert} for the last case.
+This draft was produced and checked with AI. It has not undergone
+external peer review.
+
+\begin{thebibliography}{9}\small
+\bibitem{MV}
+H. Maennel and P. Vanhove,
+\emph{Equal-mass sunset integrals and genus-zero local Gromov--Witten
+theory of Calabi--Yau $n$-folds}, \arx{2610.10828v2},
+especially pp.~27--31 and 41--46.
+\bibitem{MVlow}
+H. Maennel and P. Vanhove,
+\emph{The three- and four-loop equal-mass sunset integrals and local
+Calabi--Yau fourfolds and fivefolds}, \arx{2610.10821v2}.
+\bibitem{M4}
+J. Matuzas, \emph{The four-loop sunset endpoint constants:
+a Mahler measure and a Domb series},
+\href{https://doi.org/10.5281/zenodo.24122507}{Zenodo 24122507}.
+\bibitem{M5}
+J. Matuzas, \emph{The five-loop sunset endpoint constants:
+a Mahler measure and a second Domb series},
+\href{https://doi.org/10.5281/zenodo.24139789}{Zenodo 24139789}.
+\bibitem{Mall}
+J. Matuzas, \emph{The sunset endpoint constants at every loop order:
+coordinates of the vacuum Bessel moments},
+\href{https://doi.org/10.5281/zenodo.24179055}{Zenodo 24179055}.
+\bibitem{Mwalk}
+J. Matuzas, \emph{The sunset endpoint constants as random-walk averages,
+with the seven-loop vacuum moment},
+\href{https://doi.org/10.5281/zenodo.24247590}{Zenodo 24247590},
+Theorem~9 and \S8.
+\end{thebibliography}
+\end{document}

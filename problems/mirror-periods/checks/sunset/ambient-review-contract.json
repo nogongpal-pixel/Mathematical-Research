@@ -1,0 +1,56 @@
+{
+  "model_id": "GPT-6 (exact ID unavailable)",
+  "claim_id": "SUNSET_OTHER_BRANCH_CHECK",
+  "mathematics": {
+    "assertion_tested": "Ambient transfer intervals contain exact multinomial polynomial sums at three points in each of two small truncations. Explicit transcendental comparison inequalities hold with elementary rational enclosures. Reevaluate n=6 production signs.",
+    "coefficient_domain": "Rational arithmetic with floor and ceiling, integer intervals",
+    "conventions": "Square-free variables, h=sum h_i. Divide symmetric coefficient of degree j by n!/(n-j)! before multiplying numerator polynomial. Grid points are interval endpoints and midpoint.",
+    "inputs": [
+      "ambient.cpp and certificate.py exported by parent, private independent ambient-review.py implementation"
+    ],
+    "bounds": {
+      "checks": [
+        {
+          "n": 6,
+          "M": 7
+        },
+        {
+          "n": 10,
+          "M": 5
+        }
+      ],
+      "production": [
+        6
+      ],
+      "large": "n=126, r=2 and r=50 thresholds. Elementary exp/log enclosures with 32 terms."
+    },
+    "non_claims": [
+      "Small transfer comparisons do not establish the full recurrence or every production run. Constant checks rely on mathematical inequalities in the proof."
+    ]
+  },
+  "execution_artifacts": [
+    "ambient-review.py",
+    "certificate.py",
+    "ambient",
+    "ambient.cpp"
+  ],
+  "software": [
+    {
+      "name": "CPython",
+      "version": "3.12.14"
+    },
+    {
+      "name": "g++",
+      "version": "14.2.0"
+    },
+    {
+      "name": "GMP",
+      "version": "6.3.0"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

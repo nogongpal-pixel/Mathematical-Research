@@ -1,3 +1,5 @@
 /lean/.lake/
 /MirrorPeriods-kernel.ndjson.gz
 /lean/scripts/__pycache__/
+/checks/sunset/ambient
+/checks/*/__pycache__/

@@ -1,0 +1,145 @@
+{
+  "schema_version": 2,
+  "claim_id": "SUNSET_OTHER_BRANCH_CHECK",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "python3",
+    "-I",
+    "-S",
+    "ambient-review.py"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "CPython",
+        "version": "3.12.14"
+      },
+      {
+        "name": "g++",
+        "version": "14.2.0"
+      },
+      {
+        "name": "GMP",
+        "version": "6.3.0"
+      }
+    ],
+    "hardware": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "mathematics": {
+    "assertion_tested": "Ambient transfer intervals contain exact multinomial polynomial sums at three points in each of two small truncations. Explicit transcendental comparison inequalities hold with elementary rational enclosures. Reevaluate n=6 production signs.",
+    "coefficient_domain": "Rational arithmetic with floor and ceiling, integer intervals",
+    "conventions": "Square-free variables, h=sum h_i. Divide symmetric coefficient of degree j by n!/(n-j)! before multiplying numerator polynomial. Grid points are interval endpoints and midpoint.",
+    "inputs": [
+      "ambient.cpp and certificate.py exported by parent, private independent ambient-review.py implementation"
+    ],
+    "bounds": {
+      "checks": [
+        {
+          "n": 6,
+          "M": 7
+        },
+        {
+          "n": 10,
+          "M": 5
+        }
+      ],
+      "production": [
+        6
+      ],
+      "large": "n=126, r=2 and r=50 thresholds. Elementary exp/log enclosures with 32 terms."
+    },
+    "non_claims": [
+      "Small transfer comparisons do not establish the full recurrence or every production run. Constant checks rely on mathematical inequalities in the proof."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-31T00:52:56.838645+00:00",
+    "runtime_seconds": 2.40083,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 60,
+    "max_output_bytes": 4194304,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": 1,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "ambient-review.py",
+    "ambient.cpp",
+    "ambient",
+    "certificate.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "ambient-review.py",
+      "sha256": "18652dcc553f7672ba14d29519a73e1230f23157eeb06cdcafc39beeac12fe81",
+      "sha256_after": "18652dcc553f7672ba14d29519a73e1230f23157eeb06cdcafc39beeac12fe81"
+    },
+    {
+      "path": "ambient.cpp",
+      "sha256": "8f0151ab3bd60a73c55361ebefb225d6eb890d3f187d666b4fad12abaccfd868",
+      "sha256_after": "8f0151ab3bd60a73c55361ebefb225d6eb890d3f187d666b4fad12abaccfd868"
+    },
+    {
+      "path": "ambient",
+      "sha256": "0894b7f79f2e90d47a905a5aea5d99b8b0ce59357b863d1858d4695cfabcc591",
+      "sha256_after": "0894b7f79f2e90d47a905a5aea5d99b8b0ce59357b863d1858d4695cfabcc591"
+    },
+    {
+      "path": "certificate.py",
+      "sha256": "b365449e221a1243cd4272331bad75c9cc502d8211095feddf911d236a491a8c",
+      "sha256_after": "b365449e221a1243cd4272331bad75c9cc502d8211095feddf911d236a491a8c"
+    }
+  ],
+  "output_directory": "ambient-review-002",
+  "declared_results": [],
+  "outputs": [
+    {
+      "path": "ambient-review-002/stdout.txt",
+      "sha256": "a57d2996410a01a4ff25bbf4a2984fba30c12dfc674d6bdc0914be61b098ac52",
+      "kind": "log"
+    },
+    {
+      "path": "ambient-review-002/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present, distinct and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them."
+  ]
+}

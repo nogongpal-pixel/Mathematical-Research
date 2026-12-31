@@ -1,0 +1,133 @@
+{
+  "schema_version": 2,
+  "claim_id": "SUNSET_REAL_BRANCH_SIGNS",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "python3",
+    "-I",
+    "-S",
+    "certificate.py"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "GNU C++",
+        "version": "14.2.0"
+      },
+      {
+        "name": "GNU MP",
+        "version": "6.3.0"
+      }
+    ],
+    "hardware": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "mathematics": {
+    "assertion_tested": "For each n = 6,10,...,122 and 1 ≤ r ≤ n−1 the outward interval containing ∂_v F_r(U,v) for all v between t_1(t) and t excludes zero. Also check the ellipsoid bound, the endpoint gap and convergence of the chosen tail majorant.",
+    "coefficient_domain": "Dyadic interval endpoints with scale 2^1792, unbounded integers, outward-directed division. No floating point or external numerical special functions.",
+    "conventions": "Natural logarithms, h_i^2=0, h=sum h_i, t=−log z, q=|sum w_i|². The sign string is indexed in increasing r starting at 1. Its sign is tested only at the stated interval, not at the conifold.",
+    "inputs": [
+      "ambient built from ambient.cpp with g++ -std=c++17 -Wall -Wextra -Wpedantic -O3 ambient.cpp -lgmpxx -lgmp -o ambient",
+      "certificate.py parameters(n) and volume_bound(n,p,q) determine z, M and kappa."
+    ],
+    "bounds": {
+      "min_n": 6,
+      "max_n": 122,
+      "step_n": 4,
+      "min_r": 1,
+      "max_r": "n-1",
+      "total": 1890,
+      "tail_start_min": 486,
+      "tail_start_max": 1830,
+      "precision_bits": 1792
+    },
+    "non_claims": [
+      "The finite interval calculation does not establish the analytic continuation, the inequality above the cutoff, or a formula for the first nonzero coefficient at the endpoint.",
+      "This part is an integer calculation outside the Lean proof of Maennel–Vanhove condition (11.5)."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-31T00:49:59.579944+00:00",
+    "runtime_seconds": 195.078168,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 1500.0,
+    "max_output_bytes": 1048576,
+    "resource_limits": {
+      "memory_bytes": 1073741824,
+      "cpu_seconds": 1350,
+      "max_cores": 1,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "certificate.py",
+    "ambient.cpp",
+    "ambient"
+  ],
+  "input_artifacts": [
+    {
+      "path": "certificate.py",
+      "sha256": "b365449e221a1243cd4272331bad75c9cc502d8211095feddf911d236a491a8c",
+      "sha256_after": "b365449e221a1243cd4272331bad75c9cc502d8211095feddf911d236a491a8c"
+    },
+    {
+      "path": "ambient.cpp",
+      "sha256": "8f0151ab3bd60a73c55361ebefb225d6eb890d3f187d666b4fad12abaccfd868",
+      "sha256_after": "8f0151ab3bd60a73c55361ebefb225d6eb890d3f187d666b4fad12abaccfd868"
+    },
+    {
+      "path": "ambient",
+      "sha256": "86e9afad6e5ccf0a1566081d00e301fdaf82d51c22061932d3a06214cb651734",
+      "sha256_after": "86e9afad6e5ccf0a1566081d00e301fdaf82d51c22061932d3a06214cb651734"
+    }
+  ],
+  "output_directory": "run-001",
+  "declared_results": [],
+  "outputs": [
+    {
+      "path": "run-001/stdout.txt",
+      "sha256": "b5d921bfd2a4c1c2ebbf1d1a98e2b464a10b72f40c7e29938f74f5b05e03c92d",
+      "kind": "log"
+    },
+    {
+      "path": "run-001/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present, distinct and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them.",
+    "The POSIX CPU-time limit is per process, not an aggregate descendant budget."
+  ]
+}

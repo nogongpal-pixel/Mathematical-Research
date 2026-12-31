@@ -1,0 +1,48 @@
+{
+  "model_id": "GPT-6 (exact ID unavailable)",
+  "claim_id": "SUNSET_REAL_BRANCH_SIGNS",
+  "mathematics": {
+    "assertion_tested": "For each n = 6,10,...,122 and 1 ≤ r ≤ n−1 the outward interval containing ∂_v F_r(U,v) for all v between t_1(t) and t excludes zero. Also check the ellipsoid bound, the endpoint gap and convergence of the chosen tail majorant.",
+    "coefficient_domain": "Dyadic interval endpoints with scale 2^1792, unbounded integers, outward-directed division. No floating point or external numerical special functions.",
+    "conventions": "Natural logarithms, h_i^2=0, h=sum h_i, t=−log z, q=|sum w_i|². The sign string is indexed in increasing r starting at 1. Its sign is tested only at the stated interval, not at the conifold.",
+    "inputs": [
+      "ambient built from ambient.cpp with g++ -std=c++17 -Wall -Wextra -Wpedantic -O3 ambient.cpp -lgmpxx -lgmp -o ambient",
+      "certificate.py parameters(n) and volume_bound(n,p,q) determine z, M and kappa."
+    ],
+    "bounds": {
+      "min_n": 6,
+      "max_n": 122,
+      "step_n": 4,
+      "min_r": 1,
+      "max_r": "n-1",
+      "total": 1890,
+      "tail_start_min": 486,
+      "tail_start_max": 1830,
+      "precision_bits": 1792
+    },
+    "non_claims": [
+      "The finite interval calculation does not establish the analytic continuation, the inequality above the cutoff, or a formula for the first nonzero coefficient at the endpoint.",
+      "This part is an integer calculation outside the Lean proof of Maennel–Vanhove condition (11.5)."
+    ]
+  },
+  "execution_artifacts": [
+    "certificate.py",
+    "ambient.cpp",
+    "ambient"
+  ],
+  "software": [
+    {
+      "name": "GNU C++",
+      "version": "14.2.0"
+    },
+    {
+      "name": "GNU MP",
+      "version": "6.3.0"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}
