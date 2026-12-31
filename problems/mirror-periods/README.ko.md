@@ -2,7 +2,7 @@
 
 **Model ID:** GPT-6 (exact ID unavailable)
 
-[English](README.md) · [거울사상 논문](paper/mirror-maps.pdf) · [같은 주기 논문](paper/equal-periods.pdf) · [Lean 소스](lean/MirrorPeriods) · [커널 검사 결과](lean/audit/status.txt)
+[English](README.md) · [거울사상 논문](paper/mirror-maps.pdf) · [같은 주기 논문](paper/equal-periods.pdf) · [하우스도르프 모멘트 논문](paper/hausdorff.pdf) · [Lean 소스](lean/MirrorPeriods) · [커널 검사 결과](lean/audit/status.txt)
 
 거울대칭에서 나오는 두 종류의 거울사상에 대해 **정수성은 성립하고, 일반적인 비음수성은 깨진다.** 부호가 깨지는 이유는 로그를 만들 때 분모와 분자의 계수를 곱해 빼는 항이 예상보다 많아질 수 있기 때문이다. 한편 로랑 다항식의 고전 주기는, 모든 차수를 알아도 3차원 대칭 보행의 뉴턴 다면체를 결정하지 못한다.
 
@@ -15,10 +15,18 @@
 | 비음수성을 보장하는 추가 조건 | 민코프스키 합이 반사적이면 성립한다. 특히 nef 분할에 적용된다. 행이 하나인 경우에는 Fano 가정도 필요 없다. | [`Rows.positivity_reflexive`](lean/MirrorPeriods/Reflexive.lean), [행 생략 조건](lean/MirrorPeriods/Omission.lean) |
 | [Adolphson–Sperber 추측 6.3](https://arxiv.org/pdf/1402.5173v1#page=16) | 기준점과 나머지 점에 대응하는 모든 개별 Cayley 좌표가 정수 계수를 갖는다. 원 변수에서의 단항식 인자를 포함한다. | [`AS.conjecture_6_3`](lean/MirrorPeriods/AdolphsonSperber.lean) |
 | [Belmans–Galkin–Mukhopadhyay 질문 6.10](https://arxiv.org/pdf/2610.08348v1#page=18) | 임의의 $n$에 대해, 모든 귀환확률이 같고 모양은 서로 다른 균등 대칭 보행 $2^n$개를 구성했다. 모두 차원은 3, 꼭짓점은 12개다. | [`Walk.large_family`, `Walk.not_question_6_10`](lean/MirrorPeriods/Walk/Family.lean) |
+| [Krattenthaler–Rivoal arXiv판 추측 1.9](https://arxiv.org/pdf/1102.5375v1#page=7) | 정준좌표의 모든 차수에서 부호를 결정했다. | [`Moments.kr_signs`](lean/MirrorPeriods/Moments/Signs.lean) |
+| [Esser–Totaro 추측 7.4](https://arxiv.org/abs/2308.08034v4) | 159, 254, 764, 892차원에서 공약수가 있다. 약분 뒤의 위수에도 전 차원에 걸친 성장 하한을 증명했다. | [`Index.four_losses`, `Index.quotient_order`](lean/MirrorPeriods/Index/Charges.lean), [성장 하한](lean/MirrorPeriods/Index/Growth.lean) |
 
 정리 이름 앞에는 공통으로 `MirrorPeriods.`가 붙는다. 추측 번호는 표에 연결한 원문 버전을 따른다. 논문과 코드는 OpenAI Codex가 작성하고 자체 검토한 연구 초안이다. 독립 전문가 심사와 연구 우선권 판정은 남아 있다.
 
-## 두 증명의 핵심
+**선행 연구**도 확인했다. 거울사상은 [Tang](https://aixiv.online/abs/2611.00016)과 [Chen](https://doi.org/10.5281/zenodo.25549796), 대칭 보행은 [DannyExperiments](https://doi.org/10.5281/zenodo.24666177), 모멘트 부호는 [Pineda Montoya 정리 A](https://aixiv.online/abs/2612.12004)에 대응하는 결과가 있다. 159차원 반례는 [Esser–Totaro의 갱신 기록](https://arxiv.org/abs/2308.08034v4)이 명시한 Jihao Liu의 결과다. 아래 원고는 자체 증명과 Lean 검증을 제공한다.
+
+## 증명의 핵심
+
+### 정준좌표의 부호
+
+[하우스도르프 모멘트 연구 기록](notes/hausdorff-audit.ko.md)에서 유한 격자로 근사하고 극한을 취하는 증명은 Lean으로 확인했다. 임의의 실수 매개변수를 다루는 해석적 증명은 별도로 수록했다.
 
 ### 거울사상
 

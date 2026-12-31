@@ -2,7 +2,7 @@
 
 **Model ID:** GPT-6 (exact ID unavailable)
 
-[한국어 안내](README.ko.md) · [Mirror maps, PDF](paper/mirror-maps.pdf) · [Equal periods, PDF](paper/equal-periods.pdf) · [Lean sources](lean/MirrorPeriods) · [Kernel report](lean/audit/status.txt)
+[한국어 안내](README.ko.md) · [Mirror maps, PDF](paper/mirror-maps.pdf) · [Equal periods, PDF](paper/equal-periods.pdf) · [Hausdorff moments, PDF](paper/hausdorff.pdf) · [Lean sources](lean/MirrorPeriods) · [Kernel report](lean/audit/status.txt)
 
 These research drafts give coefficient proofs and counterexamples. OpenAI Codex wrote and checked the accompanying Lean 4 project. The comparison with the source papers is a mathematical reading of their definitions. Independent review and priority assessment remain open.
 
@@ -17,10 +17,16 @@ The statement labels below refer to the linked versions. Lean names are relative
 | When is the sign assertion valid? | It holds for a reflexive sum, including the nef-partition setting, and for a single row. | [`Rows.positivity_reflexive`](lean/MirrorPeriods/Reflexive.lean) and [the row criterion](lean/MirrorPeriods/Omission.lean) |
 | [Adolphson–Sperber 6.3](https://arxiv.org/pdf/1402.5173v1#page=16) | All individual Cayley coordinates have integral coefficients. This includes base coordinates and the prefactor in the original variables. | [`AS.conjecture_6_3`](lean/MirrorPeriods/AdolphsonSperber.lean) |
 | [Belmans–Galkin–Mukhopadhyay 6.10](https://arxiv.org/pdf/2610.08348v1#page=18) | No. For each $n$ there are $2^n$ distinct shapes of symmetric walks in dimension three, all uniform with twelve vertices and the same full sequence of return probabilities. | [`Walk.large_family` and `Walk.not_question_6_10`](lean/MirrorPeriods/Walk/Family.lean) |
+| [Krattenthaler–Rivoal, arXiv Conjecture 1.9](https://arxiv.org/pdf/1102.5375v1#page=7) | The direct series has the full predicted sign pattern, including all earlier degrees. | [`Moments.kr_signs`](lean/MirrorPeriods/Moments/Signs.lean) |
+| [Esser–Totaro 7.4](https://arxiv.org/abs/2308.08034v4) | The arithmetic defect is nontrivial in dimensions 159, 254, 764 and 892. A uniform lower bound on the reduced order holds in all dimensions. | [`Index.four_losses` and `Index.quotient_order`](lean/MirrorPeriods/Index/Charges.lean), [growth](lean/MirrorPeriods/Index/Growth.lean) |
 
 The [prior repository note](../k3-midpoint/mirror-symmetry-problems.ko.md) already gives a pair with six versus twelve vertices. The strengthening here fixes the vertex count and makes the family arbitrarily large. The common period sequence can depend on $n$.
 
+Several answers have precedents. See [Tang](https://aixiv.online/abs/2611.00016) and [Chen](https://doi.org/10.5281/zenodo.25549796) for the two mirror maps, [DannyExperiments](https://doi.org/10.5281/zenodo.24666177) for the binary walk family, and [Pineda Montoya, Theorem A](https://aixiv.online/abs/2612.12004) for the moment problem. The 159-dimensional obstruction is due to Jihao Liu as noted in the [authors’ update](https://arxiv.org/abs/2308.08034v4). These files give our own proofs and formal checks.
+
 ## Proofs and scope
+
+- [Hausdorff moments](paper/hausdorff.tex) · [Korean source comparison](notes/hausdorff-audit.ko.md). The finite grid proof and the limit for arithmetic tuples are formalized. The analytic proof for arbitrary real parameters is separate.
 
 - [Mirror maps](paper/mirror-maps.tex) · [Korean source comparison](notes/map-audit.ko.md). A support bound separates lattice weights in a Frobenius expansion. The resulting congruences imply integrality of an exponential of normalized constant terms. Both charts reduce to this construction. For the Cayley coordinates the paper derives the explicit harmonic factors from Theorem 4.11 of Adolphson–Sperber. The formalization works with these evaluated coefficient formulas.
 - [Equal periods](paper/equal-periods.tex) · [Korean source comparison](notes/walk-audit.ko.md). Reflecting subsets of triangular factors preserves the constant terms of every power. The maximum ratio of parallel differences of vertices recovers the subset. The formal statement uses real coefficients, actual real convex hulls, and arbitrary real linear equivalences. It uses the classical constant-term formula for return probabilities.
