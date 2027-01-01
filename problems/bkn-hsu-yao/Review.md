@@ -6,7 +6,7 @@
 
 The initial proof snapshot is [6e62189](https://github.com/nogongpal-pixel/Mathematical-Research/tree/6e6218925fbb435234959a0630fa91cc28bd5c76/problems/bkn-hsu-yao). The next stage builds on repository revision 4ec3747. The source contract is [TARGET.md](TARGET.md). The scope here is Hsu–Yao 2607.28507v2. The named Getz et al. conjecture with the same number concerns a different question. The research is a draft. No external peer review or priority check is claimed.
 
-The [article](paper/main.tex) uses the [Lean checkpoint 2b682b0](https://github.com/nogongpal-pixel/Mathematical-Research/tree/2b682b04b69ce5f6df0abb5ce4cc1b129dd006b4/problems/bkn-hsu-yao). Its first replay checks 19 roots with 526 declarations and no axioms. The second checks 23 roots with 35,620 declarations and the three standard axioms listed below. Both counts include dependencies. The two closures overlap.
+The [article](paper/main.tex) uses the [Lean checkpoint bd902b7](https://github.com/nogongpal-pixel/Mathematical-Research/tree/bd902b7157ef1ef0210b42d9f9cb3b3a9e6a86d2/problems/bkn-hsu-yao). Its first replay checks 19 roots with 526 declarations and no axioms. The second checks 42 roots with 36,542 declarations and the three standard axioms listed below. Both counts include dependencies. The two closures overlap.
 
 ## What was checked
 
@@ -37,6 +37,8 @@ The additional check in [adic/verify.sh](adic/verify.sh) is separate from the ze
 
 A negative control in a separate file replaced the proof of `BKN.Five.noFiniteSupport` by the numeral zero at insertion. The kernel rejected that theorem with a declaration type mismatch and exit code 1. The shipped code uses the original proof.
 
+The first two tables here record intermediate theorem boundaries. The final table records how the later modules discharge several of those inputs.
+
 | Formal result | Exact coverage | What is external |
 | --- | --- | --- |
 | `BKN.Five.boxCriterion` | At any central coordinate of norm $5^{-d}$, $d\ge0$, membership in the ambient integral box is equivalent to the entry inequalities with $2i+j\le 2d$. | Construction and finiteness of the normalization of the monoid. |
@@ -51,12 +53,25 @@ A negative control in a separate file replaced the proof of `BKN.Five.noFiniteSu
 | `BKN.Five.finiteModelWitness` | Compact clopen preimage on a closed model with coordinatewise monic equations and a lift of the group. | Existence of those data for the normalized monoid. |
 | `BKN.Five.unfoldZeta`, `failsZeta`, `groupWitness` | Compact averaging, the explicit group test for every character, and the simultaneous witness on such a model. | The group measure identity `Iwasawa`, its measure hypotheses, and the implication from the HY definitions to `ZetaCondition`. |
 
+### Explicit model and minimal Levi test
+
+| Final component | Exact coverage |
+| --- | --- |
+| [Decomposition](adic/Decomposition.lean), [Rect](adic/Rect.lean), [Cosets](adic/Cosets.lean) | Construct right compact orbits from representatives with arbitrary signed indices. Compare integrals over countably many cosets to additive integrals by computing every parameter fiber volume. |
+| [GroupHaar](adic/GroupHaar.lean), [Iwasawa](adic/Iwasawa.lean), [Canonical](adic/Canonical.lean) | Prove compactness and openness of the subgroup, construct both Haar measures and prove the formula for all right-invariant integrable functions in the stated support range. The theorem `haarIwasawa` has no free measure parameters. |
+| [ScalarTest](adic/ScalarTest.lean) | Derive joint absolute integrability from scalar integrability at a rotated positive parameter, using invariance before the compact average. |
+| [NormalModel](adic/NormalModel.lean) | Construct a space from all polynomial relations of integral regular functions on the group. Supply the closed model, monic equations and group lift internally. Verify the specified compact test on that space. |
+| [Induced](adic/Induced.lean) and [Tate](adic/Tate.lean) | Verify normalized triangular covariance, constant compact restrictions, local constancy and the dual pairing. Construct the unitary datum for every smooth twist and evaluate the product of rank-one Tate factors on the two even weight lists. |
+| [MinimalLevi](adic/MinimalLevi.lean) | Theorem `noCentralInclusion` excludes all smooth twists for the test space defined there, without hypotheses. `noCentralInclusion_of_tests` transfers this to a space satisfying these tests. Both are kernel replay roots. |
+
+The relevant type is `¬ ∃ χ : Character, SmoothTwist χ ∧ ∀ f : normalModel → ℂ, CompactTest f → MinimalLevi (twist χ (f ∘ normalMap))`. A model, integral formula and test vectors are all constructed in the proof.
+
 ## Scope of the locality arguments
 
 The argument in [GL3.md](GL3.md) treats the matrix entry in [Reduction.md](Reduction.md) at arbitrary compact level under its named inputs. [SymmetricPowers.md](SymmetricPowers.md) gives a pivot induction for the indicated family in higher dimensions. [Asymptotics.md](Asymptotics.md) gives a different sufficient criterion. It is important that the conjugation and parabolic orientations match. We take the dual Bernstein operator on the inverted function, require bounded support for every relevant parabolic, and use the filtration version of the geometric lemma. The semisimplified version by itself does not control extensions. The [Jacquet comparison](Jacquet.md) proves divisibility for general linear groups via the ordered segments. The [type-A extension](TypeA.md) uses a specified projection of general linear parameters. These arguments received model review of the orientation, support bound, splitting and character interpolation. They retain the cited external dependencies.
 
 ## Remaining obligations
 
-For 1.6 the geometric and spectral bridges in the table must still be formalized before the machine theorem can be quoted as a formal disproof of HY 1.6. The written counterexample uses a reducible representation, as allowed by (G). The irreducible formula is treated separately in [HighestWeight.md](HighestWeight.md) and the spherical criterion of Corollary 4.2.
+The final comparison for 1.6 is written in §8 of the article. It uses Zariski density of the group points, normality of the smooth group and finiteness of normalization to compare the coordinate presentation with the monoid of HY. It also identifies the weight lists, the split torus factors and the tests of HY with the Lean definitions. These comparisons are external to the kernel. The full spectral definition for arbitrary groups is not part of the Lean development. The written counterexample uses a reducible representation, as allowed by (G). The irreducible formula is treated separately in [HighestWeight.md](HighestWeight.md) and the spherical criterion of Corollary 4.2.
 
-For 1.5, the split characteristic-zero induction still requires (J) or suitable coefficient bounds on the faces. [Quotient.md](Quotient.md) verifies (Q) under its parameter assumptions. The [G₂ example](G2.md) excludes an unrestricted version of (J) for all exposing characters. It gives no failure of locality. In particular the ordinary list of semisimplified Jacquet constituents does not supply a bound in the presence of extensions. Projected parameters for type A are a substantive input. The illustrative alteration of the Steinberg parameter in TypeA.md concerns implications among assumptions and gives no counterexample for the usual correspondence. Beyond tori, the general nonsplit and positive-characteristic cases and an end-to-end Lean proof remain open in this project.
+For 1.5, the split characteristic-zero induction still requires (J) or suitable coefficient bounds on the faces. [Quotient.md](Quotient.md) verifies (Q) under its parameter assumptions. The [regular G₂ example](G2regular.md) excludes (J) even on a face with trivial stabilizer. Under the stated parameter hypothesis the determinant cancels the double pole. [Springer.md](Springer.md), [HeckeRankOne.md](HeckeRankOne.md) and [Coupled.md](Coupled.md) give comparisons under the stated geometric and block hypotheses. The graph calculation in §6 of the article is a sufficient test. Its global numerator lifting condition is unproved in general. In particular the ordinary list of semisimplified Jacquet constituents does not supply a bound in the presence of extensions. Projected parameters for type A are a substantive input. The illustrative alteration of the Steinberg parameter in TypeA.md concerns implications among assumptions and gives no counterexample for the usual correspondence. Beyond tori, the general nonsplit and positive-characteristic cases and an end-to-end Lean proof remain open in this project.

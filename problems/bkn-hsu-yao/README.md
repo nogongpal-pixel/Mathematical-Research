@@ -4,7 +4,7 @@
 
 [논문 PDF](paper/central-twists.pdf) · [LaTeX 원고](paper/main.tex) · [논문 안내](paper/README.md) · [원문 4쪽](https://arxiv.org/pdf/2607.28507v2#page=4) · [명제와 가정](TARGET.md) · [무공리 검증](lean/verification.txt) · [Mathlib 검증](adic/verification.txt) · [검토 기록](Review.md)
 
-**1.6의 일반형에는 가약 표현을 이용한 반례가 있다. 1.5의 일반형은 이 연구에서 해결하지 못했다.** Lean은 1.6의 명시적인 적분 검사가 모든 지표에서 실패한다는 정리와 1.5의 일부 보조정리를 검증했다. 두 추측 전체를 처음부터 끝까지 형식화하는 작업은 남아 있다.
+**1.6의 일반형에는 가약 표현을 이용한 반례가 있다. 1.5의 일반형은 이 연구에서 해결하지 못했다.** Lean에서 1.6의 좌표 모형에 대해 모든 매끄러운 지표가 최소 리바이 검사에 실패함을 보였고, 1.5의 일부 보조정리도 검증했다. 두 추측 전체를 처음부터 끝까지 형식화하는 작업은 남아 있다.
 
 ## 논문 읽는 순서
 
@@ -47,9 +47,16 @@ $$5a=1,\qquad 25a=1.$$
 | [점근 비교](Asymptotics.md) | 표수 0 분할군에서 경계의 면에 따라 $\dim\rho$를 줄이는 귀납 논증이다. 모든 관련 포물선 부분군에 대한 점근 비교와 지지집합 정리, (J), 필요한 경우 몫군에 대한 조건 (Q)를 전제로 한다. |
 | [A형](TypeA.md) | 일반선형군 매개변수의 사영을 사용하는 분할 A형 군에서 (J)와 (Q)를 확인한다. 점근 비교 원고의 나머지 가정은 유지된다. |
 
-[몫군 논증](Quotient.md)은 유한 중심 피복과 직곱에 대한 반단순 매개변수의 호환성 아래 (Q)를 증명한다. [G₂ 계산](G2.md)은 면을 고르는 모든 지표에 대해 (J)를 요구하면 조르당 블록 때문에 실패할 수 있음을 보인다. 이 계산에서 선택한 지표는 면의 안정화군으로 평균한 지표와 다를 수 있다.
+[몫군 논증](Quotient.md)은 유한 중심 피복과 직곱에 대한 반단순 매개변수의 호환성 아래 (Q)를 증명한다. [G₂의 첫 계산](G2.md)과 [정칙 꼭짓점의 계산](G2regular.md)은 (J)의 강한 형태가 실패하는 이유를 보여 준다. 특히 후자의 경우에는 실제로 선택한 면에 조르당 블록이 남지만, 명시한 반단순 매개변수 가정 아래 국소인자가 이중극을 상쇄한다.
 
-**미해결 범위**에는 일반 분할군의 이산 계열 표현에서 실제 경계에 필요한 자케 모듈의 분모 제어와 비분할군 및 양의 표수의 일반적인 경우가 있다. G₂ 계산과 1.6의 반례 어느 쪽에서도 1.5의 반례가 나오지 않는다.
+| 추가 논증 | 적용 범위 |
+| --- | --- |
+| [스프링거 섬유](Springer.md) | 이와호리 고정 벡터가 있는 검사의 보렐 경계에서 최고 가중치 선다발의 외대수로 분모를 제어한다. 기하학적 표준 모듈 및 매개변수의 식별을 가정한다. |
+| [반단순 랭크가 1인 리바이 부분군](HeckeRankOne.md) | 해당 이와호리 블록의 헤케 대수에서 스타인버그 표현에 대한 검사를 사용한다. |
+| [여러 A₁ 인자의 결합](Coupled.md) | 서로 독립된 여러 A₁ 인자에 동시에 작용하는 표현으로 위 계산을 확장한다. |
+| [논문 6절](paper/main.tex) | 고차 리바이 부분군에서 멱영 작용의 상을 기록하는 그래프의 폐포를 이용해 분모를 제거하는 충분조건을 증명한다. |
+
+**미해결 범위**에는 일반군에서 각 층의 분자를 하나의 전역식으로 합치는 문제, 다른 베른슈타인 블록, 비분할군과 양의 표수의 일반적인 경우가 있다. G₂ 계산과 1.6의 반례 어느 쪽에서도 1.5의 반례가 나오지 않는다.
 
 ## Lean 4.24.0 커널 검증
 
@@ -77,13 +84,14 @@ git clone --depth 1 --branch v4.24.0 https://github.com/leanprover-community/mat
 bash adic/verify.sh mathlib4
 ```
 
-[검증 로그](adic/verification.txt)에는 정리 23개와 그 의존성을 합친 선언 35,620개가 있다. [검사기](adic/ReplayHaar.lean)가 허용하는 공리는 `propext`, `Classical.choice`, `Quot.sound`뿐이다.
+[검증 로그](adic/verification.txt)에는 정리 42개와 그 의존성을 합친 선언 36,542개가 있다. [검사기](adic/ReplayHaar.lean)가 허용하는 공리는 `propext`, `Classical.choice`, `Quot.sound`뿐이다.
 
-* [GroupTest](adic/GroupTest.lean)의 `BKN.Five.groupWitness`는 모노이드에 추가되는 좌표의 최고차항 계수가 1인 방정식과 군의 이와사와 적분 공식 등을 가정한다. 이때 단 하나의 콤팩트 열린집합으로 모든 지표에서 군 적분 조건 `ZetaCondition`이 실패함을 증명한다.
-* [FiniteModel](adic/FiniteModel.lean)은 최고차항 계수가 1인 방정식으로부터 역상의 콤팩트성을 증명한다. [Principal](adic/Principal.lean)은 콤팩트 군에 대한 평균을 처리한다. [CircleTest](adic/CircleTest.lean)는 보조 변수 두 개를 단위원에 제한해도 모순을 얻는다.
-* [Witness](adic/Witness.lean)의 `BKN.Five.witness`는 하나의 콤팩트 열린집합을 행렬 좌표 공간에 구성하고, 군의 모든 복소수 값 지표가 이 집합에 대한 명시적 적분 조건 `Passes`를 만족할 수 없음을 증명한다.
-* [Box](adic/Box.lean), [Integral](adic/Integral.lean), [Haar](adic/Haar.lean)는 실제 $\mathbb Q_5$ 행렬과 가법 하르 적분을 연결한다. [Characters](adic/Characters.lean)는 지표가 중심 좌표를 통해 분해됨을 사용한다.
-* [Laurent](adic/Laurent.lean)와 [Torus](adic/Torus.lean)는 수렴하는 급수, 원래 변수로의 치환, 여덟 인자의 곱, 음의 지수가 있는 로랑 다항식과의 비교를 다룬다.
-* [Unitary](adic/Unitary.lean)의 `BKN.Locality.unitaryTail`은 각 좌표에서 로랑 다항식인 연속 함수열이 열린 조밀집합의 각 점에서 결국 0이면 전체 유니터리 토러스에서 공통 차수 이후 0임을 증명한다.
+**최종 정리**는 [MinimalLevi.lean](adic/MinimalLevi.lean)의 `BKN.Five.noCentralInclusion`이다. 좌표 모형에서 모든 콤팩트 지지 국소 상수 함수를 제시된 최소 리바이 검사 공간으로 보내는 매끄러운 지표는 존재하지 않는다. `minimalLeviObstruction`은 모든 꼬임에 공통으로 쓰이는 한 지시함수를 지정한다.
 
-**형식화가 남은 연결 단계**는 실제 정규 모노이드에 대한 좌표 모형 구성, 표준 하르 측도에 대한 이와사와 공식, 유도 표현과 국소인자의 식별, 원문의 (S2)에서 `ZetaCondition`을 도출하는 부분, 1.5의 일반적인 해석·표현론 논증이다. [반례 원고](CentralTwist.md#from-s2-to-the-machine-checked-test)와 [검토 기록](Review.md)에서 수학적 증명과 검사기의 범위를 확인할 수 있다.
+1. [NormalModel](adic/NormalModel.lean)은 군의 정칙함수 중 투영한 좌표 대수 위에서 정수적인 함수들을 모두 추가하고 모든 다항식 관계를 부과한다. [FiniteModel](adic/FiniteModel.lean)의 근의 크기 상계를 써서 지시함수의 콤팩트 지지를 증명한다.
+2. [GroupHaar](adic/GroupHaar.lean)와 [Canonical](adic/Canonical.lean)은 콤팩트 부분군의 부피가 1인 하르 측도를 구성한다. [Decomposition](adic/Decomposition.lean), [Rect](adic/Rect.lean), [Cosets](adic/Cosets.lean), [Iwasawa](adic/Iwasawa.lean)는 잉여류의 분해와 부피 계산으로 이와사와 적분 공식을 증명한다.
+3. [Induced](adic/Induced.lean)는 정규화된 유도 표현과 그 쌍대의 공변성 및 국소 상수 조건을 검증한다. [Tate](adic/Tate.lean)는 중심의 단위 지표를 상쇄하는 유니터리 자료를 구성하고 여덟 개의 테이트 인자를 계산한다.
+4. [ScalarTest](adic/ScalarTest.lean)는 중심 매개변수를 바꾼 뒤 군 위의 적분에서 곱공간의 절대수렴을 얻는다. [GroupTest](adic/GroupTest.lean)와 [CircleTest](adic/CircleTest.lean)는 이 조건을 두 광선의 계수 모순으로 환원한다.
+5. [Unitary](adic/Unitary.lean)의 `BKN.Locality.unitaryTail`은 각 좌표에서 로랑 다항식인 연속 함수열이 열린 조밀집합의 각 점에서 결국 0이면 전체 유니터리 토러스에서 공통 차수 이후 0임을 증명한다.
+
+**남은 형식화**는 좌표 모형과 대수기하학적 정규화의 식별, 쌍대군 표현과 가중치의 대응, 원논문에서 정의한 슈워츠 공간이 `MinimalLevi`를 만족한다는 일반 이론과의 연결, 1.5의 나머지 해석·표현론 논증이다. 이와사와 공식과 곱공간 절대수렴은 최종 정리에서 가정하지 않는다. [논문 8절](paper/main.tex)과 [검토 기록](Review.md)에 상세 범위를 표시했다.
