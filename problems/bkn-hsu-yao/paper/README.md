@@ -11,15 +11,15 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 pdflatex -no-shell-escape -halt-on-error main.tex
 ```
 
-The author field is empty. There has been no arXiv submission or external refereeing. The identifiers of the two Lean replays and their exact mathematical scope are in §8. The article links to the [source revision used for those replays](https://github.com/nogongpal-pixel/Mathematical-Research/tree/2b682b04b69ce5f6df0abb5ce4cc1b129dd006b4/problems/bkn-hsu-yao).
+The author field is empty. There has been no arXiv submission or external refereeing. The identifiers of the two Lean replays and their exact mathematical scope are in §8. The article links to the [source revision used for those replays](https://github.com/nogongpal-pixel/Mathematical-Research/tree/bd902b7157ef1ef0210b42d9f9cb3b3a9e6a86d2/problems/bkn-hsu-yao).
 
 | Where to look | Result |
 | --- | --- |
 | §§1–3 | Necessary vertex condition and the reducible counterexample to the proposed central twist. |
 | §4 | Spherical denominator for a weight polytope. The criterion for all compact tests uses locality. |
 | §5 | Conditional reduction of locality by descent to proper faces. |
-| §6 | General linear Jacquet calculation, residual quotient under parameter compatibility, and the torus multiplicity test for generalized eigenspaces. |
+| §6 | General linear Jacquet calculation, residual quotient under parameter compatibility, the torus multiplicity test, the fixed Springer fiber argument and a sufficient condition using graph closures of image spaces. |
 | §7 | Direct proof of torus locality, including nonsplit tori with the usual torus correspondence. |
-| §8 | Checked statements, hypotheses left to the mathematical argument and replay counts. |
+| §8 | The explicit minimal Levi obstruction, comparison with the HY definitions and replay counts. |
 
 The general locality conjecture and end-to-end verification of the conjectures remain open in this project.

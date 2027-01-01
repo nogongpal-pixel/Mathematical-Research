@@ -62,7 +62,7 @@ stated hypotheses. We reduce locality to explicit conditions on
 parabolic asymptotics, residual quotients and Jacquet coefficients.
 We verify the Jacquet comparison for general linear groups and give
 a direct Fourier proof of locality for tori. Lean~4 checks the explicit
-integral obstruction and selected algebraic and analytic steps.
+minimal Levi obstruction, including Haar integration, and selected locality lemmas.
 \end{abstract}
 \maketitle
 
@@ -1190,6 +1190,162 @@ with $N_1=-N_2$ and $N_1^2=0$ the product defining the $h_j$ is one.
 The minimality statement is for the algebra-valued denominator.
 A particular numerator or a particular matrix entry may cancel more.
 
+
+\subsection{A geometric comparison on the fixed Springer fiber}
+The following argument treats generalized eigenvectors without
+diagonalizing the Jacquet action. We specify the external geometric
+input. Let $\pi$ be an irreducible tempered Iwahori-spherical test
+with unramified geometric parameter $(s,N)$ in $\widehat G$.
+Use $\operatorname{Ad}(s)N=qN$, so that geometric Frobenius acts by
+$\rho(s^{-1})$ on the space $W$ of $\rho$. Put
+\[
+ K_N=\ker d\rho(N),\qquad D(t)=\det(1-t\rho(s^{-1})\mid K_N).
+\]
+Let $Y$ be the reduced fixed Springer fiber consisting of Borels $B'$
+containing $s$ and with $N\in\operatorname{Lie} B'$. Assume the
+following standard-module realization for this test and its assigned
+inverse factor. For $M=T$ the normalized Jacquet module is unramified
+and, as a lattice module, is a subquotient of the geometric standard
+space on $Y$. We use the complexified Grothendieck group of coherent
+sheaves with the cap action of vector bundles, or its homological
+realization. The Bernstein translation $\Theta_\gamma$ acts by the
+class of the homogeneous line of fiber character $-\gamma$ at the
+positive Borel, including the scalar of $s$ on each component.
+The inverse factor of the test is $D(t)$.
+
+These conventions correspond to the geometric construction of
+\cite{KL}, with the line convention of
+\cite[\S1.1, p.~7 and proof of Theorem 8.3]{DR}. For a dominant
+$\gamma$, normalize the Iwahori translation by
+$q^{-\ell(t_\gamma)/2}\one_{I t_\gamma I}$ with $\vol(I)=1$,
+$t_\gamma=\gamma(\vp)$, as in \cite[\S1.7]{HKP}. Summation of
+its right $I$-cosets followed by projection to $U$-coinvariants
+gives precisely the normalized action of $t_\gamma$. For the upper
+$\GL_2$ Steinberg with
+$s=\operatorname{diag}(q^{1/2},q^{-1/2})$ and $N=e_{12}$, the first
+coordinate on the dual highest line gives $q^{-1/2}$. The agreement
+of the geometric data with an independently assigned correspondence
+is included in our input.
+
+\begin{proposition}\label{prop:geometric}
+Under this realization, for a Borel face and every
+$p\in\mathcal S_R(T)$ with the shell support of (S), the series
+\[
+ D(t)\sum_j t^j\int_{d(x)=j}p(x)(r_B\pi)(x)\,dx
+\]
+is an endomorphism-valued Laurent polynomial. Thus the corresponding
+spectral test in Theorem~\ref{thm:loc} works even in the presence of
+Jordan blocks.
+\end{proposition}
+\begin{proof}
+For strictly anti-dominant $b$ the face consists of the highest
+lines of the simple summands whose highest weights have degree zero.
+Count repeated summands separately. These lines, varying with $B'$,
+give subbundles $L_\gamma$ of the trivial $W$ bundle. The nilpotent
+$N$ has zero toral projection in each Borel containing it, hence
+kills each of these lines. There is an $s$-equivariant exact sequence
+\[
+ 0\longrightarrow\bigoplus_\gamma L_\gamma
+   \longrightarrow K_N\otimes\mathcal O_Y
+   \longrightarrow Q\longrightarrow0 .
+\]
+All ranks are constant. For an $s$-bundle $E$ on a base fixed
+pointwise by $s$, write $[E]_s=\sum_z z[E_z]$, where $E_z$ is its
+$z$-eigenbundle. These splittings are algebraic by polynomial
+projectors. Put $\Lambda_{-t}(E)_s=\sum_i(-t)^i[\wedge^i E]_s$.
+The exterior-power filtration of the dual exact sequence gives
+\begin{equation}\label{eq:springer}
+ D(t)\,1=\Lambda_{-t}(Q^\vee)_s
+             \prod_\gamma (1-t[L_\gamma^\vee]_s).
+\end{equation}
+Here the ordinary dual action of $s$ gives the reciprocal eigenvalues
+on the left, as required. The operator product on the right is
+$P(t)=\prod_\gamma(1-t\Theta_\gamma)$. In the power series
+$D(t)P(t)^{-1}$ each coefficient is a polynomial in lattice operators.
+The coefficients above $\operatorname{rank}Q$ vanish by
+\eqref{eq:springer}, so they also vanish on every lattice subquotient.
+This justifies descent without asking that the bundle $Q$ itself
+act on that subquotient.
+
+Now evaluate the torus (S2) identity in the commutative algebra of
+lattice operators on $r_B\pi$ as in Lemma~\ref{lem:jet}. This clears
+the shell series by $P(t)$. The polynomial quotient just proved
+clears it by $D(t)$. For a unitary induced test splitting into such
+constituents with common parameter, sum over the constituents.
+\end{proof}
+
+\subsection{A bundle calculation for higher-rank Levi subgroups}
+The argument admits the following partial extension. The construction
+identifies what remains to be proved about the numerators of the
+shell series. Let $M$ be any face Levi. The subspace $R$ is stable
+under the dual parabolic. Its radical kills $R$ by strict negativity
+of the off-Levi degrees. Varying the flag on $Y$ gives a subbundle
+$\mathcal R$ of $W\otimes\mathcal O_Y$ preserved by $s$ and $d\rho(N)$.
+Stratify $Y$ into finitely many locally closed sets $S$ so that the
+eigenbundle ranks and the ranks of the maps
+\[
+ \mathcal R_\lambda\xrightarrow{\,d\rho(N)\,}\mathcal R_{\lambda/q}
+\]
+are constant. Subscripts here denote eigenvalues of $\rho(s^{-1})$.
+Take the reduced closure $\Gamma_S$ of the graph of these images in
+the product of the corresponding relative Grassmannians over $Y$.
+Write $\pi_S:\Gamma_S\to Y$ and let $\mathcal V_{\lambda/q}$
+be the resulting tautological image bundles. This projection is proper.
+Pullbacks to the graph are implicit in the next statement.
+
+\begin{lemma}\label{lem:graph}
+For a tempered parameter as above put
+\[
+ Z(t)=\prod_\lambda\Lambda_{-\lambda t}(\mathcal R_\lambda^\vee),
+ \qquad
+ C_S(t)=\prod_\lambda
+       \Lambda_{-\lambda t}(\mathcal V_{\lambda/q}^\vee).
+\]
+Use ordinary exterior classes and include all nonzero summands.
+Then $D(t)C_S(t)/\pi_S^*Z(t)$ is polynomial in the vector-bundle
+ring of $\Gamma_S$, where division is expanded at zero.
+\end{lemma}
+\begin{proof}
+Fix $\lambda$ and abbreviate $E=W_\lambda$, $F'=W_{\lambda/q}$,
+$U'=\mathcal R_\lambda$ and $V'=\mathcal V_{\lambda/q}$. The map
+$E\to F'$ sends $U'$ into $V'$ by the closed incidence condition.
+Moreover $\operatorname{rank}V'\le\operatorname{rank}U'$ by
+construction, even where the rank of the actual image drops.
+
+Temperedness makes $E\to F'$ injective for $|\lambda|>1$ and
+surjective for $|\lambda|\le1$. Indeed in each bounded Weil
+summand tensored with an $\SL_2$ string, the raising operator is
+nonzero between successive steps, the top eigenvalue has modulus
+at most one, and the bottom eigenvalue has modulus at least one.
+In the injective case $U'\to V'$ is therefore an isomorphism.
+In the surjective case the map $E/U'\to F'/V'$ is surjective and
+its kernel $Q_\lambda$ is a vector bundle. The two quotient sequences
+and multiplicativity of exterior classes give
+\[
+ (1-\lambda t)^{\dim\ker(E\to F')}
+ \frac{\Lambda_{-\lambda t}((V')^\vee)}
+      {\Lambda_{-\lambda t}((U')^\vee)}
+     =\Lambda_{-\lambda t}(Q_\lambda^\vee).
+\]
+The injective case gives one. Multiplication proves the lemma.
+\end{proof}
+
+In particular let $A(t)$ be any Laurent series bounded below with
+values in the complexified coherent Grothendieck group of $Y$.
+If
+\begin{equation}\label{eq:lift}
+ Z(t) A(t)=\sum_S(\pi_S)_*\big(C_S(t)L_S(t)\big)
+\end{equation}
+with $L_S$ coherent-class Laurent polynomials on the graphs, then
+$D(t)A(t)$ is Laurent polynomial by the projection formula and
+Lemma~\ref{lem:graph}. This works for singular graph closures and
+allows image ranks to jump. Establishing \eqref{eq:lift} for the
+localized shell numerators in general would require controlling how
+the classes lift across the strata. Pointwise division on their open
+parts does not establish it. We have no such general lifting result
+or comparison for all Bernstein blocks.
+
+
 \section{A direct torus argument}\label{sec:tor}
 For this section alone allow any non-Archimedean local field $F$ and
 any $F$-torus $T$. Let $\rho$ be a representation of its Weil-form
@@ -1272,54 +1428,122 @@ theorem.
 \end{proof}
 
 \section{Scope of the formal verification}\label{sec:lean}
-The accompanying \href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/2b682b04b69ce5f6df0abb5ce4cc1b129dd006b4/problems/bkn-hsu-yao}{Lean sources and replay logs}
+The accompanying \href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/bd902b7157ef1ef0210b42d9f9cb3b3a9e6a86d2/problems/bkn-hsu-yao}{Lean sources and replay logs}
 use Lean 4.24.0. The following describes the interface between the
 mathematics and the checked statements. The main formalized calculation
 is in Section~\ref{sec:explicit}.
 
-\subsection{The explicit group test}
-The formal group is
-$\Q_5^\times\times\SL_2(\Q_5)\times\SL_2(\Q_5)$.
-The last block of the coordinate map uses the tensor square as
-explained before \eqref{eq:box}. In the namespace \texttt{BKN.Five}
-the theorem \texttt{circleFails} rules out a common finite Laurent
-polynomial for \eqref{eq:haar} after multiplying by the specified
-inverse factor. It quantifies over all group characters, all unitary
-$Y,Z$ and sufficiently small nonzero $X$ for each such pair.
-It uses additive Haar integration on $\Q_5^2$, with signed torus
-exponents. The finite support argument applies to the entire series.
 
-The theorem \texttt{groupWitness} in \texttt{adic/GroupTest.lean}
-assumes the following data.
-\begin{enumerate}
-\item A closed model over the ambient coordinates with each added
-coordinate satisfying a fixed monic equation with continuous
-coefficients on the base, and a lift of the group coordinate map.
-\item A measurable group multiplication, a left-invariant
-$s$-finite measure $dg$, and a probability measure $dk$ concentrated
-on $K$.
-\item The integration identity \texttt{Iwasawa} for $dg$. For all
-integrable right $K$-invariant functions vanishing on $|z|>1$, it
-gives the iterated sum over $d\ge0$ and $(m,n)\in\Z^2$ of the
-unipotent integrals at the samples in \eqref{eq:haar}, with density
-$5^{2(m+n)}$ before inserting the normalized vector.
-\end{enumerate}
-It produces one compact clopen set in this model, with a locally
-constant compactly supported indicator. For every character the
-restricted indicator fails \texttt{ZetaCondition}, which requires
-absolute integrability on the product of the two measure spaces
-and one common Laurent polynomial for the indicated compact-picture
-integral after multiplication by the specified factor. The passage
-from this integral to the explicit series uses left invariance,
-compact invariance, the character cancellation and the integration
-identity. In particular the input identity is a measure formula
-independent of the choice of character.
+\subsection{The formal obstruction}
+The formal group is $G=\Q_5^\times\times\SL_2(\Q_5)^2$.
+The theorem \texttt{BKN.Five.noCentralInclusion} in
+\texttt{adic/MinimalLevi.lean} states
+\[
+ \neg\exists\theta\text{ smooth},\quad
+   \forall f\in\cc(X),\quad
+     \operatorname{MinimalLevi}(\theta\cdot(f\circ\iota)).
+\]
+Here $X$ is the explicit space \texttt{normalModel}, with group map
+$\iota=\texttt{normalMap}$. The predicate \texttt{MinimalLevi} is
+defined independently of $\theta$. The theorem
+\texttt{minimalLeviObstruction} identifies a single indicator before
+quantifying over twists. The formal obstruction has no hypotheses
+about the Haar formula, a lift of the coordinates, or a conjectural
+bound for the integral.
 
-Identifying the normalization of the algebraic monoid with a model
-of this kind, instantiating the group measure formula for canonical
-Haar measures, and deriving this test from the representation-theoretic
-definition of (S2) and local class field theory are steps in the
-written proof. They remain outside the checked theorem.
+\subsection{Coordinates and the normalization}
+In \texttt{NormalModel.lean}, start with the algebra $A$ of polynomial
+functions on $G$ in the projected coordinates of Section~\ref{sec:explicit},
+using the tensor square for the last block. Let $B$ be the algebra of
+functions generated by $z,z^{-1}$ and the entries of both special
+linear matrices. The type \texttt{Entry} consists of all elements
+of $B$ satisfying a monic equation over $A$. Take the five ambient
+blocks together with one coordinate for each such element. Impose
+every polynomial equation in these coordinates which holds on $G$.
+This defines $X$ with its subspace topology in the product. Lean
+checks closedness, the monic equations on this space, and compactness
+of the inverse image of the integral box by coordinatewise root bounds
+and compactness of products. No finite-generation bound on the set
+of added coordinates is required.
+
+The identification with the usual normalization can be made in
+ordinary algebraic geometry as follows. The group has a dense big
+cell parametrized by split tori and affine spaces over an infinite
+field, so its rational points are Zariski dense. Consequently $B$
+is the coordinate ring of the smooth group and is integrally closed.
+The subring $A$ is the coordinate ring of the affine image closure.
+Since $A[1/z]=B$, the two fraction fields agree. An element of that
+field integral over $A$ is integral over $B$, hence lies in $B$.
+Thus the added coordinates are precisely all elements of the integral
+closure. Imposing all relations gives its $F$-valued points, by the
+presentation of an algebra by generators and relations. The
+normalization is finite, so taking finitely many algebra generators
+already realizes the same topology. Indeed every other coordinate
+is a polynomial in them. This comparison between polynomial functions
+and the algebraic normalization is a written argument.
+
+\subsection{Haar integration and the convergence condition}
+Lean constructs a left Haar measure giving $K$ mass one
+and restricts it to that compact subgroup. The calculation in \texttt{Decomposition.lean}
+chooses a bottom-row entry of maximal norm to produce an Iwasawa
+representative in each special linear factor. Two samples in
+\eqref{eq:haar} lie in the same right $K$-orbit exactly when
+$d,m,n$ agree and the two differences of unipotent coordinates have
+norms at most $5^{-2m},5^{-2n}$, respectively.
+The additive measure of this rectangle is $5^{-2(m+n)}$ by
+\texttt{Rect.lean}. The distinct rectangles are disjoint nonempty
+opens in a separable space and hence countable. The proof in
+\texttt{Cosets.lean} compares summable norms before integrating on
+these partitions. This gives the formula \texttt{haarIwasawa}
+for every integrable right $K$-invariant function supported on
+$|z|\le1$, with density $5^{2(m+n)}$.
+
+The spectral input to the formal contradiction asks for integrability
+on $G$ alone, as in (S1). To justify the compact averaging step, write
+$a=\theta(5)$ and replace $X$ by $|a||X|/a$ and $Y,Z$ by $1,1$.
+This parameter tends to zero through nonzero values. At the replacement
+parameters the character-cancelled integrand before the compact
+average is exactly the absolute value of the original integrand for
+unitary $Y,Z$. Its integral over $K$ is nonnegative. Integrability
+of that averaged function on $G$ therefore yields joint absolute
+integrability. This step is \texttt{absolute\_of\_scalar} in
+\texttt{ScalarTest.lean}. Left invariance removes the compact average
+as in \eqref{eq:haar}.
+
+\subsection{Induction and the eight factors}
+The predicate ranges over smooth unitary characters $\omega$ of
+$\Q_5^\times$ trivial on $5$, used on the central coordinate of the
+minimal torus. The two other unit characters are trivial. The vectors
+are locally constant functions on $G$ satisfying the normalized upper
+triangular covariance and its dual, with fixed restrictions to $K$
+as the three unramified parameters vary. The coefficient is the
+compact pairing after right translation. The predicate requires one
+finite Laurent polynomial for each datum and vector pair, valid
+for all unitary $Y,Z$ and sufficiently small nonzero $X$. It uses
+the product of rank-one Tate inverse factors, one per weight, each
+evaluated at the character on the corresponding cocharacter.
+
+In \texttt{Induced.lean} the proof checks the covariance, compact
+restrictions and local constancy of the chosen sections. In
+\texttt{Tate.lean} it checks that the inverse central unit character
+is an allowed datum and that restriction to the two even weight lists
+gives the required product, including the ramified case. The proof
+then uses \texttt{circleFails}, which rules out a common polynomial
+for the signed unipotent series by the two extremal coefficients.
+
+The comparison with the original conjecture uses the identification
+of the dual representation and its weights, the split torus
+correspondence, and the compact-picture interpretation of the
+induced sections. By \cite[Definition 2.6 (C2), \S\S4.2--4.3]{HY}
+the positive cone contains the required central ray sufficiently
+far out, with all unitary phases. A Laurent polynomial on the twist
+torus gives exactly a finite Laurent sum there. Thus the tests above
+are necessary for the Schwartz space. The Lean theorem
+\texttt{noCentralInclusion\_of\_tests} applies to any space satisfying
+these tests. The general definitions of the correspondence and of
+the Hsu--Yao space, and their comparison with this explicit
+presentation, are outside the formalization.
+
 
 \subsection{The two replays}
 In the core development, \texttt{BKN.Slice.Coeff.preserve} handles
@@ -1335,8 +1559,8 @@ The script \texttt{lean/verify.sh} replays 19 roots and their dependencies,
 526 declarations in all, with no axioms. The Mathlib development
 includes the group theorem and \texttt{BKN.Locality.unitaryTail},
 which checks the Baire uniformity step for functions with Laurent
-coordinate slices. The script \texttt{adic/verify.sh} replays 23 roots,
-35\,620 declarations with dependencies, using exactly
+coordinate slices. The script \texttt{adic/verify.sh} replays 42 roots,
+36\,542 declarations with dependencies, using exactly
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The dependency revision and hashes are in the logs. The counts
 refer to the selected proofs and their transitive dependencies.
@@ -1362,6 +1586,11 @@ I. N. Bernstein and A. V. Zelevinsky,
 \emph{Induced representations of reductive $\mathfrak p$-adic groups. I},
 Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{10} (1977), 441--472.
 
+\bibitem[DR]{DR}
+J. M. Douglass and G. R\"ohrle,
+\emph{Equivariant $K$-theory of generalized Steinberg varieties},
+\arx{1302.4530v2}.
+
 \bibitem[FS]{FS}
 L. Fargues and P. Scholze,
 \emph{Geometrization of the local Langlands correspondence},
@@ -1376,6 +1605,11 @@ T. J. Haines, R. E. Kottwitz and A. Prasad,
 C.-H. Hsu and H. Yao,
 \emph{Schwartz spaces on $L$-monoids: non-Archimedean},
 \arx{2607.28507v2}.
+
+\bibitem[KL]{KL}
+D. Kazhdan and G. Lusztig,
+\emph{Proof of the Deligne--Langlands conjecture for Hecke algebras},
+Invent. Math. \textbf{87} (1987), 153--215.
 
 \bibitem[W]{Wang}
 J. Wang,
