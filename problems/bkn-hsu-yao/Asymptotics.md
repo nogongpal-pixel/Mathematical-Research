@@ -14,6 +14,8 @@ Take a split connected reductive group over a finite extension of $\mathbb Q_p$.
 
 **Conditional conclusion.** Every locally constant multiplier on $X_\rho(F)$ preserves $\mathcal S_\rho(G(F))$. In particular the Jacquet comparison in the accompanying note applies to products of general linear groups with the usual segment parameters. The proof for those products is the same block by block, including when $\rho$ couples the factors. For general split groups one must also assume the full-face input (Q) of §4 when needed. A verification of (J) for arbitrary discrete inducing data of general split groups is still needed to remove that condition.
 
+For split groups of type A, [TypeA.md](TypeA.md) verifies (J) and (Q) using the stated projected general linear parameters, including on the smaller Levi subgroups. The external analytic and geometric inputs still apply.
+
 We prove this by induction on $\dim\rho$. The relevant induction is on the representation, even when the boundary chart retains the whole group.
 
 ## 1. A fixed height

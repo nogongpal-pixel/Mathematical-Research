@@ -97,6 +97,10 @@ is a Laurent polynomial in $t$ at each generic unitary $\chi$. Indeed multiply e
 
 All coefficients in this last display are Laurent polynomials in $\chi$. If infinitely many were nonzero polynomials, their individual nonvanishing sets would be countably many open dense subsets of the compact unitary torus, since this torus is Zariski dense even locally. By Baire their intersection meets the generic locus. This contradicts pointwise Laurent finiteness. Therefore the formal product has only finitely many nonzero coefficients identically. At $t=1$ the product gives the multivariable Laurent polynomial required in (S2), by comparison in the original region of absolute convergence. Neither interpolation at reducibility points nor uniform bounds on the projectors are needed.
 
+### Formal scope of the Baire step
+
+[Generic.lean](adic/Generic.lean) proves the uniform tail bound on a nonempty Baire space for continuous rows with dense nonzero locus whenever they are nonzero somewhere. [Unitary.lean](adic/Unitary.lean) proves that density on any finite product of actual unit circles when each coordinate slice becomes a polynomial after multiplication by a nonnegative power of that coordinate. The proof first propagates zeros along one arc by polynomial uniqueness, then replaces coordinates one at a time. Thus `BKN.Locality.unitaryTail` needs no assumed density for the individual rows. Its hypotheses still include continuity, this slice description, an open dense generic locus and pointwise eventual vanishing there. Degree indices are natural numbers after shifting by a lower bound. The identification of rows with representation-theoretic shell integrals and extension from the unitary torus to its complexification are written arguments.
+
 ## Examples for the determinant monoid in dimension three
 
 For $G=\mathrm{GL}_3$, $\nu=\det$, $\rho=\mathrm{Sym}^4(\mathrm{std})\otimes\det^{-1}$, put $A=(\det g)g$. The height of the leading $k$-minor of $A$ on block diagonal matrices is given by the character
