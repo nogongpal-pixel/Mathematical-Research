@@ -1,0 +1,32 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+'BKN.Bounds.support' does not depend on any axioms
+'BKN.Bounds.boundary' does not depend on any axioms
+'BKN.Bounds.firstRay' does not depend on any axioms
+'BKN.Bounds.secondRay' does not depend on any axioms
+'BKN.Bounds.dual' does not depend on any axioms
+'BKN.Bounds.integral_iff' does not depend on any axioms
+'BKN.Bounds.allDual' does not depend on any axioms
+'BKN.Scalars.ray₁' does not depend on any axioms
+'BKN.Scalars.ray₂' does not depend on any axioms
+'BKN.Scalars.obstruction' does not depend on any axioms
+'BKN.Scalars.noTwist' does not depend on any axioms
+checked BKN.Bounds.support
+checked BKN.Bounds.boundary
+checked BKN.Bounds.firstRay
+checked BKN.Bounds.secondRay
+checked BKN.Bounds.dual
+checked BKN.Bounds.integral_iff
+checked BKN.Bounds.allDual
+checked BKN.Scalars.ray₁
+checked BKN.Scalars.ray₂
+checked BKN.Scalars.obstruction
+checked BKN.Scalars.fibre_eq
+checked BKN.Scalars.face
+checked BKN.Scalars.noTwist
+PASS: 13 roots, 304 declarations including dependencies, 0 axioms
+c8dd9ae8312a02d456745499f62587d17256fefd23087f9df0efc8cb147ee3b5  Bounds.lean
+1d33d941b5c8a7d5b93eb6e1df7f3d5a0a787b57d0224961afb0b5c3a1938403  Euler.lean
+2f2d506bb70c5f948265ba4254a24dc3f59cedde5cea54592cbf6b73ab33b1a2  Replay.lean
+393aefe41c3bc6f697dc2f877268437397a0001df997cc93f592269d98746cf2  Shells.lean
+42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434  lean-toolchain
+96e43ba102a5484939b3417b826820c9b2d40a4d5d3530291aa8d96f541d7143  verify.sh

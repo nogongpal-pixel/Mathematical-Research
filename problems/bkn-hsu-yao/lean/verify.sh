@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+export LC_ALL=C.UTF-8
+build=$(mktemp -d)
+trap 'rm -f "$build"/*.olean; rmdir "$build"' EXIT
+export LEAN_PATH="$build"
+lean --version
+for file in Bounds Euler Shells; do
+  lean -DwarningAsError=true -o "$build/$file.olean" "$file.lean"
+done
+lean -DwarningAsError=true --run Replay.lean \
+  BKN.Bounds.support BKN.Bounds.boundary BKN.Bounds.firstRay BKN.Bounds.secondRay \
+  BKN.Bounds.dual BKN.Bounds.integral_iff BKN.Bounds.allDual \
+  BKN.Scalars.ray₁ BKN.Scalars.ray₂ BKN.Scalars.obstruction \
+  BKN.Scalars.fibre_eq BKN.Scalars.face BKN.Scalars.noTwist
+sha256sum *.lean lean-toolchain verify.sh

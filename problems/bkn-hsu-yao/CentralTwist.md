@@ -1,0 +1,103 @@
+# Incompatible boundary exponents for the central twist in Hsu–Yao 1.6
+
+**Model ID:** GPT-6 (exact ID unavailable)
+
+## Scope
+
+The reference throughout is Chun-Hsien Hsu and HaoYun Yao, [*Schwartz spaces on L-monoids: non-Archimedean*, arXiv:2607.28507v2](https://arxiv.org/pdf/2607.28507v2). The source PDF has SHA-256 `fdda2598a163101779203946763fd13627979fc3aa5d4b256e746135cc7bfc17`.
+
+Conjecture 1.6 (p. 4), repeated as Conjecture 7.4 (p. 57), asks for inclusion of the compactly supported locally constant functions on the monoid, restricted to the group, in the spectral Schwartz space up to a unique central twist. We use the definition in §4.3, pp. 26–27, with actual local factors on the split minimal torus. The argument tests the existence part for a single smooth quasi-character multiplying all functions. Allowing the inverse character gives the same question.
+
+**Claim.** For the data below there is one function $f\in C_c^\infty(X_\rho(F))$ such that for every smooth character $\theta:G(F)\to\mathbb C^\times$, the function $\theta f|_{G(F)}$ fails the necessary condition (S2) already for the minimal Levi. In particular this rules out every twist by a complex power of $|\nu|$.
+
+The representation $\rho$ is **reducible**. This matters because the initial hypotheses on pp. 1 and 13 allow such representations. The discussion after Conjecture 7.4 singles out the irreducible case for a proposed formula for the shift. That narrower case and the locality question in Conjecture 1.5 are outside this conclusion.
+
+## The group and the cone
+
+Let $F=\mathbb Q_5$, $\mathcal O=\mathbb Z_5$, $\varpi=5$, $q=5$, $v(\varpi)=1$, $|\varpi|=q^{-1}$. Take
+$$
+G=\mathbb G_m\times\mathrm{SL}_2\times\mathrm{SL}_2,
+\qquad \nu(z,A,B)=z.
+$$
+On the dual group $\mathbb C^\times\times\mathrm{PGL}_2(\mathbb C)^2$ set
+$$
+\rho(u,g,h)=u\left(\mathrm{Sym}^2(g)\oplus\mathrm{Sym}^4(h)\right).
+$$
+The even symmetric powers are those of the standard representation of the double cover $\mathrm{SL}_2$, descending through its central kernel. Extend trivially on the Weil group. Thus $\rho$ is tempered in the sense of §2.9 and $\rho\circ\nu^\vee(u)=uI_8$ as required in (G).
+
+Write $D(t)=\operatorname{diag}(t,t^{-1})$. Use $T$ with coordinates $(z,D(t),D(s))$ and the upper triangular Borel $P=TN$. In the resulting cocharacter lattice the weight multiset is
+$$
+W=\{(1,i,0):-1\le i\le1\}\ \sqcup\ \{(1,0,j):-2\le j\le2\},
+$$
+with integer indices. Indeed the primitive character of each dual adjoint torus pulls back to the square of the diagonal coordinate of the double cover. In particular $(1,0,0)$ occurs twice. The convex hull at first coordinate one is the diamond with vertices $(\pm1,0),(0,\pm2)$. Its cone and dual cone are
+$$
+C=\{(d,m,n):2|m|+|n|\le 2d\},
+\qquad C^\vee=\{(r,s,t):r\ge\max(|s|,2|t|)\}.
+$$
+
+## A compact open test set on the actual monoid
+
+Use §7, (7.0.1), p. 56. The dominant weights
+$$
+(1,0,0),\ (1,1,0),\ (2,0,1),\ (2,1,1),\ (2,2,1)
+$$
+and their Weyl translates generate even the integral semigroup in $C^\vee$. After sign changes assume $s,t\ge0$. Allocate $\min(s,2t)$ units of $s$ among $t$ triples $(2,*,1)$ with middle entries from $0$ to $2$, then allocate the rest among $r-2t$ triples $(1,*,0)$ with middle entries $0$ or $1$. Thus the construction identifies $X_\rho$ with the normalization of the closure of the map
+$$
+(z,A,B)\longmapsto
+\big(z,\ zA,\ z^2B,\ z^2(A\otimes B),\ z^2(\mathrm{Sym}^2 A\otimes B)\big).
+$$
+These representations are defined over $F$. The locus $z\ne0$ recovers the original group by division in the first three coordinates. Normalization is finite for an affine variety over a field, and in characteristic zero it commutes with separable extension here. Equivalently the split construction over $F$ gives the stated model by descent from (7.0.1).
+
+Take $f$ to be the indicator of the inverse image of entrywise integral matrices in these coordinates, using the standard monomial basis for the symmetric square. This set is clopen by continuity and compact by finiteness. Explicitly, choose finitely many extra affine coordinates integral over the coordinate ring of the closure. Each satisfies a monic equation with bounded coefficients on the integral base set. Its roots are bounded by the ultrametric inequality, so the inverse image is closed in a compact box.
+
+Write $d=v(z)$ and let $q^i=\|A\|_{\max}$ and $q^j=\|B\|_{\max}$ be maximum entry norms. Determinant one implies $i,j\ge0$. Every entry of $A$ has its square among the entries of $\mathrm{Sym}^2 A$, and all entries there are integral quadratic polynomials. Consequently $\|\mathrm{Sym}^2 A\|_{\max}=q^{2i}$. Maximum norms multiply under tensor products. Integrality of the last block is equivalent to $2i+j\le2d$, which implies the remaining conditions. Hence on the group
+$$
+f(z,A,B)=\mathbf 1_{2i+j\le 2d}.
+$$
+This is bi-invariant under $K=\mathcal O^\times\times\mathrm{SL}_2(\mathcal O)^2$, since both integral matrices in the two compact factors and their inverses have norm at most one.
+
+## The minimal Levi test
+
+Every smooth character of $G(F)$ factors through $z$. Indeed each $\mathrm{SL}_2(F)$ is generated by its upper and lower elementary unipotents, each of which is a commutator by conjugating with $D(2)$ and using $2^{\pm2}-1\ne0$. Write
+$$
+\theta(z)=a^{v(z)}\omega(z),\qquad a=\theta(\varpi)\ne0,\qquad \omega(\varpi)=1 .
+$$
+The character $\omega$ is unitary by compactness of the units. Take $\sigma=\omega^{-1}\boxtimes1\boxtimes1$ on $T(F)$, a unitary discrete series modulo the center of the torus. Use variable unramified characters
+$$
+\chi(z,D(t),D(s))=X^{v(z)}Y^{v(t)}Z^{v(s)}.
+$$
+For $\operatorname{Ind}_P^G(\sigma\chi)$ take compact-picture vectors $v_0(k)=\omega(z_k)^{-1}$ and $w_0(k)=\omega(z_k)$ in the representation and its smooth dual. These have the required $K_P$ covariance in §2.4, p. 8. Their matrix coefficient is $\omega(z)^{-1}$ times the normalized unramified spherical coefficient, by the pairing there. Thus $\omega$ cancels against the twist in the integral.
+
+Let $I(X,Y,Z)$ denote the resulting zeta integral in (S2) for $\theta f$. With the Haar normalizations of §2.3 and $U(x)=\left(\begin{smallmatrix}1&x\\0&1\end{smallmatrix}\right)$, its expansion is
+$$
+I=\sum_{d\ge0}\ \sum_{m,n\in\mathbb Z}
+ a^d q^{m+n} X^dY^mZ^n
+ \int_{F^2} f\big(\varpi^d,U(x)D(\varpi^m),U(y)D(\varpi^n)\big)\,dx\,dy .
+$$
+To see the constant, first work on a fixed $d$-shell, compact in $G(F)$ on the support. The left $K$-average defining the spherical coefficient disappears by left invariance of $f$. For $g=u t k$ in Iwasawa order, Haar integration contributes $\delta_P(t)^{-1}\,du\,dt\,dk$ and the normalized spherical vector contributes $\delta_P(t)^{1/2}\chi(t)$. Their product yields $q^{m+n}\chi(t)$ because $\delta_P(t)=q^{-2m-2n}$. Torus units on the right are absorbed into $K$ and have volume one. The formula also follows by changing variables from the $t u k$ order in §2.3.
+
+We have $i\ge|m|$, $j\ge|n|$ from the diagonal entries. Hence the support lies in $C$. The off-diagonal entries give $|x|\le q^{2d}$ and $|y|\le q^{4d}$, using $i\le d$, $j\le2d$. Thus the series converges absolutely for $|X|$ sufficiently small uniformly on compact annuli in $Y,Z$. The same bounds after replacing characters by their moduli justify absolute integration of the compact average. This includes a neighborhood of sufficiently large positive $|\nu|$-exponents, as required for comparison with (S2) and Definition 2.6.
+
+Two rays have particularly simple coefficients. At $(d,m,n)=(k,k,0)$ or $(k,0,2k)$ with $k\ge0$, both $m,n$ are nonnegative and $2m+n=2d$. Then $i=m$ and $j=n$ are necessary and sufficient. The off-diagonal entries $x\varpi^{-m},y\varpi^{-n}$ show that the integration domain is exactly $\mathcal O^2$. In particular
+$$
+[X^kY^kZ^0]I=(aq)^k,
+\qquad [X^kY^0Z^{2k}]I=(aq^2)^k .
+$$
+
+## The obstruction
+
+Condition (S2) requires $I/L(0,\sigma\chi,\rho|_{{}^LT})$ to be a Laurent polynomial in $X,Y,Z$. Only split-torus local factors enter, as in §2.9 (LLC1), §2.10 (2.10.6) and §6.2 Lemma 6.4 for trivial Weil action. If $\omega$ is ramified, all eight weight characters are ramified since the first coordinate is always one. The local factor is then $1$. The first infinite ray of nonzero coefficients already contradicts (S2).
+
+Otherwise $\omega=1$ and
+$$
+L(0,\sigma\chi,\rho|_{{}^LT})^{-1}
+=\prod_{(1,i,j)\in W}(1-XY^i Z^j)=P(X,Y,Z).
+$$
+The linear functional $d-m$ is nonnegative on $C$, vanishing there only on the ray generated by $(1,1,0)$. Likewise $2d-n$ selects $(1,0,2)$. In the product $PI$, any term contributing to a selected ray has every contributing exponent on that ray, since the nonnegative values of the functional must sum to zero. The relevant weight occurs exactly once in each case. For every $k\ge1$ the two coefficients of $PI$ are therefore
+$$
+(aq)^{k-1}(aq-1),
+\qquad (aq^2)^{k-1}(aq^2-1).
+$$
+A Laurent polynomial has finite support. Comparison is legitimate by uniqueness of Laurent series in the convergence region above, or by first comparing powers of $X$ and then finite Laurent polynomials in $Y,Z$. Both sequences would have to vanish eventually. Since $a\ne0$, this requires $aq=aq^2=1$, impossible for $q=5$.
+
+This contradicts (S2) for every twist. The calculation uses the minimal torus component alone and is independent of any choices of local parameters for the nonsplit or nonabelian cases. It gives a mathematical counterexample to the general inclusion with reducible $\rho$ under the specified spectral definition. The proof above is a written argument. Any machine-checked components have their own scope.
