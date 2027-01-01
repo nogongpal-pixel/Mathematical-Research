@@ -1,0 +1,1391 @@
+% Model ID: GPT-6 (exact ID unavailable)
+% Research draft. Author field omitted. Compile with pdfLaTeX.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1.15in,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{inkblue}{RGB}{24,62,103}
+\usepackage[colorlinks=true,linkcolor=inkblue,citecolor=inkblue,urlcolor=inkblue,
+pdfauthor={},pdftitle={Central twists and locality for Schwartz spaces on L-monoids}]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\Sch}{\mathcal S_\rho}
+\newcommand{\cc}{C_c^\infty}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vp}{\varpi}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Sat}{\operatorname{Sat}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\A}{\mathbb A}
+\newcommand{\bP}{\overline P}
+\newcommand{\bU}{\overline U}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title[Central twists and locality on $L$-monoids]{Central twists and locality for Schwartz spaces\\ on $L$-monoids}
+\date{}
+\subjclass[2020]{Primary 22E50, 11F70}
+\keywords{Local zeta integrals, reductive monoids, Satake transform, Jacquet modules}
+\begin{document}
+\begin{abstract}
+We study Hsu and Yao's central-twist and locality conjectures for
+Schwartz spaces on $L$-monoids. For $\Gm\times\SL_2\times\SL_2$
+with a reducible dual representation, one compact open indicator
+fails the minimal Levi test after every smooth character twist.
+For split groups with trivial Weil action we compute the spherical
+denominator of the integral Cartan shells from the vertices of the
+weight polytope. This gives a twist criterion for the integral
+indicator and, assuming locality, for the full inclusion under the
+stated hypotheses. We reduce locality to explicit conditions on
+parabolic asymptotics, residual quotients and Jacquet coefficients.
+We verify the Jacquet comparison for general linear groups and give
+a direct Fourier proof of locality for tori. Lean~4 checks the explicit
+integral obstruction and selected algebraic and analytic steps.
+\end{abstract}
+\maketitle
+
+\section{The two questions}\label{sec:intro}
+Let $F$ be a finite extension of $\Q_p$ with ring of integers $\OO$,
+uniformizer $\vp$, residue cardinality $q$ and valuation $v(\vp)=1$.
+We take $|\vp|=q^{-1}$. Let $G$ be split connected reductive, with
+split maximal torus $T$, Borel $B=TU$ and hyperspecial subgroup $K$
+from a compatible split model. In integrals we use the same letters
+for the groups of $F$-points. Write $\Lambda=X_*(T)$,
+$W$ for the Weyl group and $\eta$ for the half-sum of positive roots.
+Let $\rho$ be a nonzero finite dimensional algebraic representation of
+$\widehat G$ with trivial Weil action. We assume the grading condition of
+\cite[\S2.9]{HY},
+\begin{equation}\label{eq:grading}
+ \nu\in X^*(G),\qquad \rho(\nu^\vee(z))=z\,\mathrm{id}.
+\end{equation}
+Put $d(g)=v(\nu(g))$ and $d(\lambda)=\pair{\nu}{\lambda}$.
+Every weight in the multiset $\mathcal L=\wt(\rho)$ has degree one.
+Let $C=\R_{\ge0}\conv(\mathcal L)$ and let $X_\rho$ be the normal reductive
+monoid with toric cone $C$ as in \cite[\S7]{HY}.
+
+Hsu and Yao ask whether every locally constant multiplier on
+$X_\rho(F)$ preserves their spectral Schwartz space $\Sch(G)$
+\cite[Conjecture~1.5]{HY}. They also ask whether the restrictions of
+all functions in $\cc(X_\rho(F))$ belong to this space up to a unique
+central twist \cite[Conjectures 1.6 and 7.4]{HY}. Our convention
+places a character $\theta$ on the test function, so that the proposed
+inclusion reads
+\begin{equation}\label{eq:inclusion}
+ \theta\cdot\cc(X_\rho(F))|_{G}\subseteq \Sch(G).
+\end{equation}
+Reversing the convention inverts the character.
+
+\begin{theorem}\label{thm:main}
+If \eqref{eq:inclusion} holds for $\theta=|\nu|^s$, then
+\[
+ q^{-s}q^{\pair{\eta}{\lambda}}=1
+ \quad\text{for every dominant vertex }\lambda\text{ of }\conv(\mathcal L).
+\]
+For $F=\Q_5$ and $G=\Gm\times\SL_2\times\SL_2$, take $\nu$ to be
+the first projection and take
+\begin{equation}\label{eq:example}
+ \rho(u,g,h)=u\bigl(\Sym^2(g)\oplus\Sym^4(h)\bigr)
+ \quad\text{on }\C^\times\times\PGL_2(\C)^2.
+\end{equation}
+There is one compact open in $X_\rho(F)$ whose indicator violates
+\eqref{eq:inclusion} for every smooth character of $G$.
+\end{theorem}
+
+The even powers in \eqref{eq:example} descend from the standard
+representation of the double cover. The representation satisfies
+\eqref{eq:grading}, which allows direct sums. The counterexample
+therefore concerns the general wording of Conjecture~1.6.
+Section~\ref{sec:highest} treats the predicted shift for an irreducible
+highest weight. Sections~\ref{sec:rows}--\ref{sec:gl} give a conditional
+approach to locality. Section~\ref{sec:tor} treats tori without the
+split or characteristic-zero restrictions. The general case of Conjecture~1.5 remains open
+in this work.
+
+\subsection*{Spectral conventions}
+Use normalized induction and the compact picture of
+\cite[\S\S2.3--2.4]{HY}. For a standard parabolic $Q=LV$, a unitary discrete
+series $\sigma$ of $L$ modulo center, an unramified twist $\chi$ and a
+pair of compact-picture vectors, write $c_\chi$ for the corresponding
+coefficient of $\Ind_Q^G(\sigma\chi)$. The test in
+\cite[\S4.3, (S2)]{HY} requires
+\begin{equation}\label{eq:s2}
+ \begin{aligned}
+ D_\chi(1) I(\chi)&\in\C[\Lambda_L], &
+ I(\chi)&=\int_G f(g)c_\chi(g)\,dg,\\
+ D_\chi(t)&=L(0,\sigma\chi\nu_t,\rho|_{{}^LL})^{-1},&
+ \nu_t(g)&=t^{d(g)}.
+ \end{aligned}
+\end{equation}
+Here $\Lambda_L$ is the complex torus of unramified twists and
+$\C[\Lambda_L]$ denotes its regular functions. The identity holds
+on the region of absolute convergence and determines a meromorphic
+continuation. The other requirements are uniform smoothness, convergence
+in positive cones and Harish-Chandra bounds after sufficiently positive
+twists. We use the ordinary split torus correspondence and the determinant
+on inertia invariants in the kernel of monodromy. Only the split
+torus tests enter Theorem~\ref{thm:main}, independently of any
+completion by further spectral tests.
+
+For the unramified torus datum the inverse factor is
+$\prod_{\lambda\in\mathcal L}(1-t x^\lambda)$, where
+$x^\lambda=x(\lambda(\vp))$. All multiplicities count.
+For the more general tests used below, $D_\chi(t)$ is polynomial
+in $t$ with constant term one and Laurent coefficients in $\chi$.
+This follows from \eqref{eq:grading} and the determinant formula
+\cite[(2.10.3), (2.10.6)]{HY}. We use these specified factors
+throughout. We do not need a contragredient identity for arbitrary
+auxiliary representations of the Weil group. In fact the unrestricted
+reading of (LLC5) in \cite[\S2.9]{HY} would cause a problem. Inflate
+an unramified Weil character of order three to the $L$-group.
+Composition with either parameter still gives that character, whereas
+dualization inverts it. The obstruction below uses only the explicit
+minimal torus factors and holds for any system containing those tests.
+
+\section{The vertex obstruction}\label{sec:vertex}
+We first construct a compact open without choosing an integral
+normalization of the monoid. Choose finitely many dominant weights whose
+Weyl orbits generate the integral monoid $C^\vee\cap X^*(T)$. This is
+possible by finite generation and Weyl stability. Use the matrix
+realization of \cite[(7.0.1)]{HY}. We may enlarge the list by $\nu$
+and sufficiently high $\nu$-twists of the summands of a faithful
+representation. Their weights lie in $C^\vee$ by \eqref{eq:grading},
+and the resulting map on the group is an immersion. In each summand
+use a weight lattice preserved by the split integral model, for instance
+the lattice from a Weyl module. Let $f_0$ be the indicator of the
+inverse image of the entrywise integral matrices in the normalization.
+
+This inverse image is clopen by continuity. It is compact because the
+normalization is finite. Indeed, embed the normalization using finitely
+many extra coordinates integral over the coordinate ring of the closure.
+Each solves a monic equation with coefficients bounded over the
+compact base box. Its roots are bounded, so the inverse image is a
+closed subset of a compact box. On the group,
+\begin{equation}\label{eq:cartan}
+ f_0(k\mu(\vp)k')=\one_C(\mu)\qquad(k,k'\in K).
+\end{equation}
+The integral lattices remove both compact factors. The weights in
+the coordinate representations lie in the dual cone, and their extremal
+weights already impose all its inequalities.
+
+For a dominant $\mu$ use the normalized Satake transform with
+$u\mu(\vp)$ integration order. Write $P=\conv(\mathcal L)$.
+\begin{lemma}\label{lem:top}
+The transform $H_j$ of $\one_{d=j}f_0$ has support in $jP$ for $j\ge0$.
+At every dominant vertex $\lambda$ of $P$,
+\[
+ [x^{j\lambda}]H_j=q^{j\pair{\eta}{\lambda}} .
+\]
+\end{lemma}
+\begin{proof}
+For a dominant Cartan vector $\mu$, the transform of its double coset
+has leading coefficient $q^{\pair{\eta}{\mu}}$ at $\mu$ and support
+in $\conv(W\mu)$. These are the triangularity and leading term in
+\cite[\S\S4.2--4.3, Theorem 5.6.1]{HKP}. To see the support from
+the formula, expand each Weyl summand in negative coroots. A dominant
+exponent occurring is below $\mu$ in the real coroot order. The
+dominant chamber part of $\conv(W\mu)$ consists precisely of these
+dominant points, by the inequalities against dominant linear
+functionals. Weyl invariance gives the rest. The Cartan vectors in
+\eqref{eq:cartan} at degree $j$ form a finite subset of $jP$.
+If $j\lambda$ belongs to $\conv(W\mu)$ for one of them, extremality
+in $jP$ forces $j\lambda\in W\mu$. Dominance gives $\mu=j\lambda$.
+The degree-zero case is the transform of $\one_K$.
+\end{proof}
+
+\begin{proof}[Proof of the first assertion of Theorem~\ref{thm:main}]
+Use the spherical minimal Levi test and include the degree variable $t$.
+The resulting series after multiplying by the inverse factor is
+\begin{equation}\label{eq:degree}
+ \prod_{\gamma\in\mathcal L}(1-tx^\gamma)
+       \sum_{j\ge0} t^j q^{-sj}H_j(x).
+\end{equation}
+Condition (S2) forces its high coefficients in $t$ to vanish as
+Laurent polynomials in $x$. Indeed for unitary $x$ the series converges
+for sufficiently small nonzero $|t|$ by the central ray in
+\cite[Definition~2.6]{HY}. Uniqueness in $t$ identifies the
+coefficients with those of a single Laurent polynomial evaluated
+at $x\nu_t$. The degree bound is independent of $x$, and characters
+of the compact torus are linearly independent.
+
+Let $r$ be the multiplicity of $\lambda$ in $\mathcal L$.
+The coefficient at $t^jx^{j\lambda}$ can use only copies of
+$\lambda$ and the corresponding vertex of a lower shell. This follows
+by writing the resulting point of $P$ as a convex combination.
+For $j\ge r$ that coefficient equals
+\[
+ \sum_{i=0}^r(-1)^i\binom ri a^{j-i}
+       =a^{j-r}(a-1)^r,\qquad a=q^{\pair{\eta}{\lambda}-s}.
+\]
+Since $a\ne0$, eventual vanishing gives $a=1$.
+\end{proof}
+
+\section{An explicit minimal Levi calculation}\label{sec:explicit}
+We prove the second assertion directly, including ramified twists.
+The calculation also specifies the integral used in the formal proof.
+Use the group in \eqref{eq:example}, put $q=5$ and write
+$D(t)=\operatorname{diag}(t,t^{-1})$. In the torus coordinates
+$(z,D(t),D(s))$ the weight multiset is
+\[
+ \{(1,i,0):-1\le i\le1\}\ \sqcup\
+ \{(1,0,j):-2\le j\le2\}.
+\]
+The primitive character on a dual adjoint torus pulls back to the
+square of the diagonal coordinate on its double cover. This accounts
+for the indicated steps of one. The central weight occurs twice.
+We have
+\[
+ C=\{(d,m,n):2|m|+|n|\le2d\},\qquad
+ C^\vee=\{(r,s,t):r\ge\max(|s|,2|t|)\}.
+\]
+The two dominant vertices have $\eta$-values $1$ and $2$.
+
+\subsection{A test on the normalized monoid}
+The five dominant triples
+\[
+ (1,0,0),\quad (1,1,0),\quad (2,0,1),\quad(2,1,1),\quad (2,2,1)
+\]
+and their Weyl translates generate the integral dual monoid.
+After sign changes take $s,t\ge0$. Put $\min(s,2t)$ units of $s$
+in $t$ slots of capacity two. The remaining $r-2t$ slots of capacity
+one suffice. Thus the coordinate map can be taken to be
+\[
+ (z,A,B')\longmapsto
+ (z,zA,z^2B',z^2 A\otimes B',z^2\Sym^2 A\otimes B').
+\]
+For $z\ne0$ the first three entries recover the group.
+One can replace $\Sym^2 A$ by $A\otimes A$ in the last block, since
+the extra determinant summand gives another copy of $z^2B'$ and
+the decomposition is integral at $5$.
+
+Write $q^i=\|A\|_{\max}$, $q^j=\|B'\|_{\max}$ and $d=v(z)$.
+The determinant-one condition gives $i,j\ge0$. Every entry square
+occurs among the symmetric square entries and all entries there
+are integral quadratic polynomials. The maximum entry norm
+multiplies under tensor products, so the last block alone imposes
+\begin{equation}\label{eq:box}
+ f_0(z,A,B')=\one_{\{2i+j\le2d\}}.
+\end{equation}
+It implies integrality in the other four blocks.
+
+\subsection{Cancelling the unit character}
+Every character $\theta$ of this group factors through $z$. Indeed
+conjugation by $D(2)$ scales each of the two elementary root groups
+by $2^{\pm2}$. Every element of either group is a commutator, and
+they generate $\SL_2(F)$. For a smooth $\theta$ write
+\[
+ \theta(z)=a^{v(z)}\omega(z),\qquad a=\theta(\vp)\ne0,\qquad
+ \omega(\vp)=1.
+\]
+The character $\omega$ is unitary. In the torus test take the
+unitary datum $\omega^{-1}\boxtimes1\boxtimes1$, and twist by
+$X^{v(z)}Y^{v(t)}Z^{v(s)}$. The compact-picture vectors
+$k\mapsto\omega(z_k)^{-1}$ and $k\mapsto\omega(z_k)$ satisfy
+the required covariance. Their coefficient is $\omega(z)^{-1}$
+times the normalized spherical coefficient by the pairing in
+\cite[\S2.4]{HY}. Thus the unit character cancels.
+
+Write $N(x)=\left(\begin{smallmatrix}1&x\\0&1\end{smallmatrix}\right)$.
+Normalize each additive measure to give $\OO$ mass one, all compact
+group measures to mass one and each multiplicative unit group to
+mass one. The integral for $\theta f_0$ now has expansion
+\begin{equation}\label{eq:haar}
+\begin{aligned}
+ I(X,Y,Z)&=\sum_{d\ge0}\sum_{m,n\in\Z}
+       a^d q^{m+n}X^dY^mZ^n V_d(m,n),\\
+ V_d(m,n)&=\int_{F^2} f_0\bigl(\vp^d,N(x)D(\vp^m),
+                         N(y)D(\vp^n)\bigr)\,dx\,dy .
+\end{aligned}
+\end{equation}
+To verify the modulus, work on one compact degree shell. Left
+$K$-invariance removes the compact average by a change of variables.
+In the order $u t k$, Haar measure contributes $\delta_B(t)^{-1}$
+and the vector contributes $\delta_B(t)^{1/2}$. Here
+$\delta_B(t)=q^{-2m-2n}$. Right invariance absorbs the torus units.
+
+The diagonal entries give $2|m|+|n|\le2d$. The off-diagonal entries
+give $|x|\le q^{2d}$ and $|y|\le q^{4d}$. Hence for unitary $Y,Z$
+the absolute integral in degree $d$ is bounded by
+$(2d+1)(4d+1)(|aX|q^9)^d$, also before removing the compact average.
+This justifies absolute integration and summation near $X=0$.
+To compare coefficients, one may also take $R^{-1}<|Y|,|Z|<R$,
+$R>1$, at the cost of a further factor $R^{3d}$ in the bound.
+The resulting connected domain for small nonzero $X$ meets the open
+convergence region of (S2) by \cite[Definition 2.6 (C2)]{HY}.
+Holomorphic uniqueness therefore gives the same Laurent polynomial
+throughout after multiplication by the inverse factor.
+
+\subsection{The two rays}
+When $m,n\ge0$ and $2m+n=2d$, \eqref{eq:box} forces $i=m$ and
+$j=n$. The integration domain is exactly $\OO^2$, so $V_d(m,n)=1$.
+At the two vertices the respective coefficients are
+\[
+ [X^dY^dZ^0]I=(aq)^d,\qquad
+ [X^dY^0Z^{2d}]I=(aq^2)^d.
+\]
+If $\omega$ is ramified every weight character is ramified, since
+the first coordinate of every weight is one. The inverse factor
+is $1$ and the first ray already gives a contradiction.
+Otherwise it is
+\[
+ P(X,Y,Z)=\prod_{i=-1}^1(1-XY^i)
+                \prod_{j=-2}^2(1-XZ^j).
+\]
+The linear forms $d-m$ and $2d-n$ are nonnegative on $C$ and
+each cuts out one of the chosen rays. Consequently just one factor
+acts on each ray. For $d\ge1$ the respective coefficients of $PI$ are
+\begin{equation}\label{eq:rays}
+ (aq)^{d-1}(aq-1),\qquad (aq^2)^{d-1}(aq^2-1).
+\end{equation}
+Eventual vanishing would give $5a=25a=1$. This is impossible
+and completes the proof of Theorem~\ref{thm:main}.\hfill$\square$
+
+\section{When the vertex conditions suffice}\label{sec:highest}
+The vertex calculation has a converse for the integral Cartan
+indicator. We keep $P=\conv(\mathcal L)$, let $\mathcal V$ be its
+set of vertices and put $\mathcal V^+=\mathcal V\cap\Lambda^+$.
+Write $\Delta$ for the simple roots and set
+\[
+ Q_+=\sum_{\alpha\in\Delta}\R_{\ge0}\alpha^\vee,\qquad
+ P_+=\conv(\mathcal V^+),\qquad
+ A(x)=\prod_{\alpha>0}\frac{1-q^{-1}x^{-\alpha^\vee}}
+                              {1-x^{-\alpha^\vee}}.
+\]
+In general $P_+$ is smaller than the intersection of $P$ with the
+dominant chamber. We use the former.
+
+\begin{theorem}\label{thm:den}
+For the shell transforms of Lemma~\ref{lem:top},
+\begin{equation}\label{eq:den}
+ \left(\prod_{\lambda\in\mathcal V^+}
+       \prod_{\gamma\in W\lambda}
+        (1-zq^{\pair{\eta}{\lambda}}x^\gamma)\right)
+       \sum_{j\ge0}H_j(x)z^j \ \in\ \C[\Lambda][z].
+\end{equation}
+The Weyl orbits in the products are sets. Each vertex factor is
+necessary among these factors.
+\end{theorem}
+
+\begin{proof}
+The key identity, interpreted as a Weyl sum of rational functions, is
+\begin{equation}\label{eq:weyl}
+ H_j=\sum_{w\in W} w(A F_j),\qquad
+ F_j=\sum_{\mu\in\Lambda\cap(jP_+-Q_+)}
+            q^{\pair{\eta}{\mu}} x^\mu.
+\end{equation}
+We establish the identity before summing in $j$.
+
+\smallskip
+\noindent\emph{Step 1. Dominant coefficients.}
+For an invariant Laurent polynomial $H$, expand $H/A$ in negative
+coroots. The coefficients at dominant exponents determine $H$.
+More precisely, if $H$ is the transform of a compact spherical
+function $f$, then
+\begin{equation}\label{eq:invert}
+ [x^\mu](H/A)=q^{\pair{\eta}{\mu}}f(\mu(\vp))\qquad(\mu\text{ dominant}).
+\end{equation}
+Indeed the Macdonald formula \cite[Theorem~5.6.1]{HKP} for the
+transform at a dominant double coset $\xi$ is
+\[
+ \frac{q^{\pair{\eta}{\xi}}}
+ {\sum_{w\xi=\xi}q^{-\ell(w)}}\sum_w w(x^\xi A).
+\]
+The factors of $w(A)/A$ are
+\[
+ \frac{q^{-1}-x^{-\alpha^\vee}}{1-q^{-1}x^{-\alpha^\vee}}
+       \quad(\alpha>0,\ w^{-1}\alpha<0).
+\]
+In a Weyl-invariant inner product, a nonzero sum $\delta$ of the
+indicated coroots with nonnegative coefficients satisfies
+$(w\xi-\delta,\delta)<0$. Hence it cannot give a dominant exponent
+$w\xi-\delta$. The constant terms for $w\xi=\xi$ account for exactly
+the displayed denominator. This gives \eqref{eq:invert}, using the
+Satake isomorphism.
+
+\smallskip
+\noindent\emph{Step 2. A finite decomposition.}
+For dominant $\mu$ we have
+\begin{equation}\label{eq:hull}
+ \mu\in jP\quad\Longleftrightarrow\quad \mu\in jP_+-Q_+ .
+\end{equation}
+In a convex combination of vertices, replacing each by its dominant
+representative can only increase the result in the coroot order.
+Conversely a dominant point below a dominant $y\in jP_+$ belongs
+to $\conv(Wy)$, as in Lemma~\ref{lem:top}.
+
+At fixed $j$ the lattice set of $F_j$ is a finite union of sets
+$\Lambda\cap(y-Q_+)$ with $y$ dominant and real. To see finiteness,
+decompose the rational cocharacter space into its central subspace
+and the span of simple coroots, using the simple coroots as coordinates
+on the latter. The projected lattices lie in fixed rational grids.
+Only finitely many central projections in the compact set $jP_+$
+can occur. For each one, the coordinatewise upper bounds given by
+$y\in jP_+$ have only finitely many possible roundings down to the
+grid. Retain one actual $y$ per nonempty pattern.
+
+For a fixed central projection the intersection of finitely many
+such real translates has apex given by taking coordinatewise minima.
+That apex is still dominant. For a simple root $\alpha$ choose an
+apex attaining the minimum in the $\alpha^\vee$-coordinate.
+The other coordinates decrease and their Cartan entries against
+$\alpha$ are nonpositive. The pairing with $\alpha$ therefore remains
+nonnegative. Intersections for distinct central projections are empty.
+Inclusion-exclusion now reduces the right side of \eqref{eq:weyl}
+to a linear combination of sums for single dominant real apices.
+
+\smallskip
+\noindent\emph{Step 3. A single apex.}
+For such an apex $y$ write
+\[
+ E_y=\left\{\gamma\in\Lambda:
+     y-\gamma=\sum_{\beta\in\Delta}r_\beta\beta^\vee,\
+                     0\le r_\beta<1\right\},\qquad
+ B_y=\frac{\sum_{\gamma\in E_y}q^{\pair{\eta}{\gamma}}x^\gamma}
+              {\prod_{\beta\in\Delta}(1-q^{-1}x^{-\beta^\vee})}.
+\]
+Subtracting integral simple coroots gives exactly the generating
+series of $\Lambda\cap(y-Q_+)$ with the required coefficients.
+The finite numerator is essential when the coroot lattice is
+unsaturated. In $AB_y$ the simple-root numerator factors cancel.
+The Weyl sum of $AB_y$ is Laurent polynomial by the alternant
+formula. Indeed its only remaining denominator is the Weyl denominator
+$\prod_{\alpha>0}(1-x^{-\alpha^\vee})$. After adjoining the half-sum
+of positive coroots, the Weyl sum is a sum of alternating numerators
+divided by the Weyl alternant. The Weyl character formula applies
+after moving regular exponents to the dominant chamber, while
+singular alternants vanish. The quotient belongs to $\C[\Lambda]$
+since numerator and denominator lie in the same lattice coset.
+
+We claim that in the expansion of $w(AB_y)/A$ no dominant
+exponent occurs for $w\ne1$. Put $\zeta=\eta-w\eta$. This sum of
+inversion roots is nonnegative on the dominant chamber and
+$\pair{\zeta}{wy}\le0$. If $w\beta=-\alpha<0$ for a simple
+$\beta$, the relevant two factors combine as
+\[
+ \frac{q^{-1}-x^{-\alpha^\vee}}{1-q^{-1}x^{-\alpha^\vee}}
+ \frac{1}{1-q^{-1}x^{\alpha^\vee}}
+   =\frac{-x^{-\alpha^\vee}}{1-q^{-1}x^{-\alpha^\vee}}.
+\]
+Including the contribution of $w(\gamma-y)$, the shift from $wy$
+in this direction starts at $-(1-r_\beta)\alpha^\vee$.
+It strictly decreases the $\zeta$-pairing, since every inversion
+coroot pairs strictly positively with $\zeta$. All further shifts
+are nonincreasing. In particular, for $w\beta>0$ one uses
+$\pair{\zeta}{w\beta^\vee}=\pair{\eta}{w\beta^\vee}-1\ge0$.
+Every nonidentity $w$ inverts some simple root. This proves the claim.
+The identity summand after division by $A$ is $B_y$.
+Applying inclusion-exclusion, \eqref{eq:hull} and \eqref{eq:invert}
+proves \eqref{eq:weyl}.
+
+\smallskip
+\noindent\emph{Step 4. Summing the cones.}
+The lattice points in the pointed cone generated by
+\[
+ (1,\lambda)\quad(\lambda\in\mathcal V^+),\qquad
+ (0,-\beta^\vee)\quad(\beta\in\Delta)
+\]
+give precisely $\sum_{j\ge0}F_j z^j$ with weight
+$z^j q^{\pair{\eta}{\mu}}x^\mu$ at $(j,\mu)$.
+Triangulate a compact transverse section using its vertices and cone
+back. Inclusion-exclusion over the resulting simplicial cones and
+their common faces gives a denominator using each displayed direction
+at most once. For each cone this follows by reducing coefficients
+modulo the nonnegative integers into the half-open parallelepiped,
+just as for $E_y$. In particular no unimodularity is required. One
+may expand the degree-zero directions in negative coroots first.
+In the field of fractions of $\C[\Lambda]$, the only denominators
+involving $z$ divide
+$\prod_{\lambda\in\mathcal V^+}(1-zq^{\pair{\eta}{\lambda}}x^\lambda)$.
+Apply the Weyl sum in \eqref{eq:weyl}. This proves vanishing in high
+degree in \eqref{eq:den}, and its coefficients are Laurent polynomials
+already. Omitting any vertex factor would leave the infinite sequence
+at that vertex uncancelled by Lemma~\ref{lem:top} and extremality.
+\end{proof}
+
+\begin{corollary}\label{cor:shift}
+Assume the usual spherical support theorem for split groups and
+the convergence and decay estimates for compact monoid tests
+of \cite[Lemma~7.3]{HY}. For a smooth character $\theta$ of $G$,
+\begin{equation}\label{eq:allvertices}
+ \theta f_0\in\Sch(G)
+ \quad\Longleftrightarrow\quad
+ \theta\circ\lambda=|\cdot|^{\pair{\eta}{\lambda}}
+ \quad(\lambda\in\mathcal V^+).
+\end{equation}
+If locality holds and $\Sch(G)$ is stable under translations, the
+right side is also equivalent to \eqref{eq:inclusion}. In particular
+for irreducible $\rho$ of highest weight $\lambda$, the predicted
+power $|\nu|^{\pair{\eta}{\lambda}}$ works under these hypotheses
+and is unique among powers of $|\nu|$ as a character.
+\end{corollary}
+\begin{proof}
+A group character kills the root groups by torus conjugation and
+therefore kills the coroot images. It has the same restriction on
+Weyl-conjugate cocharacters. Put $\theta_0=\theta/|\theta|$.
+The bi-invariance of $f_0$ projects the two vectors in the test for
+$\theta f_0$ onto the two inverse character types on $K$.
+Twisting the induced representation by $\theta_0$ reduces this to
+spherical invariance. The spherical support theorem says that a
+unitary discrete inducing datum giving such invariants is on the
+minimal torus and is unramified after this twist. One can use
+the spherical Plancherel description in \cite[(7.1.1)]{HY}.
+The dimension of the fixed space is unchanged by unramified twists
+in the compact picture.
+
+It suffices therefore to take the torus datum inverse to $\theta$
+on $T(\OO)$ and trivial on the chosen uniformizer lattice. With
+the matching compact vectors, the integrals in degree $j$ are $H_j$
+with each coefficient of $x^\mu$ multiplied by
+$\theta(\mu(\vp))$. This follows from the compact pairing as in
+Section~\ref{sec:explicit}. The original inverse factor has a
+factor $1-zx^\gamma$ for each weight $\gamma$ on which
+$\theta\circ\gamma$ is unramified and no factor for the other
+weights. At a vertex the ray argument of Section~\ref{sec:vertex}
+first forces unramifiedness and then forces
+$q^{\pair{\eta}{\lambda}}\theta(\lambda(\vp))=1$.
+Conversely these equalities turn all factors of \eqref{eq:den}
+into factors of the original inverse factor. This gives (S2).
+For clarity, the formal shell identity gives the analytic one by
+grouping the absolutely convergent integral by degree. Each monomial
+of $H_j$ has degree $j$, so evaluating the resulting finite expression
+at $z=1$ recovers the required Laurent polynomial.
+
+The other analytic conditions persist under any fixed smooth
+character here. Indeed on the support of $f_0$, the Cartan exponent
+lies in $jP$, and $|\theta|$ is bounded by $q^{O(j)}$. The estimates
+for $f_0$ thus apply after increasing the real central exponent.
+Uniform smoothness follows by taking a smaller compact open subgroup.
+
+Finally the two-sided translates of the open set defining $f_0$
+cover the closure of $G$ in $X_\rho(F)$. To see this, take limits
+in the Cartan decomposition, passing to convergent compact factors.
+On the toric closure every character in a finite generating set has
+limit zero or an eventual constant power of $\vp$. The characters
+with nonzero limits form the annihilator of a face of $C$. After a
+torus translation the limit is the idempotent of that face, with
+all character values zero or one. Each such idempotent lies in the
+chosen open set by its integral weight coordinates. On the compact
+part of the closure relevant to a given test function, take a finite
+disjoint clopen refinement subordinate to this cover. On each piece
+the restriction is a locally constant multiple of a translate of
+$f_0$. A translated character differs by a scalar. Locality and
+translation stability finish the proof.
+\end{proof}
+
+\begin{remark}
+The distinction between arbitrary characters and powers of a grading
+matters for uniqueness. For $G=\Gm^2$ and $\rho(u,v)=u$ the monoid
+is $\A^1\times\Gm$. Any smooth character in the second variable
+preserves the entire compact test space. The usual inclusion in the
+first variable follows by summing the geometric series near zero.
+\end{remark}
+
+\section{A locality criterion}\label{sec:rows}
+
+We now give a sufficient criterion for Conjecture~1.5. All assumptions
+in this section are imposed recursively on the split Levi subgroups and
+nonzero representations reached in the argument. We make the following
+spectral and support assumptions.
+\begin{itemize}
+\item[(S)] Use the factor conventions of \eqref{eq:s2}, compatible with
+direct sums, conjugation and unramified twists. Use stability under
+translations and normalized constant terms, and compactness of the
+support closure in the monoid, as in
+\cite[Corollaries 4.11.2, 4.11.3 and 7.1.1]{HY}.
+\end{itemize}
+In particular $d$ is bounded below on the support of a Schwartz
+function, and each $d$-shell there is relatively compact in $G$.
+Indeed the toric coordinates of Cartan representatives are bounded on
+such a support by compactness of the two $K$-factors. For every torus
+character $\beta$, both $N\nu\pm\beta$ lie in $C^\vee$ for $N$ large.
+Bounding their values on a fixed shell bounds the Cartan exponents.
+The same statements apply to a product by a locally constant multiplier.
+This product has a common compact open level on both sides, by compactness
+of the support closure and continuity of the two actions. Boundedness
+there preserves the absolute bounds of the analytic tests. It remains
+to prove (S2).
+
+\begin{lemma}\label{lem:baire}
+Suppose $g$ is such a product. Fix a test family and vectors as in
+\eqref{eq:s2}. For (S2) it suffices that
+\begin{equation}\label{eq:shells}
+ D_\chi(t)\sum_{j\in\Z}t^j
+ \int_{d(x)=j}g(x)c_\chi(x)\,dx
+ \quad\text{is a Laurent polynomial in }t
+\end{equation}
+for generic unitary $\chi$. Here generic excludes a finite union of
+proper algebraic subsets of the complex twist torus.
+\end{lemma}
+\begin{proof}
+Each coefficient is regular in $\chi$ by compactness of shells and the
+compact picture. The lower bound is uniform. On the open part of the
+unitary torus under consideration, the closed sets where all coefficients
+above $N$ vanish cover the space as $N$ increases. By Baire's theorem
+one has nonempty relative interior. A Laurent polynomial vanishing on
+such an open set is zero identically, by the one-variable identity
+theorem applied successively. Thus a single upper bound works everywhere.
+Putting $t=1$ in the finite answer gives (S2) on the domain of absolute
+convergence, hence by continuation. Conversely (S2) gives \eqref{eq:shells}
+for a Schwartz function at every complex parameter. Indeed in the open
+domain of absolute convergence one can replace $\chi$ by $\chi\nu_t$
+for $|t|=1$. Fourier comparison gives the shell identity there, and
+each coefficient identity extends by regularity. This reasoning also
+applies to the shifted Levi parameters below.
+\end{proof}
+
+For the rest of this section write $P=MU$ for a standard parabolic
+and $\bP=M\bU$ for its opposite. Let $b$ be an integral character of
+$M$ nonnegative on $C$. Define
+\[
+ a(m)=v(b(m)),\qquad R=(\rho|_{\widehat M})_{b=0},\qquad
+ \delta=\delta_P .
+\]
+The subscript denotes degree for the central cocharacter $b^\vee$
+of $\widehat M$. In particular the grading for $R$ is still $\nu$.
+
+\begin{lemma}\label{lem:cuts}
+For $p\in\mathcal S_{\rho|_{\widehat M}}(M)$ and $c\in\Z$,
+$\one_{a=c}p$ lies in $\mathcal S_R(M)$ when $R\ne0$.
+For $R=0$ it is compactly supported.
+\end{lemma}
+\begin{proof}
+The character $b$ extends to the Levi monoid, so $a$ is bounded
+below on the support. For $R=0$ use the argument with $Nb\pm\beta$
+above. Otherwise twist an (S2) test by $z^a$, $|z|=1$. Write its
+inverse factor as $D_0D_+(z)$ for the zero and positive degrees.
+Then $D_0$ is independent of $z$ and $D_+(0)=1$. All coefficients are
+Laurent polynomials in the other parameters. In the domain of absolute
+convergence Fourier extraction of the coefficient of $z^c$ in the
+integral gives the integral of the cut. The coefficients of $D_0$
+times this series are obtained recursively from the coefficients of
+the Laurent polynomial in (S2), by division by $D_+(z)$ starting
+at the lower bound. Each coefficient is therefore Laurent polynomial
+in the original parameters. This is (S2) with the factor for $R$.
+Domination and uniform smoothness give the remaining conditions,
+using the common positive direction of \cite[Definition 2.6]{HY}.
+\end{proof}
+
+\subsection{The hypotheses on the boundary}
+Let $\mathcal F$ be a nonzero proper face of $C$. Choose an integral
+exposing character $b$ in the relative interior of its normal cone,
+averaging over the Weyl stabilizer of the face and clearing denominators. By Weyl
+conjugacy take $b$ anti-dominant. Let $M$ have simple roots
+$J=\{\alpha:\pair{b}{\alpha^\vee}=0\}$. Then $b$ is a character
+of $M$, and $0<\dim R<\dim\rho$. We allow $M=G$.
+
+\begin{itemize}
+\item[(J)] For $M\ne G$ and generic unitary $\chi$, every smooth
+coefficient of the normalized Jacquet module
+$r_P\Ind_Q^G(\sigma\chi)$ is a finite sum of coefficients of
+subquotients of normalized inductions $E=\Ind_{Q'}^M(\tau\xi)$.
+Here $Q'=L'U'$ is standard in $M$, $\tau$ is unitary discrete
+modulo center, $\xi$ is an unramified quasi-character, and
+\begin{equation}\label{eq:div}
+ L(0,\tau\xi\nu_t,R|_{\widehat{L'}})^{-1}\mid D_\chi(t)
+ \quad\text{in }\C[t].
+\end{equation}
+\end{itemize}
+A coefficient of a subquotient lifts to one of $E$ by lifting the
+vector, extending the functional and averaging the extension by a
+compact open subgroup fixing the functional. The condition concerns
+actual coefficients, so a computation in a Grothendieck group alone
+does not establish it.
+
+For the full face let $H$ be the connected normal subgroup with
+cocharacter space $\operatorname{span}_{\Q}\mathcal L$ and saturated
+lattice. This space is Weyl-stable, hence a sum of a central subspace
+and the coroot spaces of some simple components. Write $p:G\to D=G/H$.
+\begin{itemize}
+\item[(Q)] Multiplication by a locally constant function pulled back
+from $D(F)$ preserves $\Sch(G)$.
+\end{itemize}
+This is immediate for $D=1$. Section~\ref{sec:gl} gives a sufficient
+compatibility of parameters in general.
+
+We specify the parabolic asymptotic input (A) for $M\ne G$.
+Put $Y_P=(G/U\times G/\bU)/M$ with simultaneous right $M$-action.
+Write $\mathcal A p=B_P^*(p^\vee)$ for the dual Bernstein map
+after inversion $p^\vee(x)=p(x^{-1})$. Thus the action on points
+of $G$ is $x\mapsto g_2xg_1^{-1}$, and on $Y_P$ the two factors act
+by left translation.
+\begin{itemize}
+\item[(A)] Use equivariance and the following two assertions with
+matched measures. For inputs bi-invariant at a fixed congruence level,
+including smooth matrix coefficients,
+$\mathcal A p(1,m)=p(m)$ if the $M$-dominant Cartan exponent $\mu$
+of $m$ satisfies $\alpha(\mu)\gg0$ for each simple root outside $J$.
+The threshold depends only on the level. For the normalized averaging
+idempotent $e$ of such a subgroup put $\Xi=\mathcal A e$.
+If $\Xi(1,km)\ne0$ for $k\in K$, then for some bounded set $B_0$
+independent of $k,m$,
+\begin{equation}\label{eq:cone}
+ \mu\in B_0-\sum_{\gamma\in\Phi^+\setminus\Phi_M^+}
+                \R_{\ge0}\gamma^\vee .
+\end{equation}
+\end{itemize}
+Compare \cite[\S5.3, Lemma 5.5]{BK} for the deep comparison and
+\cite[\S2.7.1, Proposition 2.3.5 and Corollary 2.3.14]{Wang}
+for the support convention in the second coordinate. We retain
+\eqref{eq:cone} as an explicit input for every parabolic used here.
+
+\begin{theorem}\label{thm:loc}
+Under (S), (A), (Q) and (J) at the indicated stages, every locally
+constant function on $X_\rho(F)$ acts by multiplication on $\Sch(G)$.
+\end{theorem}
+
+
+\subsection{Restriction at fixed height}
+\begin{lemma}\label{lem:rows}
+For $f\in\Sch(G)$ and $c\in\Z$ there exists
+$p_c\in\mathcal S_R(M)$ such that, in the deep range of (A),
+\begin{equation}\label{eq:row}
+ p_c(m)=\one_{a(m)=c}\delta(m)^{-1/2} f(m).
+\end{equation}
+For $M=G$ there is no depth restriction.
+\end{lemma}
+\begin{proof}
+For $M=G$ use Lemma~\ref{lem:cuts}. Otherwise choose $e$ as in (A)
+at a common level for $f$ and $f_j=f\one_{d=j}$ for all $j$. Since
+$f_j$ has compact support, equivariance and $f_j=f_j*e$ give
+\[
+ \mathcal A f_j(1,m)=\int_G f_j(y)\Xi(1,y^{-1}m)\,dy .
+\]
+Write $y=\bar u w k^{-1}$ in $\bU M K$. The factor $\bar u^{-1}$
+disappears on the right in $G/\bU$. The Haar factor is
+$\delta_{\bP}(w)^{-1}$. Put
+\[
+ p_k=(x\mapsto f(xk^{-1}))^{(\bP)},\qquad
+ \kappa_k(v)=\delta(v)^{-1/2}\Xi(1,kv),
+\]
+using the normalized constant term of \cite[\S2.8]{HY}. This gives
+\begin{equation}\label{eq:convolution}
+ \delta(m)^{-1/2}\mathcal A f_j(1,m)
+  =\int_K \big((\one_{d=j}p_k)*\kappa_k\big)(m)\,dk .
+\end{equation}
+Indeed, in the order $\bar u w$ the constant term contributes
+$\delta_{\bP}(w)^{-1/2}$ in front of the unipotent integral, leaving
+$\delta(w)^{1/2}\delta(m)^{-1/2}$ for the kernel. Only finitely
+many pairs of functions occur, by invariance at a common level normal
+in $K$.
+
+By (S), $p_k$ belongs to $\mathcal S_{\rho|_{\widehat M}}(M)$.
+By \eqref{eq:cone} and strict positivity of $b$ on every negative
+off-Levi coroot, $\kappa_k$ has height bounded below and compact
+support at every fixed height. Both functions thus have lower bounds.
+On $a(m)=c$, summing \eqref{eq:convolution} over $j$ gives the average
+over $K$ of the finite sum
+\[
+ \sum_{r+s=c}(\one_{a=r}p_k)*(\one_{a=s}\kappa_k).
+\]
+For fixed $m$ the integration in each summand meets only finitely
+many $d$-shells, by compactness of the kernel at height $s$. This
+justifies the summation without applying $\mathcal A$ to an infinite
+series. The average belongs to $\mathcal S_R(M)$ by Lemma~\ref{lem:cuts}
+and translation stability, since each convolution uses a compact
+smooth kernel. It vanishes outside $a=c$. Uniform deep agreement in
+(A) for all $f_j$ now proves \eqref{eq:row}.
+\end{proof}
+
+For a smooth coefficient $c(x)=\langle\pi(x)v,w\rangle$ one has
+\begin{equation}\label{eq:coeff}
+ \delta(m)^{-1/2}\mathcal A c(1,m)
+    =\langle (r_P\pi)(m)v_P,w_P\rangle .
+\end{equation}
+Indeed the pairing defined by $\mathcal A c(1,1)$ kills $U$-differences
+in $v$ and $\bU$-differences in $w$, by the stabilizer of that point.
+It is diagonal $M$-invariant. Fixing $w$ gives a smooth functional on
+the coinvariants since $w$ has an open stabilizer. The factor on the
+left implements normalized Jacquet action. In the deep range one can
+replace $\mathcal A c(1,m)$ by $c(m)$.
+
+\subsection{Descent to a face}
+\begin{proof}[Proof of Theorem~\ref{thm:loc}]
+Induct on $\dim\rho$. Write $h$ for the multiplier. By the Cartan
+limit argument in Corollary~\ref{cor:shift}, it suffices to study
+the two-sided translates of the toric idempotents $e_{\mathcal F}$.
+The idempotent takes value one on the regular torus characters
+annihilating $\mathcal F$ and zero on the others.
+
+First consider $\mathcal F=C$. The quotient map $p$ extends to
+$X_\rho$ because all matrix coefficients through $D$ have weights
+annihilating $C$. In a simple representation extending to $X_\rho$
+the extremal weights form one Weyl orbit in the dual cone. Either
+all annihilate $C$ or all are strictly positive on its relative
+interior. The same dichotomy then holds for their convex hull. Thus
+$e_C$ acts as the identity on representations through $D$ and by zero
+on the other simple representations. Consequently $p$ separates the
+points of its two-sided orbit. In the closure of $G$ this orbit is
+closed. Indeed it is cut out by vanishing of the matrix coordinates
+of the latter representations, taking a finite generating list and
+adjoining one representation for a character exposing each proper
+face. Such a representation has a nonzero entry at its own face,
+and its matrix remains nonzero after two-sided translation.
+On the compact support closure the restriction of $h$ to this closed
+part therefore descends to a locally constant function on a compact
+subset of $D(F)$. Extend it using finitely many compact open sets in
+$D(F)$. By (Q) we may subtract its pullback and assume $h$ vanishes
+near the full-face part.
+
+For a proper nonzero face use $b,M,R$ chosen above. There is a map
+$\iota:X_{R,M}\to X_\rho$ extending the inclusion of $M$. Indeed,
+restriction of the matrix coordinates to $M$ gives representations
+whose weights are nonnegative on $\mathcal F$, the cone for $R$.
+They extend by the normal monoid construction \cite[(7.0.1)]{HY}.
+In using matrix coordinates one may take finite-dimensional
+translation spans of generators of the normalized coordinate ring.
+
+In the simple representation of lowest weight $b$ take a lowest vector
+$v_b$ and a dual functional $\ell_b$ of weight $-b$ with
+$\ell_b(v_b)=1$. This representation extends since all weights lie
+in $\conv(Wb)\subset C^\vee$. The function
+$\Delta_b(x)=\ell_b(xv_b)$ takes value one at $e_{\mathcal F}$.
+By the two opposite parabolic line stabilizers and Bruhat decomposition,
+its nonvanishing locus in $G$ is the cell
+\[
+ x=u m\bar u,\qquad
+ (u,m,\bar u)\in U\times M\times\bU,\qquad\Delta_b(x)=b(m).
+\]
+The ratios $xv_b/\Delta_b(x)$ and $\ell_b x/\Delta_b(x)$ give the
+two affine flag charts, recovering $u,\bar u$ continuously. As $x$
+approaches $e_{\mathcal F}$ these variables approach one. Thus
+$m\to e_{\mathcal F}$ in $X_\rho$ and $a(m)=0$ locally.
+
+We check depth. For $\alpha\notin J$ simple,
+$s_\alpha b=b+c_\alpha\alpha$ with $c_\alpha>0$. It is nonnegative
+on $C$, so $\alpha$ is nonnegative on $\mathcal F$. It cannot vanish
+identically there, since the reflection would stabilize the face and
+hence fix the averaged $b$. Average a relative interior point of
+$\mathcal F$ over $W_J$ to obtain $\lambda$ in its relative interior.
+Then $\alpha(\lambda)>0$ for these $\alpha$, and
+$\beta(\lambda)=0$ for $\beta\in J$. The simple root string gives the
+weight $b+\alpha$. The $M$-module generated by that weight space has
+all weights in $b+\alpha+\Z J$, strictly positive on $\lambda$.
+Hence $e_{\mathcal F}$ acts by zero there. In a Cartan decomposition
+$m=k_1\mu(\vp)k_2$ in $M$, compactness of the two factors and their
+inverses implies $(b+\alpha)(\mu)\to+\infty$. Since $b(\mu)=0$
+locally, every required depth threshold is attained.
+
+Fix a generic unitary test and its vectors. Cover the remaining
+compact set by translates of such neighborhoods and relatively
+compact open sets inside $G$. Only finitely many faces occur. Choose
+a disjoint compact open refinement and incorporate its indicators in
+$h$. Translating a piece changes $d$ by a constant and translates
+the input and coefficient. Shrink the neighborhoods at the time of
+choosing the cover so that both depth assertions hold and $u,\bar u$
+lie in compact open subgroups $U_0,\bU_0$ fixing the appropriate
+sides of $f$ and of the coefficient. These choices precede variation
+of $t$. Pieces compact in $G$ give finite Laurent sums.
+
+For a boundary piece let
+\[
+ h_M(y)=\int_{U_0\times\bU_0}h(u\iota(y)\bar u)\,du\,d\bar u .
+\]
+It is locally constant by compactness of the integration domain.
+Haar density on the cell is a fixed multiple of
+$\delta(m)^{-1}du\,dm\,d\bar u$, by left $M$-invariance. On the
+support in this cell the two factors $\delta^{1/2}$ in
+\eqref{eq:row} and \eqref{eq:coeff} cancel this density. Up to a
+constant and a shift in shell index the required shell integral is
+therefore
+\[
+ \int_{d(m)=j} h_M(m)p_0(m)
+        \langle(r_P\pi)(m)v_P,w_P\rangle\,dm .
+\]
+Induction gives $h_M p_0\in\mathcal S_R(M)$. For $M\ne G$ apply (J)
+and \eqref{eq:div} to each coefficient, using (S2) on $M$ along the
+line $\xi\nu_t$. For $M=G$ use direct-sum divisibility for the smaller
+$R$. Each result is Laurent polynomial after multiplication by
+$D_\chi(t)$. If there are no proper nonzero faces the argument ends
+after the compact pieces, giving the base of induction. Finally
+Lemma~\ref{lem:baire} applies even when the chosen partitions depend
+on the generic parameter.
+\end{proof}
+
+
+\section{Checking the spectral inputs}\label{sec:gl}
+
+\subsection{Discrete segments}
+\begin{proposition}\label{prop:gl}
+For products of general linear groups with the usual segment
+parameters, (J) holds for every algebraic $\rho$ as above.
+\end{proposition}
+\begin{proof}
+Use the filtration form of the geometric lemma \cite[\S2.12]{BZ}
+and the segment classification and Jacquet rule \cite{BZ,Z}.
+For $\GL_n$ write $L=\prod_a\GL_{n_a}$ and
+$M=\prod_j\GL_{m_j}$. A column $a$ of the inducing datum is
+a discrete segment on a unitary supercuspidal of $\GL_{d_a}$.
+Writing $\ell_a=n_a/d_a$, the determinant exponents in the upper
+parabolic convention are
+\[
+ (\ell_a-1)/2,\quad(\ell_a-3)/2,\quad\ldots,\quad-(\ell_a-1)/2.
+\]
+There is also the common twist in column $a$. We use the convention
+of the irreducible subrepresentation of the descending induction.
+For an upper Jacquet module a segment splits into consecutive pieces
+in this order, and gives zero for any block size indivisible by $d_a$.
+
+For clarity, refine first to blocks of size $d_a$. The geometric
+lemma gives all permutations in the full induction, once each.
+Adjacency reducibility and Frobenius reciprocity force the descending
+pair in the two-term subrepresentation. Indeed the other irreducible
+quotient must have a nonzero refined Jacquet module by its supercuspidal
+support. For each adjacent pair one may replace the pair in the
+induction by this subrepresentation. The resulting submodule contains
+the unique simple submodule of the full induction. Its shuffles preserve
+the order of that pair. Intersecting these constraints leaves exactly
+the descending order, which occurs by reciprocity. At a coarser
+parabolic every simple constituent survives refinement by its
+supercuspidal support, so exactness and transitivity give a single
+constituent. Reciprocity identifies its factors with the consecutive
+subsegments.
+
+The geometric lemma for the entire test has layers indexed by matrices
+$(n_{ja})$ of row sums $m_j$ and column sums $n_a$. For a surviving
+layer, split column $a$ into consecutive pieces of lengths $n_{ja}/d_a$
+in increasing row order and induce across each row. This is an induction
+of discrete data with unramified shifts. On the central element
+$\vp I_{m_j}$ its varying scalar is
+$\prod_a X_a^{n_{ja}}$, where $X_a$ is the unramified determinant
+parameter. Distinct matrices therefore have distinct central
+characters for generic unitary variables. A linear combination of the
+row central operators separates the finitely many layers. The product
+of the corresponding distinct linear polynomials annihilates the
+operator by the filtration. Its eigenspaces split the filtration,
+including all multiplicities internal to each layer.
+
+Use the usual Weil--Deligne parameter for each segment, with nilpotent
+operator sending each term to its predecessor in the displayed list.
+After permutation the Weil action is unchanged on cutting the columns.
+Only arrows from a later row to an earlier one are deleted. Since $b$
+is anti-dominant with centralizer $\widehat M$ on the dual side,
+its diagonal values increase strictly from row to row. Every deleted
+arrow therefore has strictly negative $b$-degree. On applying the
+differential of $\rho$, such arrows annihilate the degree-zero
+summand $R$ because no negative degrees occur. The retained nilpotent
+on $R$ consequently agrees with the restriction of the original one.
+Thus the inertia-invariant kernel for the cut parameter on $R$
+embeds Frobenius-equivariantly in that for the full parameter on
+$\rho$. Taking determinants gives \eqref{eq:div}. The same argument
+factor by factor works for products, even if $\rho$ couples factors.
+\end{proof}
+
+\subsection{The residual quotient}
+\begin{proposition}\label{prop:q}
+Assume (S) and Plancherel injectivity for the groups in the following
+argument. Suppose the tempered parameters of unitary discrete inducing
+data are compatible on their semisimple Weil parts with products and
+restriction along the finite central covers used below. Then (Q) holds.
+\end{proposition}
+
+Here compatibility means that the parameter of any irreducible
+constituent after pullback is the projection under the dual map, with
+product parameters on a product group. Compare
+\cite[Theorem I.9.6(v)--(vi)]{FS} for the semisimple parameters
+constructed there. Agreement of a separately chosen correspondence
+with those parameters is an additional assumption.
+
+\begin{proof}
+Choose a connected normal complement $J_0$ of $H$ up to isogeny,
+using the remaining simple factors and a complementary central
+subtorus. Multiplication gives a central isogeny $H\times J_0\to G$.
+Set $A_0=(H\cap J_0)(F)$ and $C_0=H(F)J_0(F)$. The latter is open
+normal of finite index since it contains all root groups and the
+torus cokernel is finite by finiteness of $F^\times/(F^\times)^n$.
+For a standard $Q=LV$ write $C_L=C_0\cap L(F)=L_H(F)L_{J_0}(F)$.
+Then $G(F)=Q(F)C_0$, and the parabolic moduli pull back to products.
+
+Every weight of $\rho$ comes from the saturated lattice of $H$.
+Thus $\rho$ factors through $\widehat H$ via the dual isogeny.
+Indeed the weights make the finite central kernel act trivially and,
+after descent, the torus of the second factor acts trivially.
+Two inducing data having the same first constituent $\alpha$ on the
+cover of their Levis with common $L_H$ therefore have identical
+semisimple Weil representations after applying $\rho$.
+
+This suffices for equality of inverse factors. Write a tempered
+composite parameter as $\bigoplus_{j\ge0} B_j\boxtimes\Sym^j$
+with bounded Weil representations $B_j$. In its semisimple Weil
+representation take the summand $V_u$ of Frobenius modulus $q^{-u}$
+for $u\in\frac12\Z_{\ge0}$. Then
+\[
+ V_u|\cdot|^{-u}=\bigoplus_{i\ge0} B_{2u+2i}.
+\]
+Subtracting the analogous expression for $u+1$ recovers $B_{2u}$.
+The inertia invariants in the kernel of monodromy are therefore
+determined, since the kernel is $\bigoplus_j B_j|\cdot|^{j/2}$.
+The common grading twist multiplies Frobenius by $t$.
+
+Fix a unitary test, absorbing the twist into its inducing datum.
+Restriction to $C_0$ and pullback gives a finite direct sum of
+products of normalized inductions on $H(F)$ and $J_0(F)$, from
+discrete tensors $\alpha\boxtimes\beta$ with matching characters
+on $A_0$. Indeed the induced model restricts by $G(F)=Q(F)C_0$.
+For the inducing datum use finite-index Clifford theory. To see
+semisimplicity, take a simple quotient on the normal subgroup,
+which exists by finite generation, and map into the sum of its
+finitely many conjugates. The common kernel vanishes by irreducibility.
+Conversely induction across the finite index restricts to a sum
+of conjugates and splits by averaging projections over cosets.
+Square integrability modulo center is preserved in both directions
+by the finite coset decomposition. The center on the subgroup is
+the intersection with the original center by Zariski density, and
+the preimage of the center under a central isogeny is the center by
+connectedness. Unitary structures restrict and induce. On the product
+one uses the external tensor description of irreducibles and factors
+the integrals of pure tensor coefficients.
+
+Work on one coset $g_0 C_0$. On writing $g=g_0xy$ with $x\in H(F)$,
+$y\in J_0(F)$, the multiplier depends only on $p(g_0)p(y)$.
+On the support of $f$ the variable $y$ stays in a compact set, since
+$p$ extends and $J_0\to D$ is finite. Absorb $g_0$ into the vectors.
+It suffices to replace each second coefficient multiplied by this
+function of $y$ by a finite sum of unitary induced coefficients
+of $J_0(F)$ with the same character on $A_0$.
+
+For this interpolation enlarge the compact set to an $A_0$-stable
+compact open set and choose a common bi-invariance level. The space
+of functions there of the specified character and level is finite
+dimensional. If the averaged coefficients fail to span, integration
+against a nonzero function of inverse character annihilates them,
+by the perfect pairing on this space. Extend that function by zero.
+Bi-invariance gives annihilation of unaveraged coefficients, and
+averaging over $A_0$ gives annihilation for all other characters.
+This contradicts Plancherel injectivity \cite[Theorem 2.4]{HY}.
+
+The replacement products descend to $C_0$. Each coefficient extends
+by zero off $C_0$ as a coefficient of finite induction, taking vector
+and functional on the identity coset. Induction in stages identifies
+this representation with
+\[
+ \Ind_{Q'(F)}^{G(F)}
+       \bigl(\Ind_{C_{L'}}^{L'(F)}\tau\bigr),
+\]
+where $Q'$ uses the original parabolic on $H$ and the replacement
+on $J_0$, and $\tau$ descends from the replacement tensor. Every
+irreducible summand of the inner induction contains the tensor on
+restriction by reciprocity. Its first constituent is $\alpha$, so
+all inverse polynomials agree by the comparison above. Translate back
+and sum over the finitely many cosets. The equality on the support
+works on all shells at once. Apply (S2) to $f$ for these tests and
+then Lemma~\ref{lem:baire} to the product.
+\end{proof}
+
+\subsection{Extensions and a weaker test}
+There is a useful variant of (J). A Jordan block can give a coefficient
+$r\mapsto r\lambda^r$ on a cyclic subgroup, with $\lambda\ne0$.
+Its minimal annihilator in the shift operator is $(E-\lambda)^2$,
+whereas a finite sum of characters has a squarefree annihilator.
+This explains the need to control extensions. It is enough to control
+the coefficients after pairing against the functions on the face.
+
+\begin{lemma}\label{lem:jet}
+In (J) allow coefficients obtained by applying a complex linear
+functional on a finite-dimensional commutative $\C$-algebra $B$, for example $\C[\epsilon]/(\epsilon^k)$, to compact-picture
+coefficients with unramified parameters valued in $B^\times$.
+It suffices that the inverse polynomial of each such family divide
+$D_\chi(t)$ in $B[t]$.
+\end{lemma}
+\begin{proof}
+The shell identities following \eqref{eq:shells} are identities in
+the Laurent coordinate ring of the twist torus for fixed vectors.
+Evaluate that ring in $B$. Multiplication of the resulting series
+by the evaluated inverse polynomial gives a Laurent polynomial over
+$B$. By divisibility the same holds after multiplication by the
+scalar $D_\chi(t)$. Now apply the linear functional coefficientwise.
+This supplies exactly the step used after \eqref{eq:coeff}.
+\end{proof}
+For instance, if the infinitesimal variation is in a direction trivial
+on every weight of $R$, its denominator stays constant. The lemma
+does not show that the required expansions exist for arbitrary
+discrete series. That is a remaining problem for general locality.
+
+
+\subsection{An exact multiplicity test for a torus Levi}
+Take $M=T$. Suppose at a fixed generic unitary parameter the
+Jacquet module is finite dimensional. Work on one nonzero simultaneous
+generalized eigenspace $E$ with smooth eigencharacter $\xi$.
+Write the action of $x\in T(F)$ there as $\xi(x)V(x)$.
+The commuting unipotent matrices $V(x)$ are trivial on $T(\OO)$,
+since their image there is finite in characteristic zero. The unital
+algebra $B\subseteq\operatorname{End}(E)$ generated by them is
+commutative and local with nilpotent maximal ideal, by simultaneous
+triangularization. This gives an algebra of the kind used in Lemma~\ref{lem:jet}.
+
+Retain the weights $\gamma$ of $R$ for which $\xi\circ\gamma$
+is unramified, with multiplicity. Put
+\[
+ a_\gamma=\xi(\gamma(\vp)),\qquad
+ N_\gamma=V(\gamma(\vp))-1,\qquad
+ I_a=\{\gamma:a_\gamma=a\},\qquad m_a=|I_a|.
+\]
+Use separate indices for repeated weights. For each nonempty $I_a$
+define
+\begin{equation}\label{eq:excess}
+ e_a=\max\{j\ge0:h_j((N_\gamma)_{\gamma\in I_a})\ne0\},
+ \qquad
+ \sum_{j\ge0}h_j u^j=\prod_{\gamma\in I_a}(1-uN_\gamma)^{-1}.
+\end{equation}
+The maximum exists since $h_0=1$ and the maximal ideal is nilpotent.
+
+\begin{proposition}\label{prop:torus}
+For the $B$-valued torus parameter $\xi V$, the least scalar
+polynomial with constant term one divisible in $B[t]$ by its inverse
+local factor is
+\[
+                    \prod_a(1-at)^{m_a+e_a}.
+\]
+Thus (J) in the proof of Theorem~\ref{thm:loc} can be replaced at a
+torus Levi by divisibility of $D_\chi(t)$ by these scalar polynomials,
+one for each generalized eigenspace.
+\end{proposition}
+\begin{proof}
+The unit restriction of $\xi$ is fixed, so $\xi V$ is obtained by
+evaluating the unramified coordinate ring over $B$, starting with
+a unitary extension of this restriction. The inverse local factor
+evaluates to $P=\prod_\gamma(1-a_\gamma t(1+N_\gamma))$. The reciprocal
+of the group of factors indexed by $I_a$ is
+\[
+ (1-at)^{-m_a}\sum_{j=0}^{e_a}
+      h_j((N_\gamma)_{\gamma\in I_a})
+      \left(\frac{at}{1-at}\right)^j .
+\]
+Its leading pole coefficient at $t=a^{-1}$ is nonzero by definition.
+All other groups are units in the local power series ring there, so
+the order of the pole is exactly $m_a+e_a$. The displayed scalar
+product clears all denominators by the same finite expansion.
+Conversely if a scalar polynomial is a multiple of $P$, its product
+with $P^{-1}$ is polynomial and it must cancel each indicated pole.
+This proves minimality in the divisibility order. Each matrix entry
+on $E$ is a complex linear functional of the algebra-valued character.
+Lemma~\ref{lem:jet} gives the assertion on shell integrals.
+\end{proof}
+
+In particular only the actions on the weight directions enter
+\eqref{eq:excess}. A Jordan block in a transverse direction costs no
+extra factor when all $V(\gamma(\vp))=1$. Even for a common eigenvalue
+with nontrivial nilpotents, cancellation can matter. For two weights
+with $N_1=-N_2$ and $N_1^2=0$ the product defining the $h_j$ is one.
+The minimality statement is for the algebra-valued denominator.
+A particular numerator or a particular matrix entry may cancel more.
+
+\section{A direct torus argument}\label{sec:tor}
+For this section alone allow any non-Archimedean local field $F$ and
+any $F$-torus $T$. Let $\rho$ be a representation of its Weil-form
+$L$-group, algebraic on the dual torus, with bounded Weil action and
+grading \eqref{eq:grading}. Use the torus correspondence with its usual
+functoriality and the determinant on inertia invariants. This gives a
+direct proof in the setting of \cite[Theorem 6.8]{HY} that also allows
+an action on weight multiplicity spaces. We use no realization by a
+pushforward of test functions.
+
+\begin{theorem}\label{thm:tor}
+For these torus data every locally constant multiplier on the normal
+toric monoid preserves $\Sch(T)$.
+\end{theorem}
+\begin{proof}
+Choose a finite Galois splitting field $E/F$. For each of finitely
+many generators $\beta$ of $C^\vee\cap X^*(T_E)$ put
+\[
+ b=\sum_{\sigma\in\operatorname{Gal}(E/F)}\sigma\beta,\qquad
+ a(x)=v_F(b(x))=f_{E/F}v_E(\beta(x))\quad (x\in T(F)),
+\]
+where $f_{E/F}$ denotes residue degree and character lattices are
+written additively. Thus $b$ is rational over $F$. Each conjugate is
+nonnegative on the cone, so the zero $b$-degree weights pair to zero
+with every conjugate of $\beta$.
+
+We first recover the lower bound on $a$ from the spectral definition.
+Take an open subgroup of the maximal compact subgroup $T^c$
+fixing $f\in\Sch(T)$. For each character of the resulting finite
+quotient of $T^c$, extend it unitarily to $T(F)$, using that
+$T(F)/T^c$ is a free abelian lattice. Test with this datum and vary
+the unramified character. The Mellin integral multiplied by its inverse
+factor is Laurent polynomial. On a sufficiently positive central
+translate of the unitary parameter torus, twist further by $z^a$,
+$|z|=1$. The inverse factor splits as $D_0 D_+(z)$ with $D_0$
+independent of $z$ and $D_+(0)=1$. Indeed the rational cocharacter
+$b^\vee$ commutes with the Weil action, and twisting multiplies
+Frobenius in degree $i$ by $z^i$. On the translate by $|\nu|^s$,
+Frobenius eigenvalues for unitary data have been scaled by $q^{-s}$,
+so for large $s$ all have modulus less than one. The inverse of
+$D_+(z)$ then has an absolutely convergent expansion with only
+nonnegative powers, and $D_0\ne0$.
+
+Consequently the Mellin integral has no $z$-modes below a fixed
+integer, uniformly on that parameter torus. Absolute convergence
+permits Fourier extraction first in $z$, then on the compact torus
+dual to $T(F)/T^c$. This says that on each coset below the bound
+the chosen compact Fourier coefficient of $f$ vanishes. Taking the
+minimum over the finite list of characters and applying finite
+Fourier inversion gives the lower bound on the support. Repeating
+for each generator bounds every $|\beta(x)|_E$. The toric embedding
+over $E$ now gives compact support closure, since $X_\rho(F)$ is
+closed in $X_\rho(E)$.
+
+Fix a unit character of $\OO_E^\times$ and extend it to a unitary
+character $\omega$ of $E^\times$ trivial on a uniformizer.
+In testing $\one_{a=c}(\omega\circ\beta)f$, absorb $\omega\circ\beta$
+into the original datum. The zero-degree inverse factor $D_0$ is
+unchanged. Indeed the morphism $T\to\operatorname{Res}_{E/F}\Gm$
+defined by $\beta$ has dual torus map with cocharacters the conjugates
+of $\beta$. Its image acts trivially on the zero-degree space by
+the first paragraph. Functoriality of the torus correspondence
+therefore leaves the entire Weil representation on that space
+unchanged. The recursive Fourier extraction of Lemma~\ref{lem:cuts}
+applied to the twisted test makes $D_0$ times the cut integral
+Laurent polynomial. Multiplication by the original positive-degree
+factors restores (S2). Uniform smoothness and the analytic estimates
+follow by a smaller compact open level and domination.
+
+On the compact image of the support each locally constant function
+of $\beta(x)$ is its value at zero plus a function on finitely many
+valuation shells. On each such shell use Fourier inversion on a finite
+quotient of $\OO_E^\times$. This proves preservation for all these
+coordinate multipliers, including when $b=0$. Finally the toric
+embedding identifies the compact support closure with a compact
+subset of a finite product of copies of $E$. A finite clopen box
+refinement expresses the restriction of any locally constant function
+as a sum of products of coordinate multipliers. Iteration proves the
+theorem.
+\end{proof}
+
+\section{Scope of the formal verification}\label{sec:lean}
+The accompanying \href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/2b682b04b69ce5f6df0abb5ce4cc1b129dd006b4/problems/bkn-hsu-yao}{Lean sources and replay logs}
+use Lean 4.24.0. The following describes the interface between the
+mathematics and the checked statements. The main formalized calculation
+is in Section~\ref{sec:explicit}.
+
+\subsection{The explicit group test}
+The formal group is
+$\Q_5^\times\times\SL_2(\Q_5)\times\SL_2(\Q_5)$.
+The last block of the coordinate map uses the tensor square as
+explained before \eqref{eq:box}. In the namespace \texttt{BKN.Five}
+the theorem \texttt{circleFails} rules out a common finite Laurent
+polynomial for \eqref{eq:haar} after multiplying by the specified
+inverse factor. It quantifies over all group characters, all unitary
+$Y,Z$ and sufficiently small nonzero $X$ for each such pair.
+It uses additive Haar integration on $\Q_5^2$, with signed torus
+exponents. The finite support argument applies to the entire series.
+
+The theorem \texttt{groupWitness} in \texttt{adic/GroupTest.lean}
+assumes the following data.
+\begin{enumerate}
+\item A closed model over the ambient coordinates with each added
+coordinate satisfying a fixed monic equation with continuous
+coefficients on the base, and a lift of the group coordinate map.
+\item A measurable group multiplication, a left-invariant
+$s$-finite measure $dg$, and a probability measure $dk$ concentrated
+on $K$.
+\item The integration identity \texttt{Iwasawa} for $dg$. For all
+integrable right $K$-invariant functions vanishing on $|z|>1$, it
+gives the iterated sum over $d\ge0$ and $(m,n)\in\Z^2$ of the
+unipotent integrals at the samples in \eqref{eq:haar}, with density
+$5^{2(m+n)}$ before inserting the normalized vector.
+\end{enumerate}
+It produces one compact clopen set in this model, with a locally
+constant compactly supported indicator. For every character the
+restricted indicator fails \texttt{ZetaCondition}, which requires
+absolute integrability on the product of the two measure spaces
+and one common Laurent polynomial for the indicated compact-picture
+integral after multiplication by the specified factor. The passage
+from this integral to the explicit series uses left invariance,
+compact invariance, the character cancellation and the integration
+identity. In particular the input identity is a measure formula
+independent of the choice of character.
+
+Identifying the normalization of the algebraic monoid with a model
+of this kind, instantiating the group measure formula for canonical
+Haar measures, and deriving this test from the representation-theoretic
+definition of (S2) and local class field theory are steps in the
+written proof. They remain outside the checked theorem.
+
+\subsection{The two replays}
+In the core development, \texttt{BKN.Slice.Coeff.preserve} handles
+the finite support argument for height extraction. The theorem
+\texttt{BKN.Jet.Extraction.clear} proves the algebraic clearing
+step of Lemma~\ref{lem:jet} for coefficient lists with the stated
+algebra laws. After shifting the series to vanish through index zero,
+if $P$ clears the tail from $N$ onwards and $D=QP$ coefficientwise,
+then $D$ clears the extracted tail from $N$ plus the length of the
+list for $Q$ onwards. The construction of the algebra from an actual
+Jacquet module remains mathematical input.
+The script \texttt{lean/verify.sh} replays 19 roots and their dependencies,
+526 declarations in all, with no axioms. The Mathlib development
+includes the group theorem and \texttt{BKN.Locality.unitaryTail},
+which checks the Baire uniformity step for functions with Laurent
+coordinate slices. The script \texttt{adic/verify.sh} replays 23 roots,
+35\,620 declarations with dependencies, using exactly
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The dependency revision and hashes are in the logs. The counts
+refer to the selected proofs and their transitive dependencies.
+Neither replay covers the full statements of the two conjectures.
+
+\subsection*{Status of this draft}
+The counterexample concerns the reducible case of the general
+central-twist question. The spherical criterion isolates the role
+of locality in passing to arbitrary compact tests. The proof of
+locality here is conditional on the inputs in Section~\ref{sec:rows}.
+This research draft and its accompanying code were prepared with
+AI assistance and have not undergone external peer review.
+
+\begin{thebibliography}{HKP}
+\raggedright
+\bibitem[BK]{BK}
+R. Bezrukavnikov and D. Kazhdan,
+\emph{Geometry of second adjointness for $p$-adic groups},
+\arx{1112.6340v4}.
+
+\bibitem[BZ]{BZ}
+I. N. Bernstein and A. V. Zelevinsky,
+\emph{Induced representations of reductive $\mathfrak p$-adic groups. I},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{10} (1977), 441--472.
+
+\bibitem[FS]{FS}
+L. Fargues and P. Scholze,
+\emph{Geometrization of the local Langlands correspondence},
+\arx{2102.13459v4}.
+
+\bibitem[HKP]{HKP}
+T. J. Haines, R. E. Kottwitz and A. Prasad,
+\emph{Iwahori--Hecke algebras},
+\arx{math/0309168v3}.
+
+\bibitem[HY]{HY}
+C.-H. Hsu and H. Yao,
+\emph{Schwartz spaces on $L$-monoids: non-Archimedean},
+\arx{2607.28507v2}.
+
+\bibitem[W]{Wang}
+J. Wang,
+\emph{On an invariant bilinear form on the space of automorphic
+forms via asymptotics}, \arx{1609.00400v2}.
+
+\bibitem[Z]{Z}
+A. V. Zelevinsky,
+\emph{Induced representations of reductive $\mathfrak p$-adic groups.
+II. On irreducible representations of $\mathrm{GL}(n)$},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{13} (1980), 165--210.
+\end{thebibliography}
+\end{document}
