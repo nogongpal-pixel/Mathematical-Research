@@ -25,11 +25,13 @@ export LEAN_PATH="$build"
   done
 )
 export LEAN_PATH="$build:$mlpath"
-for file in Imports Haar Obstruction Expansion FiniteShell Unique LaurentBound Laurent Torus Perfect Characters Size MaxEntry Box Integral Witness Generic Unitary; do
+for file in Imports Haar Obstruction Expansion FiniteShell Unique LaurentBound Laurent Torus Perfect Characters Size MaxEntry Box Integral Witness Generic Unitary CircleTest FiniteModel Invariant Principal GroupTest; do
   lean -DwarningAsError=true -o "$build/$file.olean" "$file.lean"
 done
 lean -DwarningAsError=true --run ReplayHaar.lean BKN.Five.integrable BKN.Five.outside BKN.Five.boundaryMass BKN.Five.noFiniteSupport BKN.Five.noLaurent \
   BKN.Five.noTorusTest BKN.Five.sl2CharacterTrivial BKN.Five.cancellation BKN.Five.noCharacter \
   BKN.Five.boxCriterion BKN.Five.integral_eq BKN.Five.signedSum BKN.Five.fails BKN.Five.witness \
-  BKN.Locality.uniformTail BKN.Locality.unitaryTail
+  BKN.Locality.uniformTail BKN.Locality.unitaryTail \
+  BKN.Five.circleFails BKN.Five.finiteModelWitness BKN.Five.box_left BKN.Five.box_right \
+  BKN.Five.unfoldZeta BKN.Five.failsZeta BKN.Five.groupWitness
 sha256sum *.lean lean-toolchain verify.sh ../lean/{Bounds,Euler,Shells,Count}.lean
