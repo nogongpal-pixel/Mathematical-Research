@@ -14,6 +14,8 @@ Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e
 'BKN.Pivot.Difference.pivot' does not depend on any axioms
 'BKN.Slice.Coeff.preserve' does not depend on any axioms
 'BKN.Jet.Extraction.clear' does not depend on any axioms
+'BKN.Strata.Data.assemble' does not depend on any axioms
+checked BKN.Strata.Data.assemble
 checked BKN.Scalars.unitVolume
 checked BKN.Scalars.faceCount
 checked BKN.Scalars.twoRays
@@ -33,14 +35,15 @@ checked BKN.Scalars.obstruction
 checked BKN.Scalars.fibre_eq
 checked BKN.Scalars.face
 checked BKN.Scalars.noTwist
-PASS: 19 roots, 526 declarations including dependencies, 0 axioms
+PASS: 20 roots, 570 declarations including dependencies, 0 axioms
 c8dd9ae8312a02d456745499f62587d17256fefd23087f9df0efc8cb147ee3b5  Bounds.lean
 386d373937545086bd4a8663696570f320e57bb71d2041adc29008f028a155dc  Count.lean
 1d33d941b5c8a7d5b93eb6e1df7f3d5a0a787b57d0224961afb0b5c3a1938403  Euler.lean
 0446ce57483ff7893902460018fa72324dfe5e7eeaf6c93caedb574990eb8f1e  Jet.lean
 778d87b3a355d1fdbef5d71cd26cb1ad477c36f1c54e9ced059e2777325f4cec  Locality.lean
-91bd185a9a30195f4a35311f7d9b61e9db1965a55611fc63efdc321c3d9605c2  Replay.lean
+4186fddd959219e41ca674db7bfa2604e2c178a90d24f87a2a947c001939924f  Replay.lean
 9d7112974bd9f2bd36d0c5fcd2a192f0f86fb487f12e77506686185c9139b3ce  Shells.lean
 315680fa85d2d7208e324829934063e35b84672b8052811b2428ed617265ba95  Slice.lean
+cc12eade58411b5672f20bbd04d41775884144bdc44bad2096fcccbd7daa13b6  Strata.lean
 42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434  lean-toolchain
-f0b2ec763639861214a92279c509ec536be24cef14439a7d37a32f848fbdbf30  verify.sh
+8abcc94d0659b63834c4e558a683f00c422a835d983f87ec9d3f85002b1fb746  verify.sh
