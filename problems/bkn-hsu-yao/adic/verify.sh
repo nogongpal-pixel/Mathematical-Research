@@ -25,7 +25,7 @@ export LEAN_PATH="$build"
   done
 )
 export LEAN_PATH="$build:$mlpath"
-for file in Imports Haar Obstruction Expansion FiniteShell Unique LaurentBound Laurent Torus Perfect Characters Size MaxEntry Box Integral Witness Generic Unitary CircleTest FiniteModel Invariant Principal GroupTest Cosets Rect Decomposition GroupHaar Iwasawa Canonical ScalarTest NormalModel Tate Induced MinimalLevi; do
+for file in Imports Haar Obstruction Expansion FiniteShell Unique LaurentBound Laurent Torus Perfect Characters Size MaxEntry Box Integral Witness Generic Unitary CircleTest FiniteModel Invariant Principal GroupTest Cosets Rect Decomposition GroupHaar Iwasawa Canonical ScalarTest NormalModel Tate Induced MinimalLevi AlgebraPoints Weights CompactPicture Cone Spectral Counterexample DualCone Domain Charts Normalization Symmetric; do
   lean -DwarningAsError=true -o "$build/$file.olean" "$file.lean"
 done
 lean -DwarningAsError=true --run ReplayHaar.lean BKN.Five.integrable BKN.Five.outside BKN.Five.boundaryMass BKN.Five.noFiniteSupport BKN.Five.noLaurent \
@@ -39,5 +39,16 @@ lean -DwarningAsError=true --run ReplayHaar.lean BKN.Five.integrable BKN.Five.ou
   BKN.Five.absolute_of_scalar BKN.Five.scalarFails BKN.Five.normalObstruction \
   BKN.Five.datum_valid BKN.Five.tate_eq BKN.Five.pair_admissible BKN.Five.pair_identity \
   BKN.Five.necessary_scalar BKN.Five.minimalLeviObstruction BKN.Five.noCentralInclusion \
-  BKN.Five.noCentralInclusion_of_tests
+  BKN.Five.noCentralInclusion_of_tests \
+  BKN.Five.normalRing_iff BKN.Five.modelHomeo_eval BKN.Five.algebraObstruction BKN.Five.noAlgebraInclusion \
+  BKN.Five.projectedLocalization BKN.Five.normalLocalization BKN.Five.openEmbedding_group BKN.Five.range_group \
+  BKN.Five.Binary.form_injective BKN.Five.Binary.eigen_eq BKN.Five.Binary.frobenius_action \
+  BKN.Five.Binary.projection_fixed BKN.Five.Binary.matrix_eq_tate \
+  BKN.Five.HY.compact_pair BKN.Five.HY.exists_BK BKN.Five.HY.extend_any \
+  BKN.Five.HY.punctured BKN.Five.HY.regular_expansion BKN.Five.HY.coefficient_eq BKN.Five.HY.specialize \
+  BKN.Five.HY.invariant_iff BKN.Five.HY.euler_const BKN.Five.HY.inverse_eq BKN.Five.HY.borel_implies_minimal \
+  BKN.Five.HY.single_counterexample BKN.Five.HY.no_twist \
+  BKN.Five.HY.dual_iff BKN.Five.HY.cone_eq BKN.Five.HY.no_cone_twist \
+  BKN.Five.regularDomain BKN.Five.regularClosed BKN.Five.normalFraction \
+  BKN.Five.projectedFraction BKN.Five.normalization BKN.Five.HY.block_eq BKN.Five.HY.counterexample
 sha256sum *.lean lean-toolchain verify.sh ../lean/{Bounds,Euler,Shells,Count}.lean
