@@ -44,13 +44,13 @@ private theorem through (comm : ∀ x, s.q (s.a x) = s.a (s.q x)) :
   | 0, _ => rfl
   | n+1, x => (comm _).trans (congrArg s.a (through comm n x))
 
-private theorem firstIter (comm : ∀ x, s.q (s.a x) = s.a (s.q x)) :
+theorem firstIter (comm : ∀ x, s.q (s.a x) = s.a (s.q x)) :
     ∀ d, s.orbit s.first d = iter s.a d (iter s.q d s.one)
   | 0 => rfl
   | n+1 => (congrArg s.first (firstIter comm n)).trans
       (congrArg s.a (s.through comm n _))
 
-private theorem secondIter (comm : ∀ x, s.q (s.a x) = s.a (s.q x)) :
+theorem secondIter (comm : ∀ x, s.q (s.a x) = s.a (s.q x)) :
     ∀ d, s.orbit s.second d = iter s.a d (iter s.q (2*d) s.one)
   | 0 => rfl
   | n+1 => (congrArg s.second (secondIter comm n)).trans

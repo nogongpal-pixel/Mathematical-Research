@@ -10,8 +10,12 @@ Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e
 'BKN.Scalars.ray₂' does not depend on any axioms
 'BKN.Scalars.obstruction' does not depend on any axioms
 'BKN.Scalars.noTwist' does not depend on any axioms
+'BKN.Scalars.twoRays' does not depend on any axioms
 'BKN.Pivot.Difference.pivot' does not depend on any axioms
 'BKN.Slice.Coeff.preserve' does not depend on any axioms
+checked BKN.Scalars.unitVolume
+checked BKN.Scalars.faceCount
+checked BKN.Scalars.twoRays
 checked BKN.Pivot.Difference.pivot
 checked BKN.Slice.Coeff.preserve
 checked BKN.Bounds.support
@@ -27,12 +31,13 @@ checked BKN.Scalars.obstruction
 checked BKN.Scalars.fibre_eq
 checked BKN.Scalars.face
 checked BKN.Scalars.noTwist
-PASS: 15 roots, 441 declarations including dependencies, 0 axioms
+PASS: 18 roots, 480 declarations including dependencies, 0 axioms
 c8dd9ae8312a02d456745499f62587d17256fefd23087f9df0efc8cb147ee3b5  Bounds.lean
+386d373937545086bd4a8663696570f320e57bb71d2041adc29008f028a155dc  Count.lean
 1d33d941b5c8a7d5b93eb6e1df7f3d5a0a787b57d0224961afb0b5c3a1938403  Euler.lean
 778d87b3a355d1fdbef5d71cd26cb1ad477c36f1c54e9ced059e2777325f4cec  Locality.lean
-90a7a3954eae5b86614f183f80f72cec5eb1641a9cc0e17376b29210c7365330  Replay.lean
-393aefe41c3bc6f697dc2f877268437397a0001df997cc93f592269d98746cf2  Shells.lean
+0e4baa38894434b1235a4c24f4dc5097d22e51b73afa7ff8e9ed5ed6e85ec15c  Replay.lean
+9d7112974bd9f2bd36d0c5fcd2a192f0f86fb487f12e77506686185c9139b3ce  Shells.lean
 315680fa85d2d7208e324829934063e35b84672b8052811b2428ed617265ba95  Slice.lean
 42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434  lean-toolchain
-77372119a2cba08065af84c009de09c06fb337cb44941645bcb31e73f72a26b5  verify.sh
+c073744b27d686b824d6900df154fd4479319d6ab12a38b7866e61823e737259  verify.sh

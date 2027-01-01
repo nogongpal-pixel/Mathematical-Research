@@ -101,3 +101,20 @@ $$
 A Laurent polynomial has finite support. Comparison is legitimate by uniqueness of Laurent series in the convergence region above, or by first comparing powers of $X$ and then finite Laurent polynomials in $Y,Z$. Both sequences would have to vanish eventually. Since $a\ne0$, this requires $aq=aq^2=1$, impossible for $q=5$.
 
 This contradicts (S2) for every twist. The calculation uses the minimal torus component alone and is independent of any choices of local parameters for the nonsplit or nonabelian cases. It gives a mathematical counterexample to the general inclusion with reducible $\rho$ under the specified spectral definition. The proof above is a written argument. Any machine-checked components have their own scope.
+
+## Exact array used in the replay
+
+The coefficient calculation can be made uniform even for negative diagonal exponents. For $m\in\mathbb Z$ write $M=|m|$ and substitute $x=\varpi^{m-M}x'$ in the first unipotent integral. Then
+$$
+ \|U(x)D(\varpi^m)\|_{\max}=q^M\max(1,|x'|),\qquad q^m\,dx=q^M\,dx'.
+$$
+Use $N=|n|$ and the same substitution in the second integral. Group each variable by its pole order truncated at zero, using the whole unit ball at order zero. Its mass is $w_0=1$ and $w_r=q^r-q^{r-1}$ for $r>0$. Thus
+$$
+ [X^dY^mZ^n]I
+ =a^d q^{M+N}
+ \sum_{x=0}^{d}\sum_{y=0}^{2d}
+ w_x w_y\,1_{\{2(M+x)+(N+y)\le 2d\}}.
+$$
+The indicated upper bounds lose no terms. In particular this formula only uses nonnegative powers of $q$.
+
+The array in [Count.lean](lean/Count.lean) uses indices $(d,k,l)=(d,d-m,2d-n)$, all nonnegative on the support. Exponents outside the reindexed orthant contribute zero, and every monomial of the Euler polynomial preserves the orthant. The two absolute values are distances from $k$ to $d$ and $l$ to $2d$. The operations in the file are instantiated on paper by complex addition and subtraction, $q(x)=5x$ and $a(x)=\theta(5)x$. In particular they commute as required by the separate hypothesis and satisfy both structures, including injectivity and $q(1)\ne1$. The theorem `BKN.Scalars.twoRays` proves for this explicit double sum that neither it nor its product with the eight Euler factors has bounded $d$-degree. It has no hypotheses about the values on either ray. The compact model, Haar change of variables, complex specialization, Laurent expansion of the integral and implication from (S2) remain external to the kernel proof.
