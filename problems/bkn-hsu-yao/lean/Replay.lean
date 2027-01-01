@@ -21,7 +21,7 @@ def main (args : List String) : IO Unit := do
   initSearchPath (← findSysroot)
   let roots := args.map String.toName
   if roots.isEmpty then throw <| IO.userError "No theorem selected"
-  let env ← importModules #[{module := `Count}, {module := `Locality}, {module := `Slice}] {} 0
+  let env ← importModules #[{module := `Count}, {module := `Locality}, {module := `Slice}, {module := `Jet}] {} 0
   let (_, cs) ← (roots.forM (visit env)).run {}
   let replayed ← Environment.replay cs (← mkEmptyEnvironment 0)
   for (n, _) in cs do
