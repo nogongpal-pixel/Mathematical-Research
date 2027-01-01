@@ -34,6 +34,30 @@ mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
 'BKN.Five.box_right' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BKN.Five.failsZeta' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BKN.Five.groupWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.chart_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.rectMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.sample_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.kOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.kCompact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.groupMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.groupLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.groupSFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.iwasawa_of_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.haarIwasawa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.haarFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.haarWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.absolute_of_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.scalarFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.normalObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.datum_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.tate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.pair_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.pair_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.necessary_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.minimalLeviObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.noCentralInclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.noCentralInclusion_of_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
 checked BKN.Five.integrable
 checked BKN.Five.outside
 checked BKN.Five.boundaryMass
@@ -57,33 +81,63 @@ checked BKN.Five.box_right
 checked BKN.Five.unfoldZeta
 checked BKN.Five.failsZeta
 checked BKN.Five.groupWitness
-PASS: 23 roots, 35620 declarations including dependencies, axioms [propext, Classical.choice, Quot.sound]
+checked BKN.Five.decomp
+checked BKN.Five.sample_equiv
+checked BKN.Five.rectMass
+checked BKN.Five.chart_integral
+checked BKN.Five.iwasawa_of_mass
+checked BKN.Five.haarIwasawa
+checked BKN.Five.haarFails
+checked BKN.Five.haarWitness
+checked BKN.Five.absolute_of_scalar
+checked BKN.Five.scalarFails
+checked BKN.Five.normalObstruction
+checked BKN.Five.datum_valid
+checked BKN.Five.tate_eq
+checked BKN.Five.pair_admissible
+checked BKN.Five.pair_identity
+checked BKN.Five.necessary_scalar
+checked BKN.Five.minimalLeviObstruction
+checked BKN.Five.noCentralInclusion
+checked BKN.Five.noCentralInclusion_of_tests
+PASS: 42 roots, 36542 declarations including dependencies, axioms [propext, Classical.choice, Quot.sound]
 310e34750d1d17aa43b5d71edc5ed7fd6b761f85f0a8836861699ce6fd00e542  Box.lean
+fdf2a001acb8ebd6a7830cbe3e8cb6de493cbd6cf60406dbdd0ee52cf59bb243  Canonical.lean
 63fc839ba3bf76ab6b705159e9bef4930ff377bba2b25625198cd3d8f55bbd75  Characters.lean
 7150a75a1075f9ad323dd621501dfabc098c6dc163376f5693856501edf1032f  CircleTest.lean
+1bceb5b377e2385ba55caaa49ab5cfc9e49ddf591aa64a894c6509fc660b51c9  Cosets.lean
+7eb41eceabec9ea591106801ba6e1687de36e3e5c9b325bbd91814766f020d4a  Decomposition.lean
 961c6459b473510651918648eb02da36fab1c04566bc906ee3e30ce497eb19f7  Expansion.lean
 c580da8ce8efd2616c7f40205c3cb20f08bbddc4708f22c0900bedf216203401  FiniteModel.lean
 a1aafc092e7356c0626447494acce67e9e3ec26ff3f52f77bb257a8b08c620e3  FiniteShell.lean
 72d0d8f1ec6d78abfebf50800bd1bf5d093d8d2b4e530ab1f1c3588bc85ec6d0  Generic.lean
+db4986ca86496ec33c4ba1b09577c8ef47d3a53223a17d294c2141c4349f5da3  GroupHaar.lean
 0da3acad2ac90a723ceb18678774fa51b32681c076055e48fc783152aaa0da0b  GroupTest.lean
 4d380dc7bd40207c6dc44bd3ccf5400b747a88f1772efd1a13b610a31ead2be1  Haar.lean
 669daf8b265411b593c77ace27f56aef13c562817513c205906fc435b695d288  Imports.lean
+9af153c40e04e1fadd713413de713961428e0f256ce8ff53a3ac42201acb6829  Induced.lean
 4dfe8f0227b136d4b44c4b1644629567c8f5f966646c583277a5f66b2b1e2e1a  Integral.lean
 64e5bd205748bebd29922c21fcb36373e5b37349ddef491d977e1500eee7acbd  Invariant.lean
+863d0e4f77c49db065980718c9db99ecf903d8397465b6aa4c7c930d6a3818dc  Iwasawa.lean
 90dc60d68a42b5cfea1e1b644d2ee071eee03e4651b3f9bf6563aadcd330b022  Laurent.lean
 3f4395c48c4167924bbbaff6ae4d9f4ca42f8d6ab83ab0f6e8b2e5fa64ad1f08  LaurentBound.lean
 d2b514c20e73fb935fe2c7662fe0fc8f8ec205abb9cab92db9b3bda5b8909a7f  MaxEntry.lean
+7cc47a3d1898b3e7cfc5e721a1eae2960fb498a8d8e17f88dd948c3bf890e493  MinimalLevi.lean
+348cbb2ceab9560f316cb21f281ea4fa690e7a12a00911cb5738227389074ba3  NormalModel.lean
 a459ad62ad99832790f8d4d9dc9a62ba7d34584812718a315728e4f49e6ed635  Obstruction.lean
 12ace9fb53c2c8a0bb68676d3706129777368a2381f8128434f8a90d38ae1ceb  Perfect.lean
 42dca2929d7c03b23cc954d0a7de091e6f32f5a48894b0e58fe32866d698e8d9  Principal.lean
-7385edef9618c150930b896cfd680a9096d647cb66f0afe468326270226d8674  ReplayHaar.lean
+bccea820e1ec0b5b6eafb37c6bdb430e1ee75beef79a02a64827127de7f22d17  Rect.lean
+c58cd52b46550a92a65170fefcbaa4c47e686f9dcf14975b3b6a0bc282a289a2  ReplayHaar.lean
+a40ea33098b7f5a310eb4f62d4da4d93a693c72663e1751acf1ddf000c800066  ScalarTest.lean
 264fdb3dc7d034a3d74dd214c99dcdc08c92d6fd094e2a36e87d23dd7570b164  Size.lean
+bac7a87c3b748fdbfa370920fcf6182bf4763b33f4f0d52c7fdcb5cd439270c6  Tate.lean
 fe2f7bbe7c33b42ec0db1f8dac002e3a1f0c10c50a2f6b1369926b0f8481dcb8  Torus.lean
 688e3d0c166902b0d73f537115e0af14acb5db03086084cbafcae6fe600b30d0  Unique.lean
 a61d9c286901af2d8fa809ca440b9b91e0659c1908325df35b7c07429a5e8873  Unitary.lean
 401132899815619425605d50ce0a5042ea8997d356ac98f670bee071da9fdc3d  Witness.lean
 42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434  lean-toolchain
-5087caf807ac90548e77f6601460c9ad5a0c3cc30e90719c0588b02c9c3d00b0  verify.sh
+6ad0edf5ef44faeb5a3a8678f947f5af7059526993ad4b5e0846d1680d42b916  verify.sh
 c8dd9ae8312a02d456745499f62587d17256fefd23087f9df0efc8cb147ee3b5  ../lean/Bounds.lean
 1d33d941b5c8a7d5b93eb6e1df7f3d5a0a787b57d0224961afb0b5c3a1938403  ../lean/Euler.lean
 9d7112974bd9f2bd36d0c5fcd2a192f0f86fb487f12e77506686185c9139b3ce  ../lean/Shells.lean
