@@ -18,6 +18,18 @@ Lean에서 1.6의 다섯 최고 가중치 표현으로 만든 행렬 모노이�
 
 [논문 8.12절](paper/central-twists.pdf#page=30)의 Lean 검증은 프로베니우스 원소의 구성, 세 근의 순열 작용, 기약성, 관성군 고정공간, 실제 곱셈 하르 적분을 포함한다. 바일군은 5와 서로소인 차수의 단위근에 대한 작용으로 정의했다. 일반적인 국소 유체론을 구성하지 않고 모든 바일 지표를 한꺼번에 다룬다.
 
+### 같은 공간에서 확인한 두 추측의 결론
+
+[정리 S.1](paper/central-twists.pdf#page=125)의 일차원 판정에서 $\omega$는 단위군 문자를 균등화원에서 1이 되게 연장한 것이고 $D_\omega$는 해당 역국소인자이다. 매끄러운 꼬임 $\theta$가 모든 시험함수에 대해 통하려면 다음 조건이 필요충분하다.
+
+$$D_{(\theta|_{\mathcal O^\times})^{-1}}\big(\theta(\varpi)^{-1}\big)=0.$$
+
+역국소인자 하나라도 비상수이면 가능한 꼬임이 있다. 가능한 꼬임이 유일하려면 비상수인 역국소인자를 갖는 문자가 하나이고 그 다항식의 서로 다른 근도 하나여야 한다. [명제 S.3](paper/central-twists.pdf#page=127)에서 근의 중복도는 콤팩트 지지 함수로 나눈 공간의 조르당 블록 크기로 나타난다.
+
+[따름정리 S.2](paper/central-twists.pdf#page=126)에서 위 삼차 확장으로 만든 공간은 정확히 $C_c^\infty(\mathbb Q_5^\times)$이다. 1.5는 성립하고 1.6은 실패한다. 매끄러운 꼬임에 대해서는 시험함수의 원점에서의 값이 0인지가 그 함수의 포함 여부를 결정한다.
+
+Lean은 $\mathbb Q_5$에서 실제 하르 적분과 모든 단위적 문자, 모든 스칼라 행렬계수, 복소수 변수의 Laurent 다항식 조건, 단위군 평행이동이 생성하는 공간의 유한 차원성, 로그 높이의 모든 차수에 대한 감소 조건을 사용한다. [LineFamilies](adic/LineFamilies.lean)와 [FullCubic](adic/FullCubic.lean)에서 정리 S.1의 국소성, 주어진 꼬임의 판정, 꼬임 존재 조건 및 따름정리 S.2를 검증했다. 서로 다른 꼬임의 수와 명제 S.3은 서면 증명이다.
+
 ## 1.5를 이해하기 위한 핵심 결과
 
 주어진 함수의 지지집합이 모노이드의 경계에 닿을 수 있다. 경계에서 국소상수 함수를 곱한 뒤에도 원래 역국소인자 하나로 모든 제타 적분의 극을 소거할 수 있는지가 문제다.
@@ -101,7 +113,7 @@ $$5a=1,\qquad 25a=1.$$
 
 | 원고 | 증명한 범위 | 필요한 입력 또는 한계 |
 | --- | --- | --- |
-| [부록 D, 45쪽](paper/central-twists.pdf#page=45) | 정리 D.1은 멱영 궤도 위 핵의 그래프를 이용해 분모를 한 궤도씩 제거한다. | 따름정리 D.4로 실제 표현에 적용하려면 §D.5의 세 가지 비교가 필요하다. 모든 블록에서 이 비교를 증명하지는 못했다. |
+| [부록 D, 46쪽](paper/central-twists.pdf#page=46) | 정리 D.1은 멱영 궤도 위 핵의 그래프를 이용해 분모를 한 궤도씩 제거한다. | 따름정리 D.4로 실제 표현에 적용하려면 §D.5의 세 가지 비교가 필요하다. 모든 블록에서 이 비교를 증명하지는 못했다. |
 | [부록 E와 보충 원고](Bernstein.md) | 베른슈타인 중심의 점화식으로 원래 국소체 위에서 (A)의 깊은 영역 일치와 지지집합 경계를 보인다. 상대 랭크에 제한이 없다. | 호환되는 카르탕 분해, 베른슈타인 중심 정리, 완만한 표현을 통한 플랑슈렐 단사성을 쓴다. |
 | [부록 F와 보충 원고](CorankTwo.md) | 분할군에서 초첨점 지지의 상대 여차원이 2인 경우를 다룬다. 길이 2의 비분해 확장에서 생기는 추가 극을 1차 미분으로 계산한다. | 무한소 바일 매개변수와 초첨점 지지의 호환성을 쓴다. |
 | [부록 G와 보충 원고](Classical.md) | 분할 심플렉틱군과 홀수 차원 특수직교군에 등급 토러스를 붙인 경우에 여차원이 임의로 큰 예를 다룬다. | 아토베의 자케 모듈 공식, 매개변수 배정, 성분군 부호 조건 (C) 또는 (C′)을 사용한다. |
@@ -163,7 +175,7 @@ git clone --depth 1 --branch v4.24.0 https://github.com/leanprover-community/mat
 bash adic/verify.sh mathlib4
 ```
 
-[검증 로그](adic/verification.txt)에는 정리 260개와 그 의존성을 합친 선언 59,822개가 있다. [검사기](adic/ReplayHaar.lean)가 허용하는 공리는 `propext`, `Classical.choice`, `Quot.sound`뿐이다.
+[검증 로그](adic/verification.txt)에는 정리 298개와 그 의존성을 합친 선언 64,058개가 있다. [검사기](adic/ReplayHaar.lean)가 허용하는 공리는 `propext`, `Classical.choice`, `Quot.sound`뿐이다.
 
 **정규화에 관한 정리**는 [Symmetric.lean](adic/Symmetric.lean)의 `BKN.Five.HY.counterexample`이다. 다섯 블록의 좌표환과 쌍대 원뿔로부터 만든 좌표환의 일치, 분수체와 정규화, 군의 열린 매장, 모든 꼬임에 대한 포함 관계의 실패를 하나의 정리로 검증한다. [Counterexample.lean](adic/Counterexample.lean)의 `single_counterexample`은 모든 꼬임에 공통으로 쓰이는 한 지시함수를 지정한다.
 
@@ -186,5 +198,8 @@ bash adic/verify.sh mathlib4
 
 17. [LocalFrobenius](adic/LocalFrobenius.lean), [CubicWeil](adic/CubicWeil.lean), [StandardCubic](adic/StandardCubic.lean), [RankOneTest](adic/RankOneTest.lean)의 정리 `BKN.Five.Local.Standard.disc_fails`는 모든 바일 지표 배정과 모든 꼬임에 대해 지정한 지시함수가 실패함을 증명한다.
 18. [PoleFilters](lean/PoleFilters.lean)는 공리를 쓰지 않는 일차 인자 계산이다. [RowCriterion](adic/RowCriterion.lean)의 `BKN.Poles.Rows.iff_tests`는 복소수 위의 정리 R.1이다.
+
+19. [LaurentModes](adic/LaurentModes.lean), [UnitQuotient](adic/UnitQuotient.lean), [LineShell](adic/LineShell.lean)은 양방향 급수의 계수를 복원하고, 유한 푸리에 역변환으로 지지집합을 제어한다. [LineRegular](adic/LineRegular.lean), [LineSpace](adic/LineSpace.lean), [LineGrowth](adic/LineGrowth.lean)은 콤팩트 지지 함수의 포함, 국소성, 충분히 큰 꼬임에서의 급감소를 증명한다.
+20. [LineDisc](adic/LineDisc.lean), [LineFamilies](adic/LineFamilies.lean)의 `full_locality`, `full_twist`, `full_exists`는 모든 행렬계수로 검사한 결과이다. [FullCubic](adic/FullCubic.lean)의 `BKN.Five.Local.Standard.verdict`는 삼차 확장에서 나온 하나의 공간에 대해 두 결론을 묶는다.
 
 **남은 형식화**에는 일반 대수군과 이 행렬군의 식별, 원문의 스킴 구성과 이 구체적인 정규 모노이드의 식별, 국소 유체론의 상호법칙 자체, 1.5의 기하학과 표현론 논증이 있다. 보렐 이외의 검사들은 임의의 추가 자료로 양화했다. 모든 군에 대한 국소 랭글랜즈 대응이나 유리형 연속 이론 전체는 형식화하지 않았다. [검토 기록](Review.md)에 세부 사항을 표시했다.

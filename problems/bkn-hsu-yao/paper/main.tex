@@ -69,8 +69,8 @@ for every character. A second example uses an irreducible
 two-dimensional $L$-representation of $\Gm$ with finite
 Weil image. We characterize the permitted twists for every
 torus. Lean~4 verifies explicit obstructions, a criterion for
-sequences of finite dimensional span and a conditional locality
-criterion.
+sequences of finite dimensional span, a conditional locality
+criterion and the full integral tests on the affine line over $\Q_5$.
 \end{abstract}
 \maketitle
 
@@ -206,7 +206,9 @@ additional bracket condition.
 Appendix~\ref{app:rays} treats central twists with bounded
 Weil action. Appendix~\ref{app:individual} gives an exact test
 by individual poles and a compact group example explaining why
-product compatibility matters.
+product compatibility matters. Appendix~\ref{app:line}
+determines the quotient by compact tests on the affine line
+and the exact number of possible twists there.
 These alternative comparisons give information on individual
 constituents and extensions. Their additional block hypotheses
 are not used in Theorem~\ref{thm:local-intro}.
@@ -1761,7 +1763,7 @@ theorem.
 \end{proof}
 
 \section{Scope of the formal verification}\label{sec:lean}
-The accompanying \href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/fd83b0e8d2aa251af1771d35b964304275ee55cc/problems/bkn-hsu-yao}{Lean sources and replay logs}
+The accompanying \href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/c3ac23d086f57337cf682357658e4c2fccdd0c3e/problems/bkn-hsu-yao}{Lean sources and replay logs}
 use Lean 4.24.0. The following describes the interface between the
 mathematics and the checked statements. The main formalized calculation
 is in Section~\ref{sec:explicit}.
@@ -2433,8 +2435,53 @@ characters to the unitary representatives is arbitrary, since
 any formal assumption about which characters class field
 theory selects. The identification of the cyclotomic model
 of the Weil group, the toric monoid and the passage from the
-general definition of \cite[\S4.3]{HY} to these required tests
-are mathematical identifications outside Lean.
+general reductive terminology of \cite[\S4.3]{HY} to
+one-dimensional coefficients are mathematical identifications
+outside Lean.
+
+The calculation in Appendix~\ref{app:line} is verified over
+$\Q_5$ in nine further files. In the namespace
+\texttt{BKN.Five.Line}, \texttt{FullSpace} uses smooth unitary
+characters, all scalar matrix coefficients, absolute integrability,
+an explicit finite sum of integral powers on a punctured
+neighborhood of zero and the bounds \eqref{eq:line-growth}.
+The separate unit finiteness requirement is the existence of a
+finite dimensional subspace containing all unit translates.
+The theorem \texttt{full\_iff} in \texttt{LineFamilies.lean}
+performs the change of unramified parameter, including both
+passages between finite Laurent sums and shifted polynomials.
+
+In \texttt{UnitQuotient.lean}, \texttt{uniform\_iff} gives the
+equivalence with a common open stabilizer. The files
+\texttt{LaurentModes.lean} and \texttt{LineShell.lean} prove
+the two support bounds by circle integration and finite Fourier
+inversion. The latter uses all characters of the quotient by the
+stabilizer of the angular translations. A function on the quotient
+supported at one point detects the value of the original function
+on the corresponding compact open subset of a shell, whose Haar
+volume is positive. The files \texttt{LineRegular.lean} and
+\texttt{LineSpace.lean} prove compact inclusion, linearity and
+locality. The file \texttt{LineGrowth.lean} proves automatic rapid
+decay. In \texttt{LineDisc.lean} the geometric integral is
+absolutely convergent on the indicated disc. The proof of the
+divisibility test treats every character, including the
+nonmatching ones. In the full formulation the roots
+\texttt{full\_locality}, \texttt{full\_twist} and
+\texttt{full\_exists} give locality, the test for a fixed character
+and the positive degree criterion, respectively. The count of
+distinct twists and Proposition~\ref{prop:linequot} are written
+arguments.
+
+Finally \texttt{FullCubic.lean} applies these results to the actual
+inverse determinants. The roots \texttt{classification},
+\texttt{affine\_test} and \texttt{verdict} in
+\texttt{BKN.Five.Local.Standard} prove the assertions of
+Corollary~\ref{cor:linecubic} for the explicit rank-one definitions.
+In particular the two conclusions about the same space use the
+same measure and the same assignment of Weil characters. The
+identification of the cyclotomic model, the torus duality and
+the specialization of the general reductive terminology to
+these rank-one objects are external to the formalization.
 
 \subsection{One pole at a time}
 In \texttt{lean/PoleFilters.lean} the zero-axiom calculation uses
@@ -2541,8 +2588,8 @@ The script \texttt{lean/verify.sh} replays 78 roots and their dependencies,
 1\,538 declarations in all, with no axioms. The Mathlib development
 includes the group theorem and \texttt{BKN.Locality.unitaryTail},
 which checks the Baire uniformity step for functions with Laurent
-coordinate slices. The script \texttt{adic/verify.sh} replays 260 roots,
-59\,822 declarations with dependencies, using exactly
+coordinate slices. The script \texttt{adic/verify.sh} replays 298 roots,
+64\,058 declarations with dependencies, using exactly
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The dependency revision and hashes are in the logs. The counts
 refer to the selected proofs and their transitive dependencies.
@@ -9799,6 +9846,201 @@ polynomial. With the usual product assignment the inverse
 polynomials are independent of $\beta$ and locality holds by
 Proposition~\ref{prop:compact}.
 \end{proof}
+
+
+\section{The space on the affine line}\label{app:line}
+
+Here is a direct description of the entire space in the setting
+of Theorem~\ref{thm:cubic}, allowing arbitrary inverse polynomials.
+It also records exactly where multiplicities matter. Let $F$ be
+any nonarchimedean local field. Put $U=\OO^\times$ and normalize
+$d^\times z$ to give $U$ volume one. Write $\widehat U$ for the
+smooth characters of $U$, continued to $F^\times$ by setting their
+value on $\vp$ equal to one. These characters are unitary. For every
+smooth unitary character $\eta$ of $F^\times$ let $D_\eta\in\C[X]$,
+subject only to
+\[
+   D_\omega(0)\ne0\quad(\omega\in\widehat U),\qquad
+   D_\eta(X)=D_{\eta^\circ}(\eta(\vp)X),\qquad
+   \eta^\circ(z)=\eta(z\vp^{-v(z)}).
+\]
+For a function $f$ on $F^\times$ put
+\[
+  I_\eta(f,X)=\int_{F^\times} f(z)\eta(z)X^{v(z)}\,d^\times z .
+\]
+Use $R=\C[X,X^{-1}]$. Let $\mathcal S_D$ be the space with
+the requirements of \cite[\S\S2.6, 4.2--4.3]{HY} for $\nu=\mathrm{id}$
+and inverse polynomials $D_\eta$. Explicitly $f$ is locally constant,
+its translates by $U$ span a finite dimensional space, and for
+every $\eta$ and every scalar coefficient $c$ the integral for
+$c f$ is absolutely convergent on a punctured disc about zero,
+where $D_\eta I_\eta(c f,X)$ agrees with an element of $R$. Finally
+for all sufficiently large real $r$ one requires
+\begin{equation}\label{eq:line-growth}
+ \sup_z |f(z)|\,|z|^r
+   \big(1+\log\max(|z|,|z|^{-1})\big)^k<\infty
+                    \qquad(k\in\Z_{\ge0}).
+\end{equation}
+Indeed a tempered irreducible is a unitary character, a matrix
+coefficient is a scalar multiple of that character, and $\Xi=1$.
+The two-sided unit translations give exactly the one-sided ones.
+The real part of the unramified parameter runs along a line,
+with $|X|=q^{-r}$. A positive cone contains a tail of that line,
+and any such open tail is a positive cone. One can use the disc
+for $c=1$ for all $c$. A Laurent identity there supplies the
+meromorphic continuation by division by $D_\eta$.
+
+\begin{theorem}\label{thm:line}
+The space $\mathcal S_D$ admits the following description.
+\begin{enumerate}
+\item It suffices to have a common open unit stabilizer and
+the integral conditions at $\omega\in\widehat U$, $c=1$. In
+particular \eqref{eq:line-growth} follows from those conditions.
+\item For $f\in\mathcal S_D$ and $h\in C^\infty(F)$ one has
+$(h-h(0))f\in\cc(F^\times)$. Thus $\mathcal S_D$ is local.
+If all $D_\omega=1$, then $\mathcal S_D=\cc(F^\times)$.
+\item For any group character $\theta:F^\times\to\C^\times$,
+\[
+ \theta\,\cc(F)|_{F^\times}\subseteq\mathcal S_D
+ \quad\Longleftrightarrow\quad
+ \theta\one_\OO|_{F^\times}\in\mathcal S_D
+ \quad\Longleftrightarrow\quad
+ \theta\text{ is smooth and }
+ D_{\omega_\theta}\big(\theta(\vp)^{-1}\big)=0,
+\]
+where for smooth $\theta$ one puts
+$\omega_\theta=(\theta|_U)^{-1}$ with the above continuation.
+Such a twist exists precisely when some $D_\omega$ has positive
+degree. In this case it is unique precisely when there is just one
+such $\omega$ and its polynomial has just one distinct root.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Given local constancy and a finite dimensional translation span,
+choose finitely many evaluation points separating that span. A
+neighborhood of the identity fixes the values of $f$ at these
+points, so fixes $f$. Conversely an open unit stabilizer gives
+local constancy and finite translation orbit by compactness.
+The change of parameter $X\mapsto\eta(\vp)X$ takes the normalized
+test to the general one. For each $\omega$ the regularity requirement
+is equivalent to the existence of $N\ge0$ and $P\in\C[X]$ with
+\[
+                X^N D_\omega(X) I_\omega(f,X)=P(X)
+\]
+on a punctured disc.
+
+Write $c_n=\int_{v(z)=n} f(z)\omega(z)\,d^\times z$.
+Absolute convergence gives the bilateral expansion
+$I_\omega(f,X)=\sum_{n\in\Z}c_n X^n$. On a sufficiently small circle
+$X=ru$ about zero, integration of
+$X^{-j-N}P(X)/D_\omega(X)$ against probability measure on $|u|=1$
+gives $c_j$. The series on the circle is absolutely and uniformly
+convergent. If $j<-N$, the integrand tends uniformly to zero
+as $r$ tends to zero. Hence $c_j=0$. If $D_\omega=1$, orthogonality
+also gives $c_j=0$ for $j+N>\deg P$. All the angular functions
+$u\mapsto f(\vp^n u)$ factor through a single finite quotient
+of $U$. Its characters give a finite set of tests detecting
+each angular function by Fourier inversion. Thus $v$ is bounded
+below on the support of $f$, and also bounded above there if
+all the inverse polynomials are one.
+
+Take $b>0$ in the disc of convergence for the trivial test.
+On any translate of a common open unit stabilizer $J$ the
+absolute integrand is constant. Consequently
+\[
+       |f(z)|b^{v(z)}\le
+       \vol(J)^{-1}\int_{F^\times}|f(y)|b^{v(y)}\,d^\times y .
+\]
+For $q^{-r}<b$ and $n=v(z)\ge0$ the remaining bound in
+\eqref{eq:line-growth} is a constant times
+$(q^{-r}/b)^n(1+n\log q)^k$. This is bounded for every $k$.
+Only finitely many negative $n$ need be considered.
+
+Every locally constant compact test on $F^\times$ has a common
+open unit stabilizer and Laurent integrals by finite shell
+decomposition. It thus belongs to $\mathcal S_D$. For $v(z)$
+large one has $h(z)=h(0)$. The lower support bound now proves
+the compactness assertion in (2), which gives locality by
+linearity. The upper bound gives the last assertion of (2).
+
+If the disc test belongs to the space, local constancy at one
+forces $\theta$ to be smooth. For smooth $\theta$ and
+$a=\theta(\vp)$, every normalized integral of this test converges
+absolutely for $|aX|<1$. Translation by a unit forces the integral
+to vanish unless $\omega=\omega_\theta$. For that character the
+value is $(1-aX)^{-1}$. Clearing is equivalent to the stated root
+condition. For a general $g\in\cc(F)$ the difference
+$g-g(0)\one_\OO$ vanishes near zero, so its twisted restriction is
+a compact test on $F^\times$. Finally the twists in (3) are in
+bijection with pairs $(\omega,b)$ where $D_\omega(b)=0$. Every root
+is nonzero, and the inverse map is
+$\theta(z)=(\omega(z)b^{v(z)})^{-1}$. This proves both assertions
+about the number of twists.
+\end{proof}
+
+\begin{corollary}\label{cor:linecubic}
+For the representation of Theorem~\ref{thm:cubic},
+$\Sch(\Gm)=\cc(\Q_5^\times)$. For every smooth character
+$\theta$ and every $g\in\cc(\Q_5)$,
+\[
+             \theta g|_{\Q_5^\times}\in\Sch(\Gm)
+                        \quad\Longleftrightarrow\quad g(0)=0.
+\]
+In particular this same example satisfies Conjecture~1.5 and
+violates Conjecture~1.6.
+\end{corollary}
+\begin{proof}
+Use \eqref{eq:cubicEuler} and Theorem~\ref{thm:line}(2).
+A nonzero value at zero gives a nonzero twisted restriction
+on every shell of sufficiently large valuation.
+\end{proof}
+
+\subsection{Multiplicity and translation on the quotient}
+
+Let $X$ act on functions by $Tf(z)=f(\vp^{-1}z)$. Then
+$I_\omega(Tf,X)=X I_\omega(f,X)$ for $\omega\in\widehat U$.
+
+\begin{proposition}\label{prop:linequot}
+The map
+\[
+ \mathcal S_D/\cc(F^\times)\longrightarrow
+       \bigoplus_{\omega\in\widehat U} R/(D_\omega),\qquad
+ f\longmapsto \big(D_\omega I_\omega(f,X)\bmod D_\omega\big)_\omega
+\]
+is an isomorphism of $R$-modules. A zero $b$ of multiplicity
+$m$ contributes a single Jordan block of size $m$ with eigenvalue
+$b$. In particular, the admissible twisted disc tests span the
+sum of the eigenspaces on this quotient.
+\end{proposition}
+\begin{proof}
+The common unit stabilizer implies finite angular support.
+An element in the kernel has Laurent integral at every character,
+hence compact support by Theorem~\ref{thm:line} for the constant
+family one. For surjectivity take a Laurent representative $P$
+in a single component. Expand $P/D_\omega=\sum_n c_n X^n$ at zero
+and set $f(\vp^n u)=c_n\omega(u)^{-1}$. The expansion has only
+finitely many negative terms and converges absolutely on a
+punctured disc. Unit orthogonality and part (1) of the theorem
+give the required preimage. The Chinese remainder theorem gives
+the Jordan blocks. On the summand indexed by $(\omega,b)$ the
+twisted disc from the proof above has numerator
+$D_\omega/(1-X/b)$. It generates the one-dimensional eigenspace
+there and vanishes in the other summands.
+\end{proof}
+
+For $\rho(z,w)=z\sigma(w)$ with $\sigma$ a bounded Weil
+representation, the blocks have an immediate interpretation.
+Decompose $\sigma$ into irreducibles using compactness of the
+closure of its image. A twisted irreducible with nonzero inertia
+invariants is trivial on inertia by normality. It therefore
+factors through the cyclic group $W_F/I_F$ and has dimension
+one. By class field theory the distinct lines occurring as
+characters in $\sigma$ give precisely the twists in
+Theorem~\ref{thm:line}(3), and each character contributes a block
+of size equal to its multiplicity. In particular the dimension of
+the quotient is the total multiplicity of one-dimensional
+constituents. Higher dimensional irreducibles make no contribution.
 
 
 \begin{thebibliography}{DvHKZ}
