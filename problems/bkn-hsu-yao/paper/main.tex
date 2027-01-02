@@ -60,11 +60,13 @@ parabolic asymptotics by a Bernstein center recurrence. We deduce
 a support bound and a criterion on central slices. We reduce
 locality to discrete pairings under explicit hypotheses and treat
 supports of corank at most two and classical families of unbounded
-corank. A transfer theorem on nilpotent cones gives a second criterion.
-Together the results cover split semisimple rank at most three under
-stated spectral and geometric assumptions. Lean~4 checks the explicit
-normalization, Borel obstruction with Haar integration, selected
-locality lemmas and exceptional root counts.
+corank. We characterize residual locality with a hypothesis on
+parameters at supercuspidal support. A transfer theorem on nilpotent
+cones gives a second criterion.
+We cover split semisimple rank at most three under spectral and geometric
+hypotheses. Lean~4 checks the normalization, highest weight modules,
+matrix monoid, Haar integrals, Borel obstruction and selected
+locality lemmas.
 \end{abstract}
 \maketitle
 
@@ -137,6 +139,8 @@ nilpotent cones, with a conditional application to geometric blocks.
 Appendix~\ref{app:asymptotics} supplies the asymptotic input in
 arbitrary relative rank. Appendix~\ref{app:support} deduces support
 and stability from transforms on central slices.
+Appendix~\ref{app:residual} characterizes residual locality by
+equality of inverse factors under a support compatibility.
 The independent corank-two comparison of
 Appendix~\ref{app:corank} yields Corollary~\ref{cor:rankthree}
 on split groups of semisimple rank at most three.
@@ -1258,6 +1262,8 @@ data are compatible on their semisimple Weil parts with products and
 restriction along the finite central covers used below. Then (Q) holds.
 \end{proposition}
 
+Appendix~\ref{app:residual} treats central isogenies whose images on
+rational points have infinite index and gives a converse criterion.
 Here compatibility means that the parameter of any irreducible
 constituent after pullback is the projection under the dual map, with
 product parameters on a product group. Compare
@@ -1689,7 +1695,7 @@ theorem.
 \end{proof}
 
 \section{Scope of the formal verification}\label{sec:lean}
-The accompanying \href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/33a09ff2021e4c17840b470ae10678de8932e221/problems/bkn-hsu-yao}{Lean sources and replay logs}
+The accompanying \href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/2e144a21bd1dfa676e17b8a4fcdfc37d65cbed5f/problems/bkn-hsu-yao}{Lean sources and replay logs}
 use Lean 4.24.0. The following describes the interface between the
 mathematics and the checked statements. The main formalized calculation
 is in Section~\ref{sec:explicit}.
@@ -1827,10 +1833,75 @@ give an explicit homeomorphism $X\simeq Y$
 \texttt{BKN.Five.Standard.affine\_counterexample} gives the closed
 locus, finite type normal domain, open embedding with image $z\ne0$,
 and a single locally constant compactly supported function on $Y$
-failing the twisted tests for every smooth character. The identification
-of the five symmetric blocks as the highest weight representations
-in \cite[(7.0.1)]{HY} uses the usual representation theory of
-$\SL_2$ in characteristic zero.
+failing the twisted tests for every smooth character.
+
+\subsection{The five highest weight modules}
+
+The file \texttt{Highest.lean} constructs the five matrix
+representations over a commutative ring. The symmetric square uses
+the ordered basis
+\[
+ e_0\otimes e_0,\quad e_0\otimes e_1+e_1\otimes e_0,\quad
+ e_1\otimes e_1 .
+\]
+Matrix multiplication is verified before restriction to the group.
+For each shape $(k,l,m)$ the first vector is nonzero over every
+field of characteristic zero, fixed by the upper unipotents and
+scaled by $z^k x^l y^m$ on the diagonal. The other weights have
+exponents $l-2i$ and $m-2j$ in the two rank-one variables.
+The theorem \texttt{signed\_word} identifies the full integral
+dual cone with sums of the five weights followed by independent
+sign changes of the last two coordinates.
+
+For irreducibility, the diagonal elements with entry $2$ in either
+factor separate the basis lines. A nonzero invariant subspace
+contains a vector with a nonzero coordinate $i$. Successively
+subtract the eigenvalue at $j\ne i$ from a separating diagonal
+operator and apply the result to the vector. This preserves
+nonvanishing at $i$ and eliminates the other coordinates.
+The matrix
+$\left(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\right)$
+in both factors gives an operator with every entry nonzero.
+Applying it to the isolated vector and isolating again gives all
+the basis lines. This is the argument of \texttt{simple\_of\_mixing}
+and \texttt{realizes}.
+
+The file \texttt{Matrices.lean} uses exactly the matrix entries of
+those representations. There are $1+4+4+16+36=61$ of them.
+A repeated label in the earlier presentation picks out a matrix
+entry, with factor two for a repeated input index in the symmetric
+coefficient and factor one otherwise. The identity
+\texttt{block\_key} holds over arbitrary commutative rings. Every
+matrix entry is reached, so over $\Q_5$ we obtain a new surjection
+\[
+       \Q_5[X_1,\ldots,X_{61}]\longrightarrow A .
+\]
+Again the kernel is tested both on all small coefficient algebras
+and on the rational group. Its matrix zero locus has the usual
+finite-coordinate topology, with the checked homeomorphism
+\texttt{actualHomeo} to the original model.
+
+Finally \texttt{Closure.lean} checks the monoid and its units.
+A polynomial of a matrix product is a finite sum of products
+of polynomials in the two arguments separately. To transport
+vanishing in one argument with coefficients in a $\Q_5$-algebra
+$S$, expand the finitely many coefficients in a vector space
+basis of $S$. Each scalar component vanishes on the group, so
+vanishes on the zero locus by the kernel characterization.
+Recombine and repeat for the other argument. This proves closure
+even for nonreduced $S$. The scalar block of a unit must be a
+unit. Conversely if that block is a unit the corresponding algebra
+map extends along $A[1/z]=B$. Evaluating the two determinant
+identities recovers the two matrices, and the block formulas
+recover the original tuple. The equivalence \texttt{unitsEquivalence}
+identifies the group of units over every small $S$ with
+$S^\times\times\SL_2(S)^2$. Over $\Q_5$ the theorem
+\texttt{BKN.Five.Highest.matrix\_counterexample} collects the
+properties of the matrix closure and the common obstruction.
+The comparison with \cite[(7.0.1)]{HY} uses the identification of
+the usual split root datum and the interpretation of this
+presentation by the five highest weight modules. A classification
+of reductive monoids is unnecessary for the calculation.
 
 \subsection{Haar integration and the convergence condition}
 Lean constructs a left Haar measure giving $K$ mass one
@@ -1995,8 +2066,8 @@ The script \texttt{lean/verify.sh} replays 37 roots and their dependencies,
 868 declarations in all, with no axioms. The Mathlib development
 includes the group theorem and \texttt{BKN.Locality.unitaryTail},
 which checks the Baire uniformity step for functions with Laurent
-coordinate slices. The script \texttt{adic/verify.sh} replays 93 roots,
-40\,531 declarations with dependencies, using exactly
+coordinate slices. The script \texttt{adic/verify.sh} replays 116 roots,
+40\,841 declarations with dependencies, using exactly
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The dependency revision and hashes are in the logs. The counts
 refer to the selected proofs and their transitive dependencies.
@@ -5335,6 +5406,382 @@ formally, then extract the unitary twists of $G$ in each finite
 slice to obtain (ii). Compactness gives (i).
 \end{proof}
 
+\section{Residual multipliers and equality of factors}\label{app:residual}
+
+We extend Proposition~\ref{prop:q} to arbitrary nonarchimedean
+local fields and obtain a converse with a spectral hypothesis.
+The image of a central isogeny on rational points can have infinite
+index. For example, the quotient of $\mathbb F_p((u))^\times$ by
+its $p$-th powers is infinite, as one sees from the units
+$1+u^n$ for $p\nmid n$. We work at compact levels throughout.
+For the finite length phenomenon on restriction compare
+Silberger's theorem as discussed in \cite[Introduction]{SolF}.
+We include the needed arguments, including the converse construction.
+
+Let $G$ be connected reductive. Take $H$ defined from the saturated
+span of the absolute weights as in Section~\ref{sec:rows}, now using
+a maximal torus containing a maximal split torus. This span is
+invariant under the Weyl and Galois actions. On its semisimple part
+it selects whole simple factors. On the central cocharacters choose
+a Galois-stable rational complement by averaging an inner product.
+Together with the remaining simple factors this gives a connected
+normal $F$-subgroup $J_0$ commuting with $H$, with central isogeny
+\[
+      H\times J_0\longrightarrow G .
+\]
+Write $D=G/H$ and $p:G\to D$. The map $J_0\to D$ is finite.
+Use rational points in the remaining group notation and put
+$C_0=H(F)J_0(F)$, $A=(H\cap J_0)(F)$.
+The kernel on points consists of $(a,a^{-1})$, $a\in A$.
+We use the setup of Appendix~\ref{app:support}. In particular
+$p(\operatorname{supp}f)$ is relatively compact for
+$f\in\Sch(G)$, directly by \eqref{eq:supp-main}. Indeed every
+weight in a faithful matrix realization of $D$ and its dual pulls
+back to a character annihilating $C$, and the outer Cartan factors
+stay in compact sets.
+
+For a standard parabolic $Q=LV$ write $Q_H,Q_J,L_H,L_J$ for the
+parabolics and Levis on the two factors. The following condition
+concerns the actual unitary twists, with each twist absorbed into
+its inducing datum.
+\begin{itemize}
+\item[(E)] For two unitary discrete inducing data $(Q_i,\sigma_i)$
+with the same $Q_H$, suppose their pullbacks to
+$L_H\times L_{J,i}$ contain $\alpha\boxtimes\beta_i$ with the
+same $\alpha$. Then their inverse polynomials $D_i(t)$ for $\rho$
+agree.
+\end{itemize}
+The parabolic and the discrete representation on the second factor
+may both change. In the converse we use the following input, also
+on the Levis under consideration.
+\begin{itemize}
+\item[(I)] On each unitary discrete datum the inertia-invariant
+Frobenius multiset for the semisimple Weil representation after
+composition with $\rho$ equals that on its supercuspidal support.
+Include the diagonal shift in both. On supercuspidal data use the
+usual unramified twist formula for the multiset and invariance under
+conjugacy.
+\end{itemize}
+This asks for equality of eigenvalues with multiplicity on that
+space, without an identification of the monodromies. The order
+argument of Proposition~\ref{prop:maximal} obtains this equality
+from support gamma compatibility for the grading twists.
+
+\begin{theorem}\label{thm:residual}
+Under the inputs of Appendix~\ref{app:support}, condition {\rm(E)}
+implies {\rm(Q)}. With {\rm(I)} and tempered parameters for the
+unitary data, {\rm(Q)} is equivalent to {\rm(E)}.
+In particular the semisimple parameter compatibility of
+Proposition~\ref{prop:q} suffices for {\rm(Q)} in any characteristic.
+\end{theorem}
+
+\subsection{Restriction to a closed cocompact image}
+
+The image $C_0$ is closed since the morphism is finite. It is
+normal, and the quotient is abelian. Indeed a rational element
+has a lift over an algebraic closure, and the commutator of two
+lifts is independent of the lifts because the kernel is central.
+In the inseparable case one can argue scheme-theoretically:
+the commutator morphism from the product of two copies of the cover
+is invariant under the two kernel group schemes, so it descends by
+faithfully flat descent to a morphism $G\times G\to H\times J_0$.
+Its value on rational points lifts the commutator.
+
+The radicals of a parabolic and its opposite lift isomorphically
+through the central isogeny. For any rational parabolic $Q=LV$,
+$G=QC_0$. Indeed the open cell $Q\overline V$ and each of its
+translates meet in a rational point by Zariski density. Products of
+an element of the cell and the inverse of another lie in $QC_0$ by
+normality. In particular $G=M_0 C_0$. The image of $M_0$ in $G/C_0$
+is compact, since $M_0/A_0$ is compact for the maximal split torus
+$A_0$ of Appendix~\ref{app:asymptotics}, and the image of the covering
+split torus contains all $n$-th powers of $A_0$ for some $n>0$.
+The latter suffice for cocompactness by the valuation lattice.
+The same facts apply to
+$C_L=C_0\cap L=L_H L_J$ inside $L$. We have $C_0\cap Q=C_L V$.
+All these quotient maps onto the images have the usual quotient
+topology by the open mapping theorem for locally compact
+$\sigma$-compact groups.
+
+Here are details of admissibility for restriction. Write $U$ for a
+sufficiently small compact open subgroup normal in the chosen
+maximal compact $K_L$ of $L$. For an irreducible unitary smooth
+representation $\sigma$ of $L$, choose a nonzero $U$-fixed vector
+$v$. The vectors $\sigma(g)v$ span. On $\sigma^{U\cap C_L}$ the
+compact group $U$ acts through the abelian quotient $U/(U\cap C_L)$.
+Suppose a character $\xi$ occurs. The corresponding averaging
+projector is nonzero on some $\sigma(g)v$, so
+\[
+               \xi|_{U\cap gUg^{-1}}=1 .
+\]
+Write $g=k_1 m k_2$ by Cartan decomposition in $L$, with $m$
+in its minimal Levi $M_{0,L}$. There is a common compact open
+subgroup $U_0$ of $M_{0,L}$ contained in
+$U\cap m U m^{-1}$ for all such $m$. Indeed conjugation on this
+Levi factors through a compact quotient by its split center.
+Thus $\xi$ is trivial on $k_1 U_0 k_1^{-1}$. Its image in
+$L/C_L$ equals the image of $U_0$, which is open since
+$M_{0,L}\to L/C_L$ is an open surjection. Consequently all the
+characters occurring are trivial on one open subgroup of $U$,
+the inverse image of that common image. Admissibility on $L$
+now gives $\dim\sigma^{U\cap C_L}<\infty$. Varying $U$ proves
+admissibility on $C_L$.
+
+Any admissible smooth representation with a positive invariant
+inner product splits orthogonally over each subrepresentation.
+For a vector fixed by an open compact $U'$ project onto the
+fixed space of the subrepresentation at that level. The remainder
+is orthogonal to the whole subrepresentation by averaging over
+$U'$. This proves the splitting on smooth vectors. A finitely
+generated such representation has finite length: all nonzero
+direct summands have a nonzero vector fixed by a common compact
+open fixing the generators. Restriction here is finitely generated
+by compactness of $C_L\backslash L/U$. Hence it is a finite
+direct sum, and its irreducible constituents are conjugate by $L$
+by irreducibility before restriction.
+
+Conversely every irreducible admissible unitary $\tau$ of $C_L$
+occurs in the restriction of an irreducible unitary smooth
+representation of $L$. Indeed smooth induction to $L$ has a positive
+invariant inner product by integration over the compact quotient.
+Its $U$-fixed space is finite dimensional by evaluation at finitely
+many $C_L\backslash L/U$ representatives and admissibility of
+$\tau$. It is nonzero for $U$ sufficiently small, by extending a
+nonzero fixed vector on $C_L U$ and using zero elsewhere. A cyclic
+subrepresentation splits as a finite direct sum by the preceding
+argument. On any irreducible summand evaluation at $1$ is a
+nonzero $C_L$-map to $\tau$, since translating evaluates at every
+point. The restriction result gives the required occurrence.
+
+Square integrability modulo center passes in both directions.
+Indeed $Z(C_L)=Z(L)\cap C_L$ by Zariski density, and
+$Z(L)/(Z(L)\cap C_L)$ is compact by the same split torus argument
+as above. Thus $C_L/Z(C_L)$ is closed and cocompact in $L/Z(L)$.
+For closedness one may write $C_L Z(L)$ as the product of $C_L$
+with a compact set of representatives. For a smooth coefficient
+take a right fixing subgroup $U$. The squared absolute value
+descends modulo center. The sum on right cosets of the image of
+$U$ restricts to the corresponding sum for the closed subgroup,
+up to fixed volume factors. In the other direction finitely many
+double cosets modulo this subgroup on the left and the image of
+$U$ on the right suffice. On each, the sum is bounded by a constant
+times the integral of a right translate over the subgroup. All
+restricted constituents are conjugates of the given one.
+Upstairs the preimage of the center under the central isogeny is
+the center on points, since a commutator morphism from a connected
+smooth group into the finite kernel is constant. Inflating to the
+product consequently preserves square integrability modulo center.
+Irreducible admissible representations on the product are external
+tensors, and integrals of squared absolute values of pure tensor
+coefficients factor. Descent requires equality of the two characters
+on $A$.
+
+For $\pi=i_Q^G\sigma$ the identity $G=QC_0$ gives the actual
+restriction by restricting sections in the
+parabolic model. More explicitly, restriction to $C_0$ has inverse
+given by extending a section at $c$ to $q c$ by covariance.
+It is well defined by $Q\cap C_0=C_L V$ and smooth because the
+map $(Q\times C_0)/(Q\cap C_0)\to G$ with the diagonal right
+action and the second factor inverted is a homeomorphism, by
+openness of the transitive orbit map. Equivalently a section
+is locally constant after extension, and compactness of $Q\backslash G$
+gives a common right level. On the cover, restriction therefore
+gives the finite direct sum of
+\begin{equation}\label{eq:res-product}
+        i_{Q_H}^{H}\alpha\ \boxtimes\ i_{Q_J}^{J_0}\beta
+\end{equation}
+over the discrete tensors above. The product of parabolic moduli
+is the pulled-back modulus by the radical isomorphism.
+
+\subsection{Sufficiency and interpolation on the second factor}
+
+Fix a unitary test $\pi$ with inverse polynomial $D_\pi(t)$, and a
+compact open $T_0\subset D$ containing $p(\operatorname{supp}f)$.
+We use $D$ for the residual group here. On $g_0 C_0$ write
+$g=g_0xy$, $x\in H$, $y\in J_0$. The restriction of a coefficient
+of $\pi$ times $h(p(g))$ is a finite sum of expressions
+\begin{equation}\label{eq:res-piece}
+       a(x)b(y)h(p(g_0)p(y))
+\end{equation}
+by \eqref{eq:res-product}. Here $a,b$ are coefficients of the
+indicated induced representations. For this assertion one can
+use unitary models: every smooth functional is represented by a
+smooth vector, by admissibility at its fixing level. On restriction
+and inflation the same vectors are smooth. Conversely all smooth
+vectors of a summand in \eqref{eq:res-product} belong to the
+original smooth representation, and a coefficient of that summand
+extends to a coefficient on $G$. For the functional, use the
+induced positive form on the summand and the preceding fixed-space
+argument. Left translation accounts for $g_0$.
+
+The preimage in $J_0$ of $p(g_0)^{-1}T_0$ is compact open, stable
+under $A$. There replace $b(y)h(p(g_0)p(y))$ by a finite sum of
+unitary discrete-induced coefficients of $J_0$ with the prescribed
+character on $A$. To prove this interpolation, choose a common
+bi-invariance level for the function and the set. The functions of
+this level and character on the compact open form a finite dimensional
+space, perfectly paired by integration with the inverse-character
+space. A nonzero annihilator of the averaged coefficients, extended
+by zero, would annihilate all coefficients of these families by
+averaging at the level and then over $A$. This contradicts
+Plancherel injectivity on $J_0$.
+
+For each replacement, the new tensor $\alpha\boxtimes\beta'$
+on the corresponding Levi cover descends. By the preceding
+restriction and induction argument it occurs in the restriction
+of a discrete datum on the new Levi of $G$. The
+parabolic has the given $Q_H$ and the new $Q_J$, with standard
+choices on both groups. The resulting test on $G$ has exactly
+$D_\pi(t)$ by (E). Its coefficients realize the replaced expression
+on $g_0 C_0$ within $p^{-1}(T_0)$.
+
+To pass to integrals, one must allow $C_0$ to have measure zero.
+For each $g_0$ choose a sufficiently small compact open $U$ on
+the right fixing the finitely many coefficients in this equality,
+$f$, and the functions $\one_{T_0},\one_{T_0}h$ through $p$.
+Then the equality persists on $g_0 C_0 U$ within $p^{-1}(T_0)$.
+Such neighborhoods cover the compact group $G/C_0$. Take a finite
+subcover, partition into disjoint clopens, and refine into cosets
+of the image of a common smaller $U$.
+The indicators of these clopens are finite sums of smooth unitary
+characters of the compact abelian group $G/C_0$, by Fourier
+inversion on a finite quotient. Multiplying a replacement
+coefficient by one of these characters merely twists its inducing
+datum by a unitary character trivial on $C_L$. Its pullback is
+unchanged, so (E) preserves the inverse polynomial. We have
+expressed the multiplied coefficient on the support of $f$ as
+a finite sum of genuine test coefficients with the original
+denominator. Apply \eqref{eq:shells} to $f$ and use
+Corollary~\ref{cor:supp-algebraic} for the product. The product
+is uniformly smooth since the residual projection is bounded on
+the support. This proves sufficiency.
+
+As in Proposition~\ref{prop:q} the dual representation factors
+through the first dual factor. The statement on weights is
+absolute and the quotient by the finite central kernel is
+compatible with the pinned Weil actions. Keep the given operators
+of the Weil group after descent. Thus product and central-isogeny
+compatibility of the semisimple parameters identifies their
+composites whenever $\alpha$ agrees. The string calculation in
+that proposition recovers the inverse factors. This implies (E).
+
+\subsection{A test with all the poles on a unitary grading line}
+
+We prove the converse by constructing the required functions
+directly in the Bernstein center. This is a one-variable calculation.
+Compare \cite[Lemma~5.4 and Theorem~5.1]{HY} for the multivariable
+ideal and the use of the Fourier transform there.
+
+\begin{lemma}\label{lem:full-poles}
+Assume {\rm(I)} and tempered parameters for the unitary data.
+For every compact open $U$ there is $f_U\in\Sch(G)$ such that
+on each unitary induced test $\pi$ the operator series satisfies
+\begin{equation}\label{eq:full-poles}
+   \sum_j t^j\pi(\one_{d=j} f_U)=
+      u_\pi(t)\,
+      \frac{D^*_\pi(q^{-1}t^{-1})}{D_\pi(t)}\,\pi(e_U).
+\end{equation}
+Here $u_\pi$ is a nonzero Laurent monomial and $D^*_\pi$ is the
+inverse determinant on the dual of the composite Weil--Deligne
+representation, using its own monodromy kernel. The two displayed
+polynomial factors have no common zero in $\C^\times$.
+\end{lemma}
+\begin{proof}
+On a supercuspidal support $s$ let $\mathcal B_s$ be the full
+Frobenius multiset of (I), with inertia invariants taken before
+discarding any non-kernel lines. Form the expansion at zero
+\begin{equation}\label{eq:full-center}
+    \prod_{a\in\mathcal B_s}
+         \frac{1-q^{-1}a^{-1}t^{-1}}{1-a t}
+       =\sum_{j\ge-\dim\rho} z_j(s)t^j .
+\end{equation}
+For each coefficient the twist formula makes this a Laurent
+polynomial on every supercuspidal twist torus: decompose by
+connected central weights, using a finite cover when necessary.
+The symmetric expression is invariant under isomorphism and
+conjugation and descends, so $z_j$ belongs to the Bernstein
+center by \cite{BD}. Also $z_j(s\nu_x)=x^jz_j(s)$.
+
+Apply $z_j$ to $e_U$ in the left regular representation on
+$\cc(G)$, obtaining a bi-$U$ kernel $h_j$. On a unitary induced
+family with support $s$ one has
+$\pi(h_j)=z_j(s)\pi(e_U)$ by naturality and semisimplicity of
+unitary induction. Twisting by $\nu_x$ for $|x|=1$ shows that
+$\pi(\one_{d=i}h_j)=0$ for $i\ne j$ by Laurent comparison.
+Plancherel injectivity gives $\operatorname{supp}h_j\subset\{d=j\}$.
+Put $f_U=\sum_j h_j$. It has a common level, a lower degree
+bound and compact degree slices.
+
+By (I) compute \eqref{eq:full-center} on the unitary datum.
+For a Frobenius string $a_0,qa_0,\ldots,q^{n-1}a_0$, each numerator
+except the last cancels the following denominator up to a Laurent
+unit, since
+\[
+       1-q^{-1}a^{-1}t^{-1}
+            =-(qa t)^{-1}(1-qa t).
+\]
+The first denominator and last numerator give exactly the kernel
+and dual-kernel terms of \eqref{eq:full-poles}. Temperedness puts
+the roots of the denominator at modulus at least one and the
+nonzero roots of the numerator at modulus at most $q^{-1}$.
+This proves the identity and the disjointness. The shell criterion
+of Corollary~\ref{cor:supp-algebraic} now proves membership.
+\end{proof}
+
+\subsection{Necessity}
+
+Suppose (Q) holds. Fix the two tests $\pi_1,\pi_2$ of (E) and
+a compact open $T_0\subset D$. We claim that on $p^{-1}(T_0)$
+every coefficient $c_1$ of $\pi_1$ is a finite sum
+\begin{equation}\label{eq:res-reverse}
+                \sum_i h_i(p(g)) c_{2,i}(g)
+\end{equation}
+with $h_i$ locally constant on $D$ and $c_{2,i}$ coefficients
+of $\pi_2$. As before begin on $g_0 C_0$ and use
+\eqref{eq:res-product}. Every first factor in the restriction
+of $\pi_1$ is conjugate to $i_{Q_H}^H\alpha$ by an element of
+$L_1$, since the discrete constituents are conjugate there and
+$L_1$ normalizes $Q_H$. The restriction of $\pi_2$ contains a
+product with that same first factor: conjugate the occurrence
+given in (E) by this group element, using that $\pi_2$ is a
+representation of $G$. The second factor of this product has
+the required character on $A$.
+
+For any $y\in J_0$ in the compact preimage used above there is a
+coefficient of this second factor nonzero at $y$, by invertibility
+of its action. Divide the desired second coefficient by such a
+coefficient on an open neighborhood. The ratio is $A$-invariant
+where defined. A finite clopen partition gives the desired
+coefficients with locally constant ratios on the compact image
+in $D$ under $y\mapsto p(g_0)p(y)$. Here the fibers are the
+$A$-orbits, and a continuous surjection from a compact space to a
+Hausdorff space is a quotient map. Each ratio on a compact subset
+extends to a locally constant function on $D$ by separating the
+finitely many compact fibers by disjoint compact opens. This
+establishes \eqref{eq:res-reverse} on the indicated part of
+$g_0 C_0$.
+
+As before, enlarge to $g_0 C_0 U$ by right smoothness and take a
+finite clopen partition of $G/C_0$. This time absorb the partition
+into the $h_i$. Indeed $p(J_0)$ is closed by finiteness, and
+$G/C_0\to D/p(J_0)$ is continuous and injective, hence a
+homeomorphism onto its compact image. Alternatively the preimages
+in $T_0$ under $D\to D/p(J_0)$ of the disjoint compact images of
+the partition are disjoint compact sets in $D$, separable by
+clopens. This proves the claim without requiring a character twist
+of $\pi_2$.
+
+Choose $U$ fixing a nonzero vector in $\pi_1$, with a dual vector
+pairing to one. Use their coefficient for $c_1$, and apply
+\eqref{eq:res-reverse} with $T_0$ containing the residual projection
+of the support of $f_U$ from Lemma~\ref{lem:full-poles}. By (Q)
+each $(h_i\circ p) f_U$ belongs to $\Sch(G)$. Its pairing with
+$c_{2,i}$ is cleared by $D_2(t)$. Thus $D_2$ clears the left
+coefficient series as well. By \eqref{eq:full-poles} and disjointness
+of the roots, $D_1\mid D_2$. Interchange the tests and use their
+constant terms one to obtain equality. This proves
+Theorem~\ref{thm:residual}.
+
 \begin{thebibliography}{BBFK}
 \bibitem[AMS]{AMS}
 A.-M. Aubert, A. Moussaoui and M. Solleveld,
@@ -5423,6 +5870,10 @@ Invent. Math. \textbf{87} (1987), 153--215.
 \bibitem[Sai]{Sai}
 M. Saito, \emph{Mixed Hodge modules},
 Publ. Res. Inst. Math. Sci. \textbf{26} (1990), 221--333.
+
+\bibitem[Sol0]{SolF}
+M. Solleveld, \emph{Langlands parameters, functoriality and Hecke
+algebras}, \arx{1810.12693v2}.
 
 \bibitem[Sol1]{SolA}
 M. Solleveld, \emph{Endomorphism algebras and Hecke algebras

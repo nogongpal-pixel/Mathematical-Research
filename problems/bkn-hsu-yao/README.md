@@ -4,7 +4,7 @@
 
 [논문 PDF](paper/central-twists.pdf) · [LaTeX 원고](paper/main.tex) · [논문 안내](paper/README.md) · [원문 4쪽](https://arxiv.org/pdf/2607.28507v2#page=4) · [명제와 가정](TARGET.md) · [무공리 검증](lean/verification.txt) · [Mathlib 검증](adic/verification.txt) · [검토 기록](Review.md)
 
-**1.6의 일반형에는 가약 표현을 이용한 반례가 있다. 1.5의 일반형은 이 연구에서 해결하지 못했다.** Lean에서 1.6의 다섯 좌표 블록으로 만든 대수의 정규화를 증명하고, 그 위의 한 지시함수가 어떤 매끄러운 지표를 곱해도 보렐 부분군에 대한 적분 조건을 만족하지 않음을 검증했다. 1.5의 일부 보조정리도 검증했다. 두 추측 전체를 처음부터 끝까지 형식화하는 작업은 남아 있다.
+**1.6의 일반형에는 가약 표현을 이용한 반례가 있다. 1.5의 일반형은 이 연구에서 해결하지 못했다.** Lean에서 1.6의 다섯 최고 가중치 표현으로 만든 행렬 모노이드의 정규성과 가역원군을 증명하고, 그 위의 한 지시함수가 어떤 매끄러운 지표를 곱해도 보렐 부분군에 대한 적분 조건을 만족하지 않음을 검증했다. 1.5의 일부 보조정리도 검증했다. 두 추측 전체를 처음부터 끝까지 형식화하는 작업은 남아 있다.
 
 ## 논문 읽는 순서
 
@@ -79,7 +79,9 @@ $$5a=1,\qquad 25a=1.$$
 
 ### 8차 원고에서 추가한 결과
 
-[부록 H, 67쪽](paper/central-twists.pdf#page=67)의 정리 H.1은 (S)의 해석적 부분을 증명한다. 중심 값을 고정한 조각마다 구면 적분으로 임의의 지수 가중치에 대한 절대수렴을 얻는다. 정규화된 상수항의 지지는 플랑슈렐 단사성으로 제어한다. 부록 E의 점근 공식으로 이 경계를 군 전체에 옮기면 모노이드에서 지지의 폐포가 콤팩트하다. 따름정리 H.2는 각 등급 조각의 지지가 콤팩트하고 등급에 하한이 있을 때 일반 위치 유니터리 매개변수에 대한 다항식 검사로 충분함을 보인다. 국소 인자의 명시한 성질과 표준 조화해석 결과를 사용한다. 이 부분은 서면 증명이다.
+[부록 H, 68쪽](paper/central-twists.pdf#page=68)의 정리 H.1은 (S)의 해석적 부분을 증명한다. 중심 값을 고정한 조각마다 구면 적분으로 임의의 지수 가중치에 대한 절대수렴을 얻는다. 정규화된 상수항의 지지는 플랑슈렐 단사성으로 제어한다. 부록 E의 점근 공식으로 이 경계를 군 전체에 옮기면 모노이드에서 지지의 폐포가 콤팩트하다. 따름정리 H.2는 각 등급 조각의 지지가 콤팩트하고 등급에 하한이 있을 때 일반 위치 유니터리 매개변수에 대한 다항식 검사로 충분함을 보인다. 국소 인자의 명시한 성질과 표준 조화해석 결과를 사용한다. 이 부분은 서면 증명이다.
+
+[부록 I, 72쪽](paper/central-twists.pdf#page=72)의 정리 I.1은 모든 표수에서 잔여 몫에 대한 국소성 (Q)을 다룬다. 중심 등원사상으로 당겼을 때 첫 인자의 이산계열이 같으면 역국소인자가 같다는 조건 (E)로부터 (Q)를 얻는다. 무한소 바일 매개변수의 고유값에 관한 조건 (I)와 완만성을 추가하면 역도 성립한다. 증명에는 각 콤팩트 열린 부분군 수준에서 해당하는 모든 유니터리 시험의 극을 한꺼번에 실현하는 함수가 쓰인다. (E) 자체는 별도의 호환성 조건이다.
 
 **따름정리 F.3의 범위**는 다음과 같다. 분할군의 반단순 랭크가 2 이하이면 명제 5.7과 정리 F.1로 모든 이산계열 검사를 다룬다. 이때 주계열에 대한 별도의 기하학적 가정은 필요 없다. 랭크 3에서는 여차원 3인 토러스 지지에 명제 B.1의 가정을 추가한다. 두 결론에는 (Q)와 명시한 매개변수 호환성이 필요하다. (S)의 해석적 부분은 부록 H에서 다룬다. 랭크가 더 높은 경우 토러스가 아닌 지지의 여차원이 3 이상인 일반 이산계열 검사가 남는다. 비분할군 및 양의 표수에서도 일반 국소성을 증명하지 못했다.
 
@@ -118,7 +120,7 @@ git clone --depth 1 --branch v4.24.0 https://github.com/leanprover-community/mat
 bash adic/verify.sh mathlib4
 ```
 
-[검증 로그](adic/verification.txt)에는 정리 93개와 그 의존성을 합친 선언 40,531개가 있다. [검사기](adic/ReplayHaar.lean)가 허용하는 공리는 `propext`, `Classical.choice`, `Quot.sound`뿐이다.
+[검증 로그](adic/verification.txt)에는 정리 116개와 그 의존성을 합친 선언 40,841개가 있다. [검사기](adic/ReplayHaar.lean)가 허용하는 공리는 `propext`, `Classical.choice`, `Quot.sound`뿐이다.
 
 **정규화에 관한 정리**는 [Symmetric.lean](adic/Symmetric.lean)의 `BKN.Five.HY.counterexample`이다. 다섯 블록의 좌표환과 쌍대 원뿔로부터 만든 좌표환의 일치, 분수체와 정규화, 군의 열린 매장, 모든 꼬임에 대한 포함 관계의 실패를 하나의 정리로 검증한다. [Counterexample.lean](adic/Counterexample.lean)의 `single_counterexample`은 모든 꼬임에 공통으로 쓰이는 한 지시함수를 지정한다.
 
@@ -130,5 +132,6 @@ bash adic/verify.sh mathlib4
 6. [AlgebraPoints](adic/AlgebraPoints.lean), [Domain](adic/Domain.lean), [Charts](adic/Charts.lean), [Normalization](adic/Normalization.lean)은 대수 준동형으로 나타낸 점의 위상과 군의 열린 매장, 정역성, 네 좌표 차트에서의 정수적 닫힘, 분수체에서의 정규화를 검증한다. [DualCone](adic/DualCone.lean)은 두 가중치 목록에서 좌표환을 복원한다.
 7. [Weights](adic/Weights.lean)는 이변수 동차다항식 위의 대각 작용과 고정공간에서의 행렬식을 계산한다. [CompactPicture](adic/CompactPicture.lean), [Cone](adic/Cone.lean), [Spectral](adic/Spectral.lean)은 보렐 부분군의 유도 표현, 양의 원뿔 조건 (C2), 군 대수의 정칙함수에서 [MinimalLevi](adic/MinimalLevi.lean)의 필요조건을 얻는다.
 8. [Standard](adic/Standard.lean)와 [Curves](adic/Curves.lean)는 두 행렬의 행렬식 관계로 단항식을 정리하고, 두 수축 속도를 동시에 변화시켜 다섯 블록의 대수가 이미 정규임을 증명한다. [Affine](adic/Affine.lean)의 **`BKN.Five.Standard.affine_counterexample`**은 중복을 허용한 89개 좌표의 다항식 영점집합 위에서 열린 매장, 지시함수의 국소 상수성과 콤팩트 지지, 모든 매끄러운 꼬임에 대한 보렐 검사 실패를 함께 증명한다.
+9. [Highest](adic/Highest.lean)는 표수 0인 체에서 다섯 표현의 기약성과 최고 가중치, 정수 원뿔의 생성 조건을 검증한다. [Matrices](adic/Matrices.lean)는 중복 좌표를 제거해 61개의 실제 행렬 성분으로 좌표환과 위상을 복원한다. [Closure](adic/Closure.lean)는 가환 $\mathbb Q_5$-대수 위에서 행렬 곱에 대한 닫힘과 가역원군을 검증한다. **`BKN.Five.Highest.matrix_counterexample`**은 이 행렬 폐포의 유리점에서 같은 지시함수로 모든 꼬임을 배제한다.
 
-**남은 형식화**에는 원논문의 일반적인 쌍대군과 국소 대응을 이 분할 토러스의 작용 및 국소 인자와 식별하는 단계, 원문의 기약 표현을 이용한 모노이드 구성이 이 다섯 블록으로 주어진다는 비교, 1.5의 기하학과 표현론 논증이 있다. 구체적인 좌표환의 정규화 자체는 Lean으로 증명했다. [논문 8절](paper/main.tex)과 [검토 기록](Review.md)에 상세 범위를 표시했다.
+**남은 형식화**에는 원논문의 일반적인 쌍대군과 국소 대응을 이 분할 토러스의 작용 및 국소 인자와 식별하는 단계, 원문의 일반적 군 스킴 구성과 이 행렬 모노이드의 식별, 1.5의 기하학과 표현론 논증이 있다. 구체적인 좌표환의 정규화 자체는 Lean으로 증명했다. [논문 8절](paper/main.tex)과 [검토 기록](Review.md)에 상세 범위를 표시했다.
