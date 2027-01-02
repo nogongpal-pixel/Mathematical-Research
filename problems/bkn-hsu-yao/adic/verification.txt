@@ -123,6 +123,22 @@ mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
 'BKN.Five.Highest.units_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BKN.Five.Highest.underlying' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BKN.Five.Highest.matrix_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Binary.actPoly_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Binary.kills_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Binary.pgl_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Binary.degree_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Binary.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Binary.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Binary.matrix_torus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Binary.torus_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Artin.det_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Artin.action_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Artin.action_uniformizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Artin.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Artin.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Artin.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Artin.actual_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Artin.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
 checked BKN.Five.integrable
 checked BKN.Five.outside
 checked BKN.Five.boundaryMass
@@ -239,9 +255,26 @@ checked BKN.Five.Highest.unit_locus
 checked BKN.Five.Highest.units_bijective
 checked BKN.Five.Highest.underlying
 checked BKN.Five.Highest.matrix_counterexample
-PASS: 116 roots, 40841 declarations including dependencies, axioms [propext, Classical.choice, Quot.sound]
+checked BKN.Five.Binary.actPoly_mul
+checked BKN.Five.Binary.kills_center
+checked BKN.Five.Binary.pgl_formula
+checked BKN.Five.Binary.degree_one
+checked BKN.Five.Binary.size
+checked BKN.Five.Binary.restriction
+checked BKN.Five.Binary.matrix_torus
+checked BKN.Five.Binary.torus_eq
+checked BKN.Five.Artin.det_exchange
+checked BKN.Five.Artin.action_unit
+checked BKN.Five.Artin.action_uniformizer
+checked BKN.Five.Artin.stable
+checked BKN.Five.Artin.fixed_iff
+checked BKN.Five.Artin.split
+checked BKN.Five.Artin.actual_inverse
+checked BKN.Five.Artin.obstruction
+PASS: 132 roots, 42195 declarations including dependencies, axioms [propext, Classical.choice, Quot.sound]
 d5524a548c3728f31fea06eee01c72f65cfd11b15e2e63e635e6b416ddc0cfb8  Affine.lean
 c0f312081793febf47e4019e5c76e23d8f29d29027f9b80970af65ca95252a14  AlgebraPoints.lean
+e5150e85cdcc35f459945c32c5886857a5aa5101161df9cca7e5592e4fbfa59a  Artin.lean
 310e34750d1d17aa43b5d71edc5ed7fd6b761f85f0a8836861699ce6fd00e542  Box.lean
 fdf2a001acb8ebd6a7830cbe3e8cb6de493cbd6cf60406dbdd0ee52cf59bb243  Canonical.lean
 63fc839ba3bf76ab6b705159e9bef4930ff377bba2b25625198cd3d8f55bbd75  Characters.lean
@@ -279,8 +312,9 @@ a1d61c52e75355ed91b689ed66362c456067c3d42b5d2b838bb6afbe48c5b15c  Normalization.
 a459ad62ad99832790f8d4d9dc9a62ba7d34584812718a315728e4f49e6ed635  Obstruction.lean
 12ace9fb53c2c8a0bb68676d3706129777368a2381f8128434f8a90d38ae1ceb  Perfect.lean
 42dca2929d7c03b23cc954d0a7de091e6f32f5a48894b0e58fe32866d698e8d9  Principal.lean
+75b1a373282826a76dc7b87f2ee0630f480671acc68c66defce887e5e07d2fc9  Projective.lean
 bccea820e1ec0b5b6eafb37c6bdb430e1ee75beef79a02a64827127de7f22d17  Rect.lean
-b5621769ea1d5ff570674f53b437fe16532cf6263f02cff37f8e661ba49d8cd1  ReplayHaar.lean
+ce3e010cf1f007cc5e00bb2e35fa08166c9314b7352ba796df12c702e7546b3d  ReplayHaar.lean
 a40ea33098b7f5a310eb4f62d4da4d93a693c72663e1751acf1ddf000c800066  ScalarTest.lean
 264fdb3dc7d034a3d74dd214c99dcdc08c92d6fd094e2a36e87d23dd7570b164  Size.lean
 b024a087c8c19361aef2ab91e8ac7e7cca1253fbd490652b7c47aa046c19c3b0  Spectral.lean
@@ -293,7 +327,7 @@ a61d9c286901af2d8fa809ca440b9b91e0659c1908325df35b7c07429a5e8873  Unitary.lean
 6d9e237d9b99cecad81d943762fd62a37edc4219b20471af9d6a1a957210f43d  Weights.lean
 401132899815619425605d50ce0a5042ea8997d356ac98f670bee071da9fdc3d  Witness.lean
 42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434  lean-toolchain
-62687c8e76ea39e558e610fb3122e22d2a9ab686a2aae76b92c3e6bd7fcd5a7f  verify.sh
+1270d6312cf25123f9e4e238901a541a4c061c96d1b53c063eba9e4ec90a89ca  verify.sh
 c8dd9ae8312a02d456745499f62587d17256fefd23087f9df0efc8cb147ee3b5  ../lean/Bounds.lean
 1d33d941b5c8a7d5b93eb6e1df7f3d5a0a787b57d0224961afb0b5c3a1938403  ../lean/Euler.lean
 9d7112974bd9f2bd36d0c5fcd2a192f0f86fb487f12e77506686185c9139b3ce  ../lean/Shells.lean

@@ -25,7 +25,7 @@ export LEAN_PATH="$build"
   done
 )
 export LEAN_PATH="$build:$mlpath"
-for file in Imports Haar Obstruction Expansion FiniteShell Unique LaurentBound Laurent Torus Perfect Characters Size MaxEntry Box Integral Witness Generic Unitary CircleTest FiniteModel Invariant Principal GroupTest Cosets Rect Decomposition GroupHaar Iwasawa Canonical ScalarTest NormalModel Tate Induced MinimalLevi AlgebraPoints Weights CompactPicture Cone Spectral Counterexample DualCone Domain Charts Normalization Symmetric Standard Curves Affine Highest Matrices Closure; do
+for file in Imports Haar Obstruction Expansion FiniteShell Unique LaurentBound Laurent Torus Perfect Characters Size MaxEntry Box Integral Witness Generic Unitary CircleTest FiniteModel Invariant Principal GroupTest Cosets Rect Decomposition GroupHaar Iwasawa Canonical ScalarTest NormalModel Tate Induced MinimalLevi AlgebraPoints Weights CompactPicture Cone Spectral Counterexample DualCone Domain Charts Normalization Symmetric Standard Curves Affine Highest Matrices Closure Projective Artin; do
   lean -DwarningAsError=true -o "$build/$file.olean" "$file.lean"
 done
 lean -DwarningAsError=true --run ReplayHaar.lean BKN.Five.integrable BKN.Five.outside BKN.Five.boundaryMass BKN.Five.noFiniteSupport BKN.Five.noLaurent \
@@ -63,5 +63,11 @@ lean -DwarningAsError=true --run ReplayHaar.lean BKN.Five.integrable BKN.Five.ou
   BKN.Five.Highest.matrix_range BKN.Five.Highest.closed_zero BKN.Five.Highest.extend_sum \
   BKN.Five.Highest.closed_mul BKN.Five.Highest.omega_mem BKN.Five.Highest.lift \
   BKN.Five.Highest.omega_injective BKN.Five.Highest.unit_locus BKN.Five.Highest.units_bijective \
-  BKN.Five.Highest.underlying BKN.Five.Highest.matrix_counterexample
+  BKN.Five.Highest.underlying BKN.Five.Highest.matrix_counterexample \
+  BKN.Five.Binary.actPoly_mul BKN.Five.Binary.kills_center BKN.Five.Binary.pgl_formula \
+  BKN.Five.Binary.degree_one BKN.Five.Binary.size BKN.Five.Binary.restriction \
+  BKN.Five.Binary.matrix_torus BKN.Five.Binary.torus_eq BKN.Five.Artin.det_exchange \
+  BKN.Five.Artin.action_unit BKN.Five.Artin.action_uniformizer BKN.Five.Artin.stable \
+  BKN.Five.Artin.fixed_iff BKN.Five.Artin.split BKN.Five.Artin.actual_inverse \
+  BKN.Five.Artin.obstruction
 sha256sum *.lean lean-toolchain verify.sh ../lean/{Bounds,Euler,Shells,Count}.lean

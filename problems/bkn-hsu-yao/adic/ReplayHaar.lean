@@ -59,7 +59,7 @@ def main (args : List String) : IO Unit := do
   initSearchPath (← findSysroot)
   let roots := args.map String.toName
   if roots.isEmpty then throw <| IO.userError "No theorem selected"
-  let src := (← importModules #[{module := `Closure}] {} 0).toKernelEnv
+  let src := (← importModules #[{module := `Artin}] {} 0).toKernelEnv
   let (_,st) ← (roots.forM (checkName src)).run {dst := (← mkEmptyEnvironment 0).toKernelEnv}
   for n in st.seen do
     let some a := src.find? n | throw <| IO.userError s!"missing source {n}"
