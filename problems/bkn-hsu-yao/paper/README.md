@@ -4,14 +4,14 @@
 
 [Article PDF](central-twists.pdf) · [Single-file LaTeX source](main.tex) · [Proof and kernel review](../Review.md) · [Hsu and Yao v2](https://arxiv.org/abs/2607.28507v2)
 
-This English research draft uses the AMS article class. The bibliography is embedded in the source. For an arXiv source archive, place only `main.tex` at its root. No external figures, bibliography processor or shell escape are needed.
+This 66-page English research draft uses the AMS article class. The bibliography is embedded in the source. For an arXiv source archive, place only `main.tex` at its root. No external figures, bibliography processor or shell escape are needed.
 
 ```sh
 pdflatex -no-shell-escape -halt-on-error main.tex
 pdflatex -no-shell-escape -halt-on-error main.tex
 ```
 
-The author field is empty. There has been no arXiv submission or external refereeing. The identifiers of the two Lean replays and their exact mathematical scope are in §8. The article links to the [source revision used for those replays](https://github.com/nogongpal-pixel/Mathematical-Research/tree/1b9e12760f8484c4fd3ad7b5e683c0aa1e542ed2/problems/bkn-hsu-yao).
+The author field is empty. There has been no arXiv submission or external refereeing. The identifiers of the two Lean replays and their exact mathematical scope are in §8. The article links to the [source revision used for those replays](https://github.com/nogongpal-pixel/Mathematical-Research/tree/b5e26b258ba719f4355dec929252f67837e58bbb/problems/bkn-hsu-yao).
 
 | Where to look | Result |
 | --- | --- |
@@ -24,5 +24,9 @@ The author field is empty. There has been no arXiv submission or external refere
 | Appendix A | Conditional pairing on arbitrary-rank faces in the unramified principal block. §A.6 allows a bounded Weil action. §A.7 applies the fixed-test theorem. |
 | Appendix B | Conditional extension to ramified principal blocks. With §5, this covers the tests in split semisimple rank at most two under the listed hypotheses. |
 | Appendix C | A change of the product parameter assignment preserving the restricted axioms and (LLC7) for the chosen datum. This tests the assumptions only. |
+| Appendix D | A direct transfer of formal operator series on nilpotent cones. Corollary D.4 needs the analytic block comparisons of §D.5. |
+| Appendix E | [Bernstein center recurrence](../Bernstein.md) giving (A) over the ground field in all relative ranks, with the stated standard inputs. |
+| Appendix F | [Corank two](../CorankTwo.md), including a first derivative in the nonsplit length-two case. Corollary F.3 covers split rank at most two without the principal-block hypothesis under infinitesimal parameter compatibility. Rank three uses that hypothesis for toral support of corank three. |
+| Appendix G | [Classical groups](../Classical.md) with a grading torus. Theorem G.1 covers the sign conditions (C) and (C′), including families of unbounded support corank. |
 
 The general locality conjecture and end-to-end verification of the conjectures remain open in this project.

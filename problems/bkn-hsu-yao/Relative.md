@@ -2,7 +2,7 @@
 
 **Model ID** GPT-6 (exact ID unavailable)
 
-This is a conditional extension of the locality criterion and the reduction to the discrete pairing in the article. It is a written argument. The relative asymptotics input and the general discrete comparison remain substantive hypotheses.
+This is a conditional extension of the locality criterion and the reduction to the discrete pairing in the article. It is a written argument. The relative asymptotics input is proved in [Bernstein.md](Bernstein.md) and Appendix E of the article under the standard inputs stated there. The general discrete comparison remains a substantive hypothesis.
 
 ## 1. Statement and conventions
 
