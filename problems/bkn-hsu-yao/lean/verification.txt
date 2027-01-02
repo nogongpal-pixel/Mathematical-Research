@@ -34,6 +34,37 @@ Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e
 'BKN.Planes.checkG2' does not depend on any axioms
 'BKN.RankThree.classify' does not depend on any axioms
 'BKN.RankThree.residual' does not depend on any axioms
+'BKN.Separated.Filter.injective' does not depend on any axioms
+'BKN.Separated.Test.saturate' does not depend on any axioms
+'BKN.LayerTest.Diagram.faithful' does not depend on any axioms
+'BKN.LayerTest.Diagram.regular' does not depend on any axioms
+'BKN.ExponentTower.Ops.Filtration.remove' does not depend on any axioms
+'BKN.ExponentTower.Ops.Filtration.span' does not depend on any axioms
+'BKN.ExponentTower.Ops.Filtration.transfer' does not depend on any axioms
+'BKN.WeightPass.Ray.sweep' does not depend on any axioms
+'BKN.WeightPass.Family.allRays' does not depend on any axioms
+'BKN.WeightPass.System.allRanks' does not depend on any axioms
+'BKN.LocalFactors.LinearFactor.two' does not depend on any axioms
+'BKN.LocalFactors.LinearFactor.finite_iff' does not depend on any axioms
+'BKN.LocalFactors.LinearFactor.lowerBound' does not depend on any axioms
+'BKN.LocalFactors.Euler.coprime' does not depend on any axioms
+'BKN.LocalFactors.Euler.divides' does not depend on any axioms
+'BKN.LocalFactors.LinearFactor.change' does not depend on any axioms
+'BKN.LocalFactors.LinearFactor.descend' does not depend on any axioms
+'BKN.LocalFactors.spanClear' does not depend on any axioms
+'BKN.LocalFactors.Scale.disjoint' does not depend on any axioms
+'BKN.LocalFactors.Scale.reduce' does not depend on any axioms
+'BKN.LocalFactors.Scale.fullPoles' does not depend on any axioms
+'BKN.Faces.Datum.Detection.necessary' does not depend on any axioms
+'BKN.Faces.Datum.residual' does not depend on any axioms
+'BKN.Faces.Datum.mixed' does not depend on any axioms
+'BKN.Faces.Datum.Rows.Expansion.generic' does not depend on any axioms
+'BKN.Faces.Datum.Rows.Expansion.sufficient' does not depend on any axioms
+'BKN.Faces.Datum.criterion' does not depend on any axioms
+'BKN.LocalFactors.Scale.recover' does not depend on any axioms
+'BKN.LocalFactors.Scale.injectGamma' does not depend on any axioms
+'BKN.Faces.Datum.localOfSame' does not depend on any axioms
+'BKN.Faces.Datum.localOfRatio' does not depend on any axioms
 checked BKN.RankThree.classify
 checked BKN.RankThree.residual
 checked BKN.Planes.checkE6
@@ -73,22 +104,63 @@ checked BKN.Scalars.obstruction
 checked BKN.Scalars.fibre_eq
 checked BKN.Scalars.face
 checked BKN.Scalars.noTwist
-PASS: 39 roots, 927 declarations including dependencies, 0 axioms
+checked BKN.Separated.Filter.injective
+checked BKN.Separated.Test.saturate
+checked BKN.LayerTest.Diagram.faithful
+checked BKN.LayerTest.Diagram.regular
+checked BKN.ExponentTower.Ops.Filtration.remove
+checked BKN.ExponentTower.Ops.Filtration.span
+checked BKN.ExponentTower.Ops.Filtration.transfer
+checked BKN.WeightPass.Ray.sweep
+checked BKN.WeightPass.Family.allRays
+checked BKN.WeightPass.System.allRanks
+checked BKN.LocalFactors.LinearFactor.two
+checked BKN.LocalFactors.LinearFactor.finite_iff
+checked BKN.LocalFactors.LinearFactor.lowerBound
+checked BKN.LocalFactors.Euler.coprime
+checked BKN.LocalFactors.Euler.divides
+checked BKN.LocalFactors.LinearFactor.change
+checked BKN.LocalFactors.LinearFactor.descend
+checked BKN.LocalFactors.spanClear
+checked BKN.LocalFactors.Scale.disjoint
+checked BKN.LocalFactors.Scale.reduce
+checked BKN.LocalFactors.Scale.fullPoles
+checked BKN.Faces.Datum.Detection.necessary
+checked BKN.Faces.Datum.residual
+checked BKN.Faces.Datum.mixed
+checked BKN.Faces.Datum.Rows.Expansion.generic
+checked BKN.Faces.Datum.Rows.Expansion.sufficient
+checked BKN.Faces.Datum.criterion
+checked BKN.LocalFactors.Scale.recover
+checked BKN.LocalFactors.Scale.injectGamma
+checked BKN.Faces.Datum.localOfSame
+checked BKN.Faces.Datum.localOfRatio
+PASS: 70 roots, 1441 declarations including dependencies, 0 axioms
 230b21559f5b1be0b76a4c48b1a95d0502967a0c2b137b018ba5ea6649a2ae1e  Anchored.lean
 c8dd9ae8312a02d456745499f62587d17256fefd23087f9df0efc8cb147ee3b5  Bounds.lean
 386d373937545086bd4a8663696570f320e57bb71d2041adc29008f028a155dc  Count.lean
 1d33d941b5c8a7d5b93eb6e1df7f3d5a0a787b57d0224961afb0b5c3a1938403  Euler.lean
+6e4db915b350308364078db0fcd7e8f8605b6578168f9d042e9fe53a821a4a1c  ExponentTower.lean
+73b7b23f5e27f6a19b342816cfce2dde846cc13c089e94e7f39c0b376028ad77  FaceCriterion.lean
+11d67469c1845f82921021ca9286c1679e3ee4fa085b08d6e58cfdda3b6a525d  FaceSpan.lean
 78b880693298abf443bdd6a11ecc92b9119811bb931557bc1a3affc26fb7aa8d  Inertia.lean
 c08bd1e31d6ccb6f077e4d5e80183f0ffa8aa23dc1835c1464e5df323aabfeb2  Jet.lean
 0b0480158f857a31630b2f30e55021643b54d096a8968d372734b60ff9a22ecd  KernelGraph.lean
+ed108a84b7ecb7c1fa3dbb95f30dedaee166b6fe254301fd432f43a68cc21238  LayerTest.lean
+4f743159aa639d25b61cb5e1fc07ccbcfa51e2b9ff8eeca19ca4c79082077249  LocalFactors.lean
 778d87b3a355d1fdbef5d71cd26cb1ad477c36f1c54e9ced059e2777325f4cec  Locality.lean
+7d45e0ac71e4be3bf929c9ec419849b69f144c7452a4131da49f07ef2c1da22c  Multiplicities.lean
 ab229a3cadeeee4fd168a81d1224587c9bc8af24c58acca991a4f2da69fc1eb5  Planes.lean
 baff387412693adaff11fedf84f8e4c8927338473afdc0a26a8cbeb80b86525b  RankThree.lean
 b77b6ce09bb0bfd2943339397231c311d5b6e45faf2aff9a1ab9b48767d20a97  Recurrence.lean
-30990b0402ce281f20319c13d56daf922fc590146b616a6a42e5b269fe6286b5  Replay.lean
+8b390da4aec8917902a212a2b1f6adce3b260b2c0186104644b8364f92abd1f0  Replay.lean
+b79ef84cf456b0306171a28d12260e390829b862a88420f3ea3df4637551e84e  Semisimple.lean
+d5cdecf38e7022fae027830d7b69722501ffb0d40f6645ee5d4dd87f5e5982ba  Separated.lean
 9d7112974bd9f2bd36d0c5fcd2a192f0f86fb487f12e77506686185c9139b3ce  Shells.lean
 315680fa85d2d7208e324829934063e35b84672b8052811b2428ed617265ba95  Slice.lean
 cc12eade58411b5672f20bbd04d41775884144bdc44bad2096fcccbd7daa13b6  Strata.lean
+55c48aa5f0e2d2cc961b306041a2fc0468676164a101f0c3fbbd4eb510980969  StringRatio.lean
 553a6199c0fb99834a69897361f4709bda8afce50c27249a1b2f8e13366b4bf3  Strings.lean
+fa56cee141e9253a3dc7a91c7e278f5099ed58547824711622f0e25c76e8fd4c  WeightPass.lean
 42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434  lean-toolchain
-11229406000a2ee0d46423e93ba4e52ee7cd2833188cadf03d82e2e8b94fa72d  verify.sh
+0d795188e2ee188608905097bb0c8fe2dfd19d3a1315ae59ad513260f89a7686  verify.sh

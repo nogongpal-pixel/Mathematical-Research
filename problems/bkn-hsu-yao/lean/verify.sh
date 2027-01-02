@@ -6,7 +6,7 @@ build=$(mktemp -d)
 trap 'rm -f "$build"/*.olean; rmdir "$build"' EXIT
 export LEAN_PATH="$build"
 lean --version
-for file in Bounds Euler Shells Count Locality Slice Jet Strata Anchored Strings Inertia KernelGraph Recurrence Planes RankThree; do
+for file in Bounds Euler Shells Count Locality Slice Jet Strata Anchored Strings Inertia KernelGraph Recurrence Planes RankThree Separated LayerTest ExponentTower WeightPass LocalFactors Multiplicities FaceSpan StringRatio FaceCriterion Semisimple; do
   lean -DwarningAsError=true -o "$build/$file.olean" "$file.lean"
 done
 lean -DwarningAsError=true --run Replay.lean \
@@ -22,5 +22,16 @@ lean -DwarningAsError=true --run Replay.lean \
   BKN.Bounds.support BKN.Bounds.boundary BKN.Bounds.firstRay BKN.Bounds.secondRay \
   BKN.Bounds.dual BKN.Bounds.integral_iff BKN.Bounds.allDual \
   BKN.Scalars.ray₁ BKN.Scalars.ray₂ BKN.Scalars.obstruction \
-  BKN.Scalars.fibre_eq BKN.Scalars.face BKN.Scalars.noTwist
+  BKN.Scalars.fibre_eq BKN.Scalars.face BKN.Scalars.noTwist \
+  BKN.Separated.Filter.injective BKN.Separated.Test.saturate BKN.LayerTest.Diagram.faithful \
+  BKN.LayerTest.Diagram.regular BKN.ExponentTower.Ops.Filtration.remove BKN.ExponentTower.Ops.Filtration.span \
+  BKN.ExponentTower.Ops.Filtration.transfer BKN.WeightPass.Ray.sweep BKN.WeightPass.Family.allRays \
+  BKN.WeightPass.System.allRanks BKN.LocalFactors.LinearFactor.two BKN.LocalFactors.LinearFactor.finite_iff \
+  BKN.LocalFactors.LinearFactor.lowerBound BKN.LocalFactors.Euler.coprime BKN.LocalFactors.Euler.divides \
+  BKN.LocalFactors.LinearFactor.change BKN.LocalFactors.LinearFactor.descend BKN.LocalFactors.spanClear \
+  BKN.LocalFactors.Scale.disjoint BKN.LocalFactors.Scale.reduce BKN.LocalFactors.Scale.fullPoles \
+  BKN.Faces.Datum.Detection.necessary BKN.Faces.Datum.residual BKN.Faces.Datum.mixed \
+  BKN.Faces.Datum.Rows.Expansion.generic BKN.Faces.Datum.Rows.Expansion.sufficient BKN.Faces.Datum.criterion \
+  BKN.LocalFactors.Scale.recover BKN.LocalFactors.Scale.injectGamma BKN.Faces.Datum.localOfSame \
+  BKN.Faces.Datum.localOfRatio
 sha256sum *.lean lean-toolchain verify.sh
