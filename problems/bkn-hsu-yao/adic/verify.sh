@@ -25,7 +25,7 @@ export LEAN_PATH="$build"
   done
 )
 export LEAN_PATH="$build:$mlpath"
-for file in Imports Haar Obstruction Expansion FiniteShell Unique LaurentBound Laurent Torus Perfect Characters Size MaxEntry Box Integral Witness Generic Unitary CircleTest FiniteModel Invariant Principal GroupTest Cosets Rect Decomposition GroupHaar Iwasawa Canonical ScalarTest NormalModel Tate Induced MinimalLevi AlgebraPoints Weights CompactPicture Cone Spectral Counterexample DualCone Domain Charts Normalization Symmetric Standard Curves Affine Highest Matrices Closure Projective Artin Reflection Strict TwoFaces FirstOrder JetDet RootData Pinning WeightCone Weyl Weil AllRows ComplexShell SeriesBridge PolyRoots HeightGamma LocalSaturation PolynomialForm ClopenHeight; do
+for file in Imports Haar Obstruction Expansion FiniteShell Unique LaurentBound Laurent Torus Perfect Characters Size MaxEntry Box Integral Witness Generic Unitary CircleTest FiniteModel Invariant Principal GroupTest Cosets Rect Decomposition GroupHaar Iwasawa Canonical ScalarTest NormalModel Tate Induced MinimalLevi AlgebraPoints Weights CompactPicture Cone Spectral Counterexample DualCone Domain Charts Normalization Symmetric Standard Curves Affine Highest Matrices Closure Projective Artin Reflection Strict TwoFaces FirstOrder JetDet RootData Pinning WeightCone Weyl Weil AllRows ComplexShell SeriesBridge PolyRoots HeightGamma LocalSaturation PolynomialForm ClopenHeight Directions Chambers ProjectedSystem EuclideanCriterion; do
   lean -DwarningAsError=true -o "$build/$file.olean" "$file.lean"
 done
 lean -DwarningAsError=true --run ReplayHaar.lean BKN.Five.integrable BKN.Five.outside BKN.Five.boundaryMass BKN.Five.noFiniteSupport BKN.Five.noLaurent \
@@ -97,5 +97,12 @@ lean -DwarningAsError=true --run ReplayHaar.lean BKN.Five.integrable BKN.Five.ou
   BKN.Completed.noTorsion BKN.Completed.reflect BKN.Completed.removeTwist \
   BKN.ComplexShell.properMixed BKN.ComplexShell.avoidRows BKN.ComplexShell.sufficient \
   BKN.ComplexShell.compatible BKN.ComplexShell.Cell.lc BKN.ComplexShell.Cell.integral \
-  BKN.ComplexShell.specialize BKN.ComplexShell.Ambient.necessary BKN.ComplexShell.Ambient.criterion
+  BKN.ComplexShell.specialize BKN.ComplexShell.Ambient.necessary BKN.ComplexShell.Ambient.criterion \
+  BKN.Directions.identity BKN.Directions.perturb BKN.Directions.simultaneous \
+  BKN.Directions.refineStrict BKN.Directions.viaProjection BKN.Directions.projection_ne \
+  BKN.Directions.Apartment.least BKN.Directions.Apartment.drop BKN.Directions.Apartment.limit \
+  BKN.Directions.threshold BKN.Directions.Apartment.Layout.Comparison.close BKN.Directions.Apartment.Layout.Comparison.terms \
+  BKN.Directions.Apartment.Layout.Comparison.strict BKN.Directions.Ranks.all BKN.ComplexShell.sameGamma \
+  BKN.ComplexShell.uniformLC BKN.ComplexShell.Model.first_eq BKN.ComplexShell.Model.product \
+  BKN.ComplexShell.Tests.criterion BKN.ComplexShell.Tests.ofDiagonal BKN.ComplexShell.Tests.ofGamma
 sha256sum *.lean lean-toolchain verify.sh ../lean/{Bounds,Euler,Shells,Count,Anchored,Separated,LayerTest,ExponentTower,WeightPass,LocalFactors,Multiplicities,FaceSpan,StringRatio,FaceCriterion,Semisimple}.lean
