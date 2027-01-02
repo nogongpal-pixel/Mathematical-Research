@@ -56,7 +56,8 @@ For $\Gm\times\SL_2\times\SL_2$ with a reducible dual representation,
 a compact open indicator fails the minimal Levi test after every
 smooth character twist. We give a spherical criterion using vertices
 of the weight polytope. We prove locality for tori and construct
-parabolic asymptotics by a Bernstein center recurrence. We reduce
+parabolic asymptotics by a Bernstein center recurrence. We deduce
+a support bound and a criterion on central slices. We reduce
 locality to discrete pairings under explicit hypotheses and treat
 supports of corank at most two and classical families of unbounded
 corank. A transfer theorem on nilpotent cones gives a second criterion.
@@ -134,7 +135,9 @@ Section~\ref{sec:intro}.
 Appendix~\ref{app:transfer} transfers polynomial tests between
 nilpotent cones, with a conditional application to geometric blocks.
 Appendix~\ref{app:asymptotics} supplies the asymptotic input in
-arbitrary relative rank. The independent corank-two comparison of
+arbitrary relative rank. Appendix~\ref{app:support} deduces support
+and stability from transforms on central slices.
+The independent corank-two comparison of
 Appendix~\ref{app:corank} yields Corollary~\ref{cor:rankthree}
 on split groups of semisimple rank at most three.
 Appendix~\ref{app:classical} treats a family of classical groups
@@ -633,7 +636,9 @@ translations and normalized constant terms, and compactness of the
 support closure in the monoid, as in
 \cite[Corollaries 4.11.2, 4.11.3 and 7.1.1]{HY}.
 \end{itemize}
-In particular $d$ is bounded below on the support of a Schwartz
+Theorem~\ref{thm:supp} supplies the analytic and support assertions
+of (S) from the stated factor properties and the standard inputs
+there. In particular $d$ is bounded below on the support of a Schwartz
 function, and each $d$-shell there is relatively compact in $G$.
 Indeed the toric coordinates of Cartan representatives are bounded on
 such a support by compactness of the two $K$-factors. For every torus
@@ -1684,10 +1689,12 @@ theorem.
 \end{proof}
 
 \section{Scope of the formal verification}\label{sec:lean}
-The accompanying \href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/b5e26b258ba719f4355dec929252f67837e58bbb/problems/bkn-hsu-yao}{Lean sources and replay logs}
+The accompanying \href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/33a09ff2021e4c17840b470ae10678de8932e221/problems/bkn-hsu-yao}{Lean sources and replay logs}
 use Lean 4.24.0. The following describes the interface between the
 mathematics and the checked statements. The main formalized calculation
 is in Section~\ref{sec:explicit}.
+The finite affine version below also proves normality before applying
+any normalization operation.
 
 
 \subsection{The formal obstruction}
@@ -1756,15 +1763,74 @@ closed subspace of a product is homeomorphic to $X$. Over the
 integral box each added coordinate is bounded by its monic equation.
 Compactness of products gives the required compact support.
 
-The remaining comparison with \cite[(7.0.1)]{HY} is mathematical.
-The split group has a dense rational big cell over an infinite
-field, so evaluation on its rational points is faithful on the
-algebraic coordinate ring. The five blocks realize the five highest
-weights in Section~\ref{sec:explicit}. Thus the image-closure ring
-is $A$. Normalization is finite, so pointwise convergence on $D$
-agrees with convergence on a finite generating set. These facts
-identify the formal presentation with the rational points of the
-normal reductive monoid of the paper.
+\subsection{The finite affine zero locus}
+The next three files remove the need for a separate density argument
+or a finiteness theorem for normalization. In fact $D=A$ in this example.
+Here is the proof.
+
+For each matrix $\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$
+replace $bc$ by $ad-1$. Call $a^i b^j c^l d^m$ reduced if $j=0$ or
+$l=0$ and call $L=i+j+l+m$ its length. A standard monomial is $z^k$
+times one reduced monomial of length $L$ and a second of length $M$,
+where $k\in\Z$. In \texttt{Standard.lean} the straightening takes
+place simultaneously over all commutative $\Q_5$-algebras in one
+universe. At a point over such an algebra, $z$ is a unit and both
+determinants are one. In particular every element of $B$ has a
+finite expansion with scalar coefficients in these monomials.
+
+In \texttt{Curves.lean} put $t=5^n$ and let $n$ tend to infinity.
+Choose integers $p,q>0$ and $r$ with $2p+q\le 2r$, writing $q$
+locally for a rate. Use the group points
+\[
+ z=h t^r,\quad A=U(u t^{-p},x,y),\quad
+ B'=U(u't^{-q},x',y'),\qquad
+ U(s,x,y)=\begin{pmatrix}s&sy\\ sx&sxy+s^{-1}\end{pmatrix}
+\]
+with seven independent parameters in $\Q_5^\times$. All five tensor
+blocks have limits. Multiplying the standard monomial by
+$t^{pL+qM-rk}$ gives the limit
+\[
+ h^k u^L x^{l+m}y^{j+m}
+ (u')^M (x')^{l'+m'}(y')^{j'+m'}.
+\]
+These multiplicative characters are distinct. For instance one
+recovers $m$ as $\min(l+m,j+m)$, then $j,l,i$ in turn. Independence
+of characters implies that for any nonempty expansion with distinct
+terms and nonzero coefficients, the sum of leading terms at its
+largest order $w=pL+qM-rk$ is nonzero for some choice of parameters.
+This also proves that a polynomial identity on the rational group
+holds on all the test algebras above.
+
+Suppose the expansion represents an element integral over $A$.
+If $w>0$, multiply a monic relation of degree $e$ by $t^{ew}$.
+Every lower term tends to zero, while the leading term has nonzero
+limit. Thus every standard monomial occurring satisfies
+$pL+qM\le rk$ for every admissible triple. Taking
+\[
+ (p,q,r)=(N,1,N+1),\ (1,2N,N+1),\qquad N=|k|+1
+\]
+gives $L\le k$ and $2M\le k$ by integrality of the lengths.
+Each term therefore belongs to $A$. This proves
+\texttt{normal\_eq}, and \texttt{block\_closed} gives integral
+closedness of the symmetric block algebra.
+
+In \texttt{Affine.lean} label the scalar and all four arrays in the
+block map separately, retaining repeated symmetric entries. There
+are $1+4+4+16+64=89$ labels. The polynomial algebra on the labels
+surjects onto the image algebra. Theorems \texttt{ker\_sample}
+and \texttt{ker\_rational} describe its kernel by vanishing on all
+test algebras and by vanishing just on the rational group,
+respectively. The rational zero locus $Y\subset\Q_5^{89}$ of this
+kernel has its subspace topology. Polynomial evaluation and descent
+give an explicit homeomorphism $X\simeq Y$
+(\texttt{finiteCoordinates}). The theorem
+\texttt{BKN.Five.Standard.affine\_counterexample} gives the closed
+locus, finite type normal domain, open embedding with image $z\ne0$,
+and a single locally constant compactly supported function on $Y$
+failing the twisted tests for every smooth character. The identification
+of the five symmetric blocks as the highest weight representations
+in \cite[(7.0.1)]{HY} uses the usual representation theory of
+$\SL_2$ in characteristic zero.
 
 \subsection{Haar integration and the convergence condition}
 Lean constructs a left Haar measure giving $K$ mass one
@@ -1929,8 +1995,8 @@ The script \texttt{lean/verify.sh} replays 37 roots and their dependencies,
 868 declarations in all, with no axioms. The Mathlib development
 includes the group theorem and \texttt{BKN.Locality.unitaryTail},
 which checks the Baire uniformity step for functions with Laurent
-coordinate slices. The script \texttt{adic/verify.sh} replays 78 roots,
-40\,055 declarations with dependencies, using exactly
+coordinate slices. The script \texttt{adic/verify.sh} replays 93 roots,
+40\,531 declarations with dependencies, using exactly
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The dependency revision and hashes are in the logs. The counts
 refer to the selected proofs and their transitive dependencies.
@@ -4908,6 +4974,367 @@ at height $1/2$ or general repeated positive heights. The theorem
 makes no assertion for even special orthogonal groups.
 
 \clearpage
+\section{Support from transforms on central slices}\label{app:support}
+
+Here we prove the support and stability assertions of (S) directly
+from the integral definition. The argument uses neither a support
+theorem for the Schwartz space nor a Paley--Wiener surjectivity
+theorem. It also gives a criterion in terms of individual slices.
+We use the relative notation and standard representation-theoretic
+inputs of Appendix~\ref{app:asymptotics}, in arbitrary characteristic.
+In addition we use tempered Plancherel inversion and finiteness of
+the families of discrete data up to unitary unramified twist at a
+fixed compact level, as in \cite[\S2.4 and before Corollary~4.7.1]{HY}.
+
+Write $\Omega_D=H_D(D)$ for a Levi $D$. In this appendix $C\subset E$
+is the cone generated by the relative images of the weights, that
+is, the cone for $M_0$ in \cite[(2.10.2)--(2.10.4)]{HY}.
+It is $W$-invariant. The corresponding cone for $D$ is $p_D C$.
+Use a Weyl- and Galois-invariant inner product on the absolute
+cocharacter space. One can first take the absolute weight cone and then project onto
+the split space $E$. This projection is averaging over the Galois
+action on a maximal torus containing $A_0$, whose fixed space is $E$.
+The absolute weights are stable under this action since the pinned
+action differs from it by Weyl elements. Thus the relative cone is
+also the intersection of the absolute cone with $E$.
+In particular $\nu$ is strictly positive away from its vertex.
+The projection $p_D$ on $E$ is averaging over the relative Weyl
+group of $D$, so $p_D C\subset C$.
+
+For a test induced from $L$, write $D(\chi)=D_\chi(1)$ as in
+\eqref{eq:s2}. We use regularity, conjugation and twist compatibility
+of the factors for the given representation. The only support
+property of a factor that we need is
+\begin{equation}\label{eq:supp-den}
+ D=1+\sum_{\lambda}a_\lambda X^\lambda,\qquad
+ \lambda\in\Omega_L\cap p_L C,\quad d(\lambda)>0 .
+\end{equation}
+Indeed each nonconstant term in expanding the determinant uses a
+nonempty sum of the projected degree-one weights, by
+\cite[(2.10.3) and (2.10.6)]{HY}. This argument can be made on the
+finite cover clearing the isogenies of unramified parameters.
+A Laurent polynomial descending to the original torus retains only
+characters of that torus.
+
+\subsection{A criterion without meromorphic continuation}
+Put $\ell_G(g)=1+\|\mu_G(g)\|$. For a uniformly smooth function
+$f$ let $f_\alpha=\one_{H_G=\alpha}f$. Consider the following
+conditions.
+\begin{itemize}
+\item[(i)] For every $\alpha\in\Omega_G$ and every $A>0$,
+$\int_G |f_\alpha(g)|q^{A\ell_G(g)}\,dg<\infty$.
+\item[(ii)] For each test family with compact-picture vectors there
+is one Laurent polynomial $P$ on $\Lambda_L$ such that, for every
+$\alpha\in\Omega_G$,
+\begin{equation}\label{eq:supp-transform}
+ \int_G f_\alpha(g)c_\chi(g)\,dg
+       = [P/D]_\alpha(\chi).
+\end{equation}
+Here expand $D^{-1}$ geometrically in positive $d$-degree, then
+retain the terms with $p_G\lambda=\alpha$. The right side is a finite
+Laurent polynomial since $d$ factors through $p_G$.
+\end{itemize}
+
+\begin{theorem}\label{thm:supp}
+Under the inputs above, membership in $\Sch(G)$ is equivalent to
+{\rm(i)} and {\rm(ii)}. Under {\rm(i)--(ii)} one has
+\begin{equation}\label{eq:supp-main}
+           \mu_G(\operatorname{supp}f)\subset B+C
+           \qquad\text{for a bounded }B\subset E .
+\end{equation}
+Both descriptions are stable under translations and normalized
+constant terms, using the restricted representation on a Levi.
+The closure of the support in $X_\rho(F)$ is compact.
+\end{theorem}
+
+We give the proof in steps. We use repeatedly that $\ell_G$ is
+comparable to one plus the logarithm in base $q$ of the maximum
+of $1$ and the norms of a faithful linear realization and its inverse.
+Indeed apply the compact factorization of
+Appendix~\ref{app:asymptotics} and the spanning property of the
+weights on $A_0$. In an Iwasawa decomposition $g=u m k$ for a
+parabolic with Levi $M$, one has $\ell_M(m)\ll\ell_G(g)$.
+To see this, the Levi projection on the parabolic is regular and
+the parabolic is closed in $G$. Entries of the projection and its
+inverse are therefore restrictions of polynomials in the matrix
+entries of $gk^{-1}$ and its inverse in a closed linear embedding.
+These estimates are uniform over the compact factors. In
+particular a coefficient $c_\chi(g)$, locally uniformly on the
+complex parameter torus, is bounded by $O(q^{A\ell_G(g)})$ for
+some $A$. Use the compact picture, unitarity before twisting and
+the bound just proved for the modulus and twist. Integrating such
+coefficients against a function satisfying (i) on one slice gives
+a holomorphic function everywhere.
+
+\subsection{From the integral tests to the slices}
+
+For a real unramified parameter $\xi$ of $M_0$ let $\Xi_\xi$ be
+the positive spherical coefficient of the corresponding minimal
+induction, with constant compact-picture vectors. For some $c>0$
+and $C_0>0$, independent of $\xi$, one has
+\begin{equation}\label{eq:supp-sphere}
+ \Xi_\xi(g)\ \ge\ c q^{-C_0\ell_G(g)}
+               \max_{w\in W}q^{-\pair{\xi}{w\mu_G(g)}} .
+\end{equation}
+Take a Cartan representative $m\in M_0$ and a representative
+$\dot w\in K$. Choose a lattice fixed by $K$ in a closed faithful
+representation. For $h$ greater than a fixed multiple of
+$\ell_G(m)$, the level-$h$ congruence subgroup $J_h$ in $K$
+satisfies $m^{-1}J_hm\subset K$ by the matrix norm bound and
+openness of $K$. Its index is at most $q^{nh}$ for a fixed $n$,
+by reduction of the matrices. On $\dot w J_h$ the Iwasawa
+projection of $km$ has exponent $w\mu_G(m)$, since
+$\dot w m\dot w^{-1}\in M_0$. The square root of the modulus
+costs at most another exponential. Use the least such integer $h$.
+Positivity in the compact integral proves \eqref{eq:supp-sphere}.
+
+The trivial representation of $M_0$ is discrete modulo center.
+By (S1) we may integrate $|f|\Xi_\xi$ for $\xi=\xi_0+t\eta$
+with $t>0$ and $\eta$ in a nonempty open cone. Choose $\eta$
+with nonzero projection to each irreducible reflection factor on
+$E_G^\perp$. The convex hull of its projected orbit contains a
+ball about zero there. Indeed the orbit spans that space and
+its average is zero, so no nonzero functional is nonnegative
+on the entire orbit. On $H_G=\alpha$ the central contribution is
+constant. Taking $t$ sufficiently large in \eqref{eq:supp-sphere}
+gives (i). If $E=E_G$ each slice is already compact. This argument
+does not require a strict Weyl chamber to contain a central ray.
+
+Use (S2) to choose $P$. For real $\chi$ in a small open
+neighborhood of a sufficiently positive $|\nu|^s$ the integral
+converges absolutely and the expansion of $1/D$ converges
+absolutely, also after all unitary twists from $G$. For the latter
+assertion use \eqref{eq:supp-den}. For the integral, the new twist
+just multiplies the integrand by a scalar of absolute value one
+at every $g$. The equality with the rational function holds on
+this torus of twists. Even if one starts with the equality only
+at real twists, the integral is holomorphic on a tube in those
+central variables by domination at the corners of a small real
+box. Fourier extraction on the compact unitary twist torus of $G$
+now gives \eqref{eq:supp-transform}. Holomorphy on the entire
+$\Lambda_L$ for the left side follows from (i), so the equality
+extends to all parameters. This proves (ii).
+
+\subsection{Constant terms and projections of the support}
+
+Suppose (i) and (ii) hold. They are stable under two-sided
+translations. The slice index shifts by a fixed element of
+$\Omega_G$, and $\ell_G$ changes by a bounded amount. Translation
+of the two vectors has Laurent polynomial coefficients in the
+compact picture. Indeed evaluate on $K$ using Iwasawa decomposition.
+There are only finitely many relevant valuations and vectors, and
+the translated vectors have a common open fixing subgroup independent
+of the unramified parameter. Equivalently one can read off the
+coefficients at representatives for the resulting finite quotient
+of $K$. The monomials contributed to the integrand all have the
+prescribed central shift since $H_G$ is additive. These observations
+give (ii) with the translated numerator.
+
+Let $R=DN$ be any semistandard parabolic, and use
+\[
+       p(m)=\delta_R(m)^{-1/2}\int_N f(u m)\,du .
+\]
+For every $\alpha\in\Omega_G$ and $A>0$,
+\begin{equation}\label{eq:supp-fub}
+ \int_D\int_N |f_\alpha(um)|\delta_R(m)^{-1/2}
+               q^{A\ell_D(m)}\,du\,dm <\infty .
+\end{equation}
+Indeed insert a right average over a subgroup of $K$ fixing $f$,
+bound the nonnegative integral by a constant times the integral
+over all of $K$, and use Iwasawa decomposition with density
+$\delta_R(m)^{-1}$. The extra factor is bounded exponentially in
+$\ell_G$ by the estimates above. Right invariance in $D$ makes the
+unipotent integral absolutely convergent at every $m$.
+Left invariance under a compact open in $D$ follows by conjugating
+$N$. This proves uniform smoothness and (i) for $p$, since
+$H_D=\beta$ implies $H_G=p_G\beta$.
+
+For clarity we explain the extraction of individual coefficients.
+Induce a compact-picture family $\tau_\chi$ on $D$ to $G$ along $R$,
+where the initial induction to $D$ is from discrete data on
+$L\subset D$. By induction in stages this is an allowed family
+after conjugation, with the same $D(\chi)$, where $D$ in this
+expression denotes the inverse factor. On the compact subgroups
+induction in stages is independent of $\chi$. Take compact vectors
+$v,w$ in the family on $D$ and its dual. Choose a subgroup $J$
+normal and open in $K$ fixing $f$ on both sides, sufficiently small
+that the projection of $R\cap J$ fixes both vectors. Extend $v,w$
+to sections $V,W'$ supported on $(K\cap R)J$, right $J$-invariant
+and taking values $v,w$ at the identity. Then
+\begin{align*}
+ &\int_G f_\alpha(g)
+   \pair{(i_R^G\tau_\chi)(g)V}{W'}\,dg \\
+ &\hspace{12mm}=
+   \vol_K((K\cap R)J)^2
+   \int_{H_G(m)=\alpha}p(m)\pair{\tau_\chi(m)v}{w}\,dm .
+\end{align*}
+Use probability measure on $K$ and matching Iwasawa measures.
+For the left compact integral, write $k=rj$ on the section
+support. Covariance cancels $r$ and the change $g\mapsto jg$
+removes $j$. For the right compact integral in $g=u m k$, absorb
+$r$ into $um$ and remove $j$ by right invariance. Right translation
+by $r$ preserves the chosen parabolic measure since $r$ is compact.
+The remaining factor is $\delta_R^{-1/2}$. All these changes are
+absolutely convergent by (i) and \eqref{eq:supp-fub}. Twisting by
+a unitary unramified character of $D$ in the last integral and
+extracting $\beta$ gives (ii) for $p$ with the same numerator up
+to the displayed scalar. Indeed $p_D\lambda=\beta$ already forces
+$p_G\lambda=p_G\beta$, so use the identity for this $\alpha$.
+
+It follows that
+\begin{equation}\label{eq:supp-proj}
+       H_D(\operatorname{supp}p)\subset B_D+p_D C
+\end{equation}
+for some bounded $B_D$. Include $R=G$ here. In fact, only finitely
+many discrete data up to unitary unramified twist contribute to
+Plancherel inversion at the level of $p$. In each choose bases of
+the finitely many compact-picture fixed spaces and duals.
+Every exponent in $P/D$ belongs to
+$\operatorname{supp}P+p_L C$. Project the finitely many numerator
+supports onto $E_D$. Outside their translates by $p_D C$, the
+slice $\one_{H_D=\beta}p$ acts by zero in all the unitary induced
+families. It is integrable by (i) and square integrable since
+right invariance at a compact open level bounds its supremum by a
+constant times its integral norm. Plancherel injectivity and local
+constancy give the required vanishing.
+
+\subsection{Recovering the Cartan bound}
+
+We use \eqref{eq:asym-deep} and \eqref{eq:asym-cone} only at a
+fixed normal open level $J$ of $K$ for $f$. Take the maximum of
+the deep thresholds for the standard parabolics. For a dominant
+$\mu=\mu_G(g)$ take the standard $P=MU$ whose simple roots have
+values on $\mu$ at most this threshold. For a Cartan representative
+$m\in M_0$ of $g$,
+\begin{equation}\label{eq:supp-small}
+       \mu_M(m)=\mu,\qquad \|\mu-p_M\mu\|=O(1).
+\end{equation}
+The second assertion follows since the Levi simple coordinates
+are bounded and determine the component perpendicular to $E_M$.
+We may absorb both compact factors in $f$, giving only finitely
+many functions at the same level. Suppose $f(m)\ne0$.
+
+For the use of \eqref{eq:convolution} before proving compactness,
+note the estimate
+\[
+       |\mathcal A_P e_J(1,kv)|\ \ll\ q^{A\ell_M(v)}
+             \qquad(k\in K,\ v\in M)
+\]
+for some $A>0$. In \eqref{eq:asym-back} at the fixed level each
+$z_j$ acts by a fixed compactly supported kernel of finite integral
+norm. Every branch reaches the deep range in $O(\ell_M(v))$ steps,
+since each step increases every off-Levi simple coordinate by at
+least a fixed positive number. The number of branches and the
+operator norm along any branch are thus at most exponential.
+The compact translations preserve the level and supremum norm.
+
+Put $\alpha=H_G(m)$. Apply the compact convolution identity preceding
+\eqref{eq:convolution} to truncations of $f_\alpha$ by growing
+Cartan balls. By deep agreement its left side is eventually
+$f(m)$. In $y=\bar u w k^{-1}$ the second argument $y^{-1}m$
+in the kernel reduces to $kw^{-1}m$ modulo $\bU$. For fixed $m$,
+$\ell_M(w^{-1}m)\ll_m\ell_G(y)$. Thus (i) and the preceding
+exponential bound give an integrable majorant. We obtain exactly
+\eqref{eq:convolution} with $H_G=\alpha$ in place of the degree
+cut. Consequently for some $k\in K$ and $w\in M$ we have
+\[
+ p_k(w)\ne0,\qquad
+ \mathcal A_P e_J(1,k w^{-1}m)\ne0 ,
+ \qquad p_k=(x\mapsto f(xk^{-1}))^{(\bP)} .
+\]
+Use \eqref{eq:supp-proj} and \eqref{eq:asym-cone}. For any
+anti-dominant $b\in C^\vee$,
+\[
+ b(p_M\mu)=b(H_M(w))+b(H_M(w^{-1}m))\ge -O_b(1).
+\]
+Indeed $p_M C\subset C$, and $p_M$ takes a positive off-Levi
+coroot to an average of positive off-Levi coroots. Hence $b$ is
+nonnegative on the projected negative cone. For $M=G$ the same
+bound follows directly from \eqref{eq:supp-proj}.
+The constants can be made uniform in the compact factors and the
+parabolic because the lists are finite.
+
+By \eqref{eq:supp-small} the lower bounds hold also at $\mu$.
+For dominant $\mu$ the minimum in each Weyl orbit of functionals
+is attained at its anti-dominant representative. Take a finite
+generating set for $C^\vee$, including both signs for generators
+of its lineality space. The resulting simultaneous inequalities
+define a polyhedron with recession cone $C$, hence are contained
+in a bounded set plus $C$. This is \eqref{eq:supp-main}.
+
+\subsection{Recovering the analytic definition}
+
+Since $C$ is generated by finitely many vectors of degree one,
+\eqref{eq:supp-main} bounds $d$ below, makes all $d$-slices
+compactly supported and gives $\ell_G(g)\ll 1+|d(g)|$ on the
+support. It also gives compact closure in $X_\rho(F)$. Over a
+splitting field, the toric coordinates of the split Cartan
+representatives are bounded because their characters belong to the
+dual absolute cone. A finite set of toric generators suffices.
+The fixed compact factors in the relative Cartan decomposition
+preserve relative compactness, and the rational locus is closed.
+
+Let $f^{[j]}=\one_{d=j}f$. In each of the finitely many
+Plancherel families at the level of $f$, choose fixed-space
+bases in the compact picture. By (ii) the matrix of $f^{[j]}$
+at a unitary $\chi$ is obtained entrywise as the coefficient of
+$t^j$ in
+\[
+              P(\chi\nu_t)/D(\chi\nu_t).
+\]
+Only finitely many $\alpha$ occur at that degree, on either side.
+There is a common circle $|t|=\varepsilon>0$ on which the
+denominators are bounded away from zero, by compactness of the
+unitary tori and \eqref{eq:supp-den}. Cauchy's bound gives
+$O(\varepsilon^{-j})$ for the entries. The total Plancherel mass
+weighted by the dimension at this level is finite, as is seen by
+inverting the averaging idempotent at $1$. Unitarity and the
+inversion formula thus give
+\[
+                  \|f^{[j]}\|_\infty\ll\varepsilon^{-j}.
+\]
+Together with \eqref{eq:supp-sphere} at $\xi=0$, this proves
+$|\nu|^s f$ is Harish-Chandra Schwartz for all sufficiently large
+real $s$.
+
+For (S1), a Cartan ball of radius $n$ has volume at most exponential
+in $n$. This follows by counting lattice points and using the
+congruence index bound in the proof of \eqref{eq:supp-sphere} for
+each double coset. In the compact picture a twist with real
+parameter $s\nu+\eta$ has coefficients bounded by
+\[
+        C_{v,w}\, q^{-s d(g)+A(1+\|\eta\|)\ell_G(g)}
+\]
+with $A$ independent of the vectors. Use the Iwasawa bound and
+unitarity before twisting. The volume, supremum and support
+estimates therefore give absolute convergence for
+$s>s_0$, $\|\eta\|<c(s-s_0)$ with $s_0$ sufficiently large and
+$c>0$ sufficiently small. The image of this open translated cone
+in the real twist space satisfies both parts of
+\cite[Definition~2.6]{HY}. By (ii), summing over $j$ in a
+neighborhood of a sufficiently large $s\nu$ gives the actual
+integral $P/D$. This is (S2), with continuation on the full
+parameter torus. The argument applies to all the translates
+and constant terms already treated. This finishes the proof of
+Theorem~\ref{thm:supp}.
+
+\begin{corollary}\label{cor:supp-algebraic}
+For a uniformly smooth function with $d$ bounded below on the
+support and compactly supported $d$-slices, the sole further test
+for membership is \eqref{eq:shells} on generic unitary parameters
+in each family, with all compact-picture vectors.
+\end{corollary}
+\begin{proof}
+Necessity follows from the theorem. For sufficiency the coefficients
+before multiplication by $D_\chi(t)$ are Laurent polynomials in
+$\chi$. Baire's argument in Lemma~\ref{lem:baire} gives a common
+upper degree for the product. Each monomial of its coefficient at
+$t^j$ has degree $j$, by replacing $\chi$ by $\chi\nu_z$.
+Thus it is $P(\chi\nu_t)$ for a Laurent polynomial $P$. Divide
+formally, then extract the unitary twists of $G$ in each finite
+slice to obtain (ii). Compactness gives (i).
+\end{proof}
+
 \begin{thebibliography}{BBFK}
 \bibitem[AMS]{AMS}
 A.-M. Aubert, A. Moussaoui and M. Solleveld,

@@ -4,14 +4,14 @@
 
 [Article PDF](central-twists.pdf) · [Single-file LaTeX source](main.tex) · [Proof and kernel review](../Review.md) · [Hsu and Yao v2](https://arxiv.org/abs/2607.28507v2)
 
-This 66-page English research draft uses the AMS article class. The bibliography is embedded in the source. For an arXiv source archive, place only `main.tex` at its root. No external figures, bibliography processor or shell escape are needed.
+This 72-page English research draft uses the AMS article class. The bibliography is embedded in the source. For an arXiv source archive, place only `main.tex` at its root. No external figures, bibliography processor or shell escape are needed.
 
 ```sh
 pdflatex -no-shell-escape -halt-on-error main.tex
 pdflatex -no-shell-escape -halt-on-error main.tex
 ```
 
-The manuscript lists Jeongmu Ryu as author. There has been no arXiv submission or external refereeing. The identifiers of the two Lean replays and their exact mathematical scope are in §8. The article links to the [source revision used for those replays](https://github.com/nogongpal-pixel/Mathematical-Research/tree/b5e26b258ba719f4355dec929252f67837e58bbb/problems/bkn-hsu-yao).
+The manuscript lists Jeongmu Ryu as author. There has been no arXiv submission or external refereeing. The identifiers of the two Lean replays and their exact mathematical scope are in §8. The article links to the [source revision used for those replays](https://github.com/nogongpal-pixel/Mathematical-Research/tree/33a09ff2021e4c17840b470ae10678de8932e221/problems/bkn-hsu-yao).
 
 | Where to look | Result |
 | --- | --- |
@@ -20,7 +20,7 @@ The manuscript lists Jeongmu Ryu as author. There has been no arXiv submission o
 | §5 | Conditional descent with one ambient test and denominator, separation by actual supports, reduction to a discrete-series pairing, and the maximal proper support case. |
 | §6 | General linear Jacquet calculation, residual quotient under parameter compatibility, the torus multiplicity test, the fixed Springer fiber argument and a sufficient condition using graph closures of image spaces. |
 | §7 | Direct proof of torus locality, including nonsplit tori with the usual torus correspondence. |
-| §8 | The normalization in the fraction field, Borel tests, comparison with the HY definitions and replay counts. |
+| §8 | Normality of the five-block algebra, the finite affine zero locus, Borel tests, comparison with the HY definitions and replay counts. |
 | Appendix A | Conditional pairing on arbitrary-rank faces in the unramified principal block. §A.6 allows a bounded Weil action. §A.7 applies the fixed-test theorem. |
 | Appendix B | Conditional extension to ramified principal blocks. With §5, this covers the tests in split semisimple rank at most two under the listed hypotheses. |
 | Appendix C | A change of the product parameter assignment preserving the restricted axioms and (LLC7) for the chosen datum. This tests the assumptions only. |
@@ -28,5 +28,6 @@ The manuscript lists Jeongmu Ryu as author. There has been no arXiv submission o
 | Appendix E | [Bernstein center recurrence](../Bernstein.md) giving (A) over the ground field in all relative ranks, with the stated standard inputs. |
 | Appendix F | [Corank two](../CorankTwo.md), including a first derivative in the nonsplit length-two case. Corollary F.3 covers split rank at most two without the principal-block hypothesis under infinitesimal parameter compatibility. Rank three uses that hypothesis for toral support of corank three. |
 | Appendix G | [Classical groups](../Classical.md) with a grading torus. Theorem G.1 covers the sign conditions (C) and (C′), including families of unbounded support corank. |
+| Appendix H | Theorem H.1 derives support and stability in arbitrary relative rank. Corollary H.2 gives a criterion in terms of compact degree slices. |
 
 The general locality conjecture and end-to-end verification of the conjectures remain open in this project.

@@ -72,12 +72,16 @@ $$5a=1,\qquad 25a=1.$$
 
 | 원고 | 증명한 범위 | 필요한 입력 또는 한계 |
 | --- | --- | --- |
-| [부록 D, 38쪽](paper/central-twists.pdf#page=38) | 정리 D.1은 멱영 궤도 위 핵의 그래프를 이용해 분모를 한 궤도씩 제거한다. | 따름정리 D.4로 실제 표현에 적용하려면 §D.5의 세 가지 비교가 필요하다. 모든 블록에서 이 비교를 증명하지는 못했다. |
+| [부록 D, 39쪽](paper/central-twists.pdf#page=39) | 정리 D.1은 멱영 궤도 위 핵의 그래프를 이용해 분모를 한 궤도씩 제거한다. | 따름정리 D.4로 실제 표현에 적용하려면 §D.5의 세 가지 비교가 필요하다. 모든 블록에서 이 비교를 증명하지는 못했다. |
 | [부록 E와 보충 원고](Bernstein.md) | 베른슈타인 중심의 점화식으로 원래 국소체 위에서 (A)의 깊은 영역 일치와 지지집합 경계를 보인다. 상대 랭크에 제한이 없다. | 호환되는 카르탕 분해, 베른슈타인 중심 정리, 완만한 표현을 통한 플랑슈렐 단사성을 쓴다. |
 | [부록 F와 보충 원고](CorankTwo.md) | 분할군에서 초첨점 지지의 상대 여차원이 2인 경우를 다룬다. 길이 2의 비분해 확장에서 생기는 추가 극을 1차 미분으로 계산한다. | 무한소 바일 매개변수와 초첨점 지지의 호환성을 쓴다. |
 | [부록 G와 보충 원고](Classical.md) | 분할 심플렉틱군과 홀수 차원 특수직교군에 등급 토러스를 붙인 경우에 여차원이 임의로 큰 예를 다룬다. | 아토베의 자케 모듈 공식, 매개변수 배정, 성분군 부호 조건 (C) 또는 (C′)을 사용한다. |
 
-**따름정리 F.3의 범위**는 다음과 같다. 분할군의 반단순 랭크가 2 이하이면 명제 5.7과 정리 F.1로 모든 이산계열 검사를 다룬다. 이때 주계열에 대한 별도의 기하학적 가정은 필요 없다. 랭크 3에서는 여차원 3인 토러스 지지에 명제 B.1의 가정을 추가한다. 두 결론 모두 (S), (Q), 명시한 매개변수 호환성 등에 의존한다. 랭크가 더 높은 경우 토러스가 아닌 지지의 여차원이 3 이상인 일반 이산계열 검사가 남는다. 비분할군 및 양의 표수에서도 일반 국소성을 증명하지 못했다.
+### 8차 원고에서 추가한 결과
+
+[부록 H, 67쪽](paper/central-twists.pdf#page=67)의 정리 H.1은 (S)의 해석적 부분을 증명한다. 중심 값을 고정한 조각마다 구면 적분으로 임의의 지수 가중치에 대한 절대수렴을 얻는다. 정규화된 상수항의 지지는 플랑슈렐 단사성으로 제어한다. 부록 E의 점근 공식으로 이 경계를 군 전체에 옮기면 모노이드에서 지지의 폐포가 콤팩트하다. 따름정리 H.2는 각 등급 조각의 지지가 콤팩트하고 등급에 하한이 있을 때 일반 위치 유니터리 매개변수에 대한 다항식 검사로 충분함을 보인다. 국소 인자의 명시한 성질과 표준 조화해석 결과를 사용한다. 이 부분은 서면 증명이다.
+
+**따름정리 F.3의 범위**는 다음과 같다. 분할군의 반단순 랭크가 2 이하이면 명제 5.7과 정리 F.1로 모든 이산계열 검사를 다룬다. 이때 주계열에 대한 별도의 기하학적 가정은 필요 없다. 랭크 3에서는 여차원 3인 토러스 지지에 명제 B.1의 가정을 추가한다. 두 결론에는 (Q)와 명시한 매개변수 호환성이 필요하다. (S)의 해석적 부분은 부록 H에서 다룬다. 랭크가 더 높은 경우 토러스가 아닌 지지의 여차원이 3 이상인 일반 이산계열 검사가 남는다. 비분할군 및 양의 표수에서도 일반 국소성을 증명하지 못했다.
 
 **가정의 한계**도 별개로 확인했다. 부록 C는 (LLC5)를 바일 작용이 자명한 대수적 표현에 한정한 조건 목록을 다룬다. 중심 지표와 매끄러운 꼬임, 주어진 표현의 (LLC7)까지 보존하면서 전군의 초첨점 매개변수만 교환하면 국소성이 깨진다. 이 배정은 통상적인 직곱 호환성을 어기므로 **통상적인 대응에 대한 1.5의 반례로 쓰지 않는다**.
 
@@ -114,9 +118,9 @@ git clone --depth 1 --branch v4.24.0 https://github.com/leanprover-community/mat
 bash adic/verify.sh mathlib4
 ```
 
-[검증 로그](adic/verification.txt)에는 정리 78개와 그 의존성을 합친 선언 40,055개가 있다. [검사기](adic/ReplayHaar.lean)가 허용하는 공리는 `propext`, `Classical.choice`, `Quot.sound`뿐이다.
+[검증 로그](adic/verification.txt)에는 정리 93개와 그 의존성을 합친 선언 40,531개가 있다. [검사기](adic/ReplayHaar.lean)가 허용하는 공리는 `propext`, `Classical.choice`, `Quot.sound`뿐이다.
 
-**최종 정리**는 [Symmetric.lean](adic/Symmetric.lean)의 `BKN.Five.HY.counterexample`이다. 다섯 블록의 좌표환과 쌍대 원뿔로부터 만든 좌표환의 일치, 분수체와 정규화, 군의 열린 매장, 모든 꼬임에 대한 포함 관계의 실패를 하나의 정리로 검증한다. [Counterexample.lean](adic/Counterexample.lean)의 `single_counterexample`은 모든 꼬임에 공통으로 쓰이는 한 지시함수를 지정한다.
+**정규화에 관한 정리**는 [Symmetric.lean](adic/Symmetric.lean)의 `BKN.Five.HY.counterexample`이다. 다섯 블록의 좌표환과 쌍대 원뿔로부터 만든 좌표환의 일치, 분수체와 정규화, 군의 열린 매장, 모든 꼬임에 대한 포함 관계의 실패를 하나의 정리로 검증한다. [Counterexample.lean](adic/Counterexample.lean)의 `single_counterexample`은 모든 꼬임에 공통으로 쓰이는 한 지시함수를 지정한다.
 
 1. [NormalModel](adic/NormalModel.lean)은 군의 정칙함수 중 투영한 좌표 대수 위에서 정수적인 함수들을 모두 추가하고 모든 다항식 관계를 부과한다. [FiniteModel](adic/FiniteModel.lean)의 근의 크기 상계를 써서 지시함수의 콤팩트 지지를 증명한다.
 2. [GroupHaar](adic/GroupHaar.lean)와 [Canonical](adic/Canonical.lean)은 콤팩트 부분군의 부피가 1인 하르 측도를 구성한다. [Decomposition](adic/Decomposition.lean), [Rect](adic/Rect.lean), [Cosets](adic/Cosets.lean), [Iwasawa](adic/Iwasawa.lean)는 잉여류의 분해와 부피 계산으로 이와사와 적분 공식을 증명한다.
@@ -125,5 +129,6 @@ bash adic/verify.sh mathlib4
 5. [Unitary](adic/Unitary.lean)의 `BKN.Locality.unitaryTail`은 각 좌표에서 로랑 다항식인 연속 함수열이 열린 조밀집합의 각 점에서 결국 0이면 전체 유니터리 토러스에서 공통 차수 이후 0임을 증명한다.
 6. [AlgebraPoints](adic/AlgebraPoints.lean), [Domain](adic/Domain.lean), [Charts](adic/Charts.lean), [Normalization](adic/Normalization.lean)은 대수 준동형으로 나타낸 점의 위상과 군의 열린 매장, 정역성, 네 좌표 차트에서의 정수적 닫힘, 분수체에서의 정규화를 검증한다. [DualCone](adic/DualCone.lean)은 두 가중치 목록에서 좌표환을 복원한다.
 7. [Weights](adic/Weights.lean)는 이변수 동차다항식 위의 대각 작용과 고정공간에서의 행렬식을 계산한다. [CompactPicture](adic/CompactPicture.lean), [Cone](adic/Cone.lean), [Spectral](adic/Spectral.lean)은 보렐 부분군의 유도 표현, 양의 원뿔 조건 (C2), 군 대수의 정칙함수에서 [MinimalLevi](adic/MinimalLevi.lean)의 필요조건을 얻는다.
+8. [Standard](adic/Standard.lean)와 [Curves](adic/Curves.lean)는 두 행렬의 행렬식 관계로 단항식을 정리하고, 두 수축 속도를 동시에 변화시켜 다섯 블록의 대수가 이미 정규임을 증명한다. [Affine](adic/Affine.lean)의 **`BKN.Five.Standard.affine_counterexample`**은 중복을 허용한 89개 좌표의 다항식 영점집합 위에서 열린 매장, 지시함수의 국소 상수성과 콤팩트 지지, 모든 매끄러운 꼬임에 대한 보렐 검사 실패를 함께 증명한다.
 
 **남은 형식화**에는 원논문의 일반적인 쌍대군과 국소 대응을 이 분할 토러스의 작용 및 국소 인자와 식별하는 단계, 원문의 기약 표현을 이용한 모노이드 구성이 이 다섯 블록으로 주어진다는 비교, 1.5의 기하학과 표현론 논증이 있다. 구체적인 좌표환의 정규화 자체는 Lean으로 증명했다. [논문 8절](paper/main.tex)과 [검토 기록](Review.md)에 상세 범위를 표시했다.
