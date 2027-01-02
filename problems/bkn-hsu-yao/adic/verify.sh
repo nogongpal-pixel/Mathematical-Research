@@ -25,7 +25,7 @@ export LEAN_PATH="$build"
   done
 )
 export LEAN_PATH="$build:$mlpath"
-for file in Imports Haar Obstruction Expansion FiniteShell Unique LaurentBound Laurent Torus Perfect Characters Size MaxEntry Box Integral Witness Generic Unitary CircleTest FiniteModel Invariant Principal GroupTest Cosets Rect Decomposition GroupHaar Iwasawa Canonical ScalarTest NormalModel Tate Induced MinimalLevi AlgebraPoints Weights CompactPicture Cone Spectral Counterexample DualCone Domain Charts Normalization Symmetric Standard Curves Affine Highest Matrices Closure Projective Artin Reflection Strict TwoFaces FirstOrder JetDet RootData Pinning WeightCone Weyl Weil AllRows ComplexShell SeriesBridge PolyRoots HeightGamma LocalSaturation PolynomialForm ClopenHeight Directions Chambers ProjectedSystem EuclideanCriterion RowCriterion RankOneTest LocalFrobenius CubicWeil StandardCubic; do
+for file in Imports Haar Obstruction Expansion FiniteShell Unique LaurentBound Laurent Torus Perfect Characters Size MaxEntry Box Integral Witness Generic Unitary CircleTest FiniteModel Invariant Principal GroupTest Cosets Rect Decomposition GroupHaar Iwasawa Canonical ScalarTest NormalModel Tate Induced MinimalLevi AlgebraPoints Weights CompactPicture Cone Spectral Counterexample DualCone Domain Charts Normalization Symmetric Standard Curves Affine Highest Matrices Closure Projective Artin Reflection Strict TwoFaces FirstOrder JetDet RootData Pinning WeightCone Weyl Weil AllRows ComplexShell SeriesBridge PolyRoots HeightGamma LocalSaturation PolynomialForm ClopenHeight Directions Chambers ProjectedSystem EuclideanCriterion RowCriterion RankOneTest LocalFrobenius CubicWeil StandardCubic LaurentModes UnitQuotient LineShell LineRegular LineSpace LineGrowth LineDisc LineFamilies FullCubic; do
   lean -DwarningAsError=true -o "$build/$file.olean" "$file.lean"
 done
 lean -DwarningAsError=true --run ReplayHaar.lean BKN.Five.integrable BKN.Five.outside BKN.Five.boundaryMass BKN.Five.noFiniteSupport BKN.Five.noLaurent \
@@ -113,5 +113,18 @@ lean -DwarningAsError=true --run ReplayHaar.lean BKN.Five.integrable BKN.Five.ou
   BKN.Five.Local.commutation BKN.Five.Local.Standard.dimension BKN.Five.Local.Standard.smooth \
   BKN.Five.Local.Standard.finite_image BKN.Five.Local.Standard.grading BKN.Five.Local.Standard.restriction \
   BKN.Five.Local.Standard.irreducible BKN.Five.Local.Standard.vanish BKN.Five.Local.Standard.determinant \
-  BKN.Five.Local.Standard.constant_one BKN.Five.Local.Standard.disc_fails BKN.Five.Local.Standard.counterexample
+  BKN.Five.Local.Standard.constant_one BKN.Five.Local.Standard.disc_fails BKN.Five.Local.Standard.counterexample \
+  BKN.Modes.recover BKN.Modes.lower BKN.Modes.upper \
+  BKN.Five.Line.uniform_iff BKN.Five.Line.finite_angles BKN.Five.Line.on_class \
+  BKN.Five.Line.valid BKN.Five.Line.shells BKN.Five.Line.detect \
+  BKN.Five.Line.lower_support BKN.Five.Line.unit_compact BKN.Five.Line.compact_uniform \
+  BKN.Five.Line.reg_compact BKN.Five.Line.Reg.combine BKN.Five.Line.schwartz_compact \
+  BKN.Five.Line.unit_iff_compact BKN.Five.Line.correction BKN.Five.Line.locality \
+  BKN.Five.Line.pointwise_bound BKN.Five.Line.rapid_of_bound BKN.Five.Line.automatic \
+  BKN.Five.Line.schwartz_iff BKN.Five.Line.int_input BKN.Five.Line.match_only \
+  BKN.Five.Line.disc_test_iff BKN.Five.Line.disc_suffices BKN.Five.Line.twist_iff \
+  BKN.Five.Line.exists_twist_iff_positive_degree BKN.Five.Line.Reg.full BKN.Five.Line.FullReg.reg \
+  BKN.Five.Line.full_iff BKN.Five.Line.full_locality BKN.Five.Line.full_twist \
+  BKN.Five.Line.full_exists BKN.Five.Local.Standard.classification BKN.Five.Local.Standard.affine_test \
+  BKN.Five.Local.Standard.no_disc BKN.Five.Local.Standard.verdict
 sha256sum *.lean lean-toolchain verify.sh ../lean/{Bounds,Euler,Shells,Count,Anchored,Separated,LayerTest,ExponentTower,WeightPass,LocalFactors,Multiplicities,FaceSpan,StringRatio,FaceCriterion,Semisimple,PoleFilters}.lean
