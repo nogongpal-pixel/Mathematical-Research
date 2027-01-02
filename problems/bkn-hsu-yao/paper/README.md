@@ -4,7 +4,7 @@
 
 [Article PDF](central-twists.pdf) · [Single-file LaTeX source](main.tex) · [Proof and kernel review](../Review.md) · [Hsu and Yao v2](https://arxiv.org/abs/2607.28507v2)
 
-This 96-page English research draft uses the AMS article class. The bibliography is embedded in the source. For an arXiv source archive, place only `main.tex` at its root. No external figures, bibliography processor or shell escape are needed.
+This 112-page English research draft uses the AMS article class. The bibliography is embedded in the source. For an arXiv source archive, place only `main.tex` at its root. No external figures, bibliography processor or shell escape are needed.
 
 ```sh
 pdflatex -no-shell-escape -halt-on-error main.tex
@@ -34,5 +34,7 @@ The manuscript lists Jeongmu Ryu as author. There has been no arXiv submission o
 | Appendix K | Proposition K.3 proves irreducibility when the stabilizer lies in the face Levi. Theorem K.5 treats support without rank-one Plancherel zeros. |
 | Appendix L | Theorem L.1 controls submodules of regular induction by projecting the exponent onto an intersection of half-spaces. The Jacquet module in the face Levi may have extensions. |
 | Appendix M | Theorem M.1 locates nonsplit jets for a single stabilizing reflection. Theorem M.3 treats the actual module under (M.1). Corollary M.5 covers split semisimple rank at most three with the stated parameter, harmonic analysis and residual quotient inputs. |
+| Appendix N | Theorem N.1 gives the pairing on actual Jacquet modules of arbitrary relative rank using (I). Lemmas N.3–N.8 treat exponent filtrations, detection on formal families and lifting. |
+| Appendix O | Theorem O.1 proves the equivalence between locality and (E) on all faces under the stated inputs. Lemma O.2 gives the rational chart, and Corollary O.4 specializes to Li-Huerta's parameters in positive characteristic and the usual inner general linear parameters in characteristic zero. |
 
-The general locality conjecture and end-to-end verification of the conjectures remain open in this project.
+For locality read §5, then Appendices E, H, I, N and O. The general statement uses semisimple compatibilities beyond the short list in Hsu–Yao §2.9. Taïbi, Conjecture 6.1(3), (4) and (10), describes the relevant standard properties. The paper does not construct the general tempered local Langlands correspondence. The last two appendices are written arguments. End-to-end Lean verification of the two conjectures is incomplete.

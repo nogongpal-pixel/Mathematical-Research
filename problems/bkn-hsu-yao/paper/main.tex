@@ -51,19 +51,20 @@ pdfauthor={Jeongmu Ryu},pdftitle={Central twists and locality for Schwartz space
 \keywords{Local zeta integrals, reductive monoids, Satake transform, Jacquet modules}
 \begin{document}
 \begin{abstract}
-We disprove Hsu and Yao's general central-twist conjecture.
-For $\Gm\times\SL_2\times\SL_2$ with a reducible dual representation,
-one compact open indicator violates the proposed inclusion for every
-character. We give a spherical criterion in terms of the weight polytope.
-We prove locality for tori and derive parabolic asymptotics using
-the Bernstein center. Under explicit hypotheses we reduce locality
-to discrete pairings and prove the comparison for supports without
-rank-one zeros. We locate the monodromy for simple Jacquet
-constituents and treat extensions in corank two, in certain classical
-families and for a single stabilizing reflection. We characterize
-residual locality and prove a transfer theorem on nilpotent cones.
-Lean~4 checks the matrix monoid, dual action, Weyl orbits, Haar
-integrals, Borel obstruction and selected locality lemmas.
+We study two conjectures of Hsu and Yao on spectral Schwartz
+spaces. Under compatibility of the semisimple Frobenius data
+with supercuspidal support, we characterize locality by equality
+of inverse local factors on the residual quotients of the faces.
+The equality follows from product and central isogeny compatibility.
+The criterion applies in arbitrary relative rank, in particular
+over local function fields with Li-Huerta's parameters. The proof
+controls poles on the entire Jacquet module by filtering completed
+Bernstein blocks by real exponents and detecting their successive
+ideals on formal unramified families. We also disprove the general
+central-twist conjecture. For $\Gm\times\SL_2\times\SL_2$ and a
+reducible dual representation, one compact open indicator fails
+for every character. Lean~4 verifies the explicit matrix and
+spectral obstruction and selected locality lemmas.
 \end{abstract}
 \maketitle
 
@@ -118,6 +119,39 @@ The even powers in \eqref{eq:example} descend from the standard
 representation of the double cover. The representation satisfies
 \eqref{eq:grading}, which allows direct sums. The counterexample
 therefore concerns the general wording of Conjecture~1.6.
+
+The locality result uses an independent argument and applies
+also to nonsplit groups. Here is one form of it.
+
+\begin{theorem}\label{thm:local-intro}
+Let $F$ be any nonarchimedean local field, $G$ connected reductive
+and $\rho$ a representation of its $L$-group bounded on Weil
+and satisfying \eqref{eq:grading}. Use the determinant, temperedness,
+twist and transport conventions of Appendices~\ref{app:support}
+and~\ref{app:all}. Suppose the semisimple Weil parameters, with
+the diagonal shift, are compatible with supercuspidal support,
+products and central isogenies, as specified in
+Theorem~\ref{thm:criterion}. Then $\Sch(G)$ is a module over
+$C^\infty(X_\rho(F))$. This holds in particular for the
+systems of Corollary~\ref{cor:criterion-fs}.
+\end{theorem}
+
+For the proof one can read Section~\ref{sec:rows} and
+Appendices~\ref{app:asymptotics}, \ref{app:support},
+\ref{app:residual}, \ref{app:all} and~\ref{app:criterion}.
+Theorem~\ref{thm:all} proves the discrete-series comparison on
+the actual Jacquet module. The proof uses unramified derivatives
+of tempered inductions to detect each exponent layer, then
+orders the cancellation of central factors by minimizing an
+exponent on a sphere. Theorem~\ref{thm:criterion} gives the
+sharper equivalence assuming just the specified Frobenius
+multiset compatibility on supports in place of the three
+semisimple compatibilities. These conditions on the correspondence
+are significant. We do not construct a tempered correspondence
+in general or infer its infinitesimal compatibility from
+\cite[(LLC1)--(LLC6)]{HY}.
+
+\subsection*{Other comparisons and the organization of the paper}
 Section~\ref{sec:highest} treats the predicted shift for an irreducible
 highest weight. Sections~\ref{sec:rows}--\ref{sec:gl} give a conditional
 approach to locality. Section~\ref{sec:tor} treats tori without the
@@ -153,8 +187,9 @@ extensions in a face Levi with regular support there.
 Appendix~\ref{app:jet} locates nonsplit modules in the presence
 of one stabilizing reflection and proves the pairing under an
 additional bracket condition.
-The general case of Conjecture~1.5 for
-the usual parameters remains open in this work.
+These alternative comparisons give information on individual
+constituents and extensions. Their additional block hypotheses
+are not used in Theorem~\ref{thm:local-intro}.
 
 \subsection*{Spectral conventions}
 Use normalized induction and the compact picture of
@@ -1394,7 +1429,8 @@ This supplies exactly the step used after \eqref{eq:coeff}.
 For instance, if the infinitesimal variation is in a direction trivial
 on every weight of $R$, its denominator stays constant. The lemma
 does not show that the required expansions exist for arbitrary
-discrete series. That is a remaining problem for general locality.
+discrete series. The method of Appendix~\ref{app:all}
+bypasses the need for such expansions.
 
 
 \subsection{An exact multiplicity test for a torus Levi}
@@ -2289,15 +2325,12 @@ Neither replay covers the full statements of the two conjectures.
 \subsection*{Status of this draft}
 The counterexample concerns the reducible case of the general
 central-twist question. The spherical criterion isolates the role
-of locality in passing to arbitrary compact tests. The reduction of
-general locality is conditional on the inputs in Section~\ref{sec:rows}.
-The principal block transfer requires the further inputs listed in
-Appendix~\ref{app:toral}. The general geometric comparison
-requires (i)--(iii) of Section~\ref{ss:application}. The simple-constituent comparison of
-Appendix~\ref{app:minimum} leaves the issue of nonsplit extensions
-at singular supercuspidal supports. We treat some cases of this
-issue in Appendices~\ref{app:corank}, \ref{app:classical}
-and~\ref{app:mu}--\ref{app:jet}.
+of locality in passing to arbitrary compact tests. Theorem~\ref{thm:criterion}
+uses the support compatibility (I). Its applications in
+Corollary~\ref{cor:criterion-fs} specify the correspondence.
+The argument in Appendices~\ref{app:all} and~\ref{app:criterion}
+is a written proof, with its representation-theoretic inputs
+external to the kernel.
 This research draft and its accompanying code were prepared with
 AI assistance and have not undergone external peer review.
 
@@ -7291,6 +7324,1315 @@ with $z=1$. The identification of the tables with the root
 systems and the restriction on simple values are external
 to the finite check.
 
+\section{A comparison on the entire Jacquet module}\label{app:all}
+
+We give another method for \eqref{eq:fixed}. It uses both adjunctions
+for parabolic induction. One can detect the required divisibility
+by ordinary families with all their unramified derivatives, provided
+one separates the exponents in the right order. This gives a
+comparison in arbitrary relative rank. We do not use the geometric
+block hypotheses or the restrictions on stabilizers of the preceding
+appendices.
+
+\subsection{Statement}
+
+We use the relative setting of Appendices~\ref{app:asymptotics}
+and~\ref{app:support}. Write $V$ for a bounded-on-Weil,
+degree-one $L$-representation, $i_P$ and $r_P$ for the normalized
+functors, and $D(\pi,V;t)$ for the inverse polynomial of a twisted
+discrete series. We use the following inputs.
+\begin{itemize}
+\item Use Bernstein's theory over $\C$, including the description
+of a block by a compact projective generator with endomorphisms
+finite over the center, exactness and both adjunctions for
+parabolic induction and Jacquet modules, the geometric lemma,
+supercuspidal support and Casselman's tempered and discrete series
+criteria. Use the Harish-Chandra Schwartz algebra Plancherel theorem
+at fixed compact level. See \cite{BD,BZ,Cas}, \cite[\S\S1--2]{SolA},
+\cite[Corollary 1.3]{DHKM} and \cite[Theorems 2.4 and 5.7]{HY}.
+\item Use the determinant and twist conventions of
+Appendix~\ref{app:support}, tempered parameters for unitary discrete
+series, and {\rm(I)} of Appendix~\ref{app:residual} for $V$ on the
+group and on its Levis. Use the ordinary transport of the factors
+and multisets under rational conjugation of the data. In particular
+these conventions hold on the simultaneous weight spaces of
+split central directions of Levis, as explained below.
+\end{itemize}
+There is no requirement identifying nilpotent operators for
+different irreducibles. In this appendix we make no assumption
+about {\rm(Q)}.
+
+\begin{theorem}\label{thm:all}
+Let $\pi$ be unitary discrete modulo center, $P=MU$ a parabolic
+and $x$ a real rational-character direction of $M$ defining $P$
+by positivity. Let $R$ be the sum of the weight spaces of $V$
+at the largest value of $x$. Then for every $p\in\mathcal S_R(M)$
+and every smooth coefficient $c$ of $r_P\pi$ one has
+\begin{equation}\label{eq:all}
+ D(\pi,V;t)\sum_j t^j\int_{d(m)=j}p(m)c(m)\,dm
+                \in\C[t,t^{-1}].
+\end{equation}
+In particular one can take $x=-b$ for the nonempty zero faces in
+\eqref{eq:fixed}. The module in this assertion retains all its
+extensions.
+\end{theorem}
+
+By a real rational-character direction of $L$ we mean an element
+of $\mathfrak a_L=X_F^*(L)\otimes\R$. We use an invariant metric
+as in Appendix~\ref{app:minimum} to put these spaces in one real
+apartment, dualizing by the metric. In particular the parabolic
+$P(x)$ contains the roots positive on $x$ and has Levi given by
+the zero roots. For a weight $\omega$ write $x(\omega)$ for its
+natural evaluation on the dual direction. Such evaluations can
+be taken on the absolute weights or their projections. For a chain
+of Levis the successive central directions commute. All spaces
+obtained by selecting simultaneous values are representations of
+the smallest $L$-group in the chain. Indeed each direction belongs
+to the real cocharacter space of the connected Weil-fixed dual
+center of the corresponding Levi, by \cite[(2.9.1)]{HY}.
+We write $V_{x>k}$, $V_{x=k}$, and similarly for other selections.
+
+Here and below (I) for a restriction to a Levi also gives (I) for
+these selections there. Apply (I) with a variable unramified twist
+of that Levi. On each central weight the eigenvalues are multiplied
+by its character of the twisting torus, working on a finite cover
+if necessary. Distinct weights have distinct characters there.
+Equality of the two multisets as the twist varies therefore gives
+equality separately for each weight. This argument applies to
+weights restricted to the connected Weil-fixed torus. It only
+uses directions fixed by Weil. The same argument separates
+determinants under transport. In particular all the assertions
+below can be used recursively for the selections in the proof.
+
+\subsection{The central functions and the regularity test}
+
+For a group $T$ in the argument, and a representation $U$ of its
+$L$-group obtained as above, form at a supercuspidal support of $T$
+the two functions
+\begin{equation}\label{eq:all-gamma}
+ B_U(t)=\prod_a(1-at),\qquad
+             \Gamma_U(t)=\frac{B_U(qt)}{B_U(t)} .
+\end{equation}
+Here $a$ runs through the inertia-fixed Frobenius multiset of (I)
+on the support, with the diagonal shift, before taking the kernel
+of monodromy. Use the empty product for $U=0$. The coefficients
+of $B_U$ are regular Bernstein central functions. This follows
+from unramified twisting, including invariance under self-twists,
+and conjugacy. The polynomial pulls back to the corresponding
+polynomial for a restriction to a Levi. By
+\eqref{eq:asym-center} this compatibility applies on Jacquet
+modules with generalized central characters.
+
+On a unitary discrete datum with real twist $u$, consider a weight
+space for the split central directions of the inducing Levi and
+put $m=u(\omega)$. A string of length $n$ contributes
+\begin{equation}\label{eq:all-string}
+ a_0,qa_0,\ldots,q^{n-1}a_0,\qquad
+ |a_0|=q^{-m-(n-1)/2},\qquad
+ \Gamma_{\rm string}(t)=\frac{1-q^n a_0t}{1-a_0t}.
+\end{equation}
+Its inverse $L$-polynomial is $1-a_0t$. This calculation uses
+temperedness before twisting and (I). Fix $t_0\in\C^\times$ and put
+\[
+                   z=t-t_0,\qquad s=\log_q|t_0|.
+\]
+A zero of the numerator in \eqref{eq:all-string} has $s<m$, and
+a zero of the denominator has $s\ge m$. Thus on this inducing
+datum $\sigma$ the function
+\begin{equation}\label{eq:all-H}
+ H_{\sigma,U}=\Gamma_{U_{u\le s}}^{-1}
+\end{equation}
+is $D(\sigma,U;t)$ times a unit near $t_0$. This remains true in
+the power series ring in $z$ and the full unramified twist variables
+at the datum. The selection uses the real twist at the base point.
+For a unitary discrete $\pi$ write $H_\pi=H_{\pi,V}$, which is
+$1$ if $s<0$ and $\Gamma_V^{-1}$ otherwise. Both $H_\pi$ and
+$H_\pi\Gamma_V$ are regular on $\pi$.
+
+We give some details about the rings for the proof. Fix an actual
+supercuspidal support point $o$ in one Bernstein block of $T$.
+Let $Z$ be the completed local ring of the Bernstein variety there,
+with maximal ideal $\mathfrak m$, and let $A$ be the completed
+opposite endomorphism algebra of a compact projective generator
+$\Omega$ of the block. Write $\Omega(V')$ for
+$\operatorname{Hom}_T(\Omega,V')$, a left module. We use this
+notation also on completions. The algebra $A$ is finite over $Z$.
+Finite length modules at $o$ correspond to finite length $A$-modules.
+We may add finitely many compact projectives to $\Omega$ and use
+any of the resulting matrix corners. A compact projective is a
+summand of a finite sum of compact inductions of the trivial
+representation of a sufficiently small compact open subgroup,
+by compactness and projectivity. The block projections of these
+inductions may themselves be used as summands.
+
+For a finite $Z$-module $N$ allow fractions
+\[
+ N\langle z\rangle=S^{-1}N[[z]],\qquad
+ S=\{d\in Z[[z]]:\ d\bmod\mathfrak m\ne0\text{ in }\C[[z]]\}.
+\]
+Regular means belonging to $N[[z]]$. No element of $S$ kills a
+nonzero series in $N[[z]]$. Reduce successively modulo the powers
+of $\mathfrak m$ and use separatedness. In particular, under an
+injection of finite $Z$-modules, regularity of a fraction can be
+tested in the target by applying this fact to the cokernel.
+Formation of both modules of series and fractions is exact here.
+For a finite local extension $Z'$ over $Z$ with the same residue
+field one gets the same fractions on finite $Z'$-modules using
+the denominators over $Z'$. Indeed $Z'/\mathfrak m Z'$ is local
+Artinian. Modulo $\mathfrak m$ a permitted denominator over $Z'$
+is a nonzero scalar series plus a nilpotent series, so becomes
+invertible after inverting $z$. Equivalently, on a minimal finite
+set of $Z$-generators of $Z'$ lift the matrix of multiplication by
+the denominator coefficientwise. Its determinant is nonzero
+modulo $\mathfrak m$, and the adjugate gives an inverse after
+localization. This includes finite local maps with kernel.
+
+We use this observation for the maps of support varieties from
+Levis and from unramified twist families. On any block in a Levi
+the former map is finite onto its image, since it is induced by
+finite quotients of the same supercuspidal twist torus. Twists
+of an inducing Levi restrict with finite kernel to twists of its
+support Levi, hence give a finite map onto a translate of a
+subtorus before finite quotients. At a point the corresponding
+completed rings are finite over $Z$. In particular an individual
+formal family has parameter ring $O=\C[[X_1,\ldots,X_l]]$ finite
+over $Z$. Its projective-generator space is finite free over $O$,
+by the compact picture and passage to a summand. Its reductions
+modulo powers of $(X)$ are finite length objects at $o$. The same
+statements apply after a fixed real twist. On a finite length
+module a fraction gives a Laurent series in $z$, allowing poles
+of higher order from a nilpotent action.
+
+Call $F\in A\langle z\rangle$ \emph{admissible for $U$ at $o$}
+if on every family $i_R^T\sigma_X$, where $\sigma$ is a unitary
+discrete series up to arbitrary unramified twist with induced
+support $o$ and $X$ gives all further formal unramified twists
+of the inducing Levi, the matrix
+\begin{equation}\label{eq:all-adm}
+                D(\sigma_X,U;t)\,F(i_R^T\sigma_X)
+\end{equation}
+is regular over $O[[z]]$. The $U$ in a test is restricted to
+the inducing Levi. By \eqref{eq:all-H} one can replace $D$ by
+$H$ on the family. Matrices of regular operators are admissible,
+as is $\Gamma_U$ by \eqref{eq:all-string}. The condition is
+preserved under multiplication on either side by regular matrices.
+We will use it also for operators between summands, extended by
+zero on the other summands.
+
+\begin{lemma}\label{lem:all-series}
+For $p\in\mathcal S_U(T)$ the series of compact shells
+$\sum_j p^{[j]}t^j$ is the expansion at $0$ of an operator with
+denominator $B_U(t)$ and Laurent polynomial numerator at its
+compact level. In each completed block this operator is admissible
+at every $t_0\ne0$.
+\end{lemma}
+\begin{proof}
+Choose a common compact open level $J$. Multiply the series by
+$B_U(t)$ in the bi-$J$ Hecke algebra, using the action of the
+center on compactly supported functions. On every unitary
+Plancherel family the product is Laurent polynomial of uniformly
+bounded degree. Indeed \eqref{eq:shells} holds with coefficients
+regular in the twist variables by Appendix~\ref{app:support},
+and $D$ divides $B_U$ on this family by (I) and
+\eqref{eq:all-string}. There are only finitely many families at
+this level up to unitary twist. Plancherel injectivity makes all
+the higher Hecke coefficients zero. The lower bound follows from
+support. This proves the assertion in the Hecke algebra.
+Use the summand given by the block projection of
+$\mathrm{c\text{-}Ind}_J^T\one$ in the generator. The denominator
+has constant term one in $t$, hence belongs to $S$ at every
+$t_0$. The polynomial identities after multiplication by $D$
+hold on the full twist tori, so also on their completions.
+\end{proof}
+
+\subsection{A filtration by Jacquet exponents}
+
+Fix $T,o$ as above. Let $v\in\mathfrak a_T$ be the real central
+exponent at $o$, with convention
+$|\cdot|^v(\lambda(\vp))=q^{-\langle v,\lambda\rangle}$.
+Choose a positive system in $T$. For each proper standard
+$Q=LN$ of $T$ and each actual support point $o'$ of $L$ above
+$o$, write its real central exponent as
+\[
+        u=v+\eta,\qquad \eta\in\mathfrak a_L\ominus\mathfrak a_T.
+\]
+Keep the pairs $d=(Q,o')$ for which $-\eta$ is strictly
+$Q$-positive, that is, $P_T(-\eta)=Q$. Put $a_d=\|\eta\|$.
+These form a finite list. Write $B_d$ for the exact functor
+$(r_Q)_{o'}$ on the finite length category at $o$. The subscript
+selects the generalized support summand. Its two adjoints, left
+and right respectively, are $I_{d,-}=i_{\bar Q}$ and $I_{d,+}=i_Q$
+on the category at $o'$. The center actions are compatible by
+\eqref{eq:asym-center}.
+
+Let $\mathcal C_{\le a}$ be the full subcategory killed by all
+$B_d$ with $a_d>a$, and similarly use $\mathcal C_{<a}$. Call a
+finite length object \emph{tempered after shift $u$} if twisting
+by $|\cdot|^{-u}$ gives tempered composition factors.
+
+\begin{lemma}\label{lem:all-order}
+The category $\mathcal C_{\le0}$ consists of the objects tempered
+after shift $v$. For $a>0$ combine the $B_d$ at $a_d=a$ into
+$B$, and the corresponding adjoints into $I_\pm$ on the product
+of the Levi categories.
+\begin{enumerate}
+\item On $\mathcal C_{\le a}$ the functor $B$ takes values in the
+product of the categories tempered after the respective shifts $u$.
+\item On that product both $I_\pm$ have image in $\mathcal C_{\le a}$.
+The adjunction maps $\mathrm{id}\to B I_-$ and
+$B I_+\to\mathrm{id}$ are isomorphisms.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For a finite length object test all unit vectors $y$ in the closed
+dominant chamber perpendicular to $\mathfrak a_T$. For each support
+of $r_{P_T(y)}$ present on the object, with real exponent $u'$,
+test the number $-(u'-v,y)$. The maximum of these numbers and
+zero equals the maximum of zero and the $a_d$ detected by $B_d$.
+Indeed on a fixed open face and for one support the function is
+linear in $y$. It extends with the same values to the boundary
+using transitivity of Jacquet modules and passage to the larger
+Levi, since the support there projects to the same pairing.
+Thus there is a maximum, with finitely many faces and supports.
+At a positive maximum in the relative interior of a face,
+variation on the sphere of its span gives
+$u'-v=-\|u'-v\|y$. This also holds for a one-dimensional face.
+The converse follows by taking $y=-\eta/a_d$. Casselman's weak
+inequalities give the assertion at zero.
+
+Suppose now $a_d=a$ and a negative pairing survives in $B_d$
+after removal of $u$. Take a dominant direction $h$ for $L$
+perpendicular to $\mathfrak a_L$ witnessing this. The direction
+$-\eta+\epsilon h$ refines $Q$ for small $\epsilon>0$.
+By transitivity the negative pairing before normalization is
+$a^2+\epsilon b$ for some $b>0$, and the length is
+$(a^2+\epsilon^2\|h\|^2)^{1/2}$. This contradicts the bound $a$.
+
+Conversely, let $Y$ at $o'$ be tempered after shift $u$.
+In $r_{P_T(y)}i_{Q\text{ or }\bar Q}Y$ the geometric lemma gives,
+for each Weyl representative $w$, a contribution to the negative
+pairing at most
+\[
+                              -(w\eta,y)\le a.
+\]
+In fact the remaining pairing, before changing the sign, comes
+from the Jacquet module in $L$ for the direction $w^{-1}y$
+after subtracting its projection onto $\mathfrak a_L$. It is
+nonnegative by temperedness. Equality requires $y=-w\eta/a$.
+Both $y$ and $-\eta/a$ are dominant, so they coincide, $w\in W_L$,
+and $P_T(y)=Q$. There is just the identity double coset and its
+layer is $Y$ at $o'$. This proves the bound and shows that
+$B I_\pm Y$ has the indicated length and support, with all
+other components at that size zero. The triangular identities
+and faithful exactness of induction make the unit injective and
+the counit surjective on these objects. Equality of lengths
+finishes the proof.
+\end{proof}
+
+Enlarge the generator of the block of $T$ by the opposite
+inductions of compact projective generators for the indicated
+Levi blocks. They are compact projective by adjunction, exactness
+of Jacquet modules and their commutation with sums. In the
+completion the finite maps of centers split the summands further
+over the points $o'$ above $o$. Thus there are orthogonal
+idempotents $e_d$ realizing $B_d$ on generator spaces, with the
+completed Levi algebra acting through $e_d A e_d$. Explicitly,
+apply adjunction to maps from the opposite induced generator
+and take the $o'$ factor of the finite algebra over $Z$. One can
+use distinct copies of the summands. Additional compact
+projectives do not change any of these tests.
+
+For a size $a$ including zero put
+\[
+       A_a=A\big/\sum_{a_d>a}A e_d A .
+\]
+For $a>0$ let $e=\sum_{a_d=a}e_d$ in $A_a$. Let $B^t$ be the
+product of the completed Levi algebras at these $d$, each divided
+by the ideal for its own positive sizes, with its own central
+shift removed as in Lemma~\ref{lem:all-order}. We may enlarge
+the generators recursively, starting in the smallest Levis.
+This product represents the indicated tempered categories on
+finite length objects. The actions on $e$ factor through $B^t$,
+since they do so on every finite length $A_a$-module, including
+all $A_a/\mathfrak m^n A_a$. Put
+\[
+       P_-=A_a e,\qquad P_+=e A_a,\qquad J_a=A_a e A_a .
+\]
+For $a=0$ use $e=1$, $B^t=A_0$, and $J_0=A_0$. For positive $a$,
+$J_a$ is the kernel of passage to the next smaller size. We work
+only with the finite list of sizes including zero.
+
+\begin{lemma}\label{lem:all-projective}
+The map $B^t\to eA_a e$ is an isomorphism. The right $B^t$-module
+$P_-$ and the left $B^t$-module $P_+$ are finite projective.
+On finite length modules in the indicated product category
+the adjoints are
+\[
+             P_-\otimes_{B^t}Y,\qquad
+             \operatorname{Hom}_{B^t}(P_+,Y).
+\]
+\end{lemma}
+\begin{proof}
+Both formulas are adjoints of $V'\mapsto eV'$ with the prescribed
+$B^t$-action. They give finite length objects, since all the
+bimodules are finite over $Z$ and the actions of $Z$ agree.
+Thus Lemma~\ref{lem:all-order} and uniqueness identify them
+with the two inductions. The unit evaluated on
+$B^t/\mathfrak m^n B^t$ identifies the given map on reduction
+modulo $\mathfrak m^n$. Pass to the limit.
+
+For clarity, the exactness needed for projectivity suffices on
+finite length objects. For $P_+$ it is exactness of Hom, and
+for $P_-$ take complex duals of finite length modules and use
+tensor-Hom duality. In either case the module modulo
+$\mathfrak m^n$ is projective over the corresponding finite
+dimensional quotient. A surjection from a finite free module
+therefore splits compatibly at all levels. Given a section at
+level $n$, lift it to level $n+1$ using projectivity at that
+level. Its composite with the surjection is the identity modulo
+$\mathfrak m^n$, hence invertible, so one can correct the lift.
+Completeness gives a section before reduction.
+\end{proof}
+
+\subsection{Detection by unramified derivatives}
+
+For each component of $B^t$ on $L$ take all the unitary
+Plancherel families whose support, after applying the common
+real central shift $u$ of $L$, is $o'$ at some unitary point.
+Take the formal germs at all such points, allowing all complex
+unramified twists of the discrete inducing data. Denote the
+resulting generator modules by $Y_i$ over $O_i=\C[[X_i]]$, with
+$X_i$ a tuple of variables. For $a=0$ use $T,o,v$. There are
+finitely many families and points by the fixed-level finiteness
+and finiteness of the support maps. Each jet belongs to the
+tempered category after the indicated shift, because its
+successive quotients are sums of the representation at the base
+point.
+
+\begin{lemma}\label{lem:all-detect}
+The natural action gives an injection of finite $Z$-modules
+\begin{equation}\label{eq:all-detect}
+                 B^t\ \longrightarrow\
+                    \prod_i\operatorname{End}_{O_i}(Y_i).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Undo the shift and work in one block on $L$. We first verify that
+on a finite length representation $E$ with tempered constituents
+the matrix entries of the action at any fixed compact open level
+extend continuously to the Harish-Chandra Schwartz algebra at that
+level. Write $m$ for a dominant Cartan representative and use
+$\ell=1+\|\mu_L\|$. For smooth coefficients one has
+\begin{equation}\label{eq:all-tempgrowth}
+       |c(m)|\ \ll\ (1+\|\mu_L(m)\|)^N\delta_{\min}(m)^{1/2}
+\end{equation}
+for some $N$, also allowing the finitely many translates needed
+for the two compact factors. Here $\delta_{\min}$ is the minimal
+parabolic modulus in $L$.
+
+For a proof, if no polynomial bound holds, take a sequence escaping
+every such bound. Pass to a subsequence on which each simple
+coordinate is bounded or tends to positive infinity. Let $D$ be
+the Levi of the bounded coordinates. The representatives are
+$a_j k_j$ with $a_j$ in the split center of $D$ and $k_j$ in a
+fixed compact subset of $D$. Indeed approximate the projection
+of the Cartan exponent by the split central lattice with bounded
+error. The complementary component is bounded by the choice of
+$D$. For the associated parabolic $R$, use
+\eqref{eq:asym-deep} and \eqref{eq:asym-pair} to replace the
+coefficient by a coefficient of $r_R E$ times $\delta_R^{1/2}$,
+also for $D=L$ by the identity. The modulus ratio to the one
+in \eqref{eq:all-tempgrowth} is bounded. The compact translates
+give only finitely many vectors. The central lattice acts on a
+finite dimensional space of fixed vectors by admissibility.
+On each generalized character the unipotent parts grow at most
+polynomially in the lattice coordinates, by the finite binomial
+expansions for commuting generators. The character itself is
+bounded on this sequence by the weak exponent inequalities and
+exactness. This contradicts the choice of sequence. Now use the
+standard upper bounds $\Xi_L(m)\ll\delta_{\min}(m)^{1/2}\ell^b$
+and $\vol(K_LmK_L)\ll\delta_{\min}(m)^{-1}$, and polynomial
+lattice counting, as in \cite[\S4.3]{HY}. The coefficient
+integrals are continuous for the Schwartz seminorms.
+
+Suppose $E$ has the specified support point and is killed by
+the $r$-th power of its maximal ideal in the center. On the
+Plancherel side the continuous matrix entries just constructed
+are continuous linear functionals on a closed subspace of smooth
+matrix sections on finitely many compact unitary tori
+\cite[Theorem~2.4]{HY}. The center multiplies by its scalar
+pullback. This holds first on compact functions by
+\eqref{eq:asym-center} and semisimplicity on unitary inductions,
+then by density and continuity. Hence the functionals kill
+products by the $r$-th powers of central functions vanishing at
+the point. We spell out the resulting finite jet assertion in
+order to include reducible unitary inductions.
+
+On the block take finitely many such functions $f_j$ cutting out
+the point, and use block projectors elsewhere. Off the finite
+preimage of the point any smooth spectral section supported away
+from it is a sum of products by $f_j^r$. Multiply the section by
+$\overline{f_j}^r/\sum_k|f_k|^{2r}$ there and extend by zero.
+These scalar operations respect the finite identifications and
+intertwiners. Thus the functionals vanish on these sections.
+Each functional is bounded by a finite smooth seminorm of some
+order $b'$. A section whose derivatives through order $b'$ vanish
+at the specified preimages is a limit in that seminorm of sections
+vanishing near them. Use smooth ball cutoffs of radius $\epsilon$
+with derivatives of order $j$ bounded by $O(\epsilon^{-j})$,
+made invariant under the finite identifications. Taylor's
+formula gives the convergence. This proves dependence on finite
+jets. For a compact Hecke function the unitary derivatives are
+restrictions of the full formal derivatives, by the compact picture.
+
+The same conclusion holds for matrices on the finite sum of
+compact inductions containing the generator, and hence on its
+corner. More explicitly, a map on the summand is extended by
+zero using its idempotent, so vanishing of its jets on that
+summand gives vanishing of the jets of the extended matrix.
+An element in the kernel of \eqref{eq:all-detect} can be lifted
+to the original completed block algebra. Approximate the lift
+to arbitrarily high central order by elements before completion.
+Their matrices agree with the lift on $E$ once the order is
+large, and agree to arbitrarily high order at the finitely many
+preimages, since the central maximal ideal pulls back into each
+parameter maximal ideal. The finite jet assertion now makes
+the action on $E$ zero. This applies to all finite length
+modules of the tempered quotient. Its own reductions modulo
+powers of the central maximal ideal separate the quotient, as
+required.
+\end{proof}
+
+\begin{lemma}\label{lem:all-layer}
+Multiplication gives an isomorphism
+\begin{equation}\label{eq:all-layer}
+       P_-\otimes_{B^t}P_+\ \xrightarrow{\ \sim\ }\ J_a.
+\end{equation}
+The action of $J_a$ on the $I_+Y_i$ gives an injection into
+$\prod_i\operatorname{End}_{O_i}(I_+Y_i)$, reflecting regularity
+of fractions. On this layer there is a central action of the
+center of $B^t$ in the middle of the tensor product. Its effect
+on each of these matrices is multiplication by the central
+function on $Y_i$.
+\end{lemma}
+\begin{proof}
+For $a=0$ use Lemma~\ref{lem:all-detect}. Otherwise tensor
+\eqref{eq:all-detect} on the two sides with $P_-$ and $P_+$.
+Projectivity preserves the injection. Each tensor product with
+$\operatorname{End}_{O_i}(Y_i)$ in the middle identifies with
+\[
+                 \operatorname{Hom}_{O_i}(I_+Y_i,I_-Y_i).
+\]
+This follows first for free modules on both sides and then
+for summands, using Lemma~\ref{lem:all-projective}. Its formulas
+apply to the formal families by taking inverse limits of the
+finite jets. For $p\otimes q$ the resulting map sends
+$f:P_+\to Y_i$ to $p\otimes f(q)$. The action of $pq$ on $I_+Y_i$
+is the composite with
+\begin{equation}\label{eq:all-pair}
+ I_-Y_i\longrightarrow I_+Y_i,\qquad
+ p\otimes y\longmapsto \big(q\longmapsto(qp)y\big).
+\end{equation}
+It is essential here that this last map need only be injective
+over the formal parameter ring.
+
+Indeed \eqref{eq:all-pair} is the identity on applying $e$, so
+is nonzero on every nonzero family even after passage to the
+fraction field. Both inductions are generically irreducible
+over that field. To recall the argument, by transitivity these
+are inductions of a discrete datum with all its twists varying.
+At generic unitary twists of the original discrete datum the
+induction is semisimple and its endomorphism algebra is scalar.
+In the geometric lemma for the inducing parabolic only the
+identity layer can have the required supercuspidal support,
+by the separation argument of Section~\ref{sec:rows}, since
+the pointwise stabilizer of the inducing central directions
+is the Weyl group of the inducing Levi. Apply adjunction.
+On generator spaces at such a point the block algebra therefore
+spans the full matrix algebra by Burnside's theorem. The matrices
+before completion are regular on the twist torus in the compact
+picture, using summands of a fixed finite free space. The
+full-rank condition persists over the function field and hence
+over the fraction field at any formal base point, including a
+nonunitary one. This proves the asserted irreducibility for
+both parabolics. The source of \eqref{eq:all-pair} is free over
+$O_i$, so the generic isomorphism implies injectivity.
+
+It follows that multiplication followed by action is injective.
+Multiplication is surjective onto $J_a$ by definition. The
+regularity assertion follows from the finite-module observation
+after \eqref{eq:all-H}. Finally, for central functions pulled
+back from the Levi support variety the last assertion follows
+by evaluation on the induced formal families. More generally
+a central element of $B^t$ acts by a scalar series on each $Y_i$
+by generic irreducibility on the Levi and freeness.
+\end{proof}
+
+\subsection{Lifting the central functions}
+
+Here is the statement that we prove by induction on relative
+semisimple rank. For every unitary discrete $\pi$ of $G$ and
+every direction $x$, put $P=P(x)$ with Levi $M$, and take a
+real number $k$ different from the finitely many values of $x$
+on the weights. We claim that
+\begin{equation}\label{eq:all-cut}
+               H_\pi\,\Gamma_{V_{x>k}}
+                  \quad\text{is regular on }r_P\pi .
+\end{equation}
+Regularity on a module means regularity of the operator on
+generator spaces, point by point in its finite support. For
+a central operator this is independent of the generator.
+Equivalently use $D(\pi,V;t)$ in place of $H_\pi$. We prove
+this for all $t_0\ne0$ and all the indicated data. When $P=G$
+it follows at once from \eqref{eq:all-string}. This includes
+relative rank zero.
+
+We record two consequences of the assertion in smaller ranks.
+They will only be used on groups $T$ of strictly smaller rank
+than $G$. For $Q=LN$ in $T$, $o'$ over $o$, and a subset of
+weights $C=U_{y>h}$ with $P_T(y)=Q$, consider the operator on
+the generator of $T$ given by
+\begin{equation}\label{eq:all-lift}
+               a\,e_{Q,o'}\,\Gamma_C\,e_{Q,o'}\,b,
+                    \qquad a,b\in A[[z]] .
+\end{equation}
+Thus $\Gamma_C$ acts on the projected Jacquet module between
+two regular operators. Here $e_{Q,o'}$ can be included also
+for a pair not used in the filtration, by adding the corresponding
+projective summand. For $Q=T$ take the identity projection.
+The threshold can always be placed in a gap, including for the
+empty and full subsets.
+
+\begin{lemma}\label{lem:all-lift}
+Assume \eqref{eq:all-cut} in ranks at most that of $T$. Every
+operator \eqref{eq:all-lift} is admissible for $U$ on $T$.
+\end{lemma}
+\begin{proof}
+First extend \eqref{eq:all-cut} with $D$ in place of $H$ to
+a discrete series with arbitrary unramified twist and all
+formal deformations of that twist. Split by the weights of
+the split central directions of the group of the discrete
+series. On one such space twisting replaces $t$ by a scalar
+multiple of $t$ in both factors. More precisely the scalar
+is a character of the twist, on a finite cover if needed.
+Jacquet modules twist by the same character of the group
+restricted to the Levi, and the action of the center under
+twist is pullback on the variety, also on generalized support.
+The regularity at the scaled base point gives formal regularity
+by substitution. Multiply the commuting regular expressions
+for the different central weights. Here one uses
+\eqref{eq:all-cut} for each of those representations separately.
+
+Now test on $i_R^T\sigma_X$ with inducing Levi $D_0$. In
+$r_Q i_R^T\sigma_X$ the geometric lemma has layers induced
+from transports of Jacquet modules of $\sigma_X$ in $D_0$.
+On a layer indexed by $w$, the parabolic there is defined by
+$w^{-1}y$ in $D_0$, and the restriction of $C$ is exactly the
+selection by $w^{-1}y>h$ after transport. This follows from
+intersecting $w^{-1}Qw$ with $D_0$. Apply the preceding paragraph
+with $U|_{{}^LD_0}$ and use \eqref{eq:asym-center}. On each
+layer the product of $\Gamma_C$ with $D(\sigma_X,U;t)$ is
+regular. This argument keeps the entire Jacquet module within
+the layer.
+
+For precision at coincidences, let $O=\C[[X]]$. Distinct
+double cosets have disjoint actual supports generically in $X$,
+by the separation argument in the proof of
+Theorem~\ref{thm:induced}. It applies to relative roots
+by the same pointwise stabilizer argument in $\mathfrak a_{D_0}$.
+On the chosen finite generator spaces each layer is free over
+$O$ by the compact picture, exactness and passage to summands.
+Indeed the Jacquet modules before the last induction are fixed
+modules tensored with the variable character. Formation on
+formal families can equivalently be performed modulo each
+power of $(X)$ and then by inverse limit. The support projectors
+at the base point select direct summands throughout. Choose
+central elements separating the generic supports of the different
+layers. Products of their linear factors with high enough powers
+annihilate each layer, by the fixed finite filtrations before
+twisting. The Chinese remainder argument therefore splits the
+layers over the fraction field of $O$. The change of basis and
+its inverse use only denominators in $X$. More explicitly the
+matrix multiplied by $D$ is regular after allowing a single
+nonzero common denominator $\Delta(X)$ for the two changes
+of basis. Its original denominator is nonzero modulo $(X)$
+as a series in $z$. Multiplication by such a denominator is
+injective on $(O/\Delta O)[[z]]$ by the earlier observation.
+Thus the matrix was already regular over $O[[z]]$. Projection
+to $o'$ and the two regular factors preserve this conclusion.
+\end{proof}
+
+\begin{lemma}\label{lem:all-span}
+Under the same induction hypothesis, every admissible $F$ for
+$U$ on $T$ is a finite sum of expressions \eqref{eq:all-lift}.
+It suffices to use the identity and the pairs $d$ of the
+filtration, and in each case the subset
+\begin{equation}\label{eq:all-C}
+                     C_d=U_{u\le s}.
+\end{equation}
+At the identity use $u=v$.
+\end{lemma}
+\begin{proof}
+Process the sizes in increasing order, beginning with zero.
+At size $a$ the remaining fraction has image in
+$J_a\langle z\rangle$, since it is already zero at all smaller
+sizes. This includes the initial step $J_0=A_0$. On component
+$d$ multiply in the middle of \eqref{eq:all-layer} by
+$\Gamma_{C_d}^{-1}$. This makes sense by finiteness of the maps
+of centers. The resulting layer is regular. In fact on $I_+Y_i$
+it is the original matrix times precisely the factor in
+\eqref{eq:all-H}, evaluated on the inducing discrete family.
+The real twist of that family at the base point is $u$ restricted
+to its inducing Levi, because $Y_i$ was obtained by a central
+shift of a unitary induction. Use transitivity of induction,
+(I) on the selected weight spaces, admissibility and
+Lemma~\ref{lem:all-layer}.
+
+Lift the resulting regular tensor coefficientwise through the
+two factors of \eqref{eq:all-layer} and restore $\Gamma_{C_d}$
+in the middle. This requires only finitely many expressions
+\eqref{eq:all-lift}, since the tensor module is generated over
+$Z$ by finitely many pure tensors, separated by component.
+Lift the two outside elements to $A$ and the central series
+coefficients to $Z[[z]]$. The lifted expressions still vanish
+at the smaller sizes because of their idempotents. They are
+admissible by Lemma~\ref{lem:all-lift}, since $-u$ defines $Q$
+and \eqref{eq:all-C} is a strict upper selection for $-u$ after
+moving the threshold slightly. Thus subtraction preserves
+admissibility and kills the current size. At the last size
+$A_a=A$, proving the lemma.
+\end{proof}
+
+We emphasize that the inverse central function used to test a
+layer need not be regular on higher layers. Only the expressions
+with the restored central function are subtracted in the original
+algebra.
+
+\subsection{Minimizing a real exponent}
+
+We prove \eqref{eq:all-cut} at the next rank. It suffices initially
+to take $V$ with a single weight on the split central directions
+of $G$. Fix $\pi,t_0$ and a representative $(S,\kappa)$ of its
+supercuspidal support. Take $\lambda$ to be the real exponent
+of $\kappa$, so
+\[
+       \lambda\in E=\mathfrak a_S\ominus\mathfrak a_G
+\]
+by unitarity on the split center. On every nonzero support
+component of a Jacquet module we can conjugate its support to
+this representative, transporting the parabolic with it.
+Indeed all such supports lie over the support of $\pi$. Thus
+we may restrict to parabolics with Levi containing $S$ and
+to the component represented by $(S,\kappa)$. Subtracting
+a $G$-central direction shifts all weight values by the same
+constant, and positive scaling preserves the problem. It is
+therefore enough to use unit vectors $x\in E$, since $P=G$
+was handled above. Write
+\[
+    M=M(x),\quad Y_x=(r_{P(x)}\pi)_{(S,\kappa)\bmod M}.
+\]
+For $Y_x\ne0$ one has $(\lambda,x)>0$. Moreover this inequality
+persists on the nonzero closure of the face giving this parabolic,
+by Casselman's strict criterion and transitivity, or by refining
+to an occupied chamber as in \eqref{eq:cr3}.
+
+Suppose the claim fails. Among the closures of all directions
+where some strict selection in \eqref{eq:all-cut} fails on $Y_x$,
+choose a unit vector $x$ minimizing $(\lambda,x)=c$. There
+are only finitely many systems of signs of the roots and
+weight differences. In particular $c>0$. The limit $x$ need
+not itself give a failure of a strict selection. We will prove
+at this $x$ the stronger assertion
+\begin{equation}\label{eq:all-tie}
+   H_\pi\,\Gamma_{V_{x>k}}\,F
+      \quad\text{is regular on }Y_x
+      \quad\text{for every }k\in\R,\quad
+      F\text{ admissible for }U=V_{x=k}\text{ on }M
+\end{equation}
+at the support of $Y_x$. This assertion includes all generator
+choices. We explain why it suffices and then prove it.
+
+Take a sequence of failures converging to $x$, with constant
+parabolic and selected subset, and converging thresholds $k_n\to k$.
+The thresholds may be taken bounded, since selecting everything
+or nothing always works by \eqref{eq:asym-center} and
+\eqref{eq:all-H}. The parabolic along the sequence refines
+$P(x)$ by a parabolic $Q$ of $M$, given in $M$ by any sufficiently
+late direction of the sequence. The selected subset contains
+$V_{x>k}$ and selects in $U$ a strict upper subset $C$ for that
+direction. The support component giving the failure is a summand
+of $r_Q Y_x$ by transitivity, since its support in $M$ has the
+required image. By Lemma~\ref{lem:all-lift} the operator applying
+$\Gamma_C$ on this projected Jacquet module, in the corresponding
+generator summand for $M$, is admissible for $U$. This uses only
+the induction hypothesis since $M$ is proper. The other central
+factor in \eqref{eq:all-tie} restricts to its prescribed action
+on this summand by \eqref{eq:asym-center}. Thus
+\eqref{eq:all-tie} contradicts the chosen failures. The argument
+also covers $Q=M$.
+
+To prove \eqref{eq:all-tie}, apply Lemma~\ref{lem:all-span}
+on $T=M$. Its central exponent is
+$v=\operatorname{pr}_{\mathfrak a_M}\lambda$. For each resulting
+pair with Levi $L$, use a conjugate $(S',\kappa')$ of $(S,\kappa)$
+inside $M$ representing its point in $L$. Write $\lambda'$ for
+the conjugate real exponent. The conjugation fixes $x$, so
+\[
+ u=\operatorname{pr}_{\mathfrak a_L}\lambda'=v+\eta,\qquad
+ (\lambda',u)=\|u\|^2,\qquad (x,u)=c .
+\]
+At the identity take $\eta=0$. Since the outside factors in
+\eqref{eq:all-lift} are regular and commute with the ambient
+central factor on $M$, it suffices on the projected Jacquet
+module to obtain regularity of
+\begin{equation}\label{eq:all-refined}
+           H_\pi\,\Gamma_{V_{x>k}}\,
+                    \Gamma_{(V_{x=k})_{u\le s}} .
+\end{equation}
+For sufficiently small $\epsilon>0$ this is the strict selection
+for the direction and threshold
+\begin{equation}\label{eq:all-perturb}
+          x'=x-\epsilon u,\qquad
+          k'=k-\epsilon s-\epsilon^2 .
+\end{equation}
+Indeed this keeps all strict comparisons, includes equality at
+$u=s$ on the tied level, and refines the parabolic by $Q$,
+since $-\eta$ is strictly $Q$-positive in $M$ when $Q$ is proper.
+The projected module is precisely the corresponding support
+summand for $P(x')$, by transitivity and the map of supports.
+
+If $u\ne cx$, normalizing $x'$ gives a strictly smaller pairing
+for small $\epsilon$ because
+\begin{equation}\label{eq:all-slope}
+  \left.\frac{d}{d\epsilon}
+       \frac{(\lambda',x-\epsilon u)}{\|x-\epsilon u\|}
+  \right|_{\epsilon=0}
+         = c^2-\|u\|^2=-\|u-cx\|^2<0.
+\end{equation}
+Conjugate back to the original representative and scale the
+threshold as well. Minimality gives regularity of
+\eqref{eq:all-refined}. This proves the required regularity
+for every term with $\eta\ne0$ and for all terms if $v\ne cx$.
+
+It remains to handle $v=cx$. Only the term at size zero is
+undecided. Order the distinct $x$-values $i$ on the weights.
+On the level $i$ the real shift of that term is $ci$. For later
+use denote the two neighboring strict selections by
+\[
+       L_i=H_\pi\Gamma_{V_{x\ge i}},\qquad
+       R_i=H_\pi\Gamma_{V_{x>i}} .
+\]
+For $ci\le s$ proceed from the smallest level upwards.
+Assume $L_i$ is regular, starting with $H_\pi\Gamma_V$.
+Use the decomposition with $k=i$ and $F=1$.
+Every positive size already gives a regular expression, and
+the term at size zero uses the entire level $i$ in
+\eqref{eq:all-C}. Its regularity follows from $L_i$. Summing
+proves regularity of $R_i$. For $ci>s$ proceed from the largest
+level downwards. Assume $R_i$ regular, starting with $H_\pi$.
+Use $F=\Gamma_{V_{x=i}}$, which is admissible by
+\eqref{eq:all-string}. The zero-size term uses the empty
+selection, so its regularity follows from $R_i$. Summing proves
+regularity of $L_i$. Since $c>0$ the two ranges are consecutive.
+All strict selections are now regular. Applying the decomposition
+once more to an arbitrary $F$ gives \eqref{eq:all-tie}, since
+the zero-size contribution uses one of those selections.
+This contradiction proves \eqref{eq:all-cut} for a single
+split central weight. Multiplying over the split central weights
+proves it for $V$ without that restriction, completing the rank
+induction.
+
+\subsection{Proof of Theorem~\ref{thm:all}}
+
+We can now use \eqref{eq:all-tie} at \emph{every} direction for
+arbitrary $V$, including several split central weights. Indeed
+for proper $P$ repeat Lemma~\ref{lem:all-span} on $M$ and use
+\eqref{eq:all-perturb} without subtracting a central component
+or normalizing. Every expression \eqref{eq:all-refined} is
+regular by the proved strict selection assertion, also at size
+zero. For $P=G$ use \eqref{eq:all-adm} and the direct sum of
+the factors. The argument is pointwise on actual support
+summands and uses arbitrary generators.
+
+Take $k$ maximal and $F$ given by Lemma~\ref{lem:all-series}
+for $R=V_{x=k}$. The higher subset is empty. We obtain regularity
+after multiplication by $D(\pi,V;t)$ at every $t_0\ne0$.
+The shell series on a finite length module at a fixed compact
+level is rational by the same lemma, since the central polynomial
+denominator has constant term one and acts on a finite dimensional
+space. A rational function regular on $\C^\times$ is Laurent
+polynomial. Taking the coefficient gives \eqref{eq:all}, as
+claimed. \hfill$\square$
+
+\begin{corollary}\label{cor:all-split}
+In the setting of Section~\ref{sec:rows}, with the inputs of
+Theorem~\ref{thm:all} and {\rm(E)} of
+Appendix~\ref{app:residual} on the successive face data,
+Conjecture~1.5 holds in every rank.
+\end{corollary}
+\begin{proof}
+Appendices~\ref{app:support}, \ref{app:asymptotics}
+and~\ref{app:residual} supply {\rm(S)}, {\rm(A)} and {\rm(Q)}.
+Use Theorem~\ref{thm:all} on the inducing Levis, followed by
+Theorems~\ref{thm:induced} and~\ref{thm:fixed}.
+\end{proof}
+
+\section{A criterion for locality over the ground field}\label{app:criterion}
+
+Here we extend the descent of Section~\ref{sec:rows} to the relative
+setting in any characteristic and prove a converse on every face.
+We use the $F$-monoids of \cite[\S7]{HY}, with their normal
+split toric closures over a finite separable splitting field.
+Throughout this appendix $F$ is a nonarchimedean local field,
+$G$ is connected reductive, and $\rho$ is bounded on Weil and
+satisfies \eqref{eq:grading}. We use the representation-theoretic
+inputs of Appendices~\ref{app:asymptotics}, \ref{app:support},
+\ref{app:residual} and~\ref{app:all}, including the twist,
+transport and temperedness conventions there. In particular we
+assume {\rm(I)} for the restrictions of $\rho$ to the Levis.
+This implies {\rm(I)} for the selections in these restrictions
+by variation of central twists. The order argument of
+Proposition~\ref{prop:maximal} only compares strings and applies
+in all ranks to give {\rm(I)} from the support gamma equality
+on generic unitary twists.
+
+Use $A_0,M_0$ as in Appendix~\ref{app:asymptotics}, and an
+$F$-torus $T\subset M_0$ maximal in $G$ and containing $A_0$.
+Write $C$ in this appendix for the \emph{absolute} cone of
+$\rho$, in the cocharacter space of $T$ over a splitting field.
+Consider all
+\begin{equation}\label{eq:criterion-indices}
+ b\in X_F^*(M_0),\qquad b\text{ relatively anti-dominant},
+   \qquad b|_C\ge0,\qquad R_b\ne0 .
+\end{equation}
+Here $M_b$ is the standard rational Levi of the zero simple
+pairings, $P_b=M_b U_b$ and
+$R_b=(\rho|_{{}^LM_b})_{b=0}$. Include $b=0$. In the following
+statement {\rm(E)} at $b$ is applied to the group $M_b$ and
+representation $R_b$. Its active normal subgroup is determined
+by the saturated span of $C\cap\ker b$ \emph{inside $M_b$}.
+
+\begin{theorem}\label{thm:criterion}
+Under the inputs just specified the following are equivalent.
+\begin{enumerate}
+\item The space $\mathcal S_\rho(G)$ is local on $X_\rho(F)$.
+\item For every index in \eqref{eq:criterion-indices}, condition
+{\rm(E)} holds at $b$.
+\item For every such index $\mathcal S_{R_b}(M_b)$ is local
+on $X_{R_b,M_b}(F)$.
+\end{enumerate}
+Only finitely many pairs $(M_b,R_b)$ occur.
+In particular, compatibility of the infinitesimal parameters
+with supercuspidal support, products and the central isogenies
+of Appendix~\ref{app:residual} gives locality, with no bound
+on the relative rank or on the multiplicities of the weights.
+\end{theorem}
+
+These compatibilities can be imposed on the semisimple Weil
+parameters, with the diagonal included. In the application
+to the chosen $L$-factors one must know that they give the
+indicated semisimple parameters. For example, for a system
+compatible with the semisimple correspondence of \cite{FS}
+the relevant properties are product, central functoriality
+and parabolic induction there. We do not assume that every
+assignment satisfying the list in \cite[\S2.9]{HY} has these
+properties. Appendix~\ref{app:countermodel} illustrates the
+distinction.
+
+\subsection{Absolute weights and relative faces}
+
+Choose a finite Galois splitting field $E$ for $G,T$ and an
+absolute Borel containing $T_E$ inside the chosen minimal rational
+parabolic over $E$. The absolute weights are stable under the
+ordinary Galois action, since the pinned and ordinary actions
+differ by Weyl elements. The real space of $F$-characters of
+$M_0$ identifies with the subspace of the absolute character
+space fixed by the Weyl group of $(M_0)_E$ and by Galois.
+The same description on the integral lattice follows by
+vanishing on the coroots of $(M_0)_E$ and rational descent.
+Use an inner product invariant under both finite actions. The
+projection of an absolute root to the indicated character space
+represents its restriction to $A_0$. For the pairing of $b$
+with its coroot only the sign of the pairing with this projection
+matters. Nonzero restrictions of positive roots are positive
+relative roots and the relative coroot has the same positive
+normal direction, also in a nonreduced system. Consequently $b$
+is absolutely anti-dominant and its zero roots give $(M_b)_E$.
+In particular $b$ is an $F$-character of $M_b$. Its dual
+cocharacter is Weil-fixed in the dual center of $M_b$, so that
+$R_b$ is an $L$-representation of the same degree and its
+absolute cone is $C\cap\ker b$.
+
+In taking limits of rational group points it suffices, after
+two compact factors and passage to subsequences, to consider
+$\lambda_j(\vp)$ with $\lambda_j\in X_*(A_0)$. Indeed
+$M_0(F)/A_0(F)$ is compact by anisotropy of the quotient and
+Hilbert 90 for the split torus. Thus relative Cartan representatives
+can be taken in the form $\lambda_j(\vp)c_i k_0$, for finitely
+many $c_i\in M_0(F)$ and $k_0\in K\cap M_0(F)$. Their exponents
+differ from $\lambda_j$ by a bounded amount. The same description
+applies to any standard Levi.
+
+In the split toric closure, a convergent sequence of these powers
+has each coordinate in a finite monoid generating set of
+$C^\vee\cap X^*(T_E)$ eventually constant or tending to zero.
+Subtract a sufficiently late $\lambda_{j_0}$. For all sufficiently
+large $j$ the difference is zero on the constant generators and
+strictly positive on all the others. It belongs to the relative
+interior of a single face $\mathcal F$ of $C$. The limit is
+$\lambda_{j_0}(\vp)e_\mathcal F$. In particular the idempotent
+is rational and the face is stable under Galois and the Weyl
+group of $(M_0)_E$, since they fix this relative interior
+cocharacter. We need only the part of $X_\rho(F)$ in the
+closure of the group.
+
+For a nonzero proper face so obtained, average an integral
+exposing character over the group generated by its absolute
+Weyl stabilizer and Galois, and clear denominators. The resulting
+character still exposes the face and belongs to $X_F^*(M_0)$.
+Take it to the anti-dominant chamber by a rational relative
+Weyl representative. The latter can be adjusted over the
+splitting field inside $(M_0)_E$ to normalize $T_E$, with
+ambiguity in the Weyl group of $(M_0)_E$. Thus the transported
+character is still invariant under the absolute stabilizer of
+the transported face. On the relative cocharacter giving the
+idempotent the adjustment has no effect. This gives an index
+in \eqref{eq:criterion-indices} after rational translation.
+
+\subsection{The open set of a face}
+
+We include a proof of the chart used in both directions of
+Theorem~\ref{thm:criterion}. It works for any $b$ in
+\eqref{eq:criterion-indices}, with no averaging requirement.
+Write $P=MU$, $\bar P=M\bar U$, $R=R_b$ and $X_R=X_{R,M}$.
+
+\begin{lemma}\label{lem:criterion-chart}
+There is a regular $F$-function $\Delta_b$ on $X_\rho$, equal to
+$b(m)$ on $um\bar u$, and multiplication gives an $F$-isomorphism
+\begin{equation}\label{eq:criterion-chart}
+           U\times X_R\times\bar U
+                \ \xrightarrow{\ \sim\ }\ (X_\rho)_{\Delta_b\ne0}.
+\end{equation}
+Here the middle map extends the inclusion of $M$, and $b$ and
+$b^{-1}$ extend regularly on $X_R$.
+\end{lemma}
+
+\begin{proof}
+Work first over $E$. We use the following extension observation.
+A morphism from the unit group of a normal affine reductive
+monoid to an affine variety, equivariant for left and right
+group actions, extends if it extends on the toric closure.
+At a codimension-one point pass to the completed discrete
+valuation ring and, if necessary, extend the residue field
+to an algebraic closure. For this valuation test one can
+identify the complete equicharacteristic ring with $k[[r]]$
+by the coefficient field theorem, and embed it into
+$\bar k[[r]]$ without changing orders. The split reductive
+group with its split torus is a base change of a pinned split
+group, so the Cartan decomposition
+\cite[(2.1.2)]{Zhu} applies over the latter ring. Write the
+generic point as $k_1\lambda(r)k_2$ with integral group factors.
+Multiplication by the two inverses gives an integral monoid
+point in the toric closure, since its generic point lies in the
+torus. Apply the toric extension and translate back. This gives
+nonnegative orders for the pulled-back coordinates. Normality
+and the height-one intersection property give the observation.
+
+In particular the inclusion of $M$ extends on $X_R$, since its
+toric cone is contained in $C$. Both signs of $b$ annihilate
+that smaller cone. Use the simple module of lowest weight $b$
+over $E$, with lowest vector $v_b$ and the normalized functional
+$\ell_b$ of weight $-b$. Its matrix extends by the observation,
+since every weight is in the convex hull of the Weyl translates
+of $b$, contained in $C^\vee$. Put
+$\Delta_b(g)=\ell_b(gv_b)$. By Bruhat decomposition this
+coefficient is nonzero on $G$ exactly on $U M\bar U$, where
+it equals $b(m)$. Indeed the Weyl representatives preserving
+the lowest line are exactly those of $M$, and the extremal
+coefficient vanishes on the other double cosets. The function
+descends to $F$ by its formula on the dense rational cell.
+The image of the stated multiplication map lies in the
+nonvanishing open set by density and invertibility of $b$ on $X_R$.
+
+To extend the inverse, test again at a codimension-one point
+of this open set. Use the same complete valuation ring, enlarged
+as above. The generic $g=u m\bar u$ determines two flags via
+$g v_b$ and $\ell_b g$. The flag varieties are proper, so the
+flags extend over the ring. The lowest line and the dual line
+are stabilized by the respective reduced parabolics, giving
+morphisms from the flag varieties to projective spaces. On
+geometric points the preimages of the nonvanishing coordinate
+charts are precisely the two big cells, by Bruhat decomposition.
+The extremal coefficients are units, so the two extended flags
+lie in these cells. This proves integrality of $u,\bar u$ by
+the usual affine coordinates on the flag varieties. The argument
+does not invert an inseparable orbit map in positive characteristic.
+
+Now $m$ is integral in $X_\rho$ by multiplication and $b(m)$
+is a unit. Apply Cartan decomposition in $M$ over the enlarged
+ring. Its torus cocharacter $\lambda$ lies in $C$ by integrality
+in the ambient toric closure, and $b(\lambda)=0$ by the unit
+condition. It therefore lies in $C\cap\ker b$, proving integrality
+in $X_R$. This proves extension of the inverse by normality.
+The two maps are inverse by density. Uniqueness on the rational
+cell gives descent of all the maps to $F$.
+\end{proof}
+
+The same extension observation proves that the quotient morphism
+$p:G\to G/H$ of Appendix~\ref{app:residual} extends over $X_\rho$.
+The cone maps to zero and one uses the two-sided quotient action.
+For the full-face idempotent $e_C$ take the central interior
+cocharacter given by summing all the weights. Then $e_C$ commutes
+with $G$ and is fixed on the left by the torus of $H$, since the
+surviving toric characters annihilate $C$. Its conjugates in $H$
+also fix the point. Density of semisimple elements over an
+algebraic closure shows that $H$ fixes it on geometric points.
+Since $p(e_C)=1$, $p$ separates the two-sided orbit. This orbit
+is closed in the closure of $G(F)$ there. Indeed for each proper
+face, including the zero face, choose an integral exposing
+character over $E$ and a simple representation having it as
+an extremal weight. As above the matrix extends. All its weights
+are strictly positive on the relative interior of $C$, so it
+vanishes at $e_C$, whereas it has a nonzero entry on the
+corresponding proper idempotent. A finite such list and the
+limit description prove closedness. This argument does not
+require complete reducibility of rational modules in characteristic
+$p$.
+
+\subsection{Sufficiency}
+
+We verify the descent in the relative setting. In using
+\eqref{eq:criterion-chart} near $e_\mathcal F$ take the averaged
+exposing character constructed above. The inverse chart sends
+the idempotent to $(1,e_\mathcal F,1)$, with the middle idempotent
+in $X_R$. Hence $u,\bar u$ approach one, $m$ approaches this
+idempotent and $a(m)=v_F(b(m))$ is zero locally.
+
+Here is the depth check. Write $J$ for the simple absolute
+roots of $M$. For each absolute simple $\beta\notin J$,
+$s_\beta b=b+c_\beta\beta$ with $c_\beta>0$. Nonnegativity of
+$s_\beta b$ on $C$ gives nonnegativity of $\beta$ on $\mathcal F$.
+If $\beta$ vanished identically there, its reflection would
+stabilize the face and hence fix the averaged character, a
+contradiction. Average a relative interior cocharacter of
+$\mathcal F$ over the Weyl group of $M$ to get a relative
+interior point zero on $J$ and strictly positive on all these
+$\beta$. In the simple lowest-weight module used in the chart,
+take the $M$-module generated by the extremal weight $s_\beta b$.
+All its weights belong to $b+c_\beta\beta+\Z J$, hence evaluate
+positively on that interior point. Its matrix tends to zero as
+$m$ approaches $e_\mathcal F$. The two compact factors and the
+finitely many $c_i$ of a relative Cartan decomposition in $M$
+have bounded matrices and inverses. Thus for the relative Cartan
+exponent $\mu$ we have $(b+c_\beta\beta)(\mu)\to+\infty$, while
+$b(\mu)$ is bounded. Each required off-Levi simple relative root
+is detected in this way, since a positive absolute root restricting
+to it is a sum of absolute simples with nonzero restrictions
+along that simple ray. In particular the depth assertion holds
+even if $b+\beta$ is absent from the simple module.
+
+The shell and height arguments of Lemmas~\ref{lem:baire}
+and~\ref{lem:cuts} now apply over $F$. For the height division
+the cocharacter is Weil-fixed, so that the constant coefficient
+of the inverse determinant in the height variable is exactly
+the determinant for $R_b$. Compactness and the degree bounds
+follow from Appendix~\ref{app:support}. If $b$ is strictly
+positive on all the weights, the same cone bound gives compact
+support at each fixed height. In Lemma~\ref{lem:rows},
+\eqref{eq:asym-cone} gives the required lower height bound and
+compactness at fixed height, because $b$ is strictly positive
+on every negative off-Levi coroot. The Iwasawa substitutions
+and \eqref{eq:convolution} use the relative modular character
+with all multiplicities. No identification of the entire
+Cartan lattice with the split cocharacter lattice is required.
+
+We give the rest of the implication (2) to (3) to specify
+which indices enter. A further index $b'$ on $(M_b,R_b)$
+is again in $X_F^*(M_0)$. Taking $B=Nb+b'$ with $N$ large
+in \eqref{eq:criterion-indices} realizes its zero sets by
+intersections, testing the finite list of absolute weights
+and negatives of simple coroots as in Theorem~\ref{thm:fixed}.
+Thus condition (2) gives {\rm(E)} at all successive stages
+and hence {\rm(Q)} by Theorem~\ref{thm:residual}. At the
+full face the multiplier on the compact part of the closed
+orbit descends to a locally constant function on a compact
+subset of the residual quotient, by separation above. Extend
+by disjoint compact open sets and subtract the pullback by
+{\rm(Q)}. On the remaining compact set take the finite
+disjoint refinement in Section~\ref{sec:rows}. Around a
+translated proper face use \eqref{eq:criterion-chart} with
+small unipotent coordinates and the depth just proved.
+The Haar factor $\delta_P^{-1}$ cancels the two half-moduli
+in \eqref{eq:row} and \eqref{eq:coeff}, leaving the integrated
+locally constant multiplier on $X_R(F)$ and the full smaller
+Schwartz input. Thus the proof of Theorem~\ref{thm:fixed}
+applies with the same denominator, including on extensions.
+
+For the reduction to discrete data, the filtration and generic
+separation in Theorem~\ref{thm:induced} apply with the relative
+Weyl groups. Conjugators of supports can be adjusted in the
+target Levi to preserve $A_0$ by rational conjugacy of maximal
+split tori. Comparison on $X_*(A_S)$ detects the restriction
+of every real unramified direction, and the pointwise stabilizer
+of $\mathfrak a_L$ is $W_L$. Thus different layers have disjoint
+supports at generic twists. The normalized constant terms in
+the compact picture have the same formula. Under a distinguished
+representative $w$ the character $w^{-1}b$ is anti-dominant
+in the inducing Levi and nonnegative on the absolute weights,
+using a lift as above. Transport of its zero-level factor
+also follows by varying the full factor in the corresponding
+unitary height twists and taking the constant coefficient.
+Use Theorem~\ref{thm:all} in that inducing Levi. This gives
+the pairing for every such layer, and hence (3) by the fixed
+test and the shell criterion. Assertion (3) includes (1) at
+$b=0$.
+
+\subsection{Necessity on a prescribed face}
+
+Let $b$ be any index, with the notation of
+Lemma~\ref{lem:criterion-chart}. We first record the consequence
+of locality at this height. If $f\in\mathcal S_\rho(G)$, then
+\begin{equation}\label{eq:criterion-height}
+       h\,\one_{a=0} f^{(P)}\in\mathcal S_R(M)
+              \qquad\text{for every }h\in C^\infty(X_R(F)).
+\end{equation}
+In fact define a multiplier on $X_\rho(F)$ by using $h$ of
+the middle coordinate in \eqref{eq:criterion-chart} when
+$|\Delta_b|=1$ and zero elsewhere. The indicated locus is
+clopen. On $um$ the multiplier is $\one_{a(m)=0}h(m)$,
+independent of $u$. By (1), the normalized constant term
+of the product is in $\mathcal S_{\rho|_{{}^LM}}(M)$.
+It is supported at height zero. Apply Lemma~\ref{lem:cuts}
+to obtain \eqref{eq:criterion-height}.
+
+We next construct enough inputs for \eqref{eq:criterion-height}.
+For every compact open subgroup $J$ of $G$ define $f_J$
+using the expansion of $\Gamma_\rho(t)$ in \eqref{eq:all-gamma}
+at zero, applying its coefficients to $e_J$. The proof of
+Lemma~\ref{lem:full-poles} applies verbatim to this ratio.
+Indeed the coefficient at $t^j$ is homogeneous of degree
+$j$ in the grading twist. Plancherel injectivity puts its
+kernel on $d=j$. Formula~\eqref{eq:all-string} and the shell
+criterion give $f_J\in\mathcal S_\rho(G)$. On any unitary
+induced family the numerator after multiplying by $D$ has no
+root in common with $D$, by the two ranges of absolute values
+in \eqref{eq:all-string}.
+
+Let $J_M$ be the image of $P\cap J$ in $M$, a compact open
+subgroup. For some $c_J>0$ we have
+\begin{equation}\label{eq:criterion-realize}
+       \sum_j t^j\big(\one_{a=0} f_J^{(P)}\big)^{[j]}
+             = c_J\,\Gamma_R(t)\,e_{J_M}
+\end{equation}
+as a series of compact Hecke functions on $M$.
+First $e_J^{(P)}=c_J e_{J_M}$ by integration on the fibers
+of $P\cap J\to J_M$ and triviality of the modulus there.
+Normalized constant term of a compact Hecke function commutes
+with the center action via pullback. Indeed evaluate on
+coefficients of all unitary inductions in $M$ and use the
+compact section calculation of Appendix~\ref{app:support}.
+The scalar on their inductions to $G$ is the pullback by
+\eqref{eq:asym-center}, and Plancherel injectivity gives the
+identity of functions. Equivalently one can apply the second
+identity in \eqref{eq:asym-center} on the regular representation.
+The $d$-slices commute with constant term. Thus before the
+height selection the series is $c_J\Gamma_{\rho|_{{}^LM}}e_{J_M}$.
+
+Finally twist on $M$ by $y^a$ for $|y|=1$. A central weight of
+$b$-degree $l$ replaces $t$ by $t y^l$ on its part of this
+ratio. All $l$ are nonnegative and each ratio at $t=0$ has
+constant term one. The coefficient of $y^0$ is precisely
+$c_J\Gamma_R e_{J_M}$, coefficientwise in $t$ on every unitary
+induced family. Injectivity gives \eqref{eq:criterion-realize}.
+
+Apply the necessity argument of Appendix~\ref{app:residual}
+in $M$ to the two tests in {\rm(E)} at $b$. Take $J$ small
+enough that $J_M$ fixes a nonzero vector for the first test.
+This is possible by continuity of $P\to M$. Pair it with a
+functional giving one and use \eqref{eq:criterion-realize}.
+The resulting series has every pole of the first inverse
+polynomial with its full multiplicity, by \eqref{eq:all-string}.
+On the compact residual projection of the support the first
+coefficient is a finite sum \eqref{eq:res-reverse} of
+coefficients of the second test multiplied by locally constant
+functions through the residual quotient. These functions extend
+to $X_R(F)$ via the extended quotient map. By
+\eqref{eq:criterion-height} the second inverse polynomial
+clears every summand. Hence the first polynomial divides the
+second. Interchange the tests to get equality. This proves
+(1) implies (2), completing Theorem~\ref{thm:criterion}.
+
+\begin{remark}
+The indices used for necessity need not be averaged over a
+face stabilizer. Averaging entered sufficiency only in the depth
+estimate. If $C$ spans the whole cocharacter space then the
+condition at $b=0$ is automatic. A proper face can still have
+a nontrivial residual quotient in its own Levi.
+\end{remark}
+
+\subsection{Which correspondences give locality?}
+
+For comparison with standard formulations, the extra assertions
+on the correspondence in the last part of
+Theorem~\ref{thm:criterion} are the semisimple parts of
+\cite[Conjecture 6.1(3), (4), (10)]{Taibi}. The last of these
+concerns subquotients of induction from an arbitrary irreducible,
+including a nonunitary supercuspidal support. This distinction
+from induction of unitary discrete data is important here.
+
+\begin{corollary}\label{cor:criterion-fs}
+Fix compatible coefficient field and normalization conventions
+for the semisimple parameters of Fargues and Scholze. If the
+tempered parameters used on the unitary discrete data of $G$
+and its Levis have these semisimplifications, then
+$\mathcal S_\rho(G)$ is local. In particular the conclusion holds
+\begin{enumerate}
+\item in positive characteristic for the lift of Li-Huerta,
+\item in characteristic zero for products of inner forms of
+general linear groups with the usual parameters.
+\end{enumerate}
+The assertions use the spectral space with the indicated determinant
+factors, for any bounded-on-Weil representation satisfying
+\eqref{eq:grading}.
+\end{corollary}
+\begin{proof}
+Fix an isomorphism $\overline{\Q}_\ell\simeq\C$ for a prime
+$\ell$ different from the residue characteristic and matching
+square roots of $q$. Use normalized induction. The cyclotomic
+twist in the unnormalized formulation of
+\cite[Corollary IX.7.3]{FS} accounts for the half-modulus, giving
+support compatibility for our conventions. Use also
+\cite[Theorem IX.0.5(ii), (iii), (v), (vi), (viii)]{FS}.
+For {\rm(E)} only the semisimple maps are needed on the
+two groups in the cover. In fact the same constituent on
+the active group has a single such parameter. Composition
+with $R_b$ sees only that projection, as in
+Appendix~\ref{app:residual}. No tempered lift on a complementary
+group is needed. On the original discrete data the string
+calculation of Proposition~\ref{prop:q} recovers the inverse
+polynomials from the common semisimple composites. This proves
+{\rm(E)}. Parabolic compatibility gives {\rm(I)}, including
+all the selections by unramified variation. Apply
+Theorem~\ref{thm:criterion}.
+
+In positive characteristic use \cite[Theorem B and \S7.1]{Li}.
+For a unitary discrete datum one may first make the central
+character finite order by a unitary unramified twist. Indeed
+it has finite image on the compact part of the center by
+smoothness, and restriction of unramified twists has full
+rank on the lattice of the split center. The pure lift for
+finite order central character is essentially tempered by
+\cite[Lemma 3.5]{GHS}. Its central projection is bounded by
+central character compatibility. Hence it is tempered, and
+undoing the unitary twist preserves this property. The
+semisimplification assertion and twist rule are part of the
+lift. In characteristic zero use
+\cite[Theorem 6.6.1]{HKW} for the identification of semisimple
+parameters and the usual tempered discrete series parameters.
+Levis are products of groups of the same form. The product
+assertion follows by taking the product parameters.
+\end{proof}
+
 \begin{thebibliography}{BBFK}
 \bibitem[AMS]{AMS}
 A.-M. Aubert, A. Moussaoui and M. Solleveld,
@@ -7347,6 +8689,10 @@ N. Chriss and V. Ginzburg,
 \emph{Representation Theory and Complex Geometry},
 Birkh\"auser, Boston, 1997.
 
+\bibitem[DHKM]{DHKM}
+J.-F. Dat, D. Helm, R. Kurinczuk and G. Moss,
+\emph{Finiteness for Hecke algebras of $p$-adic groups}, \arx{2203.04929v2}.
+
 \bibitem[Daw]{Daw}
 S. Dawydiak, \emph{Standard modules of affine Hecke algebras},
 \arx{2602.14953v2}.
@@ -7361,6 +8707,10 @@ L. Fargues and P. Scholze,
 \emph{Geometrization of the local Langlands correspondence},
 \arx{2102.13459v4}.
 
+\bibitem[GHS]{GHS}
+W. T. Gan, M. Harris and W. Sawin, with an appendix by R. Beuzart-Plessis,
+\emph{Local parameters of supercuspidal representations}, \arx{2109.07737v3}.
+
 \bibitem[Hei]{Hei}
 V. Heiermann, \emph{D\'ecomposition spectrale et repr\'esentations
 sp\'eciales d'un groupe r\'eductif $p$-adique}, \arx{math/0212303v2}.
@@ -7369,6 +8719,10 @@ sp\'eciales d'un groupe r\'eductif $p$-adique}, \arx{math/0212303v2}.
 T. J. Haines, R. E. Kottwitz and A. Prasad,
 \emph{Iwahori--Hecke algebras},
 \arx{math/0309168v3}.
+
+\bibitem[HKW]{HKW}
+D. Hansen, T. Kaletha and J. Weinstein,
+\emph{On the Kottwitz conjecture for local shtuka spaces}, \arx{1709.06651v4}.
 
 \bibitem[HY]{HY}
 C.-H. Hsu and H. Yao,
@@ -7379,6 +8733,10 @@ C.-H. Hsu and H. Yao,
 D. Kazhdan and G. Lusztig,
 \emph{Proof of the Deligne--Langlands conjecture for Hecke algebras},
 Invent. Math. \textbf{87} (1987), 153--215.
+
+\bibitem[Li]{Li}
+S. D. Li-Huerta, \emph{Local-global compatibility over function fields},
+\arx{2301.09711v2}.
 
 \bibitem[Luo]{Luo}
 C. Luo, \emph{Rodier type theorem for generalized principal series},
@@ -7410,6 +8768,9 @@ Y. Sakellaridis and A. Venkatesh,
 \emph{Periods and harmonic analysis on spherical varieties},
 \arx{1203.0039v4}.
 
+\bibitem[T]{Taibi}
+O. Ta\"ibi, \emph{The local Langlands conjecture}, \arx{2510.00632v1}.
+
 \bibitem[W]{Wang}
 J. Wang,
 \emph{On an invariant bilinear form on the space of automorphic
@@ -7420,5 +8781,9 @@ A. V. Zelevinsky,
 \emph{Induced representations of reductive $\mathfrak p$-adic groups.
 II. On irreducible representations of $\mathrm{GL}(n)$},
 Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{13} (1980), 165--210.
+\bibitem[Zhu]{Zhu}
+X. Zhu, \emph{An introduction to affine Grassmannians and the geometric
+Satake equivalence}, \arx{1603.05593v2}.
+
 \end{thebibliography}
 \end{document}
