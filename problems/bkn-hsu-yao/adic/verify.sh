@@ -25,7 +25,7 @@ export LEAN_PATH="$build"
   done
 )
 export LEAN_PATH="$build:$mlpath"
-for file in Imports Haar Obstruction Expansion FiniteShell Unique LaurentBound Laurent Torus Perfect Characters Size MaxEntry Box Integral Witness Generic Unitary CircleTest FiniteModel Invariant Principal GroupTest Cosets Rect Decomposition GroupHaar Iwasawa Canonical ScalarTest NormalModel Tate Induced MinimalLevi AlgebraPoints Weights CompactPicture Cone Spectral Counterexample DualCone Domain Charts Normalization Symmetric Standard Curves Affine; do
+for file in Imports Haar Obstruction Expansion FiniteShell Unique LaurentBound Laurent Torus Perfect Characters Size MaxEntry Box Integral Witness Generic Unitary CircleTest FiniteModel Invariant Principal GroupTest Cosets Rect Decomposition GroupHaar Iwasawa Canonical ScalarTest NormalModel Tate Induced MinimalLevi AlgebraPoints Weights CompactPicture Cone Spectral Counterexample DualCone Domain Charts Normalization Symmetric Standard Curves Affine Highest Matrices Closure; do
   lean -DwarningAsError=true -o "$build/$file.olean" "$file.lean"
 done
 lean -DwarningAsError=true --run ReplayHaar.lean BKN.Five.integrable BKN.Five.outside BKN.Five.boundaryMass BKN.Five.noFiniteSupport BKN.Five.noLaurent \
@@ -55,5 +55,13 @@ lean -DwarningAsError=true --run ReplayHaar.lean BKN.Five.integrable BKN.Five.ou
   BKN.Five.Standard.Rate.witness BKN.Five.Standard.Rate.nonpositive BKN.Five.Standard.Rate.detect \
   BKN.Five.Standard.Rate.degrees BKN.Five.Standard.normal_eq BKN.Five.Standard.block_closed \
   BKN.Five.Standard.rational_dense BKN.Five.Standard.ker_sample BKN.Five.Standard.ker_rational \
-  BKN.Five.Standard.group_embedding BKN.Five.Standard.group_range BKN.Five.Standard.affine_counterexample
+  BKN.Five.Standard.group_embedding BKN.Five.Standard.group_range BKN.Five.Standard.affine_counterexample \
+  BKN.Five.Highest.entries_mul BKN.Five.Highest.torus BKN.Five.Highest.simple \
+  BKN.Five.Highest.realizes BKN.Five.Highest.dual_word BKN.Five.Highest.signed_word \
+  BKN.Five.Highest.block_key BKN.Five.Highest.key_card BKN.Five.Highest.present_surjective \
+  BKN.Five.Highest.ker_points BKN.Five.Highest.ker_group BKN.Five.Highest.matrix_eval \
+  BKN.Five.Highest.matrix_range BKN.Five.Highest.closed_zero BKN.Five.Highest.extend_sum \
+  BKN.Five.Highest.closed_mul BKN.Five.Highest.omega_mem BKN.Five.Highest.lift \
+  BKN.Five.Highest.omega_injective BKN.Five.Highest.unit_locus BKN.Five.Highest.units_bijective \
+  BKN.Five.Highest.underlying BKN.Five.Highest.matrix_counterexample
 sha256sum *.lean lean-toolchain verify.sh ../lean/{Bounds,Euler,Shells,Count}.lean

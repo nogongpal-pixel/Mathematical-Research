@@ -100,6 +100,29 @@ mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
 'BKN.Five.Standard.ker_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BKN.Five.Standard.finiteCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BKN.Five.Standard.affine_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Highest.entries_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Highest.torus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Highest.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Highest.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Highest.dual_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Highest.signed_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Highest.block_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Highest.key_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Highest.present_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Highest.ker_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Highest.ker_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Highest.matrix_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Highest.matrix_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Highest.closed_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Highest.extend_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Highest.closed_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Highest.omega_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Highest.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Highest.omega_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Highest.unit_locus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Highest.units_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Highest.underlying' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Highest.matrix_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
 checked BKN.Five.integrable
 checked BKN.Five.outside
 checked BKN.Five.boundaryMass
@@ -193,7 +216,30 @@ checked BKN.Five.Standard.ker_rational
 checked BKN.Five.Standard.group_embedding
 checked BKN.Five.Standard.group_range
 checked BKN.Five.Standard.affine_counterexample
-PASS: 93 roots, 40531 declarations including dependencies, axioms [propext, Classical.choice, Quot.sound]
+checked BKN.Five.Highest.entries_mul
+checked BKN.Five.Highest.torus
+checked BKN.Five.Highest.simple
+checked BKN.Five.Highest.realizes
+checked BKN.Five.Highest.dual_word
+checked BKN.Five.Highest.signed_word
+checked BKN.Five.Highest.block_key
+checked BKN.Five.Highest.key_card
+checked BKN.Five.Highest.present_surjective
+checked BKN.Five.Highest.ker_points
+checked BKN.Five.Highest.ker_group
+checked BKN.Five.Highest.matrix_eval
+checked BKN.Five.Highest.matrix_range
+checked BKN.Five.Highest.closed_zero
+checked BKN.Five.Highest.extend_sum
+checked BKN.Five.Highest.closed_mul
+checked BKN.Five.Highest.omega_mem
+checked BKN.Five.Highest.lift
+checked BKN.Five.Highest.omega_injective
+checked BKN.Five.Highest.unit_locus
+checked BKN.Five.Highest.units_bijective
+checked BKN.Five.Highest.underlying
+checked BKN.Five.Highest.matrix_counterexample
+PASS: 116 roots, 40841 declarations including dependencies, axioms [propext, Classical.choice, Quot.sound]
 d5524a548c3728f31fea06eee01c72f65cfd11b15e2e63e635e6b416ddc0cfb8  Affine.lean
 c0f312081793febf47e4019e5c76e23d8f29d29027f9b80970af65ca95252a14  AlgebraPoints.lean
 310e34750d1d17aa43b5d71edc5ed7fd6b761f85f0a8836861699ce6fd00e542  Box.lean
@@ -201,6 +247,7 @@ fdf2a001acb8ebd6a7830cbe3e8cb6de493cbd6cf60406dbdd0ee52cf59bb243  Canonical.lean
 63fc839ba3bf76ab6b705159e9bef4930ff377bba2b25625198cd3d8f55bbd75  Characters.lean
 33b7aeb5a7a03d5c1807ff98c0ac3c083c04c9040c8a770b5f634aac9610d6d2  Charts.lean
 7150a75a1075f9ad323dd621501dfabc098c6dc163376f5693856501edf1032f  CircleTest.lean
+63041d424c64121943a630ae0a700a8c4263e6abf4692ebcf89633a7cb930f58  Closure.lean
 2c40dbd009bbf71de959c01041e2fb22ea8c3639c2d95398df20ea3911e2eb20  CompactPicture.lean
 9a8c383dd6778f8c013f38964c5ac5c366f2881f6720ea11dd22c6728cfc41c2  Cone.lean
 1bceb5b377e2385ba55caaa49ab5cfc9e49ddf591aa64a894c6509fc660b51c9  Cosets.lean
@@ -216,6 +263,7 @@ a1aafc092e7356c0626447494acce67e9e3ec26ff3f52f77bb257a8b08c620e3  FiniteShell.le
 db4986ca86496ec33c4ba1b09577c8ef47d3a53223a17d294c2141c4349f5da3  GroupHaar.lean
 0da3acad2ac90a723ceb18678774fa51b32681c076055e48fc783152aaa0da0b  GroupTest.lean
 4d380dc7bd40207c6dc44bd3ccf5400b747a88f1772efd1a13b610a31ead2be1  Haar.lean
+b329283ccdfe6da325c703069424fefdaf3226b42a191347cb3763139cdbf11f  Highest.lean
 669daf8b265411b593c77ace27f56aef13c562817513c205906fc435b695d288  Imports.lean
 9af153c40e04e1fadd713413de713961428e0f256ce8ff53a3ac42201acb6829  Induced.lean
 4dfe8f0227b136d4b44c4b1644629567c8f5f966646c583277a5f66b2b1e2e1a  Integral.lean
@@ -223,6 +271,7 @@ db4986ca86496ec33c4ba1b09577c8ef47d3a53223a17d294c2141c4349f5da3  GroupHaar.lean
 863d0e4f77c49db065980718c9db99ecf903d8397465b6aa4c7c930d6a3818dc  Iwasawa.lean
 90dc60d68a42b5cfea1e1b644d2ee071eee03e4651b3f9bf6563aadcd330b022  Laurent.lean
 3f4395c48c4167924bbbaff6ae4d9f4ca42f8d6ab83ab0f6e8b2e5fa64ad1f08  LaurentBound.lean
+8e1db90d9f26b724f7e969e1c1f00599a7c190657ca460ae7c8b9f741b3f9244  Matrices.lean
 d2b514c20e73fb935fe2c7662fe0fc8f8ec205abb9cab92db9b3bda5b8909a7f  MaxEntry.lean
 7cc47a3d1898b3e7cfc5e721a1eae2960fb498a8d8e17f88dd948c3bf890e493  MinimalLevi.lean
 348cbb2ceab9560f316cb21f281ea4fa690e7a12a00911cb5738227389074ba3  NormalModel.lean
@@ -231,7 +280,7 @@ a459ad62ad99832790f8d4d9dc9a62ba7d34584812718a315728e4f49e6ed635  Obstruction.le
 12ace9fb53c2c8a0bb68676d3706129777368a2381f8128434f8a90d38ae1ceb  Perfect.lean
 42dca2929d7c03b23cc954d0a7de091e6f32f5a48894b0e58fe32866d698e8d9  Principal.lean
 bccea820e1ec0b5b6eafb37c6bdb430e1ee75beef79a02a64827127de7f22d17  Rect.lean
-20bfdc584ec3b1b55afd2b7aff42d4cce3dbe5215538655cc94389396c8c9a68  ReplayHaar.lean
+b5621769ea1d5ff570674f53b437fe16532cf6263f02cff37f8e661ba49d8cd1  ReplayHaar.lean
 a40ea33098b7f5a310eb4f62d4da4d93a693c72663e1751acf1ddf000c800066  ScalarTest.lean
 264fdb3dc7d034a3d74dd214c99dcdc08c92d6fd094e2a36e87d23dd7570b164  Size.lean
 b024a087c8c19361aef2ab91e8ac7e7cca1253fbd490652b7c47aa046c19c3b0  Spectral.lean
@@ -244,7 +293,7 @@ a61d9c286901af2d8fa809ca440b9b91e0659c1908325df35b7c07429a5e8873  Unitary.lean
 6d9e237d9b99cecad81d943762fd62a37edc4219b20471af9d6a1a957210f43d  Weights.lean
 401132899815619425605d50ce0a5042ea8997d356ac98f670bee071da9fdc3d  Witness.lean
 42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434  lean-toolchain
-eac46400c1f005555058a3faa7d73691298e8e71dd13d1dd4486bed904cbefa2  verify.sh
+62687c8e76ea39e558e610fb3122e22d2a9ab686a2aae76b92c3e6bd7fcd5a7f  verify.sh
 c8dd9ae8312a02d456745499f62587d17256fefd23087f9df0efc8cb147ee3b5  ../lean/Bounds.lean
 1d33d941b5c8a7d5b93eb6e1df7f3d5a0a787b57d0224961afb0b5c3a1938403  ../lean/Euler.lean
 9d7112974bd9f2bd36d0c5fcd2a192f0f86fb487f12e77506686185c9139b3ce  ../lean/Shells.lean
