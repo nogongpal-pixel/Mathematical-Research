@@ -85,7 +85,7 @@ theorem congrAct (F : Nat → B) : ∀ p q : List B,
     s.pairEq (congrArg (fun x => s.mul x (F n)) (h 0))
       (congrAct F p q (fun i => h (i+1)) n.pred)
 
-private theorem late (F : Nat → B) (N : Nat) (h : ∀ n, N ≤ n → F n = s.zero) :
+theorem late (F : Nat → B) (N : Nat) (h : ∀ n, N ≤ n → F n = s.zero) :
     ∀ q : List B, ∀ n, N + q.length ≤ n → s.act q F n = s.zero
   | [], _, _ => rfl
   | _::_, 0, hn => False.elim (Nat.not_succ_le_zero _ hn)
