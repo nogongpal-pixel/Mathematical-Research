@@ -20,12 +20,12 @@ mlpath=$(cd "$mathlib" && lake env printenv LEAN_PATH)
 export LEAN_PATH="$build"
 (
   cd ../lean
-  for file in Bounds Euler Shells Count Anchored Separated LayerTest ExponentTower WeightPass LocalFactors Multiplicities FaceSpan StringRatio FaceCriterion Semisimple; do
+  for file in Bounds Euler Shells Count Anchored Separated LayerTest ExponentTower WeightPass LocalFactors Multiplicities FaceSpan StringRatio FaceCriterion Semisimple PoleFilters; do
     lean -DwarningAsError=true -o "$build/$file.olean" "$file.lean"
   done
 )
 export LEAN_PATH="$build:$mlpath"
-for file in Imports Haar Obstruction Expansion FiniteShell Unique LaurentBound Laurent Torus Perfect Characters Size MaxEntry Box Integral Witness Generic Unitary CircleTest FiniteModel Invariant Principal GroupTest Cosets Rect Decomposition GroupHaar Iwasawa Canonical ScalarTest NormalModel Tate Induced MinimalLevi AlgebraPoints Weights CompactPicture Cone Spectral Counterexample DualCone Domain Charts Normalization Symmetric Standard Curves Affine Highest Matrices Closure Projective Artin Reflection Strict TwoFaces FirstOrder JetDet RootData Pinning WeightCone Weyl Weil AllRows ComplexShell SeriesBridge PolyRoots HeightGamma LocalSaturation PolynomialForm ClopenHeight Directions Chambers ProjectedSystem EuclideanCriterion; do
+for file in Imports Haar Obstruction Expansion FiniteShell Unique LaurentBound Laurent Torus Perfect Characters Size MaxEntry Box Integral Witness Generic Unitary CircleTest FiniteModel Invariant Principal GroupTest Cosets Rect Decomposition GroupHaar Iwasawa Canonical ScalarTest NormalModel Tate Induced MinimalLevi AlgebraPoints Weights CompactPicture Cone Spectral Counterexample DualCone Domain Charts Normalization Symmetric Standard Curves Affine Highest Matrices Closure Projective Artin Reflection Strict TwoFaces FirstOrder JetDet RootData Pinning WeightCone Weyl Weil AllRows ComplexShell SeriesBridge PolyRoots HeightGamma LocalSaturation PolynomialForm ClopenHeight Directions Chambers ProjectedSystem EuclideanCriterion RowCriterion RankOneTest LocalFrobenius CubicWeil StandardCubic; do
   lean -DwarningAsError=true -o "$build/$file.olean" "$file.lean"
 done
 lean -DwarningAsError=true --run ReplayHaar.lean BKN.Five.integrable BKN.Five.outside BKN.Five.boundaryMass BKN.Five.noFiniteSupport BKN.Five.noLaurent \
@@ -104,5 +104,14 @@ lean -DwarningAsError=true --run ReplayHaar.lean BKN.Five.integrable BKN.Five.ou
   BKN.Directions.threshold BKN.Directions.Apartment.Layout.Comparison.close BKN.Directions.Apartment.Layout.Comparison.terms \
   BKN.Directions.Apartment.Layout.Comparison.strict BKN.Directions.Ranks.all BKN.ComplexShell.sameGamma \
   BKN.ComplexShell.uniformLC BKN.ComplexShell.Model.first_eq BKN.ComplexShell.Model.product \
-  BKN.ComplexShell.Tests.criterion BKN.ComplexShell.Tests.ofDiagonal BKN.ComplexShell.Tests.ofGamma
-sha256sum *.lean lean-toolchain verify.sh ../lean/{Bounds,Euler,Shells,Count,Anchored,Separated,LayerTest,ExponentTower,WeightPass,LocalFactors,Multiplicities,FaceSpan,StringRatio,FaceCriterion,Semisimple}.lean
+  BKN.ComplexShell.Tests.criterion BKN.ComplexShell.Tests.ofDiagonal BKN.ComplexShell.Tests.ofGamma \
+  BKN.Poles.Rows.violates BKN.Poles.Rows.iff_tests BKN.Poles.Rows.criterion \
+  BKN.Poles.Rows.tail BKN.Poles.Rows.eventual_criterion BKN.Five.Line.disc_lc \
+  BKN.Five.Line.disc_cc BKN.Five.Line.obstruction BKN.Five.Line.no_twist \
+  BKN.Five.Local.nearby BKN.Five.Local.exists_frob BKN.Five.Local.irreducible \
+  BKN.Five.Local.comm_inertia BKN.Five.Local.onto BKN.Five.Local.continuous_quotient \
+  BKN.Five.Local.commutation BKN.Five.Local.Standard.dimension BKN.Five.Local.Standard.smooth \
+  BKN.Five.Local.Standard.finite_image BKN.Five.Local.Standard.grading BKN.Five.Local.Standard.restriction \
+  BKN.Five.Local.Standard.irreducible BKN.Five.Local.Standard.vanish BKN.Five.Local.Standard.determinant \
+  BKN.Five.Local.Standard.constant_one BKN.Five.Local.Standard.disc_fails BKN.Five.Local.Standard.counterexample
+sha256sum *.lean lean-toolchain verify.sh ../lean/{Bounds,Euler,Shells,Count,Anchored,Separated,LayerTest,ExponentTower,WeightPass,LocalFactors,Multiplicities,FaceSpan,StringRatio,FaceCriterion,Semisimple,PoleFilters}.lean
