@@ -6,7 +6,7 @@
 
 The initial proof snapshot is [6e62189](https://github.com/nogongpal-pixel/Mathematical-Research/tree/6e6218925fbb435234959a0630fa91cc28bd5c76/problems/bkn-hsu-yao). The next stage builds on repository revision 4ec3747. The source contract is [TARGET.md](TARGET.md). The scope here is Hsu–Yao 2607.28507v2. The named Getz et al. conjecture with the same number concerns a different question. The research is a draft. No external peer review or priority check is claimed.
 
-The [article](paper/main.tex) uses the [Lean checkpoint 3ba8cf9](https://github.com/nogongpal-pixel/Mathematical-Research/tree/3ba8cf937ab0795b482cca18ad99f7a558a5b42a/problems/bkn-hsu-yao). Its first replay checks 39 roots with 927 declarations and no axioms. The second checks 185 roots with 43,857 declarations and the three standard axioms listed below. Both counts include dependencies. The two closures overlap.
+The [article](paper/main.tex) uses the [Lean checkpoint 154c4be](https://github.com/nogongpal-pixel/Mathematical-Research/tree/154c4be4c7556f1a7ef6838b24f46a70ef6d752a/problems/bkn-hsu-yao). Its first replay checks 70 roots with 1,441 declarations and no axioms. The second checks 185 roots with 43,857 declarations and the three standard axioms listed below. Both counts include dependencies. The two closures overlap.
 
 ## What was checked
 
@@ -180,3 +180,18 @@ The references below were inspected in their versioned PDFs. These are inputs to
 | [Gan–Harris–Sawin, appendix by Beuzart-Plessis](https://arxiv.org/abs/2109.07737v3) | Lemma 3.5 on purity and essential temperedness. Theorem 1.2 in this version assumes characteristic larger than 3 | `7bbd43f1d79d350e7f586b976da926be53bf5eab6877c690d950959b1c5819c1` |
 | [Li-Huerta](https://arxiv.org/abs/2301.09711v2) | Theorem B and §7.1 on the pure lift in positive characteristic, including characteristics 2 and 3 | `83c269e46bb28713f9081086c0c8f0340c41fccbe224d2ea457e5626421bed6c` |
 | [Hansen–Kaletha–Weinstein](https://arxiv.org/abs/1709.06651v4) | Theorem 6.6.1 for semisimplified parameters of inner forms of general linear groups in characteristic zero | `d37e986ef599420a8e206dc289e18965422b03ec923184737fbcead2abc0bd5c` |
+
+
+## Conditional coefficient criterion in the core replay
+
+[FaceCriterion](lean/FaceCriterion.lean) defines a space by a basic predicate and a sequence condition on each matrix coefficient. In its intended interpretation the basic predicate is the hypothesis of Corollary H.2, and the sequences are indexed by degree after a shift. `Datum.criterion` is an implication in each direction for these objects. The three structures used to apply it contain substantial hypotheses. A successful replay certifies the deductions from these hypotheses. It does not supply the structures for a given reductive group.
+
+| Module or theorem | What the kernel verifies | Inputs still needed on the group |
+| --- | --- | --- |
+| [Separated](lean/Separated.lean) | A series with a first nonzero residue coefficient acts injectively on a separated filtered module. For an injection with separated cokernel it reflects divisibility. | Finite modules over the local ring, separation, and identification of the leading residue unit. |
+| [LayerTest](lean/LayerTest.lean) | The frame identities for individual pairs imply faithfulness for sums and coefficient lifting by two cokernel tests. | Projective frames, injection of the pairing on formal families, tempered detection and comparison of the actions. |
+| [ExponentTower](lean/ExponentTower.lean) | The subtraction removes the current quotient and preserves every previous vanishing. Iteration gives the finite sum of lifts. | Layer presentations, allowed denominators, regularity on the formal inducing families and preservation of admissibility on lifting. |
+| [WeightPass](lean/WeightPass.lean) | Both passes include the weak endpoint. The nested inductions use the priority of an occupied sign class and the rank of the inducing group. | The smaller-rank restriction on each formal family, closure and perturbation comparisons for strict cuts. The finite-priority version is at the end of §N.6. |
+| [LocalFactors](lean/LocalFactors.lean), [Multiplicities](lean/Multiplicities.lean), [StringRatio](lean/StringRatio.lean) | The difference operators recover finite support from regularity at every point for a rational series. The whole diagonal ratio forces the full multiplicities after cancellation. | Scalar identities, rationality, translation of analytic regularity, unitary Frobenius strings and the actual height-zero series. |
+| [FaceSpan](lean/FaceSpan.lean), [FaceCriterion](lean/FaceCriterion.lean) | Interpolation with equal factors implies residual stability. The unmultiplied series and the chart decomposition imply locality. Conversely locality forces equality of counts. | `Detection` packages §O.4 and reverse coefficient expansion. `Interpolation` uses §I.3. `Rows.Expansion` includes the chart partition, generic tests and reduction to discrete comparison data. |
+| [Semisimple](lean/Semisimple.lean) | Diagonal multiplicities determine the tempered inverse factors. Equality of the divisors of the determinant ratios already determines the diagonal multiplicities by moving along each q-orbit. | The identification of the relevant diagonal multisets for two tests sharing an active factor. |

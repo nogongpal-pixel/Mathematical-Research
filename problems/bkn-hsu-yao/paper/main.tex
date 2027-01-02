@@ -64,7 +64,7 @@ ideals on formal unramified families. We also disprove the general
 central-twist conjecture. For $\Gm\times\SL_2\times\SL_2$ and a
 reducible dual representation, one compact open indicator fails
 for every character. Lean~4 verifies the explicit matrix and
-spectral obstruction and selected locality lemmas.
+spectral obstruction and a conditional locality criterion.
 \end{abstract}
 \maketitle
 
@@ -1741,7 +1741,7 @@ theorem.
 \end{proof}
 
 \section{Scope of the formal verification}\label{sec:lean}
-The accompanying \href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/3ba8cf937ab0795b482cca18ad99f7a558a5b42a/problems/bkn-hsu-yao}{Lean sources and replay logs}
+The accompanying \href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/154c4be4c7556f1a7ef6838b24f46a70ef6d752a/problems/bkn-hsu-yao}{Lean sources and replay logs}
 use Lean 4.24.0. The following describes the interface between the
 mathematics and the checked statements. The main formalized calculation
 is in Section~\ref{sec:explicit}.
@@ -2227,6 +2227,97 @@ are formal inputs. Their realization by simultaneous choices
 in the open orbits and the analytic identity on the tangent
 subspaces are written arguments.
 
+\subsection{A conditional coefficient criterion}
+\label{ss:face-lean}
+
+The core theorem \texttt{BKN.Faces.Datum.criterion} in
+\texttt{FaceCriterion.lean} has the form
+\[
+      \mathrm{Locality}(0)\ \longleftrightarrow\
+                 \mathrm{EqualFactors}.
+\]
+Here $0$ denotes the original group. The indexing set also
+contains the other faces. The test at a face specifies a finite
+list of Frobenius strings independently of the vector and covector.
+Write $u$ for their scalar shell sequence, indexed starting at a
+lower bound for its degrees. For $D=\prod_{a\in L}(1-at)$ define
+\[
+  (\partial_a u)_j=u_{j+1}-a u_j,\qquad
+  \mathrm{Clear}(L,u)\ \Longleftrightarrow\
+     \textstyle\prod_{a\in L}\partial_a u\text{ is eventually zero}.
+\]
+Thus the formal space at a face consists of the inputs satisfying
+a basic condition and passing this test on every coefficient.
+The intended basic condition is uniform smoothness, compact
+degree slices and a lower degree bound, as in
+Corollary~\ref{cor:supp-algebraic}. The formal locality assertion
+quantifies over pointwise products by the specified multipliers.
+Equality of factors means equality of root counts including
+multiplicities for each pair in the specified sharing relation.
+
+There are three main inputs.
+\begin{enumerate}
+\item \texttt{Detection} gives a constant term, height restriction
+on inputs supported at height zero, lifts of residual multipliers
+and the expansion \eqref{eq:res-reverse}. It supplies the coefficient
+identity $B(t)u(t)=B(qt)$ from \eqref{eq:criterion-realize}.
+\item \texttt{Interpolation} gives the forward expansion of
+Appendix~\ref{app:residual} and the elementary support and smoothness
+bounds for residual products.
+\item \texttt{Rows.Expansion} supplies the chart decomposition of a
+multiplied coefficient and the reduction of an unmultiplied one
+to direct tests and rational series on projected discrete data.
+For the passage from generic twists it supplies a point avoiding
+the countably many proper zero sets of nonzero Laurent coefficients.
+This uses the same Baire argument as Lemma~\ref{lem:baire}.
+\end{enumerate}
+
+For necessity \texttt{StringRatio.lean} cancels all interior
+factors in the determinant ratio. A string of length $n+1$ is
+encoded by its initial value $a$ and $n$. The integer
+$\lfloor 2\log_q |a|\rfloor$ is represented by a difference of
+natural numbers. Multiplication by $q$ adds two. For a unitary
+string the initial integer is $-n$ and the final excluded
+integer is positive. The proof in \texttt{Multiplicities.lean}
+then shows that omitting even one denominator factor fails to
+clear the coefficient and that every other clearing list
+contains each factor with at least its original multiplicity.
+Applying locality to the lifted multipliers and using the
+coefficient expansion gives both inequalities.
+In \texttt{Semisimple.lean} the proof also recovers the kernel
+multiplicities from the diagonal ones, and the latter from
+the divisor of the determinant ratio, using finite support on
+each orbit under multiplication by $q$.
+
+For sufficiency the discrete comparison takes as inputs a
+filtration with exact quotients, maps on inducing families,
+their adjunction and frame identities and an identification of
+the tested fraction on each layer. It also requires the geometric
+identifications of limiting selections and refinements, including
+the strict decrease of priority, and the passage of smaller-rank
+bounds to formal families. With these inputs,
+\texttt{Separated.lean} proves injectivity of the allowed
+denominators and reflection of divisibility in a separated
+cokernel. The coefficient calculation following
+\eqref{eq:all-pair} is made in \texttt{LayerTest.lean}.
+The induction in \texttt{ExponentTower.lean} constructs a sum
+of lifts. The two passes and the inductions on priority and rank
+in \texttt{WeightPass.lean} give the strict selections. The
+mixed terms for each rational series then give regularity at
+every nonzero point. In \texttt{LocalFactors.lean} a series
+is regular at $a^{-1}$ if some clearing list omits $a$.
+The proof that a rational series regular at every such point
+has finite support uses the two differences $\partial_a,\partial_b$
+for $a\ne b$. Finally \texttt{FaceSpan.lean} transfers clearing
+under changes of list with the same counts, sums, shifts, finite
+corrections and descent on the dimension of the face representation.
+
+These proofs are uniform in the data. They leave open the construction
+in Lean of the actual harmonic analysis, representation theory and
+geometric maps that supply the inputs. In particular, the formal
+criterion alone gives no assertion that a specified parameter
+assignment satisfies {\rm(I)}.
+
 \subsection{The two replays}
 In the core development, \texttt{BKN.Slice.Coeff.preserve} handles
 the finite support argument for height extraction. The theorem
@@ -2311,8 +2402,8 @@ with at most $28$ pairs. The reflection interpretation and the
 reduction of a Jacquet module question to this table are written
 arguments.
 
-The script \texttt{lean/verify.sh} replays 39 roots and their dependencies,
-927 declarations in all, with no axioms. The Mathlib development
+The script \texttt{lean/verify.sh} replays 70 roots and their dependencies,
+1\,441 declarations in all, with no axioms. The Mathlib development
 includes the group theorem and \texttt{BKN.Locality.unitaryTail},
 which checks the Baire uniformity step for functions with Laurent
 coordinate slices. The script \texttt{adic/verify.sh} replays 185 roots,
@@ -7836,6 +7927,24 @@ is the composite with
 It is essential here that this last map need only be injective
 over the formal parameter ring.
 
+Here is a coordinate description of the same test, useful for
+working with formal fractions. Choose dual projective frames
+$(p_i,\lambda_i)$ of the right module $P_-$ and
+$(q_j,\xi_j)$ of the left module $P_+$. Thus
+$p=\sum_i p_i\lambda_i(p)$ and $q=\sum_j\xi_j(q)q_j$.
+After undoing the injective map \eqref{eq:all-pair}, evaluate
+the resulting map on $q'\mapsto \xi_j(q')y$ and apply
+$\lambda_i\otimes 1$ to its output. For a product $pq$ this
+recovers the action of $\lambda_i(p)\xi_j(q)$ on $y$.
+The assertion extends by addition to any sum of products.
+Two applications of the finite-module observation now suffice,
+first to postcomposition with \eqref{eq:all-pair} on the space of
+homomorphisms, then to \eqref{eq:all-detect} entry by entry.
+If the observed fraction is regular, all the matrix entries
+$b_{ij}$ recovered in $B^t$ are regular. Reassembly by
+$\sum_{i,j}p_i b_{ij}q_j$ gives a regular representative in $J_a$.
+Neither step uses an inverse on a special fiber.
+
 Indeed \eqref{eq:all-pair} is the identity on applying $e$, so
 is nonzero on every nonzero family even after passage to the
 fraction field. Both inductions are generically irreducible
@@ -8003,6 +8112,18 @@ admissibility and kills the current size. At the last size
 $A_a=A$, proving the lemma.
 \end{proof}
 
+One can order components of equal positive size arbitrarily
+in this procedure. In $A_a$ the off-diagonal corners
+$e_d A_a e_{d'}$ for distinct components of that size vanish by
+Lemma~\ref{lem:all-projective}. Their generated ideals have
+zero intersection by \eqref{eq:all-layer}, which exhibits their
+sum as a direct sum over the product algebra. Quotienting by
+the ideals of any of the other components leaves both
+$A_a e_d$ and $e_d A_a$ unchanged. The module $I_+Y_i$ belonging
+to $d$ is killed by those ideals by Lemma~\ref{lem:all-order},
+first on jets and then in the limit. Thus each step can be taken
+to have a single $u$ and a single central factor.
+
 We emphasize that the inverse central function used to test a
 layer need not be regular on higher layers. Only the expressions
 with the restored central function are subtracted in the original
@@ -8141,6 +8262,27 @@ This contradiction proves \eqref{eq:all-cut} for a single
 split central weight. Multiplying over the split central weights
 proves it for $V$ without that restriction, completing the rank
 induction.
+
+There is also a finite induction version of this minimization.
+Partition the occupied unit directions by all signs of roots and
+weight differences, including zero signs. A part has a fixed
+parabolic and weak ordering of the weights. For each nonempty
+part choose a single point on its closure minimizing
+$(\lambda,x)$ there. The closure in the sphere is compact,
+and its points are occupied by transitivity. Assign to the part
+the number of distinct smaller values among this finite list
+of minima. A strict selection in the part can be read at its
+chosen point exactly as in the limit argument above. Indeed
+take a sequence in the part tending to the point, with thresholds
+at the midpoints of the selected gaps. The thresholds converge to
+a gap or to one tied level. Empty and full selections are already
+known. In \eqref{eq:all-slope} the perturbed direction, whenever
+its projected module is nonzero, has strictly smaller value than
+the chosen point. The minimum of its own part is at most that
+value. The induction therefore uses strictly smaller integers
+in all these cases. In the parallel case the two passes within
+the same part suffice. This is the ordering used in the finite
+induction of Section~\ref{sec:lean}.
 
 \subsection{Proof of Theorem~\ref{thm:all}}
 
