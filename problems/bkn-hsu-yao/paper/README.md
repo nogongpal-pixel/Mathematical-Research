@@ -4,14 +4,15 @@
 
 [Article PDF](central-twists.pdf) · [Single-file LaTeX source](main.tex) · [Proof and kernel review](../Review.md) · [Hsu and Yao v2](https://arxiv.org/abs/2607.28507v2)
 
-This 113-page English research draft uses the AMS article class. The bibliography is embedded in the source. For an arXiv source archive, place only `main.tex` at its root. No external figures, bibliography processor or shell escape are needed.
+This 119-page English research draft uses the AMS article class. The bibliography is embedded in the source. For an arXiv source archive, place only `main.tex` at its root. No external figures, bibliography processor or shell escape are needed.
 
 ```sh
 pdflatex -no-shell-escape -halt-on-error main.tex
 pdflatex -no-shell-escape -halt-on-error main.tex
+pdflatex -no-shell-escape -halt-on-error main.tex
 ```
 
-The manuscript lists Jeongmu Ryu as author. There has been no arXiv submission or external refereeing. The identifiers of the two Lean replays and their exact mathematical scope are in §8. The article links to the [source revision used for those replays](https://github.com/nogongpal-pixel/Mathematical-Research/tree/154c4be4c7556f1a7ef6838b24f46a70ef6d752a/problems/bkn-hsu-yao).
+The manuscript lists Jeongmu Ryu as author. There has been no arXiv submission or external refereeing. The identifiers of the two Lean replays and their exact mathematical scope are in §8. The article links to the [source revision used for those replays](https://github.com/nogongpal-pixel/Mathematical-Research/tree/06e4ff383bc8434d6150eb981d2a95a1d12bb63f/problems/bkn-hsu-yao).
 
 | Where to look | Result |
 | --- | --- |
@@ -36,5 +37,6 @@ The manuscript lists Jeongmu Ryu as author. There has been no arXiv submission o
 | Appendix M | Theorem M.1 locates nonsplit jets for a single stabilizing reflection. Theorem M.3 treats the actual module under (M.1). Corollary M.5 covers split semisimple rank at most three with the stated parameter, harmonic analysis and residual quotient inputs. |
 | Appendix N | Theorem N.1 gives the pairing on actual Jacquet modules of arbitrary relative rank using (I). Lemmas N.3–N.8 treat exponent filtrations, detection on formal families and lifting. |
 | Appendix O | Theorem O.1 proves the equivalence between locality and (E) on all faces under the stated inputs. Lemma O.2 gives the rational chart, and Corollary O.4 specializes to Li-Huerta's parameters in positive characteristic and the usual inner general linear parameters in characteristic zero. |
+| Appendix P | Characteristic zero applications, transport of bounded lifts through central isogenies, and the character comparison on a quotient torus. Corollary P.5 includes split symplectic, symplectic similitude and type G₂ factors for the specified assignments. |
 
-For locality read §5, then Appendices E, H, I, N and O. The general statement uses semisimple compatibilities beyond the short list in Hsu–Yao §2.9. Taïbi, Conjecture 6.1(3), (4) and (10), describes the relevant standard properties. The paper does not construct the general tempered local Langlands correspondence. In [FaceCriterion](../lean/FaceCriterion.lean) the coefficient criterion combines detection, interpolation and expansion data. The construction of these data in the two final appendices is a written argument. End-to-end Lean verification of the two conjectures is incomplete.
+For locality read §5, then Appendices E, H, I, N and O. Appendix P gives applications. The general statement uses semisimple compatibilities beyond the short list in Hsu–Yao §2.9. Taïbi, Conjecture 6.1(3), (4) and (10), describes the relevant standard properties. The paper does not construct the general tempered local Langlands correspondence. In [FaceCriterion](../lean/FaceCriterion.lean) the coefficient criterion combines detection, interpolation and expansion data. [EuclideanCriterion](../adic/EuclideanCriterion.lean) specializes it to complex shell integrals, clopen multipliers and real Euclidean apartments. The construction of these data in Appendices N and O is a written argument. End-to-end Lean verification of the two conjectures is incomplete.

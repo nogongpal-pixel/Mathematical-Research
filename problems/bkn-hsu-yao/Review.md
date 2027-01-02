@@ -6,7 +6,7 @@
 
 The initial proof snapshot is [6e62189](https://github.com/nogongpal-pixel/Mathematical-Research/tree/6e6218925fbb435234959a0630fa91cc28bd5c76/problems/bkn-hsu-yao). The next stage builds on repository revision 4ec3747. The source contract is [TARGET.md](TARGET.md). The scope here is Hsu–Yao 2607.28507v2. The named Getz et al. conjecture with the same number concerns a different question. The research is a draft. No external peer review or priority check is claimed.
 
-The [article](paper/main.tex) uses the [Lean checkpoint 154c4be](https://github.com/nogongpal-pixel/Mathematical-Research/tree/154c4be4c7556f1a7ef6838b24f46a70ef6d752a/problems/bkn-hsu-yao). Its first replay checks 70 roots with 1,441 declarations and no axioms. The second checks 185 roots with 43,857 declarations and the three standard axioms listed below. Both counts include dependencies. The two closures overlap.
+The [article](paper/main.tex) uses the [Lean checkpoint 06e4ff3](https://github.com/nogongpal-pixel/Mathematical-Research/tree/06e4ff383bc8434d6150eb981d2a95a1d12bb63f/problems/bkn-hsu-yao). Its first replay checks 70 roots with 1,441 declarations and no axioms. The second checks 233 roots with 53,684 declarations and the three standard axioms listed below. Both counts include dependencies. The two closures overlap.
 
 ## What was checked
 
@@ -195,3 +195,34 @@ The references below were inspected in their versioned PDFs. These are inputs to
 | [LocalFactors](lean/LocalFactors.lean), [Multiplicities](lean/Multiplicities.lean), [StringRatio](lean/StringRatio.lean) | The difference operators recover finite support from regularity at every point for a rational series. The whole diagonal ratio forces the full multiplicities after cancellation. | Scalar identities, rationality, translation of analytic regularity, unitary Frobenius strings and the actual height-zero series. |
 | [FaceSpan](lean/FaceSpan.lean), [FaceCriterion](lean/FaceCriterion.lean) | Interpolation with equal factors implies residual stability. The unmultiplied series and the chart decomposition imply locality. Conversely locality forces equality of counts. | `Detection` packages §O.4 and reverse coefficient expansion. `Interpolation` uses §I.3. `Rows.Expansion` includes the chart partition, generic tests and reduction to discrete comparison data. |
 | [Semisimple](lean/Semisimple.lean) | Diagonal multiplicities determine the tempered inverse factors. Equality of the divisors of the determinant ratios already determines the diagonal multiplicities by moving along each q-orbit. | The identification of the relevant diagonal multisets for two tests sharing an active factor. |
+
+
+## Complex coefficients, integration and the choice of a direction
+
+The Mathlib result [Tests.criterion](adic/EuclideanCriterion.lean) uses powers of a real number q greater than one and actual complex polynomials. In a test the graded integral starts at the infimum of the degrees where the input is nonzero. The variables include a group, its image in a monoid, a measure, a grading and the coefficient functions. The measure need not be Haar for the implications as formalized. In applying them one must take Haar measure, verify integrability and identify the shell test with the original analytic conditions.
+
+| Code | Deductions |
+| --- | --- |
+| [ComplexShell](adic/ComplexShell.lean), [SeriesBridge](adic/SeriesBridge.lean), [PolyRoots](adic/PolyRoots.lean) | Unitary absolute values imply the integer string conditions. Baire avoidance on a product of circles gives one generic point. Difference equations agree with polynomial clearing. Arbitrary complex clearing polynomials are treated using factorization, including zero roots. |
+| [HeightGamma](adic/HeightGamma.lean), [ClopenHeight](adic/ClopenHeight.lean) | The zero height part of the full ratio has the claimed ideal of clearing polynomials. On the specified clopen cells the lifted multiplier is locally constant, and it factors through the fiber integral. |
+| [LocalSaturation](adic/LocalSaturation.lean) | The Krull intersection theorem supplies separation for finite modules over a Noetherian local ring. Reflection of divisibility works even for a nonsplit injection. |
+| [Directions](adic/Directions.lean), [Chambers](adic/Chambers.lean), [ProjectedSystem](adic/ProjectedSystem.lean) | Minimize a linear functional on each closed occupied sign class. The least selected level at the minimum gives a tied-level comparison. An orthogonal projection and a quadratic perturbation decrease the priority except in the parallel case, where the threshold includes equality on the lower side. |
+| [PolynomialForm](adic/PolynomialForm.lean), [EuclideanCriterion](adic/EuclideanCriterion.lean) | The common neighborhood for a locally constant multiplier on compact supports is obtained from the tube lemma. The mixed terms imply regularity, first for generic coefficients and then for all. An equality of ratios up to Laurent monomials on an infinite set implies the required equality of diagonal multiplicities. |
+
+The hypotheses include an upper bound on the available negative degrees, positivity on the occupied closure, change of projections for positive layers, the exactness and formal-family tests in each layer, the actual comparisons under refinement and restriction, the full height equations and both coefficient expansions. The independent finite-module result of LocalSaturation does not by itself discharge these representation-theoretic requirements.
+
+## Characteristic zero applications
+
+In Appendix P the condition (T) asks for the diagonal of a bounded-on-Weil lift, with no packet labeling. The construction for central quotients lifts the algebraic SL₂ through a finite isogeny. Connectedness kills the resulting commutator with values in the finite kernel. In the other direction extension of a central character is used only for passing to the derived subgroup. There is no general assertion that (T) passes to an arbitrary central cover.
+
+In Proposition P.4 it is important to keep the whole Levi of each active factor alongside the connected centers of the other factors. The common constituent determines the resulting representation up to a character of a quotient torus. An unramified twist rule alone would not suffice for this argument. On the G₂ factor, standard gamma factors twisted by all irreducible Weil representations recover the entire standard diagonal, using the multiplicity at eigenvalue one. The two fundamental characters then give elementwise conjugacy. No claim of a simultaneous conjugating element is needed.
+
+| Additional source | Input used in Appendix P | SHA-256 of PDF |
+| --- | --- | --- |
+| [Daniels–van Hoften–Kim–Zhang](https://arxiv.org/abs/2603.24921v1) | Theorem II, Corollary III, §7.3.1 and the caveat on H1 in §7.3 | `e0d858bff8aaabdc42ce1124dac841e92362612a5d22a10230a9af4c8411985d` |
+| [Halleck-Dubé](https://arxiv.org/abs/2611.26750v1) | §1.14 on the twisted weighted fundamental lemma input to stabilization | `c02813f2fa918d3256c7032d4e903f56e5612eaf16266b742e95334bff4b4aed` |
+| [Dat–Helm–Kurinczuk–Moss](https://arxiv.org/abs/2406.09283v2) | Proposition 7.9 for symplectic groups | `da2fd7835759f30b3fa0cbbbba27358170f9bd917ded7d695d0491ec00a65379` |
+| [Xu](https://arxiv.org/abs/2103.15300v2) | Theorem 8.12 on twists, central characters and induction | `21a2f279e6ae206a9210378a00a25efc86884a7e28d8e70f4ea30b066f7ea877` |
+| [Xu](https://arxiv.org/abs/2111.07591v3) | §5 and Proposition 5.1 on the choice of similitude parameters preserving infinitesimal characters | `ab360e17e6404010b54398d5691efcb2ae91aec618360cec198d822281b9bf97` |
+| [Gan–Savin](https://arxiv.org/abs/2209.07346v2) | Main Theorem (ii), (iii) for tempered induction and Langlands quotients | `025a257e0450ce545d608208f9757c26b3f51630e8794a5c5834a796696decb7` |
+| [Gan–Savin](https://arxiv.org/abs/2308.12561v1) | Theorems 2.2 and 2.4(i) on the standard representation with every general linear twist | `ec559120d876d503184363a53bbe9d45f25f22e44d065391f2c022493bfbb4ab` |
