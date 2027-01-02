@@ -6,10 +6,11 @@ build=$(mktemp -d)
 trap 'rm -f "$build"/*.olean; rmdir "$build"' EXIT
 export LEAN_PATH="$build"
 lean --version
-for file in Bounds Euler Shells Count Locality Slice Jet Strata Anchored Strings; do
+for file in Bounds Euler Shells Count Locality Slice Jet Strata Anchored Strings Inertia; do
   lean -DwarningAsError=true -o "$build/$file.olean" "$file.lean"
 done
 lean -DwarningAsError=true --run Replay.lean \
+  BKN.Inertia.tame BKN.Inertia.Scalars.change \
   BKN.Strings.order BKN.Strings.multiplicity \
   BKN.Anchored.expose BKN.Anchored.Ops.descend \
   BKN.Strata.Data.assemble BKN.Scalars.unitVolume BKN.Scalars.faceCount BKN.Scalars.twoRays \
