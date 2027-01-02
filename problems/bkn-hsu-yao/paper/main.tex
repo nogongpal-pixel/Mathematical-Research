@@ -55,12 +55,14 @@ Schwartz spaces on $L$-monoids. For $\Gm\times\SL_2\times\SL_2$
 with a reducible dual representation, one compact open indicator
 fails the minimal Levi test after every smooth character twist.
 In the split case with trivial Weil action we obtain a spherical
-twist criterion from the vertices of the weight polytope. We reduce locality to explicit conditions on
-parabolic asymptotics, residual quotients and Jacquet coefficients.
-We check the Jacquet comparison for general linear groups and prove
-locality for tori. Under explicit geometric
-hypotheses, lifting on the Levi Steinberg variety controls the face
-pairing for the unramified principal block, including bounded Weil action. Lean~4 checks the
+twist criterion from the vertices of the weight polytope.
+We prove locality for tori. Under stated asymptotic and residual
+quotient hypotheses, we reduce locality one test family at a time to
+a discrete-series pairing on the inducing Levi. We treat general
+linear groups and maximal proper supercuspidal support. A conditional
+graph argument on Steinberg varieties extends to ramified principal
+blocks. Together the criteria cover split semisimple rank at most
+two under explicit spectral and geometric hypotheses. Lean~4 checks the
 normalization of the coordinate algebra, the explicit Borel obstruction
 including Haar integration, and selected locality lemmas.
 \end{abstract}
@@ -120,9 +122,17 @@ therefore concerns the general wording of Conjecture~1.6.
 Section~\ref{sec:highest} treats the predicted shift for an irreducible
 highest weight. Sections~\ref{sec:rows}--\ref{sec:gl} give a conditional
 approach to locality. Section~\ref{sec:tor} treats tori without the
-split or characteristic-zero restrictions. Appendix~\ref{app:lift} studies the localized pairing for
-Levi subgroups of arbitrary rank under geometric hypotheses.
-The general case of Conjecture~1.5 remains open in this work.
+split or characteristic-zero restrictions.
+Theorems~\ref{thm:fixed} and~\ref{thm:induced} keep one denominator
+throughout the descent. They allow a comparison for a single family
+without first proving locality on every proper Levi.
+Proposition~\ref{prop:maximal} treats supports of corank at most one.
+Appendices~\ref{app:lift} and~\ref{app:toral} treat toral support,
+including ramified characters, under geometric hypotheses.
+Appendix~\ref{app:countermodel} shows why one needs information
+about the chosen correspondence beyond the restricted axioms of
+Section~\ref{sec:intro}. The general case of Conjecture~1.5 for
+the usual parameters remains open in this work.
 
 \subsection*{Spectral conventions}
 Use normalized induction and the compact picture of
@@ -924,6 +934,239 @@ on the generic parameter.
 \end{proof}
 
 
+\subsection{Keeping the ambient test fixed}
+
+There is a stronger reduction than Theorem~\ref{thm:loc}. It permits a
+calculation in just one Bernstein component of the original group.
+Let $\pi=\Ind_Q^G(\sigma\chi)$ at one unitary parameter, and retain
+$D=D_\chi$ from \eqref{eq:shells}. Consider \emph{all} integral
+anti-dominant $b$ nonnegative on the weights, including zero. Let
+$M_b$ have precisely the simple roots whose coroots pair to zero
+with $b$, and put $P_b=M_bU_b$, $R_b=(\rho|_{\widehat M_b})_{b=0}$,
+$V_b=r_{P_b}^G\pi$. Only nonzero $R_b$ need be considered. By a
+pairing at $b$ we mean
+\begin{equation}\label{eq:fixed}
+ D(t)\sum_j t^j\int_{d(m)=j}p(m)c(m)\,dm\in\C[t,t^{-1}]
+ \quad
+ (p\in\mathcal S_{R_b}(M_b),\ c\text{ a smooth coefficient of }V_b).
+\end{equation}
+In particular the denominator is attached to the original inducing
+datum even when $V_b$ has extensions. For $M_b=G$ the assertion follows
+from (S2) by the direct summand property.
+
+\begin{theorem}\label{thm:fixed}
+Use (S), (A), (Q) at the stages in Section~\ref{sec:rows}.
+If \eqref{eq:fixed} holds for this $\pi$ at every $b$, it continues to
+hold with $p$ replaced by $hp$ for every locally constant $h$ on
+$X_{R_b,M_b}(F)$. In particular, if the hypothesis holds generically
+on the unitary twists of one test family, the product on $G$ passes
+(S2) for that family.
+\end{theorem}
+
+\begin{proof}
+Induct simultaneously over the indices $b$ on $\dim R_b$. At the
+full face for $(M_b,R_b)$ subtract the residual pullback as in the
+proof of Theorem~\ref{thm:loc}. By (Q) its product with $p$ still
+belongs to $\mathcal S_{R_b}(M_b)$, so \eqref{eq:fixed} disposes of
+the entire subtracted term. Compact pieces have finite shell support.
+
+For a proper nonzero face in this step take an exposing character
+$b'$ averaged in the Weyl group of $M_b$ as in the depth argument.
+The resulting Levi $L$ and representation $R'$ are exactly
+\[
+       L=M_B,\qquad R'=R_B,\qquad B=Nb+b'
+\]
+for any sufficiently large positive integer $N$. In fact, on the
+finite list consisting of the original weights and the negatives of
+the simple coroots, choose $N$ larger than the absolute values of
+all evaluations of $b'$. Wherever $b$ is positive, $B$ is strictly
+positive. On the remaining list $B=b'\ge0$. The zero sets therefore
+intersect, for the weights and for the coroots simultaneously.
+There is no need to average $B$ in the original group. Averaging
+was needed only for the depth argument in the current chart.
+
+Apply Lemma~\ref{lem:rows} there to $p$ and apply \eqref{eq:coeff}
+to $c$. The latter identity uses smooth coefficients and requires
+no temperedness of $V_b$. The calculation on the cell expresses the
+term as a constant times a Laurent monomial times a shell series for
+a full Schwartz input $p_0\in\mathcal S_{R_B}(L)$, a locally constant
+multiplier on its monoid and a coefficient of
+\[
+ r^{M_b}_{P_B\cap M_b} V_b \simeq r_{P_B}^G\pi.
+\]
+Here transitivity holds on the modules themselves. Taking coinvariants
+successively kills precisely the differences for the full radical,
+and the normalizing modular characters multiply. Now $\dim R_B<\dim R_b$.
+The induction hypothesis clears this series with the very same $D$.
+No assertion of membership of the multiplied row in the full Levi
+Schwartz space is used. The finite partition proves the first statement
+including the base with no smaller nonzero face. Apply it at $b=0$ and
+use Lemma~\ref{lem:baire} for the last assertion.
+\end{proof}
+
+\subsection{Reduction to discrete series on the inducing Levi}
+
+For $Q=LV$ put $\rho_L=\rho|_{\widehat L}$.
+Call \eqref{eq:fixed} for the group $L$, representation $\rho_L$ and
+unitary discrete series $\sigma\chi$ of $L$ the \emph{discrete pairing}.
+This is a restriction on the test alone. The functions paired on
+the smaller Levis always come from the full spectral space.
+
+\begin{theorem}\label{thm:induced}
+Use the inputs of Theorem~\ref{thm:fixed}, with (S) compatible with
+Weyl transport. To establish (S2) for the product on the family
+$\Ind_Q^G(\sigma\chi)$ it suffices to prove the discrete pairing on
+$L$ for all its anti-dominant $b_L$ nonnegative on the weights of
+$\rho_L$ and for generic unitary $\chi$. No discrete comparisons
+for other inducing data are required.
+\end{theorem}
+\begin{proof}
+Fix $b$ in $G$ and write $P=P_b$, $M=M_b$. For minimal representatives
+$w\in W_M\backslash W/W_L$ set
+\[
+ P_w=L\cap{}^{w^{-1}}P,\qquad H_w=L\cap{}^{w^{-1}}M,\qquad
+ Q'_w=M\cap{}^wQ,\qquad M_w={}^wH_w .
+\]
+By the filtration form of the geometric lemma \cite[\S2.12]{BZ} the
+layers of $r_P^G\Ind_Q^G(\sigma\chi)$ are
+\[
+ Y_w=\Ind_{Q'_w}^M\left({}^w r_{P_w}^L(\sigma\chi)\right).
+\]
+We first separate these layers, without assuming semisimplicity inside
+them. Use existence and uniqueness of supercuspidal support and the
+Bernstein center theorem \cite{BD}. Fix a standard representative
+$(S,\tau)$ for the supercuspidal support of $\sigma$ in $L$. By exactness,
+the geometric lemma applied to supercuspidal induction on $L$ and
+transitivity, every support in $Y_w$ is represented up to $M$-conjugacy by
+\[
+        {}^{wa}(S,\tau\cdot\chi|_S),\qquad
+        a\in W_L,\quad {}^aS\subset H_w .
+\]
+If two such supports coincide, for some $m\in W_M$ we have
+$u=(w'a')^{-1}mwa\in N_W(S)$ fixing the twisted datum. Indeed one
+may adjust a conjugating element by the target Levi to preserve $T$.
+On every cocharacter of the connected split center $A_S$ evaluated
+at $\vp$, the ratio of the transported and original twists must then
+be a fixed scalar determined by $\tau$. A nonconstant such ratio
+imposes a proper algebraic exception. If all are constant, $u$ fixes
+$X^*(L)$ pointwise. For $\beta\in X^*(L)$ test the twists
+$z^{v\circ\beta}$ and use injectivity of restriction from $X^*(S)$
+to $X^*(A_S)$. The pointwise stabilizer is $W_L$, by considering
+a character strictly dominant off $L$. This gives the same double
+coset. There are just finitely many possibilities, so generically
+distinct layers have disjoint sets of actual supercuspidal supports.
+
+Choose a central function separating the finite set of support points.
+On the finite length module, a product of the corresponding linear
+factors, each raised to the length, annihilates this operator. The
+Chinese remainder projectors, grouped by layer, split the filtration
+since each projected filtration has just one nonzero layer.
+This retains the whole module $Y_w$.
+
+Write $Q'_w=M_w N'$ and $E={}^w r_{P_w}^L(\sigma\chi)$. Pair a coefficient
+of $Y_w$ with the compact shell of $p\in\mathcal S_{R_b}(M)$.
+In the compact picture the coefficient is an integral of
+$\langle v(km),v'(k)\rangle$ over $K_M$. Substitute $km=n x k'$ in
+the shell integral. The measure contributes $\delta_{Q'_w}(x)^{-1}$
+and the section contributes $\delta_{Q'_w}(x)^{1/2}$. Up to measure
+constants the result is the integral over $K_M^2$ of
+\[
+ \int_{d(x)=j} p_{k,k'}(x)\langle E(x)v(k'),v'(k)\rangle\,dx,\qquad
+ p_{k,k'}(x)=\delta_{Q'_w}(x)^{-1/2}
+             \int_{N'}p(k^{-1}n x k')\,dn .
+\]
+Only finitely many terms occur independently of the shell, by a
+common compact level. These are normalized constant terms in (S).
+Transport by $w^{-1}$. Since $w$ sends positive roots of $L$ to
+positive roots, $b_L=w^{-1}b$ is anti-dominant there, with Levi
+$H_w$. The weights are Weyl-stable. The transported representation
+on $\widehat H_w$ is exactly the zero part for $b_L$ of $\rho_L$.
+The discrete pairing on $L$ therefore clears every term with $D_\chi$.
+
+For the genericity assertion one can use a finite list of $b$.
+Indeed its zero simple pairings and zero weight spaces determine
+the Levi and the representation. For all corresponding $w$ retain
+one representative for each resulting condition. The finitely many
+exceptional sets can be removed at once. Theorem~\ref{thm:fixed}
+finishes the proof.
+\end{proof}
+
+\subsection{A comparison for maximal proper supercuspidal support}
+
+\begin{proposition}\label{prop:maximal}
+Let $\sigma$ be a unitary discrete series modulo center of $L$, with
+supercuspidal support on $S$ satisfying
+$\dim A_S-\dim A_L\le1$. Use tempered parameters for the unitary
+discrete data here and on the support Levi. Assume the gamma compatibility
+\cite[(LLC7), Lemma 4.15]{HY} on this support for $\rho_L$ and
+unitary unramified $L$-twists, or the equality of semisimple
+multiplicities below. Then the discrete pairing holds for every
+face, including ramified data.
+\end{proposition}
+\begin{proof}
+Absorb the unitary twist in $\sigma$. The cases with face Levi $L$
+or supercuspidal $\sigma$ are immediate. Let $P=MU$ be proper in $L$.
+Embed $\sigma$ in supercuspidal induction. Every surviving layer of
+the Jacquet module of that induction requires a conjugate of $S$
+inside $M$. Thus $M$ is conjugate to $S$ and maximal proper.
+After one identification, the possible indices are parametrized by
+$N_{W_L}(M)/W_M$, of order at most two. Indeed this group acts faithfully
+and orthogonally on the line complementary to $X^*(L)_\R$ in
+$X^*(M)_\R$. If two layers occur their real exponents are opposite,
+since the central character on $A_L$ is unitary. Casselman's strict
+criterion \cite[Theorem 5.7]{HY} permits just the positive open ray.
+Each layer is irreducible. By exactness $r_P^L\sigma$ is therefore zero
+or a single essentially supercuspidal $\tau=\tau_0|\cdot|^\lambda$
+with $\tau_0$ unitary. In the latter case normalized adjunction gives
+$\sigma\hookrightarrow \Ind_P^L\tau$. We have
+\[
+ \lambda=c-kb_L,\qquad c\in X^*(L)_\R,\quad k>0.
+\]
+Indeed the projection of the omitted simple root onto $X^*(M)_\R$
+has positive pairing with its own coroot, by orthogonal projection.
+The anti-dominant $b_L$ pairs strictly negatively there.
+
+Decompose by the characters $\omega$ of $Z(\widehat L)^\circ$.
+On a component let $m(a)$ denote the multiplicity of the geometric
+Frobenius eigenvalue $a$ on inertia invariants of the Weil representation,
+including the diagonal shift of the Weil--Deligne parameter. We need
+equality of these multiplicities for $\sigma$ and $\tau$ after composition
+with $\rho_L$ and its restriction. Here is why the gamma hypothesis
+suffices. At $q^{-s}=a^{-1}$ the order of the gamma factor is
+\[
+                  m(a)-m(a/q).
+\]
+A string with eigenvalues $a_0,qa_0,\ldots,q^{n-1}a_0$ contributes a
+zero at $a_0^{-1}$ and a pole at $(q^n a_0)^{-1}$, giving this formula.
+The epsilon monomial is a unit there. The grading twists on the unitary
+circle give the rational identity in $q^{-s}$ by continuation from
+$s=1/2$, away from the finitely many exceptional values. Further
+generic unitary twists of $L$ separate the possible zero and pole
+locations of distinct $\omega$, since their scalar ratios are
+nonconstant. Comparing orders and undoing those scalars gives equality
+of the differences separately on each component. Iterate towards
+$a/q^j$ and use finite support.
+
+In degree $i\ge0$ for $b_L$ on component $\omega$ the real shift is
+$u_i=\langle c,\omega\rangle-ki\le u_0$. In a string of length $n$
+on the $\tau$ side, temperedness of $\tau_0$ gives
+$|a_0|=q^{-u_i-(n-1)/2}$. A negative contribution to the difference
+can occur only at $a=q^n a_0$, of modulus
+$q^{-u_i+(n+1)/2}>q^{-u_0}$. Every kernel eigenvalue on the zero face
+has modulus at most $q^{-u_0}$. Thus at each such eigenvalue the
+difference counts at least the full face kernel multiplicity. On the
+$\sigma$ side the same difference is bounded above by the kernel
+multiplicity there. This proves divisibility with all multiplicities.
+Apply the shell form of (S2) at the shift $\lambda$.
+\end{proof}
+
+Consequently under the indicated hypotheses (S2) after arbitrary
+multiplication holds for all families with this support bound on
+the inducing Levi, even when the ambient rank is large. For split
+semisimple rank at most one this covers all families. The bound on
+the support dimension is essential to the proof of the one-layer
+assertion.
+
 \section{Checking the spectral inputs}\label{sec:gl}
 
 \subsection{Discrete segments}
@@ -1431,7 +1674,7 @@ theorem.
 \end{proof}
 
 \section{Scope of the formal verification}\label{sec:lean}
-The accompanying \href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/3d915cfcbd106a216e1982283ca9dda846875d03/problems/bkn-hsu-yao}{Lean sources and replay logs}
+The accompanying \href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/1b9e12760f8484c4fd3ad7b5e683c0aa1e542ed2/problems/bkn-hsu-yao}{Lean sources and replay logs}
 use Lean 4.24.0. The following describes the interface between the
 mathematics and the checked statements. The main formalized calculation
 is in Section~\ref{sec:explicit}.
@@ -1607,8 +1850,38 @@ the twists because the numerator has bounded degree. The inputs include localiza
 of zero on the top orbit, compatibility with the maps on supports,
 lifting of finite open classes and the lower-orbit tests on a graph
 correction. Those geometric inputs are not Lean theorems.
-The script \texttt{lean/verify.sh} replays 20 roots and their dependencies,
-570 declarations in all, with no axioms. The Mathlib development
+
+The two proofs in \texttt{lean/Anchored.lean} check the simultaneous
+sign comparison for $Nb+b'$ and the finite descent for
+Theorem~\ref{thm:fixed}. The second uses the coefficients of $D$
+in descending order as a polynomial in forward shifts. Its inputs
+are the unmultiplied pairings and a decomposition of the shell
+sequences into residual, compact and lower-dimensional pieces with
+shifts and finite sums. The geometric existence of the decomposition
+is a written argument.
+
+In \texttt{lean/Strings.lean} the proofs \texttt{order} and
+\texttt{multiplicity} check the counting part of
+Proposition~\ref{prop:maximal}. Work in one orbit of eigenvalues
+under multiplication by $q$, numbering the positions from a common
+origin below every string. A chain $a,\ldots,a+n$ starts at the
+kernel and has doubled center $2a+n$. The degree-zero chains have
+a common minimal center. When the total multiplicity at every
+position agrees with that of the ambient list, the number of
+face starts is bounded by the number of ambient starts at each
+position. Passage from Weil--Deligne representations to the lists,
+including the equalities of multiplicities, is external.
+
+For Appendix~\ref{app:countermodel}, \texttt{lean/Inertia.lean}
+checks the seven tame exponents modulo $120$ for each parameter.
+Given the negative reversing permutation and constant shell
+coefficients it verifies finite support after the changed factor
+and failure of finite support after the original factor when the
+second amplitude has nonzero double. The Bernstein projectors and
+the construction of the parameter assignment are written arguments.
+
+The script \texttt{lean/verify.sh} replays 26 roots and their dependencies,
+727 declarations in all, with no axioms. The Mathlib development
 includes the group theorem and \texttt{BKN.Locality.unitaryTail},
 which checks the Baire uniformity step for functions with Laurent
 coordinate slices. The script \texttt{adic/verify.sh} replays 78 roots,
@@ -1623,6 +1896,8 @@ The counterexample concerns the reducible case of the general
 central-twist question. The spherical criterion isolates the role
 of locality in passing to arbitrary compact tests. The reduction of
 general locality is conditional on the inputs in Section~\ref{sec:rows}.
+The principal block transfer requires the further inputs listed in
+Appendix~\ref{app:toral}.
 This research draft and its accompanying code were prepared with
 AI assistance and have not undergone external peer review.
 
@@ -2068,13 +2343,389 @@ $t$ replaced by $\beta t$, and gives polynomiality after multiplication
 of the factors. If all lists are empty then $z=1$ and (A.2) suffices.
 This proves (A.1) for the extended data under the same block assumptions.
 
-\subsection*{Scope of the comparison}
-The graphs constructed here need not be the graphs in \eqref{eq:lift}. The calculation controls the
-pairing on a face under the specified geometric hypotheses. It leaves the other Bernstein blocks
-untreated. Also, a residual quotient multiplier on a smaller face can require ramified tests even when the
-original test is unramified. The proposition alone therefore does not close the induction of
-Theorem~\ref{thm:loc}.
+\subsection{Passing from a pairing to all multipliers}
+Under the assumptions of Proposition~\ref{prop:block} for the ambient
+test and its comparisons with each $M_b$, and (S), (A), (Q) for
+Theorem~\ref{thm:fixed}, every product $hf$ in that theorem passes
+the unramified principal block tests at arbitrary compact level.
+Indeed (A.1) is precisely \eqref{eq:fixed}. The graph argument requires
+only the degree signs and exact Levi of $b$, so it applies to the
+combined characters in the descent. Condition (Q) is still an input
+for the full spectral space at each stage.
 
+\section{Toral supercuspidal support}\label{app:toral}
+We give a transfer of the graph comparison to ramified principal
+blocks in the split case. It uses the algebra statement in Appendix~A
+and does not require a map of Schwartz spaces between groups.
+Here $W$ again denotes the representation space of $\rho$. We allow
+the commuting bounded Weil action of Appendix~A.6.
+
+\subsection{Inputs and conventions}
+Use the following representation-theoretic inputs.
+\begin{enumerate}
+\item Use the split principal block equivalences with extended affine
+Hecke algebras, their compatibility with normalized Jacquet restriction,
+supercuspidal supports and temperedness. The conventions are detailed
+below. See \cite[Proposition 4.1, \S9 and correction (A.2)]{SolA} and
+\cite[\S\S1--2, before Lemma 3.5, (4.8), Theorem 5.4 and Remark 5.5]{Sol}.
+\item For connected equal-parameter algebras with simply connected
+dual derived group, use the geometric convolution and concentration
+inputs of Appendix~A. Use the tempered standard-module comparison
+in the following form. Every tempered simple is a subquotient of a
+geometric standard space with its semisimple support and a tempered
+pair. The whole standard space at a tempered pair is a sum of
+tempered simples with that support. This is the geometric input of
+Appendix~A on the Hecke side, with the orientation of \S A.1.
+\item Use tempered parameters for the unitary tempered tests, the
+usual torus correspondence and tempered support
+compatibility for the factors of the tested families and the Levi
+tests used below. Precisely, for a tempered test with toral support,
+the Frobenius multiplicities on inertia invariants of the semisimple
+Weil representation after composition agree with those of its toral
+support. It suffices to assume this for the particular representations
+involved. By the gamma calculation in Proposition~\ref{prop:maximal},
+(LLC7) on the relevant data and grading twists suffices. Here one can
+apply the calculation on the inducing Levi before using
+compatibility with induction. No separation by central characters is
+needed here. Use also the tempered induction theorem and compatibility
+of the factors with tempered induction.
+\end{enumerate}
+We keep these as explicit hypotheses, in particular when the
+correspondence used to define the space is specified independently.
+
+\begin{proposition}\label{prop:toral}
+Under these inputs and (S), \eqref{eq:fixed} holds on every unitary
+test induced from discrete data of toral supercuspidal support.
+With (S), (A), (Q) as in Theorem~\ref{thm:fixed}, arbitrary locally
+constant multipliers preserve (S2) on all such families.
+\end{proposition}
+
+\begin{proof}
+Fix a face $P=MU$ and a Bernstein component of $M$ meeting $r_P\pi$.
+By the geometric lemma its inertial support is represented by a
+character $\xi$ of $T(\OO)$ in the ambient Weyl orbit. There are
+finitely many components to consider. Extend $\xi$ trivially on the
+uniformizer lattice. Denote its torus parameter by $\phi_\xi$, with
+$\phi_\xi(\Fr)=1$ for a chosen reciprocity-compatible Frobenius lift.
+Put
+\[
+ J=Z_{\widehat G}(\phi_\xi(I_F))^\circ,\qquad
+ H=Z_{\widehat M}(\phi_\xi(I_F))^\circ,\qquad
+ W_\xi=W^{I_F,\xi}.
+\]
+The last notation means the fixed space for
+$i\mapsto\rho(\phi_\xi(i),i)$. It is a $J$-module with commuting
+bounded Frobenius action $\rho(1,\Fr)$. In fact the toral inertia
+image is abelian and fixed by Frobenius. The face of $W_\xi$ is
+$R_\xi=(R_b)^{I_F,\xi}$, with the same convention. Take positive
+roots inherited from $\widehat G$. Then $H=Z_J(b^\vee)$ is the
+standard Levi cut out by $b$ in $J$, by the root decomposition and
+connectedness of a cocharacter centralizer. All signs on this
+smaller root system are still correct.
+
+In this notation the block algebras on the two sides of restriction
+are
+\[
+       \mathcal H_J\rtimes\Gamma_J,\qquad
+       \mathcal H_H\rtimes\Gamma_H .
+\]
+Here $\mathcal H$ denotes the equal-parameter affine Hecke algebra
+with lattice $X^*(\widehat T)$ and ordinary parameter $q$.
+The finite diagram groups are the stabilizers of the positive
+inertia root systems in the respective stabilizers of $\xi$.
+In particular $\Gamma_H\subset\Gamma_J$, since a Weyl element of
+$M$ preserves positive roots outside $M$. In split notation the
+inertia roots are the dual roots $\alpha^\vee$ with
+$\xi\circ\alpha^\vee|_{\OO^\times}=1$. In a divisible-root
+presentation the labels $(1,0)$ give the same relation as the
+doubled root with labels $(1,1)$, as in \cite[(1.15), (4.4)--(4.5)]{Sol}.
+
+For clarity take the projective generators induced from $\overline B$
+and its intersection with $M$. They satisfy
+$\Pi_G=\Ind_{\bP}^G\Pi_M$ by stages. Use left modules over the opposite
+endomorphism algebras. Second adjointness identifies restriction with
+\[
+ \operatorname{Hom}_G(\Pi_G,V)
+       =\operatorname{Hom}_M(\Pi_M,r_P V),
+\]
+naturally for the Levi endomorphisms. This selects exactly the chosen
+component. The lattice functions are $x\mapsto x(\mu(\vp))$ on the
+unramified characters $x$ of $T$, in the indicated trivialization
+by $\xi$. With the opposite inducing Borel the inequality in
+\cite[(A.2)]{SolA} gives the positive lattice convention for $r_B$.
+Passage to the opposite algebra fixes the lattice and reverses the
+finite basis index. Thus the positive parabolic subalgebra is used,
+with lattice eigenvalue $\mu(s^{-1})$ at the torus weight $s^{-1}$.
+At other weights use the corresponding representatives of the Weyl
+orbit. These are eigencharacters and allow generalized weight spaces.
+
+A tempered module of toral support $\xi x$ has inverse polynomial
+given by the tempered geometric formula for $W_\xi$ at that support.
+Indeed $x$ specifies the semisimple Frobenius after taking the
+invariants above. For a tempered parameter the multiplicity in the
+kernel at $a$ is
+\[
+              \max\{0,m(a)-m(a/q)\}
+\]
+by the string calculation of Proposition~\ref{prop:maximal}. Thus
+only the specified semisimple input is needed. The same holds in
+the Levi with $R_\xi$. Conjugating by a diagram element preserves
+the corresponding polynomial since it fixes the inertial map and
+acts on the weight spaces by a torus normalizer representative.
+For $\Gamma_H$ it preserves the face also.
+
+\subsection*{The operators on a compact level}
+Fix a compact open subgroup $K'$ of $M$ at which $p$ is bi-invariant.
+The $K'$-fixed-vector functor on this block is represented by the
+block projection of compact induction of the trivial representation
+of $K'$. This object is compact projective. Exactness follows from
+averaging, and invariants commute with direct sums. Its image under
+the equivalence is consequently a direct summand of a finite free
+module. Indeed a surjection from a free module splits, and compactness
+makes the section factor through a finite subsum. For the block
+module $V$ this expresses the fixed-vector space as a natural
+retract of $V^n$ for a fixed $n$.
+
+Each $p_j=p\one_{d=j}$ acts by a natural operator on fixed vectors.
+Extend it by the projection and inclusion of the retract. By evaluation
+on the free module of rank one its entries are actions of elements of
+$\mathcal H_H\rtimes\Gamma_H$. For any one entry write the resulting
+series as
+\[
+                    \sum_{\gamma\in\Gamma_H} F_\gamma(t)[\gamma],
+ \qquad F_\gamma(t)\in\mathcal H_H((t)).
+\]
+All have a finite lower bound. On every tempered simple of the
+extended algebra the entry is Laurent polynomial after multiplication
+by its inverse factor. Indeed the corresponding representation is a
+subquotient of a unitary tempered induction with that factor. Apply
+(S2) to the finitely many matrix entries, using compact averaging to
+lift the vectors and functionals. The retract maps are fixed as $j$
+varies.
+
+Now induce a tempered simple of $\mathcal H_H$ to the extended
+algebra. On restriction it is a sum of its diagram translates.
+The induced module is semisimple, since a projection onto an invariant
+submodule can first be chosen over the connected algebra and then
+averaged over the finite group. Its constituents are tempered with
+the same polynomial. In the regular coset decomposition, the matrix
+entry from the identity copy to the $\gamma$ copy isolates
+$F_\gamma$ on a diagram translate. Varying the original simple proves
+the required spectral identities for each $F_\gamma$ on all tempered
+simples of $\mathcal H_H$.
+
+\subsection*{Central cover and graph comparison}
+Use a central isogeny $\widetilde J\to J$ with simply connected
+derived group, and let $\widetilde H$ be the inverse image of $H$.
+This is a Levi, with simply connected derived group. Multiply $b$ by
+a positive integer to lift its cocharacter, which leaves the face
+unchanged. Pull back $W_\xi$ and its Frobenius operator. In the
+Bernstein presentations the enlarged lattice $\widetilde X$ contains
+$X=X^*(\widehat T)$ with finite index. In both algebras the degree-zero
+subalgebra for $\widetilde X/X$ is the old algebra. The finite Weyl
+generators have degree zero and the Bernstein relations respect
+degrees since roots lie in $X$. Every homogeneous piece contains an
+invertible lattice element. Consequently restriction of a simple
+finite dimensional module is semisimple. The translates of one
+simple submodule by homogeneous units span and are simple over the
+old algebra. Conversely induction of a simple is semisimple by the
+same projection argument as for diagram groups, averaging conjugates
+by coset units. This average is well defined on linear maps commuting
+with the old algebra since the units multiply up to old units.
+These arguments also show that simples downstairs occur in
+restrictions. Temperedness passes both ways by the lattice weight
+criterion, since positive multiples of all lattice elements upstairs
+lie downstairs. Homogeneous lattice units commute with the old lattice.
+The polynomial is unchanged under lifts because the representation
+is pulled back. The shell index and $t$ are still the original ones.
+The argument from (A.2) onwards requires no lift of the degree-one
+grading and no diagram action on the cover. The identical arguments apply to
+restriction from the ambient diagram extension to $\mathcal H_J$,
+where the translates of a simple submodule span.
+
+For a fixed $F_\gamma$ we may thus work in the simply connected
+derived setting. To obtain (A.2) take the product $z$ for $R_\xi$
+with the Frobenius multiplicities of \S A.6. On generic unitary
+lattice inductions the polynomial is $z$ evaluated on that orbit,
+since the tempered parameter there has zero nilpotent. To see why
+the tests on simples suffice, remove the loci with nontrivial Weyl
+stabilizer or a root value in $\{1,q,q^{-1}\}$. In a lattice induction
+the finite Bernstein basis gives a triangular lattice action with each
+orbit character once. For $(T_i+1)(T_i-q)=0$ the intertwiners
+\[
+ T_i-\frac{q-1}{1-X_i},\qquad X_i=\Theta_{-\alpha_i},
+\]
+exchange adjacent weight spaces. By the Bernstein relation their
+squares are $(q-X_i)(1-qX_i)/(1-X_i)^2$, which are invertible on this
+open locus. Every nonzero submodule contains all the weight spaces.
+The induction is therefore simple and is tempered for a unitary
+character by the lattice criterion. The entries
+of each coefficient of $zF_\gamma$ on these inductions are regular
+in the inducing variable by the finite Bernstein basis. Baire as in
+Lemma~\ref{lem:baire} gives a uniform upper bound. Faithfulness as
+in (A.2) now gives a Laurent polynomial in the algebra. The tests
+on all tempered simples just proved give (A.3) on every tempered
+geometric standard space by the second input. This also covers empty
+invariant spaces, when $z=1$.
+
+The argument of \S\S A.2--A.6 now applies verbatim to this series.
+It uses only (A.2), (A.3) and the specified geometric inputs. Hence
+$D(t)F_\gamma(t)$ acts polynomially up to a Laurent shift on the
+restriction of each ambient tempered simple upstairs. Restrict
+through the finite lattice inclusion, then use the ambient diagram
+decomposition. The assertion holds on the restriction of the
+original ambient module, which is a sum of tempered simples before
+restriction. Right composition by $[\gamma]$ and the finite sum
+restore the original matrix entry. Passing to the retract gives
+\eqref{eq:fixed} on $K'$-invariants and hence on every coefficient,
+since the $p_j$ are bi-invariant at that level. Summing over the
+finitely many Levi components and applying Theorem~\ref{thm:fixed}
+proves the proposition.
+\end{proof}
+
+\subsection*{Remaining discrete tests}
+For a split group of semisimple rank at most two the alternatives
+of Propositions~\ref{prop:maximal} and~\ref{prop:toral} exhaust the
+tests. Indeed on every inducing Levi a proper supercuspidal support
+of corank at least two must then be toral. Thus the indicated
+hypotheses give locality in these ranks. In higher rank a proper
+nontoral support can have corank at least two. Its block need not
+have the equal-parameter principal presentation used here. The proof
+does not supply the discrete pairing for those blocks in general,
+nor does it treat arbitrary nonsplit groups.
+
+
+\section{What the parameter axioms alone control}\label{app:countermodel}
+We explain the need for compatibility with the active quotient
+in (Q). This example concerns the strength of a list of axioms.
+It does not use the usual product assignment on the full group and
+does not disprove locality for that assignment.
+
+\begin{proposition}\label{prop:altered}
+Interpret (LLC5) for algebraic representations with trivial Weil
+action, in view of the issue in Section~\ref{sec:intro}. Even with
+central characters, smooth character twists and (LLC7) for the
+datum, the resulting (LLC1)--(LLC6) do not imply locality.
+One can change only the full-group supercuspidal parameters and
+their twists, by a permutation.
+\end{proposition}
+\begin{proof}
+Take $F=\Q_{11}$ and $G=\Gm\times A\times B$ with $A=B=\GL_2$,
+$\nu(z,g,h)=z$ and
+\[
+       \rho(u,a,b)=u\,\Sym^6(a)\det(a)^{-3}.
+\]
+The projection to $B$ extends over the monoid, since every matrix
+coefficient through $B$ has weights zero on the cone. Thus a locally
+constant function on $B$ is an allowed multiplier.
+
+Use a tame inertia generator and a Frobenius lift. Let $\zeta$ have
+order $120$ and define two-dimensional Weil representations by
+\[
+ \phi_n(\tau)=\operatorname{diag}(\zeta^n,\zeta^{11n}),
+ \qquad
+ \phi_n(\Fr)=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+ \qquad n=2,52 .
+\]
+Wild inertia acts trivially. These matrices satisfy the relation
+since $11^2\equiv1\bmod 120$. The representations are irreducible
+and bounded. Their determinants agree since $12(52-2)$ is divisible
+by $120$. The ratios of the two inertia characters have orders six
+and three respectively. The twist orbits are disjoint, and for each
+the group of self-twists consists of the two unramified characters
+of order dividing two. Indeed a self-twist interchanging the inertia
+characters would force the ratio to be quadratic. Otherwise the twist
+is trivial on inertia and its square is trivial by determinants, and
+the negative sign on Frobenius is realized by diagonal conjugation.
+
+Let $\alpha_n$ be the corresponding unitary supercuspidals of $A$
+under the usual correspondence for $\GL_2$. For irreducible
+supercuspidals of $G$ and their twists whose $A$-factor is
+$\alpha_n\otimes(\chi\circ\det)$ replace just its parameter by
+$\phi_{54-n}\otimes\chi$ in the product assignment, using class field
+theory for $\chi$. Thus the $B$-factor must also be supercuspidal.
+Retain every other parameter, including all proper Levi assignments.
+The self-twist computation makes this an involution on parameter
+values. It respects smooth twists, central characters and temperedness.
+It respects duality because the dual in dimension two is the
+determinant-inverse twist and the determinants agree. This gives
+the restricted duality for all algebraic representations of the
+product by the ordinary contragredient involution. Neither torus
+parameters nor the correspondence for a general linear group itself
+are changed. Proper induction cannot contain a supercuspidal, so
+(LLC6) is preserved. The same observation leaves (LLC7) unchanged
+for proper induction. For the present datum one can also check it
+directly. On the active $\GL_2$, the only nonsupercuspidal discrete
+case is a twist of Steinberg. Its torus support gives the same
+semisimple Weil representation as the shifted Steinberg string,
+so the gamma factors agree by the Artin formula. The support
+exponents in the indicated sixth power after the determinant twist
+are integers from $-3$ to $3$. No Euler denominator has a pole at
+$s=1/2$ for these shifts of unitary characters. The other $\GL_2$
+does not enter. For the whole-group supercuspidal case the equality
+is tautological, and temperedness gives holomorphy at $s=1/2$.
+
+For $\Sym^6\det^{-3}$ the seven inertia characters are the powers
+from $-3$ to $3$ of the ratio above. For $n=2$ only the middle
+power is fixed, with Frobenius eigenvalue $-1$. For $n=52$ the
+two endpoints are fixed as well. Frobenius interchanges their
+lines with a negative sign and has eigenvalues $1,-1$ there.
+For an unramified multiplicative character of value $x$ at the
+uniformizer, the two inverse polynomials are therefore
+\[
+                   D_2(x)=1+x,\qquad
+                   D_{52}(x)=(1-x)(1+x)^2 .
+\]
+
+Choose $a_0\in\cc(A)$ in the Bernstein summand of $\alpha_2$
+acting nontrivially on $\alpha_2$, and $b_0\in\cc(B)$ similarly
+for any unitary supercuspidal of $B$. For example apply the
+corresponding central projector to a compact averaging idempotent
+fixing a nonzero vector \cite{BD}. These functions annihilate
+representations outside their respective components. Put
+\[
+          f(z,g,h)=\one_\OO(z)a_0(g)b_0(h),\qquad z\ne0.
+\]
+The function has a common compact level. The only unbounded direction
+on its support is $v(z)\to+\infty$. A sufficiently positive twist
+gives geometric decay there, so the absolute convergence and
+Harish-Chandra conditions hold. For (S2) both noncentral integrals
+are regular in the twists by compactness. A nonzero test must be
+supercuspidal on both factors, with $A$-factor an unramified twist
+of $\alpha_2$. Thus the modified parameter uses $\phi_{52}$.
+The multiplicative integral vanishes for a ramified character and
+is $1/(1-x)$ otherwise, normalizing the unit volume to one. This
+denominator divides $D_{52}$. Hence $f$ belongs to the modified
+space.
+
+Choose $h_0$ with $b_0(h_0)\ne0$ and a smooth coefficient of a
+unitary principal series of $B$ nonzero there. Multiply $f$ by the
+pullback of the indicator of a compact open neighborhood of $h_0$
+on which both functions are constant. Their integral on that set
+is nonzero. Choose a coefficient of $\alpha_2$ pairing nontrivially
+with $a_0$. The resulting family is now induced from a proper Levi,
+so it has the unchanged $A$-parameter $\phi_2$. With the other twists
+fixed, (S2) would require a nonzero constant times
+\[
+                        \frac{1+x}{1-x}
+\]
+to be Laurent polynomial. This is impossible. The violated
+compatibility is precisely independence of the active parameter
+from the complementary factor.
+\end{proof}
+
+\begin{remark}
+The location of the obstruction is different from the one in
+Theorem~\ref{thm:main}. In the present example $f$ passes the modified
+tests before multiplication. Changing its support on $B$ exposes a
+test with a different active factor. With the usual product assignment
+the original supercuspidal test would already use $D_2$, so this
+$f$ would fail the initial membership condition. In
+Theorem~\ref{thm:main} the obstruction uses only the prescribed
+torus correspondence and survives any choice of the other tests.
+\end{remark}
+
+\clearpage
 \begin{thebibliography}{BBFK}
 \bibitem[BBFK]{BBFK}
 R. Bezrukavnikov, A. Braverman, M. Finkelberg and D. Kazhdan,
@@ -2082,6 +2733,12 @@ R. Bezrukavnikov, A. Braverman, M. Finkelberg and D. Kazhdan,
 \arx{2303.00913v3}.
 
 \raggedright
+\bibitem[BD]{BD}
+J. N. Bernstein, written by P. Deligne,
+\emph{Le ``centre'' de Bernstein},
+in \emph{Repr\'esentations des groupes r\'eductifs sur un corps local},
+Hermann, Paris, 1984, pp.~1--32.
+
 \bibitem[BK]{BK}
 R. Bezrukavnikov and D. Kazhdan,
 \emph{Geometry of second adjointness for $p$-adic groups},
@@ -2125,6 +2782,14 @@ C.-H. Hsu and H. Yao,
 D. Kazhdan and G. Lusztig,
 \emph{Proof of the Deligne--Langlands conjecture for Hecke algebras},
 Invent. Math. \textbf{87} (1987), 153--215.
+
+\bibitem[Sol1]{SolA}
+M. Solleveld, \emph{Endomorphism algebras and Hecke algebras
+for reductive $p$-adic groups}, \arx{2005.07899v3}.
+
+\bibitem[Sol2]{Sol}
+M. Solleveld, \emph{On principal series representations of
+quasi-split reductive $p$-adic groups}, \arx{2304.06418v3}.
 
 \bibitem[W]{Wang}
 J. Wang,
