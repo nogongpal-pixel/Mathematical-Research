@@ -11,7 +11,7 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 pdflatex -no-shell-escape -halt-on-error main.tex
 ```
 
-The author field is empty. There has been no arXiv submission or external refereeing. The identifiers of the two Lean replays and their exact mathematical scope are in §8. The article links to the [source revision used for those replays](https://github.com/nogongpal-pixel/Mathematical-Research/tree/b5e26b258ba719f4355dec929252f67837e58bbb/problems/bkn-hsu-yao).
+The manuscript lists Jeongmu Ryu as author. There has been no arXiv submission or external refereeing. The identifiers of the two Lean replays and their exact mathematical scope are in §8. The article links to the [source revision used for those replays](https://github.com/nogongpal-pixel/Mathematical-Research/tree/b5e26b258ba719f4355dec929252f67837e58bbb/problems/bkn-hsu-yao).
 
 | Where to look | Result |
 | --- | --- |
