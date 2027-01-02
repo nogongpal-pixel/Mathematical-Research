@@ -27,6 +27,16 @@ Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e
 'BKN.Recurrence.Scheme.existence' does not depend on any axioms
 'BKN.Recurrence.Scheme.unique' does not depend on any axioms
 'BKN.Recurrence.Scheme.support' does not depend on any axioms
+'BKN.Planes.checkE6' does not depend on any axioms
+'BKN.Planes.checkE7' does not depend on any axioms
+'BKN.Planes.checkE8' does not depend on any axioms
+'BKN.Planes.checkF4' does not depend on any axioms
+'BKN.Planes.checkG2' does not depend on any axioms
+checked BKN.Planes.checkE6
+checked BKN.Planes.checkE7
+checked BKN.Planes.checkE8
+checked BKN.Planes.checkF4
+checked BKN.Planes.checkG2
 checked BKN.KernelGraph.Fiber.finite
 checked BKN.KernelGraph.liftList
 checked BKN.KernelGraph.Tower.transfer
@@ -59,7 +69,7 @@ checked BKN.Scalars.obstruction
 checked BKN.Scalars.fibre_eq
 checked BKN.Scalars.face
 checked BKN.Scalars.noTwist
-PASS: 32 roots, 803 declarations including dependencies, 0 axioms
+PASS: 37 roots, 868 declarations including dependencies, 0 axioms
 230b21559f5b1be0b76a4c48b1a95d0502967a0c2b137b018ba5ea6649a2ae1e  Anchored.lean
 c8dd9ae8312a02d456745499f62587d17256fefd23087f9df0efc8cb147ee3b5  Bounds.lean
 386d373937545086bd4a8663696570f320e57bb71d2041adc29008f028a155dc  Count.lean
@@ -68,11 +78,12 @@ c8dd9ae8312a02d456745499f62587d17256fefd23087f9df0efc8cb147ee3b5  Bounds.lean
 c08bd1e31d6ccb6f077e4d5e80183f0ffa8aa23dc1835c1464e5df323aabfeb2  Jet.lean
 0b0480158f857a31630b2f30e55021643b54d096a8968d372734b60ff9a22ecd  KernelGraph.lean
 778d87b3a355d1fdbef5d71cd26cb1ad477c36f1c54e9ced059e2777325f4cec  Locality.lean
+ab229a3cadeeee4fd168a81d1224587c9bc8af24c58acca991a4f2da69fc1eb5  Planes.lean
 b77b6ce09bb0bfd2943339397231c311d5b6e45faf2aff9a1ab9b48767d20a97  Recurrence.lean
-a9c2050aec5e16ee1ce133b0f7cd95b7b8e13da564ec6ba3e59ac7d1bd3c9b7b  Replay.lean
+676db7d97e7c872ab6c70c0b3325a9dd9e383e6f156eb2606e15d5c46c2fffb4  Replay.lean
 9d7112974bd9f2bd36d0c5fcd2a192f0f86fb487f12e77506686185c9139b3ce  Shells.lean
 315680fa85d2d7208e324829934063e35b84672b8052811b2428ed617265ba95  Slice.lean
 cc12eade58411b5672f20bbd04d41775884144bdc44bad2096fcccbd7daa13b6  Strata.lean
 553a6199c0fb99834a69897361f4709bda8afce50c27249a1b2f8e13366b4bf3  Strings.lean
 42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434  lean-toolchain
-148b7222590af04bbea1d968e9dc35264640c79a84975456cac1d1040aea8bdd  verify.sh
+fbd1b63601a2e0601bd93bd89a73e938f670073545c92c0ade81943b4442122e  verify.sh
