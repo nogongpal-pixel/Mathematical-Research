@@ -209,6 +209,8 @@ by individual poles and a compact group example explaining why
 product compatibility matters. Appendix~\ref{app:line}
 determines the quotient by compact tests on the affine line
 and the exact number of possible twists there.
+Appendix~\ref{app:graded} describes the graded representation
+criterion and the closed Lean statements for the cubic example.
 These alternative comparisons give information on individual
 constituents and extensions. Their additional block hypotheses
 are not used in Theorem~\ref{thm:local-intro}.
@@ -1763,7 +1765,7 @@ theorem.
 \end{proof}
 
 \section{Scope of the formal verification}\label{sec:lean}
-The accompanying \href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/c3ac23d086f57337cf682357658e4c2fccdd0c3e/problems/bkn-hsu-yao}{Lean sources and replay logs}
+The accompanying \href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/deab70f2d16238f1667cb8879ff085e8bb5c444b/problems/bkn-hsu-yao}{Lean sources and replay logs}
 use Lean 4.24.0. The following describes the interface between the
 mathematics and the checked statements. The main formalized calculation
 is in Section~\ref{sec:explicit}.
@@ -2433,11 +2435,9 @@ elements satisfy these two conditions. The assignment of Weil
 characters to the unitary representatives is arbitrary, since
 \eqref{eq:cubicEuler} holds for all characters. This avoids
 any formal assumption about which characters class field
-theory selects. The identification of the cyclotomic model
-of the Weil group, the toric monoid and the passage from the
-general reductive terminology of \cite[\S4.3]{HY} to
-one-dimensional coefficients are mathematical identifications
-outside Lean.
+theory selects. Appendix~\ref{app:graded} gives the separate
+construction with an explicit reciprocity coordinate, the
+toric monoid and arbitrary matrix coefficients.
 
 The calculation in Appendix~\ref{app:line} is verified over
 $\Q_5$ in nine further files. In the namespace
@@ -2478,10 +2478,9 @@ inverse determinants. The roots \texttt{classification},
 \texttt{BKN.Five.Local.Standard} prove the assertions of
 Corollary~\ref{cor:linecubic} for the explicit rank-one definitions.
 In particular the two conclusions about the same space use the
-same measure and the same assignment of Weil characters. The
-identification of the cyclotomic model, the torus duality and
-the specialization of the general reductive terminology to
-these rank-one objects are external to the formalization.
+same measure and the same assignment of Weil characters.
+For the precise comparison with the terminology of
+\cite[\S4.3]{HY} see Appendix~\ref{app:graded}.
 
 \subsection{One pole at a time}
 In \texttt{lean/PoleFilters.lean} the zero-axiom calculation uses
@@ -2500,7 +2499,7 @@ applications to compact groups below use additional mathematical
 arguments.
 
 
-\subsection{The two replays}
+\subsection{The two replays}\label{ss:replay}
 In the core development, \texttt{BKN.Slice.Coeff.preserve} handles
 the finite support argument for height extraction. The theorem
 \texttt{BKN.Jet.Extraction.clear} proves the algebraic clearing
@@ -2588,8 +2587,8 @@ The script \texttt{lean/verify.sh} replays 78 roots and their dependencies,
 1\,538 declarations in all, with no axioms. The Mathlib development
 includes the group theorem and \texttt{BKN.Locality.unitaryTail},
 which checks the Baire uniformity step for functions with Laurent
-coordinate slices. The script \texttt{adic/verify.sh} replays 298 roots,
-64\,058 declarations with dependencies, using exactly
+coordinate slices. The script \texttt{adic/verify.sh} replays 363 roots,
+64\,895 declarations with dependencies, using exactly
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The dependency revision and hashes are in the logs. The counts
 refer to the selected proofs and their transitive dependencies.
@@ -10043,6 +10042,132 @@ the quotient is the total multiplicity of one-dimensional
 constituents. Higher dimensional irreducibles make no contribution.
 
 
+\section{From graded representations to the line test}\label{app:graded}
+
+We describe the definitions used for the final rank-one statements
+in Lean. This also gives a proof of a useful criterion without
+semisimplicity. Take $F=\Q_5$, $T=\Gm$ and
+$\nu=\mathrm{id}$. A finite dimensional complex representation
+$\rho$ of $\C^\times\times W_F$ of weight one is determined by
+$\sigma(w)=\rho(1,w)$. Write $\Fr$ for any lift of geometric
+Frobenius. We use geometric reciprocity, so that the unramified
+character with value $X$ at $5$ has value $X$ at $\Fr$.
+
+\subsection{The two coordinates of a Weil element}
+For $w\in W_F$, let $d(w)$ be its degree measured in powers
+of \emph{arithmetic} Frobenius. It is determined by the action on
+roots of unity of order prime to five. Indeed a positive power $n$
+of arithmetic Frobenius acts nontrivially on a primitive root of
+order $5^n+1$. Write $u(w)\in\Z_5^\times$ for its cyclotomic
+character on the roots of unity of five-power order. Put
+\begin{equation}\label{eq:coord5}
+                 c(w)=5^{-d(w)}u(w)\in F^\times.
+\end{equation}
+This is the projection to $W_F^{\rm ab}$ followed by inverse
+geometric reciprocity. To see the convention, arithmetic reciprocity
+sends $5^t a$ for $a\in\Z_5^\times$ to the action of the $t$-th
+power of arithmetic Frobenius on prime-to-five roots and exponent
+$a^{-1}$ on five-power roots. Invert the action on both sets of
+roots. These actions determine the abelian image by local
+Kronecker--Weber \cite[I, Example 3.13 and Corollary 4.12]{Milne}.
+In particular we require $v(c(\Fr))=1$. The lift need not have
+$c(\Fr)=5$.
+
+For a smooth character $\eta$ put
+$\xi_\eta=\eta\circ c$ and let $D_\eta(X)$ be the determinant of
+$1-X\Fr$ on $(\xi_\eta\otimes\sigma)^{I_F}$. In this notation the
+Frobenius action includes the twist. With $\eta^\circ$ as in
+Appendix~\ref{app:line}, the two characters $\xi_\eta$ and
+$\xi_{\eta^\circ}$ agree on $I_F$. At $\Fr$ their ratio is $\eta(5)$.
+This proves the polynomial transformation law of that appendix.
+
+\begin{proposition}\label{prop:graded}
+Use the line space $\mathcal S_D$ with the above determinants.
+For every group character $\theta$ of $F^\times$ one has
+\[
+ \theta\,\cc(F)|_{F^\times}\subseteq\mathcal S_D
+ \ \Longleftrightarrow\
+ \theta\text{ is smooth and }\exists\,v\ne0\quad
+          \sigma(w)v=\theta(c(w))v\quad(w\in W_F).
+\]
+The space is local. For $\rho$ irreducible of dimension greater
+than one it is $\cc(F^\times)$, and the single compact test
+$\one_{\Z_5}$ excludes every $\theta$.
+\end{proposition}
+
+\begin{proof}
+Write $a=\theta(5)$ for smooth $\theta$. The root condition in
+Theorem~\ref{thm:line} says that there is a nonzero
+$I_F$-invariant vector for $\xi_{\omega_\theta}\otimes\sigma$
+with $\Fr$-eigenvalue $a$. Since
+$\omega_\theta=(\theta^\circ)^{-1}$ this is exactly the displayed
+identity on $I_F$ and on $\Fr$. These generate $W_F$. The same
+theorem gives smoothness and locality. More generally, for every
+$\xi$, the invariants of $\xi\otimes\sigma$ under $I_F$ are
+stable under $\Fr$. If nonzero they contain an eigenvector, giving
+a $\sigma$-stable line. Such a line is also stable under $\rho$.
+In the stated irreducible case all inverse determinants therefore
+equal one. Apply Theorem~\ref{thm:line} once more.
+\end{proof}
+
+\subsection{Comparison with the formal statements}
+The files named below are in \texttt{adic/}. The determinant and
+eigenvector arguments are in \texttt{LineArtin} and
+\texttt{LineCriterion}. The definitions of $W_F$ and $I_F$ use
+their action on prime-to-five roots as in
+\S\ref{ss:formal-cubic}. The files \texttt{WeilDegree} and
+\texttt{LineReciprocity} construct \eqref{eq:coord5}, prove its
+valuation formula, and verify the identities used in the proof.
+The identification with the abstract reciprocity isomorphism uses
+the cited theorems outside Lean. The obstruction for irreducibles
+of dimension greater than one holds for an arbitrary choice of
+Weil characters.
+
+In \texttt{AffineLine}, let $S$ be the set of weights, and take the
+$F$-subalgebra of functions on $F^\times$ generated by
+$z\mapsto z^n$ for $mn\ge0$ for all $m\in S$. Its $F$-points
+are $F$-algebra maps into $F$, with pointwise convergence. For
+$S=\{1\}$, polynomial evaluation identifies the algebra with $F[Y]$
+by infinitude of $F^\times$. The proof verifies integral closedness
+and constructs a homeomorphism from $F$ to its points, under which
+the unit inclusion is evaluation. The transported multiplication
+acts on every monomial by multiplication of its values.
+Both locality and the compact test inclusion are expressed on
+these points.
+
+The file \texttt{LineSchur} starts with a smooth admissible
+irreducible action by linear isometries on a nonzero complex
+normed space. The fixed space of an open subgroup fixing a
+nonzero vector is finite dimensional and invariant since
+$F^\times$ is abelian. It is the whole space. Every operator has
+an eigenvalue and its eigenspace is again invariant, so the action
+is scalar. Its character is smooth and unitary, and every such
+character occurs. In \texttt{LineRepresentations}, the integral
+conditions quantify over all these actions, all vectors and all
+algebraic dual vectors. Absolute convergence uses a common
+positive cone for the vector pairs of a fixed action. Regularity
+is equality with the evaluation of a Laurent polynomial on a
+positive cone. The files \texttt{LineCone} and
+\texttt{LineSpectral} implement the reduction to a punctured disc.
+The theorem \texttt{matrix\_iff} gives the equivalence with the
+scalar tests including the finiteness and decay requirements.
+The specialization of the general terminology of
+\cite[\S4.3]{HY} to this torus is as in Appendix~\ref{app:line}.
+
+Finally \texttt{GradedLine} proves Proposition~\ref{prop:graded}.
+In the namespace \texttt{BKN.Five.Local.Standard}, the theorem
+\texttt{cubic} supplies the representation of
+Theorem~\ref{thm:cubic}, the dimension and grading, irreducibility,
+a locally constant finite Weil image, the weight set, the normal
+domain, the description of the space, locality, failure of every
+twist and a single compact witness. The theorem \texttt{negative}
+negates universal existence even on this restricted class of
+graded irreducibles with locally constant finite Weil image and
+locality. Both statements are closed. This last theorem has a
+separate kernel replay with $59\,394$ declarations including
+dependencies and the same three axioms as the Mathlib replay
+in Section~\ref{ss:replay}.
+
 \begin{thebibliography}{DvHKZ}
 \bibitem[AMS]{AMS}
 A.-M. Aubert, A. Moussaoui and M. Solleveld,
@@ -10174,6 +10299,10 @@ S. D. Li-Huerta, \emph{Local-global compatibility over function fields},
 C. Luo, \emph{Rodier type theorem for generalized principal series},
 \href{https://doi.org/10.1007/s00209-021-02723-9}{Math. Z. \textbf{299} (2021)},
 897--918. Numbering follows \arx{1903.06887v2}.
+
+\bibitem[Mil]{Milne}
+J.~S. Milne, \emph{Class Field Theory}, version 4.03, 2020.
+\href{https://www.jmilne.org/math/CourseNotes/CFT.pdf}{Course notes}.
 
 \bibitem[Sai]{Sai}
 M. Saito, \emph{Mixed Hodge modules},

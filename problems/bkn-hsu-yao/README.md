@@ -2,13 +2,15 @@
 
 **Model ID:** GPT-6 (exact ID unavailable)
 
-[논문 PDF](paper/central-twists.pdf) · [LaTeX 원고](paper/main.tex) · [논문 안내](paper/README.md) · [원문 4쪽](https://arxiv.org/pdf/2607.28507v2#page=4) · [명제와 가정](TARGET.md) · [무공리 검증](lean/verification.txt) · [Mathlib 검증](adic/verification.txt) · [검토 기록](Review.md)
+[논문 PDF](paper/central-twists.pdf) · [LaTeX 원고](paper/main.tex) · [논문 안내](paper/README.md) · [원문 4쪽](https://arxiv.org/pdf/2607.28507v2#page=4) · [명제와 가정](TARGET.md) · [무공리 검증](lean/verification.txt) · [Mathlib 검증](adic/verification.txt) · [검토 기록](Review.md) · [1.6 단독 커널 검사](Cubic.md)
 
 **1.5에 대해서는 초첨점 지지와 반단순 프로베니우스 자료의 호환성 (I) 아래 필요충분조건을 얻었다. 1.6에는 바일 작용이 자명한 가약 표현과 바일 작용이 비자명한 기약 L-표현을 이용한 두 반례가 있다.** [정리 1.2](paper/central-twists.pdf#page=2)와 [정리 O.1](paper/central-twists.pdf#page=109)은 반단순 매개변수가 초첨점 지지, 직곱, 중심 등원사상과 호환되면 상대 랭크와 체의 표수에 관계없이 국소성이 성립한다는 서면 증명이다. 원문의 짧은 공리 목록과 이 호환성 조건은 구별해야 한다.
 
-Lean에서 1.6의 다섯 최고 가중치 표현으로 만든 행렬 모노이드의 정규성과 가역원군을 증명했다. 한 지시함수가 어떤 군 지표를 곱해도 필요한 조건을 만족하지 않음을 검증했다. 보렐 검사에 다른 분광 검사를 임의로 더해도 같은 결론이 성립한다. 1.5는 [논문 8.11절](paper/central-twists.pdf#page=29)에 명시한 입력 아래 모든 면의 인자 일치와 국소성이 동치임을 Lean에서 검증했다. 두 추측 전체를 처음부터 끝까지 형식화하는 작업은 남아 있다.
+Lean에서 1.6의 다섯 최고 가중치 표현으로 만든 행렬 모노이드의 정규성과 가역원군을 증명했다. 한 지시함수가 어떤 군 지표를 곱해도 필요한 조건을 만족하지 않음을 검증했다. 보렐 검사에 다른 분광 검사를 임의로 더해도 같은 결론이 성립한다. 1.5는 [논문 8.11절](paper/central-twists.pdf#page=29)에 명시한 입력 아래 모든 면의 인자 일치와 국소성이 동치임을 Lean에서 검증했다. 1.6의 토러스 반례는 별도로 구체적인 모노이드와 전체 행렬계수 검사를 써서 증명했다. 1.5의 일반적인 형식화에는 미완성 부분이 있다.
 
 ### 1.6의 2차원 반례
+
+**[GradedLine](adic/GradedLine.lean)의 `BKN.Five.Local.Standard.negative`가 이 경우의 보편적 존재 명제를 부정한다.** 국소성이 성립하고 바일 상이 유한한 기약표현만으로 한정해도 성립하지 않는다. 이 정리만 새 커널에서 검사하면 [의존 선언 59,394개](adic/negative.txt)가 나온다. 표준 공리 세 개를 쓰고 추가 공리는 없다. [재현 방법과 증명 순서](Cubic.md) 및 [논문 부록 T](paper/central-twists.pdf#page=127)에서 구체적인 정의를 확인할 수 있다.
 
 [정리 Q.1](paper/central-twists.pdf#page=119)에서는 $F=\mathbb Q_5$와 $T=\mathbb G_m$을 쓴다. $X^3-5$의 세 근을 순열로 움직이는 바일군의 작용에서 좌표 합이 0인 평면을 취한다. 그 작용을 $\sigma$라 하면 $\rho(z,w)=z\sigma(w)$는 기약 L-표현이다. 연결 쌍대군에 제한하면 같은 가중치가 두 번 나타난다. 모노이드는 아핀 직선이다.
 
@@ -175,7 +177,7 @@ git clone --depth 1 --branch v4.24.0 https://github.com/leanprover-community/mat
 bash adic/verify.sh mathlib4
 ```
 
-[검증 로그](adic/verification.txt)에는 정리 298개와 그 의존성을 합친 선언 64,058개가 있다. [검사기](adic/ReplayHaar.lean)가 허용하는 공리는 `propext`, `Classical.choice`, `Quot.sound`뿐이다.
+[검증 로그](adic/verification.txt)에는 정리 363개와 그 의존성을 합친 선언 64,895개가 있다. [검사기](adic/ReplayHaar.lean)가 허용하는 공리는 `propext`, `Classical.choice`, `Quot.sound`뿐이다.
 
 **정규화에 관한 정리**는 [Symmetric.lean](adic/Symmetric.lean)의 `BKN.Five.HY.counterexample`이다. 다섯 블록의 좌표환과 쌍대 원뿔로부터 만든 좌표환의 일치, 분수체와 정규화, 군의 열린 매장, 모든 꼬임에 대한 포함 관계의 실패를 하나의 정리로 검증한다. [Counterexample.lean](adic/Counterexample.lean)의 `single_counterexample`은 모든 꼬임에 공통으로 쓰이는 한 지시함수를 지정한다.
 
@@ -201,5 +203,9 @@ bash adic/verify.sh mathlib4
 
 19. [LaurentModes](adic/LaurentModes.lean), [UnitQuotient](adic/UnitQuotient.lean), [LineShell](adic/LineShell.lean)은 양방향 급수의 계수를 복원하고, 유한 푸리에 역변환으로 지지집합을 제어한다. [LineRegular](adic/LineRegular.lean), [LineSpace](adic/LineSpace.lean), [LineGrowth](adic/LineGrowth.lean)은 콤팩트 지지 함수의 포함, 국소성, 충분히 큰 꼬임에서의 급감소를 증명한다.
 20. [LineDisc](adic/LineDisc.lean), [LineFamilies](adic/LineFamilies.lean)의 `full_locality`, `full_twist`, `full_exists`는 모든 행렬계수로 검사한 결과이다. [FullCubic](adic/FullCubic.lean)의 `BKN.Five.Local.Standard.verdict`는 삼차 확장에서 나온 하나의 공간에 대해 두 결론을 묶는다.
+
+21. [LineArtin](adic/LineArtin.lean)과 [LineCriterion](adic/LineCriterion.lean)은 행렬식의 근을 바일군 고유벡터와 연결한다. [WeilDegree](adic/WeilDegree.lean)와 [LineReciprocity](adic/LineReciprocity.lean)는 단위근에 대한 작용으로 명시적인 사상을 구성하고 그 부호와 꼬임 공식을 증명한다.
+22. [LineSchur](adic/LineSchur.lean)는 처음에 차원을 제한하지 않은 허용 기약 등거리 작용을 단위적 문자로 환원한다. [LineCone](adic/LineCone.lean), [LineSpectral](adic/LineSpectral.lean), [LineRepresentations](adic/LineRepresentations.lean)는 모든 벡터와 쌍대벡터에 대한 양의 원뿔 조건을 검증한다.
+23. [AffineLine](adic/AffineLine.lean)은 좌표 대수의 정규성, 유리점의 위상, 곱셈과 가역원을 다룬다. [GradedLine](adic/GradedLine.lean)의 `BKN.Five.Local.Graded.criterion`은 꼬임에 해당하는 1차원 부분표현이 있는지로 포함 관계를 판정한다.
 
 **남은 형식화**에는 일반 대수군과 이 행렬군의 식별, 원문의 스킴 구성과 이 구체적인 정규 모노이드의 식별, 국소 유체론의 상호법칙 자체, 1.5의 기하학과 표현론 논증이 있다. 보렐 이외의 검사들은 임의의 추가 자료로 양화했다. 모든 군에 대한 국소 랭글랜즈 대응이나 유리형 연속 이론 전체는 형식화하지 않았다. [검토 기록](Review.md)에 세부 사항을 표시했다.

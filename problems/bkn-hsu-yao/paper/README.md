@@ -4,7 +4,7 @@
 
 [Article PDF](central-twists.pdf) · [Single-file LaTeX source](main.tex) · [Proof and kernel review](../Review.md) · [Hsu and Yao v2](https://arxiv.org/abs/2607.28507v2)
 
-This 128-page English research draft uses the AMS article class. The bibliography is embedded in the source. For an arXiv source archive, place only `main.tex` at its root. No external figures, bibliography processor or shell escape are needed.
+This 130-page English research draft uses the AMS article class. The bibliography is embedded in the source. For an arXiv source archive, place only `main.tex` at its root. No external figures, bibliography processor or shell escape are needed.
 
 ```sh
 pdflatex -no-shell-escape -halt-on-error main.tex
@@ -12,7 +12,7 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 pdflatex -no-shell-escape -halt-on-error main.tex
 ```
 
-The manuscript lists Jeongmu Ryu as author. There has been no arXiv submission or external refereeing. The identifiers of the two Lean replays and their exact mathematical scope are in §8. The article links to the [source revision used for those replays](https://github.com/nogongpal-pixel/Mathematical-Research/tree/c3ac23d086f57337cf682357658e4c2fccdd0c3e/problems/bkn-hsu-yao).
+The manuscript lists Jeongmu Ryu as author. There has been no arXiv submission or external refereeing. The identifiers of the two Lean replays and their exact mathematical scope are in §8. The article links to the [source revision used for those replays](https://github.com/nogongpal-pixel/Mathematical-Research/tree/deab70f2d16238f1667cb8879ff085e8bb5c444b/problems/bkn-hsu-yao).
 
 | Where to look | Result |
 | --- | --- |
@@ -41,5 +41,6 @@ The manuscript lists Jeongmu Ryu as author. There has been no arXiv submission o
 | Appendix Q | Theorem Q.1 treats a two-dimensional irreducible L-representation with finite Weil image. Theorem Q.2 gives the exact criterion for any torus. Proposition Q.4 extends the split spherical criterion to bounded Weil actions. |
 | Appendix R | An exact criterion for sequences of finite dimensional span. Proposition R.3 changes a product assignment on compact factors to test the strength of the axioms. |
 | Appendix S | Theorem S.1 characterizes twists on the affine line and proves locality by a compact correction. Corollary S.2 identifies the entire space for the cubic example. Proposition S.3 computes the quotient by compact tests. |
+| Appendix T | Proposition T.1 gives the eigenvector test. A separate [kernel replay](../adic/negative.txt) checks the negation of universal existence on the explicit rank-one class. See the [guide](../Cubic.md) for reproducibility and the distinction between this calculation and local class field theory. |
 
-For locality read §5, then Appendices E, H, I, N and O. Appendix P gives applications. The general statement uses semisimple compatibilities beyond the short list in Hsu–Yao §2.9. Taïbi, Conjecture 6.1(3), (4) and (10), describes the relevant standard properties. The paper does not construct the general tempered local Langlands correspondence. In [FaceCriterion](../lean/FaceCriterion.lean) the coefficient criterion combines detection, interpolation and expansion data. [EuclideanCriterion](../adic/EuclideanCriterion.lean) specializes it to complex shell integrals, clopen multipliers and real Euclidean apartments. The construction of these data in Appendices N and O is a written argument. End-to-end Lean verification of the two conjectures is incomplete.
+For locality read §5, then Appendices E, H, I, N and O. Appendix P gives applications. The general statement uses semisimple compatibilities beyond the short list in Hsu–Yao §2.9. Taïbi, Conjecture 6.1(3), (4) and (10), describes the relevant standard properties. The paper does not construct the general tempered local Langlands correspondence. In [FaceCriterion](../lean/FaceCriterion.lean) the coefficient criterion combines detection, interpolation and expansion data. [EuclideanCriterion](../adic/EuclideanCriterion.lean) specializes it to complex shell integrals, clopen multipliers and real Euclidean apartments. The construction of these data in Appendices N and O is a written argument. End-to-end Lean verification of general locality is incomplete. The negative theorem on the affine line has no parameters left to supply. Its comparison with the general terminology is given in Appendices S and T.
