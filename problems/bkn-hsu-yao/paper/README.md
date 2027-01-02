@@ -4,7 +4,7 @@
 
 [Article PDF](central-twists.pdf) · [Single-file LaTeX source](main.tex) · [Proof and kernel review](../Review.md) · [Hsu and Yao v2](https://arxiv.org/abs/2607.28507v2)
 
-This 119-page English research draft uses the AMS article class. The bibliography is embedded in the source. For an arXiv source archive, place only `main.tex` at its root. No external figures, bibliography processor or shell escape are needed.
+This 126-page English research draft uses the AMS article class. The bibliography is embedded in the source. For an arXiv source archive, place only `main.tex` at its root. No external figures, bibliography processor or shell escape are needed.
 
 ```sh
 pdflatex -no-shell-escape -halt-on-error main.tex
@@ -12,7 +12,7 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 pdflatex -no-shell-escape -halt-on-error main.tex
 ```
 
-The manuscript lists Jeongmu Ryu as author. There has been no arXiv submission or external refereeing. The identifiers of the two Lean replays and their exact mathematical scope are in §8. The article links to the [source revision used for those replays](https://github.com/nogongpal-pixel/Mathematical-Research/tree/06e4ff383bc8434d6150eb981d2a95a1d12bb63f/problems/bkn-hsu-yao).
+The manuscript lists Jeongmu Ryu as author. There has been no arXiv submission or external refereeing. The identifiers of the two Lean replays and their exact mathematical scope are in §8. The article links to the [source revision used for those replays](https://github.com/nogongpal-pixel/Mathematical-Research/tree/fd83b0e8d2aa251af1771d35b964304275ee55cc/problems/bkn-hsu-yao).
 
 | Where to look | Result |
 | --- | --- |
@@ -21,7 +21,7 @@ The manuscript lists Jeongmu Ryu as author. There has been no arXiv submission o
 | §5 | Conditional descent with one ambient test and denominator, separation by actual supports, reduction to a discrete-series pairing, and the maximal proper support case. |
 | §6 | General linear Jacquet calculation, residual quotient under parameter compatibility, the torus multiplicity test, the fixed Springer fiber argument and a sufficient condition using graph closures of image spaces. |
 | §7 | Direct proof of torus locality, including nonsplit tori with the usual torus correspondence. |
-| §8 | The five highest weight modules, normality and units of the 61-entry matrix monoid, projective action, integral dual root data, Weyl orbits, transport of the determinant under reciprocity, arbitrary additional spectral rows, the conditional coefficient criterion in §8.11 and replay counts. |
+| §8 | The five highest weight modules, normality and units of the 61-entry matrix monoid, projective action, integral dual root data, Weyl orbits, transport of the determinant under reciprocity, arbitrary additional spectral rows, the conditional coefficient criterion in §8.11, the cubic example in §8.12, the individual pole criterion in §8.13 and replay counts. |
 | Appendix A | Conditional pairing on arbitrary-rank faces in the unramified principal block. §A.6 allows a bounded Weil action. §A.7 applies the fixed-test theorem. |
 | Appendix B | Conditional extension to ramified principal blocks. With §5, this covers the tests in split semisimple rank at most two under the listed hypotheses. |
 | Appendix C | A change of the product parameter assignment preserving the restricted axioms and (LLC7) for the chosen datum. This tests the assumptions only. |
@@ -38,5 +38,7 @@ The manuscript lists Jeongmu Ryu as author. There has been no arXiv submission o
 | Appendix N | Theorem N.1 gives the pairing on actual Jacquet modules of arbitrary relative rank using (I). Lemmas N.3–N.8 treat exponent filtrations, detection on formal families and lifting. |
 | Appendix O | Theorem O.1 proves the equivalence between locality and (E) on all faces under the stated inputs. Lemma O.2 gives the rational chart, and Corollary O.4 specializes to Li-Huerta's parameters in positive characteristic and the usual inner general linear parameters in characteristic zero. |
 | Appendix P | Characteristic zero applications, transport of bounded lifts through central isogenies, and the character comparison on a quotient torus. Corollary P.5 includes split symplectic, symplectic similitude and type G₂ factors for the specified assignments. |
+| Appendix Q | Theorem Q.1 treats a two-dimensional irreducible L-representation with finite Weil image. Theorem Q.2 gives the exact criterion for any torus. Proposition Q.4 extends the split spherical criterion to bounded Weil actions. |
+| Appendix R | An exact criterion for sequences of finite dimensional span. Proposition R.3 changes a product assignment on compact factors to test the strength of the axioms. |
 
 For locality read §5, then Appendices E, H, I, N and O. Appendix P gives applications. The general statement uses semisimple compatibilities beyond the short list in Hsu–Yao §2.9. Taïbi, Conjecture 6.1(3), (4) and (10), describes the relevant standard properties. The paper does not construct the general tempered local Langlands correspondence. In [FaceCriterion](../lean/FaceCriterion.lean) the coefficient criterion combines detection, interpolation and expansion data. [EuclideanCriterion](../adic/EuclideanCriterion.lean) specializes it to complex shell integrals, clopen multipliers and real Euclidean apartments. The construction of these data in Appendices N and O is a written argument. End-to-end Lean verification of the two conjectures is incomplete.
