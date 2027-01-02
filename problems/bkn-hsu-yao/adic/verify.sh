@@ -25,7 +25,7 @@ export LEAN_PATH="$build"
   done
 )
 export LEAN_PATH="$build:$mlpath"
-for file in Imports Haar Obstruction Expansion FiniteShell Unique LaurentBound Laurent Torus Perfect Characters Size MaxEntry Box Integral Witness Generic Unitary CircleTest FiniteModel Invariant Principal GroupTest Cosets Rect Decomposition GroupHaar Iwasawa Canonical ScalarTest NormalModel Tate Induced MinimalLevi AlgebraPoints Weights CompactPicture Cone Spectral Counterexample DualCone Domain Charts Normalization Symmetric; do
+for file in Imports Haar Obstruction Expansion FiniteShell Unique LaurentBound Laurent Torus Perfect Characters Size MaxEntry Box Integral Witness Generic Unitary CircleTest FiniteModel Invariant Principal GroupTest Cosets Rect Decomposition GroupHaar Iwasawa Canonical ScalarTest NormalModel Tate Induced MinimalLevi AlgebraPoints Weights CompactPicture Cone Spectral Counterexample DualCone Domain Charts Normalization Symmetric Standard Curves Affine; do
   lean -DwarningAsError=true -o "$build/$file.olean" "$file.lean"
 done
 lean -DwarningAsError=true --run ReplayHaar.lean BKN.Five.integrable BKN.Five.outside BKN.Five.boundaryMass BKN.Five.noFiniteSupport BKN.Five.noLaurent \
@@ -50,5 +50,10 @@ lean -DwarningAsError=true --run ReplayHaar.lean BKN.Five.integrable BKN.Five.ou
   BKN.Five.HY.single_counterexample BKN.Five.HY.no_twist \
   BKN.Five.HY.dual_iff BKN.Five.HY.cone_eq BKN.Five.HY.no_cone_twist \
   BKN.Five.regularDomain BKN.Five.regularClosed BKN.Five.normalFraction \
-  BKN.Five.projectedFraction BKN.Five.normalization BKN.Five.HY.block_eq BKN.Five.HY.counterexample
+  BKN.Five.projectedFraction BKN.Five.normalization BKN.Five.HY.block_eq BKN.Five.HY.counterexample \
+  BKN.Five.Standard.Quad.straighten BKN.Five.Standard.decompose BKN.Five.Standard.leading_independent \
+  BKN.Five.Standard.Rate.witness BKN.Five.Standard.Rate.nonpositive BKN.Five.Standard.Rate.detect \
+  BKN.Five.Standard.Rate.degrees BKN.Five.Standard.normal_eq BKN.Five.Standard.block_closed \
+  BKN.Five.Standard.rational_dense BKN.Five.Standard.ker_sample BKN.Five.Standard.ker_rational \
+  BKN.Five.Standard.group_embedding BKN.Five.Standard.group_range BKN.Five.Standard.affine_counterexample
 sha256sum *.lean lean-toolchain verify.sh ../lean/{Bounds,Euler,Shells,Count}.lean
