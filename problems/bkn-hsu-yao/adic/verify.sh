@@ -25,7 +25,7 @@ export LEAN_PATH="$build"
   done
 )
 export LEAN_PATH="$build:$mlpath"
-for file in Imports Haar Obstruction Expansion FiniteShell Unique LaurentBound Laurent Torus Perfect Characters Size MaxEntry Box Integral Witness Generic Unitary CircleTest FiniteModel Invariant Principal GroupTest Cosets Rect Decomposition GroupHaar Iwasawa Canonical ScalarTest NormalModel Tate Induced MinimalLevi AlgebraPoints Weights CompactPicture Cone Spectral Counterexample DualCone Domain Charts Normalization Symmetric Standard Curves Affine Highest Matrices Closure Projective Artin Reflection Strict TwoFaces FirstOrder JetDet; do
+for file in Imports Haar Obstruction Expansion FiniteShell Unique LaurentBound Laurent Torus Perfect Characters Size MaxEntry Box Integral Witness Generic Unitary CircleTest FiniteModel Invariant Principal GroupTest Cosets Rect Decomposition GroupHaar Iwasawa Canonical ScalarTest NormalModel Tate Induced MinimalLevi AlgebraPoints Weights CompactPicture Cone Spectral Counterexample DualCone Domain Charts Normalization Symmetric Standard Curves Affine Highest Matrices Closure Projective Artin Reflection Strict TwoFaces FirstOrder JetDet RootData Pinning WeightCone Weyl Weil AllRows; do
   lean -DwarningAsError=true -o "$build/$file.olean" "$file.lean"
 done
 lean -DwarningAsError=true --run ReplayHaar.lean BKN.Five.integrable BKN.Five.outside BKN.Five.boundaryMass BKN.Five.noFiniteSupport BKN.Five.noLaurent \
@@ -74,5 +74,19 @@ lean -DwarningAsError=true --run ReplayHaar.lean BKN.Five.integrable BKN.Five.ou
   BKN.Reflection.omit_wall BKN.Reflection.signs BKN.TwoFaces.cancel \
   BKN.FirstOrder.clear BKN.FirstOrder.comparison BKN.FirstOrder.product_snd \
   BKN.FirstOrder.det_by_diagonal BKN.FirstOrder.det_deform BKN.FirstOrder.detJet_eq \
-  BKN.FirstOrder.det_bound
+  BKN.FirstOrder.det_bound \
+  BKN.Five.Split.based BKN.Five.Split.dominant BKN.Five.Split.pairing \
+  BKN.Five.Split.unram_character BKN.Five.Split.char_injective BKN.Five.Split.torus_injective \
+  BKN.Five.Split.sl_root BKN.Five.Split.sl_coroot BKN.Five.Split.dual_injective \
+  BKN.Five.Split.pgl_root BKN.Five.Split.pgl_coroot BKN.Five.Split.nu_torus \
+  BKN.Five.Split.grading BKN.Five.Split.trivial_weil BKN.Five.Split.weight_iff \
+  BKN.Five.Split.dual_eq BKN.Five.Split.polar_bounds BKN.Five.Split.generators_ok \
+  BKN.Five.Split.generator_character BKN.Five.Split.cone_bounds BKN.Five.Split.pointed \
+  BKN.Five.Split.closed_cone BKN.Five.Split.invariant BKN.Five.Split.dominant_sum \
+  BKN.Five.Split.orbit_generates BKN.Five.Split.real_generates BKN.Five.Split.data_701 \
+  BKN.Five.Weil.frob_eq BKN.Five.Weil.all_characters BKN.Five.Weil.unique \
+  BKN.Five.Weil.lift_eq BKN.Five.Weil.fixed_eq BKN.Five.Weil.inverse_eq \
+  BKN.Five.Spectral.to_absolute BKN.Five.Spectral.to_regular BKN.Five.Spectral.automatic_smooth \
+  BKN.Five.Spectral.simultaneous BKN.Five.Spectral.no_inclusion BKN.Five.Spectral.no_unique \
+  BKN.Five.Spectral.abelian_case
 sha256sum *.lean lean-toolchain verify.sh ../lean/{Bounds,Euler,Shells,Count}.lean

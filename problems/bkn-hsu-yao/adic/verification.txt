@@ -152,6 +152,46 @@ mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
 'BKN.FirstOrder.det_deform' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BKN.FirstOrder.detJet_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BKN.FirstOrder.det_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Split.based' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Split.dominant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Split.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Split.unram_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Split.char_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Split.torus_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Split.sl_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Split.sl_coroot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Split.dual_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Split.pgl_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Split.pgl_coroot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Split.nu_torus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Split.grading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Split.trivial_weil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Split.weight_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Split.dual_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Split.polar_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Split.generators_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Split.generator_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Split.cone_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Split.pointed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Split.closed_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Split.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Split.dominant_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Split.orbit_generates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Split.real_generates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Split.data_701' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Weil.frob_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Weil.all_characters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Weil.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Weil.lift_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Weil.fixed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Weil.inverse_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Spectral.to_absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Spectral.to_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Spectral.automatic_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Spectral.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Spectral.no_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Spectral.no_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Spectral.abelian_case' depends on axioms: [propext, Classical.choice, Quot.sound]
 checked BKN.Five.integrable
 checked BKN.Five.outside
 checked BKN.Five.boundaryMass
@@ -297,9 +337,50 @@ checked BKN.FirstOrder.det_by_diagonal
 checked BKN.FirstOrder.det_deform
 checked BKN.FirstOrder.detJet_eq
 checked BKN.FirstOrder.det_bound
-PASS: 145 roots, 43353 declarations including dependencies, axioms [propext, Classical.choice, Quot.sound]
+checked BKN.Five.Split.based
+checked BKN.Five.Split.dominant
+checked BKN.Five.Split.pairing
+checked BKN.Five.Split.unram_character
+checked BKN.Five.Split.char_injective
+checked BKN.Five.Split.torus_injective
+checked BKN.Five.Split.sl_root
+checked BKN.Five.Split.sl_coroot
+checked BKN.Five.Split.dual_injective
+checked BKN.Five.Split.pgl_root
+checked BKN.Five.Split.pgl_coroot
+checked BKN.Five.Split.nu_torus
+checked BKN.Five.Split.grading
+checked BKN.Five.Split.trivial_weil
+checked BKN.Five.Split.weight_iff
+checked BKN.Five.Split.dual_eq
+checked BKN.Five.Split.polar_bounds
+checked BKN.Five.Split.generators_ok
+checked BKN.Five.Split.generator_character
+checked BKN.Five.Split.cone_bounds
+checked BKN.Five.Split.pointed
+checked BKN.Five.Split.closed_cone
+checked BKN.Five.Split.invariant
+checked BKN.Five.Split.dominant_sum
+checked BKN.Five.Split.orbit_generates
+checked BKN.Five.Split.real_generates
+checked BKN.Five.Split.data_701
+checked BKN.Five.Weil.frob_eq
+checked BKN.Five.Weil.all_characters
+checked BKN.Five.Weil.unique
+checked BKN.Five.Weil.lift_eq
+checked BKN.Five.Weil.fixed_eq
+checked BKN.Five.Weil.inverse_eq
+checked BKN.Five.Spectral.to_absolute
+checked BKN.Five.Spectral.to_regular
+checked BKN.Five.Spectral.automatic_smooth
+checked BKN.Five.Spectral.simultaneous
+checked BKN.Five.Spectral.no_inclusion
+checked BKN.Five.Spectral.no_unique
+checked BKN.Five.Spectral.abelian_case
+PASS: 185 roots, 43857 declarations including dependencies, axioms [propext, Classical.choice, Quot.sound]
 d5524a548c3728f31fea06eee01c72f65cfd11b15e2e63e635e6b416ddc0cfb8  Affine.lean
 c0f312081793febf47e4019e5c76e23d8f29d29027f9b80970af65ca95252a14  AlgebraPoints.lean
+d72f8c8c1503a5019ae0889d7c87abf67a58ba433baf944ac3693cecdf8dcd7a  AllRows.lean
 e5150e85cdcc35f459945c32c5886857a5aa5101161df9cca7e5592e4fbfa59a  Artin.lean
 310e34750d1d17aa43b5d71edc5ed7fd6b761f85f0a8836861699ce6fd00e542  Box.lean
 fdf2a001acb8ebd6a7830cbe3e8cb6de493cbd6cf60406dbdd0ee52cf59bb243  Canonical.lean
@@ -339,11 +420,13 @@ d2b514c20e73fb935fe2c7662fe0fc8f8ec205abb9cab92db9b3bda5b8909a7f  MaxEntry.lean
 a1d61c52e75355ed91b689ed66362c456067c3d42b5d2b838bb6afbe48c5b15c  Normalization.lean
 a459ad62ad99832790f8d4d9dc9a62ba7d34584812718a315728e4f49e6ed635  Obstruction.lean
 12ace9fb53c2c8a0bb68676d3706129777368a2381f8128434f8a90d38ae1ceb  Perfect.lean
+0225c84a5d73992f46e4054264473f163deaf6bc4457c9b48ce6b76b5615ddc1  Pinning.lean
 42dca2929d7c03b23cc954d0a7de091e6f32f5a48894b0e58fe32866d698e8d9  Principal.lean
 75b1a373282826a76dc7b87f2ee0630f480671acc68c66defce887e5e07d2fc9  Projective.lean
 bccea820e1ec0b5b6eafb37c6bdb430e1ee75beef79a02a64827127de7f22d17  Rect.lean
 91ea72457d8804ca820d4adbb047ca3b63d286d8059fd2b6bf06024696b5cc44  Reflection.lean
-d1b7666cf51f5967686bcecdc30bc59e8e68419b1826284bc0cb96cdd7f462c6  ReplayHaar.lean
+9b404f32eb229f2fe5478393bcd5b7ab9568eb9cc5aa467c68dbb8e5268ff2a4  ReplayHaar.lean
+5193dcacded01d40f6487dbab3dfac551ac3ab596d479daf460f20f3e4a9b573  RootData.lean
 a40ea33098b7f5a310eb4f62d4da4d93a693c72663e1751acf1ddf000c800066  ScalarTest.lean
 264fdb3dc7d034a3d74dd214c99dcdc08c92d6fd094e2a36e87d23dd7570b164  Size.lean
 b024a087c8c19361aef2ab91e8ac7e7cca1253fbd490652b7c47aa046c19c3b0  Spectral.lean
@@ -355,10 +438,13 @@ fe2f7bbe7c33b42ec0db1f8dac002e3a1f0c10c50a2f6b1369926b0f8481dcb8  Torus.lean
 70f3ade221246c53c9786e4f947427196cff3cf810e9af2fee7af31c5d3028d1  TwoFaces.lean
 688e3d0c166902b0d73f537115e0af14acb5db03086084cbafcae6fe600b30d0  Unique.lean
 a61d9c286901af2d8fa809ca440b9b91e0659c1908325df35b7c07429a5e8873  Unitary.lean
+974d8b4fb8abefebba6d9416ba5204e618e48c18209718ce9f2594138087544c  WeightCone.lean
 6d9e237d9b99cecad81d943762fd62a37edc4219b20471af9d6a1a957210f43d  Weights.lean
+d09dc970e80b2f7e4c5999b03f2ae63349761a110ba17ebcca470484798d02ba  Weil.lean
+bf7780eaa10ce4c73b70bb0a61848f13c274ec8464b16dbb6e7e0b1b449867ea  Weyl.lean
 401132899815619425605d50ce0a5042ea8997d356ac98f670bee071da9fdc3d  Witness.lean
 42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434  lean-toolchain
-15e26b00aca628649c9ca6cb9058c69bf10a4d3a9f465c943a1f93858b08265f  verify.sh
+cb49cdae88c79befe4b9fb057045b141192cdc1f10ab61d78e79c80f0bde9e40  verify.sh
 c8dd9ae8312a02d456745499f62587d17256fefd23087f9df0efc8cb147ee3b5  ../lean/Bounds.lean
 1d33d941b5c8a7d5b93eb6e1df7f3d5a0a787b57d0224961afb0b5c3a1938403  ../lean/Euler.lean
 9d7112974bd9f2bd36d0c5fcd2a192f0f86fb487f12e77506686185c9139b3ce  ../lean/Shells.lean
