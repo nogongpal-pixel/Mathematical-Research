@@ -25,7 +25,7 @@ export LEAN_PATH="$build"
   done
 )
 export LEAN_PATH="$build:$mlpath"
-for file in Imports Haar Obstruction Expansion FiniteShell Unique LaurentBound Laurent Torus Perfect Characters Size MaxEntry Box Integral Witness Generic Unitary CircleTest FiniteModel Invariant Principal GroupTest Cosets Rect Decomposition GroupHaar Iwasawa Canonical ScalarTest NormalModel Tate Induced MinimalLevi AlgebraPoints Weights CompactPicture Cone Spectral Counterexample DualCone Domain Charts Normalization Symmetric Standard Curves Affine Highest Matrices Closure Projective Artin Reflection Strict TwoFaces FirstOrder JetDet RootData Pinning WeightCone Weyl Weil AllRows ComplexShell SeriesBridge PolyRoots HeightGamma LocalSaturation PolynomialForm ClopenHeight Directions Chambers ProjectedSystem EuclideanCriterion RowCriterion RankOneTest LocalFrobenius CubicWeil StandardCubic LaurentModes UnitQuotient LineShell LineRegular LineSpace LineGrowth LineDisc LineFamilies FullCubic; do
+for file in Imports Haar Obstruction Expansion FiniteShell Unique LaurentBound Laurent Torus Perfect Characters Size MaxEntry Box Integral Witness Generic Unitary CircleTest FiniteModel Invariant Principal GroupTest Cosets Rect Decomposition GroupHaar Iwasawa Canonical ScalarTest NormalModel Tate Induced MinimalLevi AlgebraPoints Weights CompactPicture Cone Spectral Counterexample DualCone Domain Charts Normalization Symmetric Standard Curves Affine Highest Matrices Closure Projective Artin Reflection Strict TwoFaces FirstOrder JetDet RootData Pinning WeightCone Weyl Weil AllRows ComplexShell SeriesBridge PolyRoots HeightGamma LocalSaturation PolynomialForm ClopenHeight Directions Chambers ProjectedSystem EuclideanCriterion RowCriterion RankOneTest LocalFrobenius CubicWeil StandardCubic LaurentModes UnitQuotient LineShell LineRegular LineSpace LineGrowth LineDisc LineFamilies FullCubic LineArtin LineCriterion WeilDegree LineReciprocity LineCone LineSpectral LineSchur LineRepresentations AffineLine GradedLine; do
   lean -DwarningAsError=true -o "$build/$file.olean" "$file.lean"
 done
 lean -DwarningAsError=true --run ReplayHaar.lean BKN.Five.integrable BKN.Five.outside BKN.Five.boundaryMass BKN.Five.noFiniteSupport BKN.Five.noLaurent \
@@ -126,5 +126,27 @@ lean -DwarningAsError=true --run ReplayHaar.lean BKN.Five.integrable BKN.Five.ou
   BKN.Five.Line.exists_twist_iff_positive_degree BKN.Five.Line.Reg.full BKN.Five.Line.FullReg.reg \
   BKN.Five.Line.full_iff BKN.Five.Line.full_locality BKN.Five.Line.full_twist \
   BKN.Five.Line.full_exists BKN.Five.Local.Standard.classification BKN.Five.Local.Standard.affine_test \
-  BKN.Five.Local.Standard.no_disc BKN.Five.Local.Standard.verdict
+  BKN.Five.Local.Standard.no_disc BKN.Five.Local.Standard.verdict \
+  BKN.Five.Local.Artin.root_iff BKN.Five.Local.Artin.generate BKN.Five.Local.Artin.simple_unit \
+  BKN.Five.Local.Artin.simple_classification BKN.Five.Local.Artin.simple_no_twist BKN.Five.Local.Artin.coherent \
+  BKN.Five.Local.Artin.criterion BKN.Five.Local.Artin.artin_twist BKN.Five.Local.Artin.artin_locality \
+  BKN.Five.Local.Artin.simple_both BKN.Five.Local.infinite_z BKN.Five.Local.power_mul \
+  BKN.Five.Local.power_inertia BKN.Five.Local.power_geometric BKN.Five.Local.on_fifth \
+  BKN.Five.Local.norm_unit BKN.Five.Local.Artin.valuation BKN.Five.Local.Artin.compatibility \
+  BKN.Five.Local.Artin.locality BKN.Five.Local.Artin.line_test BKN.Five.Local.Artin.twist_characterization \
+  BKN.Five.Local.Standard.actual_space BKN.Five.Local.Standard.actual_conclusions BKN.Five.Local.Standard.actual_obstruction \
+  BKN.Five.Line.positive_tail BKN.Five.Line.eventually_iff BKN.Five.Line.sum_eval \
+  BKN.Five.Line.shift_eval BKN.Five.Line.FullReg.convergence BKN.Five.Line.S2.full \
+  BKN.Five.Line.spectral_iff BKN.Five.Line.spectral_locality BKN.Five.Line.spectral_twist \
+  BKN.Five.Line.Admissible.finite_dim BKN.Five.Line.Admissible.character BKN.Five.Line.ActsBy.unique \
+  BKN.Five.Line.Admissible.one BKN.Five.Line.scalar_admissible BKN.Five.Line.zeta_eq \
+  BKN.Five.Line.FullReg.matrices BKN.Five.Line.MatrixTests.spectral BKN.Five.Line.matrix_iff \
+  BKN.Five.Line.matrix_locality BKN.Five.Line.matrix_twist BKN.Five.Toric.dual_one \
+  BKN.Five.Toric.bijective BKN.Five.Toric.model_embed BKN.Five.Toric.normal \
+  BKN.Five.Toric.domain BKN.Five.Toric.embedding_mul BKN.Five.Toric.units \
+  BKN.Five.Toric.inclusion_iff BKN.Five.Toric.local_iff BKN.Five.Toric.product_character \
+  BKN.Five.Toric.injective BKN.Five.Toric.continuous_embed BKN.Five.Local.Graded.parameter \
+  BKN.Five.Local.Graded.weight_one BKN.Five.Local.Graded.classification BKN.Five.Local.Graded.locality \
+  BKN.Five.Local.Graded.criterion BKN.Five.Local.Graded.no_twist BKN.Five.Local.Graded.single_failure \
+  BKN.Five.Local.Standard.cubic BKN.Five.Local.Standard.negative
 sha256sum *.lean lean-toolchain verify.sh ../lean/{Bounds,Euler,Shells,Count,Anchored,Separated,LayerTest,ExponentTower,WeightPass,LocalFactors,Multiplicities,FaceSpan,StringRatio,FaceCriterion,Semisimple,PoleFilters}.lean

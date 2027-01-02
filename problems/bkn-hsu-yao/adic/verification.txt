@@ -346,6 +346,71 @@ mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
 'BKN.Five.Local.Standard.affine_test' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BKN.Five.Local.Standard.no_disc' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BKN.Five.Local.Standard.verdict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Artin.root_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Artin.generate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Artin.simple_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Artin.simple_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Artin.simple_no_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Artin.coherent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Artin.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Artin.artin_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Artin.artin_locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Artin.simple_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.infinite_z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.power_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.power_inertia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.power_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.on_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.norm_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Artin.valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Artin.compatibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Artin.locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Artin.line_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Artin.twist_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Standard.actual_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Standard.actual_conclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Standard.actual_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.positive_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.eventually_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.sum_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.shift_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.FullReg.convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.S2.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.spectral_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.spectral_locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.spectral_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.Admissible.finite_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.Admissible.character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.ActsBy.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.Admissible.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.scalar_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.zeta_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.FullReg.matrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.MatrixTests.spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.matrix_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.matrix_locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.matrix_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Toric.dual_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Toric.bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Toric.model_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Toric.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Toric.domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Toric.embedding_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Toric.units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Toric.inclusion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Toric.local_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Toric.product_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Toric.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Toric.continuous_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Graded.parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Graded.weight_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Graded.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Graded.locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Graded.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Graded.no_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Graded.single_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Standard.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Standard.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
 checked BKN.Five.integrable
 checked BKN.Five.outside
 checked BKN.Five.boundaryMass
@@ -644,8 +709,74 @@ checked BKN.Five.Local.Standard.classification
 checked BKN.Five.Local.Standard.affine_test
 checked BKN.Five.Local.Standard.no_disc
 checked BKN.Five.Local.Standard.verdict
-PASS: 298 roots, 64058 declarations including dependencies, axioms [propext, Classical.choice, Quot.sound]
+checked BKN.Five.Local.Artin.root_iff
+checked BKN.Five.Local.Artin.generate
+checked BKN.Five.Local.Artin.simple_unit
+checked BKN.Five.Local.Artin.simple_classification
+checked BKN.Five.Local.Artin.simple_no_twist
+checked BKN.Five.Local.Artin.coherent
+checked BKN.Five.Local.Artin.criterion
+checked BKN.Five.Local.Artin.artin_twist
+checked BKN.Five.Local.Artin.artin_locality
+checked BKN.Five.Local.Artin.simple_both
+checked BKN.Five.Local.infinite_z
+checked BKN.Five.Local.power_mul
+checked BKN.Five.Local.power_inertia
+checked BKN.Five.Local.power_geometric
+checked BKN.Five.Local.on_fifth
+checked BKN.Five.Local.norm_unit
+checked BKN.Five.Local.Artin.valuation
+checked BKN.Five.Local.Artin.compatibility
+checked BKN.Five.Local.Artin.locality
+checked BKN.Five.Local.Artin.line_test
+checked BKN.Five.Local.Artin.twist_characterization
+checked BKN.Five.Local.Standard.actual_space
+checked BKN.Five.Local.Standard.actual_conclusions
+checked BKN.Five.Local.Standard.actual_obstruction
+checked BKN.Five.Line.positive_tail
+checked BKN.Five.Line.eventually_iff
+checked BKN.Five.Line.sum_eval
+checked BKN.Five.Line.shift_eval
+checked BKN.Five.Line.FullReg.convergence
+checked BKN.Five.Line.S2.full
+checked BKN.Five.Line.spectral_iff
+checked BKN.Five.Line.spectral_locality
+checked BKN.Five.Line.spectral_twist
+checked BKN.Five.Line.Admissible.finite_dim
+checked BKN.Five.Line.Admissible.character
+checked BKN.Five.Line.ActsBy.unique
+checked BKN.Five.Line.Admissible.one
+checked BKN.Five.Line.scalar_admissible
+checked BKN.Five.Line.zeta_eq
+checked BKN.Five.Line.FullReg.matrices
+checked BKN.Five.Line.MatrixTests.spectral
+checked BKN.Five.Line.matrix_iff
+checked BKN.Five.Line.matrix_locality
+checked BKN.Five.Line.matrix_twist
+checked BKN.Five.Toric.dual_one
+checked BKN.Five.Toric.bijective
+checked BKN.Five.Toric.model_embed
+checked BKN.Five.Toric.normal
+checked BKN.Five.Toric.domain
+checked BKN.Five.Toric.embedding_mul
+checked BKN.Five.Toric.units
+checked BKN.Five.Toric.inclusion_iff
+checked BKN.Five.Toric.local_iff
+checked BKN.Five.Toric.product_character
+checked BKN.Five.Toric.injective
+checked BKN.Five.Toric.continuous_embed
+checked BKN.Five.Local.Graded.parameter
+checked BKN.Five.Local.Graded.weight_one
+checked BKN.Five.Local.Graded.classification
+checked BKN.Five.Local.Graded.locality
+checked BKN.Five.Local.Graded.criterion
+checked BKN.Five.Local.Graded.no_twist
+checked BKN.Five.Local.Graded.single_failure
+checked BKN.Five.Local.Standard.cubic
+checked BKN.Five.Local.Standard.negative
+PASS: 363 roots, 64895 declarations including dependencies, axioms [propext, Classical.choice, Quot.sound]
 d5524a548c3728f31fea06eee01c72f65cfd11b15e2e63e635e6b416ddc0cfb8  Affine.lean
+5a7c747d9974f16ba8e0a9acdc618198e51e1bad1b7e6f4137f360a629c399da  AffineLine.lean
 c0f312081793febf47e4019e5c76e23d8f29d29027f9b80970af65ca95252a14  AlgebraPoints.lean
 d72f8c8c1503a5019ae0889d7c87abf67a58ba433baf944ac3693cecdf8dcd7a  AllRows.lean
 e5150e85cdcc35f459945c32c5886857a5aa5101161df9cca7e5592e4fbfa59a  Artin.lean
@@ -675,6 +806,7 @@ a1aafc092e7356c0626447494acce67e9e3ec26ff3f52f77bb257a8b08c620e3  FiniteShell.le
 c6feb3fcf46aff78f277f27ce63b03cff8631161222c0978eaa4bdb77a2fe208  FirstOrder.lean
 936cb2a3b6252e27ea164a4470aad6f45c7f7cd33fdd12876faa93f31d7dc591  FullCubic.lean
 72d0d8f1ec6d78abfebf50800bd1bf5d093d8d2b4e530ab1f1c3588bc85ec6d0  Generic.lean
+260b538aad84cdf20890aa0154e70c27d4e6ae5b1ed1599d57624ab0858b9b97  GradedLine.lean
 db4986ca86496ec33c4ba1b09577c8ef47d3a53223a17d294c2141c4349f5da3  GroupHaar.lean
 0da3acad2ac90a723ceb18678774fa51b32681c076055e48fc783152aaa0da0b  GroupTest.lean
 4d380dc7bd40207c6dc44bd3ccf5400b747a88f1772efd1a13b610a31ead2be1  Haar.lean
@@ -689,12 +821,19 @@ b329283ccdfe6da325c703069424fefdaf3226b42a191347cb3763139cdbf11f  Highest.lean
 90dc60d68a42b5cfea1e1b644d2ee071eee03e4651b3f9bf6563aadcd330b022  Laurent.lean
 3f4395c48c4167924bbbaff6ae4d9f4ca42f8d6ab83ab0f6e8b2e5fa64ad1f08  LaurentBound.lean
 2852173134052319f4b0c963cf929d125a7559029fa0ab8f663881c2a791d41a  LaurentModes.lean
+447f7807dc2eaa1eb92da976b7042543389112e658ce8577ef6b307a95de42fd  LineArtin.lean
+2c237cf5d2019fde8c0639bbae3106a145a3ea19f5d4442e83ac498f2ee1e8d2  LineCone.lean
+25eed64acbb60716de01344e20deb25449c1c06430d935d1d7a79b10d5c416e3  LineCriterion.lean
 e6950209e346e79b427f87f1eb64a5c3003fcbb2f9c15ebbe23456a44639e075  LineDisc.lean
 04722ee652bb4e5c951b6475508e2202482592b770c2c8e003ac5b6ecfb8c17d  LineFamilies.lean
 be63c36b88dc04ab0bd513323d90bad21ac9fffd3e09e07dc0b085307764929b  LineGrowth.lean
+6e2de6ec3b9a4dd8d888451ba03adbbca9752c1ccff437bb3c6f3cb060aa5db4  LineReciprocity.lean
 e203022e3cf761085564305479b3ae82b9cf05c8e4a6a51df18daadba826c4c4  LineRegular.lean
+d0cd52f9cdd9c81f66d1cb4ed453de58163ea92224c3e8fd9c00dcfebb31d3ee  LineRepresentations.lean
+cd9b29a24b4c5ae63950ff524a2aa5ead0bcda413985fce825163facbc8014d5  LineSchur.lean
 6ef6263da4ab0b21c6d81bf5ac57f43ccc45354efc8eb3c68b091d6129f88757  LineShell.lean
 b113de64e728903ade33d69d85735be4bd24fc247c1fa40cd8169157fa2aced5  LineSpace.lean
+5a6974b803adc200d5d03e69253b6201bfdda63b5ac26ec9f95d9197ef152c42  LineSpectral.lean
 cc144224de33a97f697a628c0df056ebd0061cdb20e07b56e03c4e65053cd463  LocalFrobenius.lean
 f4cd5ea39da386ae99620b949a3926fdb4840480a7bb2b4a2c214d41fa6232c6  LocalSaturation.lean
 8e1db90d9f26b724f7e969e1c1f00599a7c190657ca460ae7c8b9f741b3f9244  Matrices.lean
@@ -713,7 +852,7 @@ b3ed144b69d5c8f859afda7d983f892b1400ce20ab6047c4108965e22a22ed67  PolynomialForm
 ce9f908b5a558a20b2c6744f79bceca3c6dbd4871d3705f0ee38d51707b40b6b  RankOneTest.lean
 bccea820e1ec0b5b6eafb37c6bdb430e1ee75beef79a02a64827127de7f22d17  Rect.lean
 91ea72457d8804ca820d4adbb047ca3b63d286d8059fd2b6bf06024696b5cc44  Reflection.lean
-e410666ba07e0fba73e730e5f449f56dd5d6eab460abad47990cef64d46eaa75  ReplayHaar.lean
+f84ef9150f3b5ef5796245a710dc1b372a45c24f6f2c957ad4a945b717b0c045  ReplayHaar.lean
 5193dcacded01d40f6487dbab3dfac551ac3ab596d479daf460f20f3e4a9b573  RootData.lean
 f6da33d0093de3e58ce5b46390580672518826eaa5049cb74a9381300aef7122  RowCriterion.lean
 a40ea33098b7f5a310eb4f62d4da4d93a693c72663e1751acf1ddf000c800066  ScalarTest.lean
@@ -733,10 +872,11 @@ a61d9c286901af2d8fa809ca440b9b91e0659c1908325df35b7c07429a5e8873  Unitary.lean
 974d8b4fb8abefebba6d9416ba5204e618e48c18209718ce9f2594138087544c  WeightCone.lean
 6d9e237d9b99cecad81d943762fd62a37edc4219b20471af9d6a1a957210f43d  Weights.lean
 d09dc970e80b2f7e4c5999b03f2ae63349761a110ba17ebcca470484798d02ba  Weil.lean
+ef3587bfa59ed2f29f8c8ccd3836eee8383564f64e9b957a96b416921216dd82  WeilDegree.lean
 bf7780eaa10ce4c73b70bb0a61848f13c274ec8464b16dbb6e7e0b1b449867ea  Weyl.lean
 401132899815619425605d50ce0a5042ea8997d356ac98f670bee071da9fdc3d  Witness.lean
 42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434  lean-toolchain
-2dd88674d534a55ffb4ba6988305df47e53f540bf97795828c67fd48c51980b1  verify.sh
+a645f9ac9d75963ea786e3f4e590903ba80e930f1ccd15bb9249c00182d6aab8  verify.sh
 c8dd9ae8312a02d456745499f62587d17256fefd23087f9df0efc8cb147ee3b5  ../lean/Bounds.lean
 1d33d941b5c8a7d5b93eb6e1df7f3d5a0a787b57d0224961afb0b5c3a1938403  ../lean/Euler.lean
 9d7112974bd9f2bd36d0c5fcd2a192f0f86fb487f12e77506686185c9139b3ce  ../lean/Shells.lean

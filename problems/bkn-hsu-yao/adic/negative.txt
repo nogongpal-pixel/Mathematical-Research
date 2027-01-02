@@ -1,0 +1,354 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+'BKN.Bounds.support' does not depend on any axioms
+'BKN.Bounds.boundary' does not depend on any axioms
+'BKN.Bounds.firstRay' does not depend on any axioms
+'BKN.Bounds.secondRay' does not depend on any axioms
+'BKN.Bounds.dual' does not depend on any axioms
+'BKN.Bounds.integral_iff' does not depend on any axioms
+'BKN.Bounds.allDual' does not depend on any axioms
+'BKN.Scalars.ray₁' does not depend on any axioms
+'BKN.Scalars.ray₂' does not depend on any axioms
+'BKN.Scalars.obstruction' does not depend on any axioms
+'BKN.Scalars.noTwist' does not depend on any axioms
+'BKN.Scalars.twoRays' does not depend on any axioms
+'BKN.Anchored.expose' does not depend on any axioms
+'BKN.Anchored.Ops.descend' does not depend on any axioms
+'BKN.LocalFactors.LinearFactor.two' does not depend on any axioms
+'BKN.LocalFactors.LinearFactor.finite_iff' does not depend on any axioms
+'BKN.LocalFactors.LinearFactor.lowerBound' does not depend on any axioms
+'BKN.LocalFactors.Euler.coprime' does not depend on any axioms
+'BKN.LocalFactors.Euler.divides' does not depend on any axioms
+'BKN.LocalFactors.Scale.disjoint' does not depend on any axioms
+'BKN.LocalFactors.Scale.reduce' does not depend on any axioms
+'BKN.LocalFactors.Scale.fullPoles' does not depend on any axioms
+'BKN.LocalFactors.LinearFactor.change' does not depend on any axioms
+'BKN.LocalFactors.LinearFactor.descend' does not depend on any axioms
+'BKN.LocalFactors.spanClear' does not depend on any axioms
+'BKN.Separated.Filter.injective' does not depend on any axioms
+'BKN.Separated.Test.saturate' does not depend on any axioms
+'BKN.LayerTest.Diagram.faithful' does not depend on any axioms
+'BKN.LayerTest.Diagram.regular' does not depend on any axioms
+'BKN.ExponentTower.Ops.Filtration.remove' does not depend on any axioms
+'BKN.ExponentTower.Ops.Filtration.span' does not depend on any axioms
+'BKN.ExponentTower.Ops.Filtration.transfer' does not depend on any axioms
+'BKN.WeightPass.Ray.sweep' does not depend on any axioms
+'BKN.WeightPass.Family.allRays' does not depend on any axioms
+'BKN.WeightPass.System.allRanks' does not depend on any axioms
+'BKN.Faces.Datum.Detection.necessary' does not depend on any axioms
+'BKN.Faces.Datum.residual' does not depend on any axioms
+'BKN.Faces.Datum.mixed' does not depend on any axioms
+'BKN.Faces.Datum.Rows.Expansion.generic' does not depend on any axioms
+'BKN.Faces.Datum.Rows.Expansion.sufficient' does not depend on any axioms
+'BKN.Faces.Datum.criterion' does not depend on any axioms
+'BKN.LocalFactors.Scale.recover' does not depend on any axioms
+'BKN.LocalFactors.Scale.injectGamma' does not depend on any axioms
+'BKN.Faces.Datum.localOfSame' does not depend on any axioms
+'BKN.Faces.Datum.localOfRatio' does not depend on any axioms
+'BKN.Five.boundaryMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.nearby' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.exists_frob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.comm_inertia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.continuous_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.commutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.infinite_z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.power_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.power_inertia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.power_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.on_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.norm_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.noFiniteSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Expansion.euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.noLaurent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.noTorusTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.noCharacter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.integralBox_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.integralBox_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.integralBox_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Locality.unitaryTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.circleFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.monicRootBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.modelBox_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.modelBox_clopen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.finiteModelWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.bottom_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.box_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.box_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.failsZeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.groupWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.chart_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.rectMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.sample_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.iwasawa_of_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.kOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.kCompact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.groupMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.groupLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.groupSFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.haarIwasawa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.haarFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.haarWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.absolute_of_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.scalarFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.normalObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.datum_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.tate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.pair_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.pair_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.necessary_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.minimalLeviObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.noCentralInclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.noCentralInclusion_of_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.gammaForces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.clear_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.gammaLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.det_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.rational_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.regular_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.gammaClears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.disc_lc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.disc_cc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.no_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.uniform_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.finite_angles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.on_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Modes.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Modes.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Modes.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.shells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.lower_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.unit_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Directions.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Directions.perturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Directions.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Directions.refineStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Directions.viaProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Directions.projection_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Directions.Apartment.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Directions.Apartment.drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Directions.Apartment.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Directions.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Directions.Apartment.Layout.Comparison.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Directions.Apartment.Layout.Comparison.terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Directions.Apartment.Layout.Comparison.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Directions.Ranks.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.heightZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.faceIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.properMixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.avoidRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.Cell.lc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.Cell.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.specialize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.Ambient.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.Ambient.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Completed.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Completed.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Completed.noTorsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Completed.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Completed.removeTwist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.sameGamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.uniformLC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.Model.first_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.Model.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.Tests.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.Tests.ofDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.Tests.ofGamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.compact_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.reg_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.Reg.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.schwartz_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.unit_iff_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.pointwise_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.rapid_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.automatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.schwartz_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.int_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.match_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.disc_test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.disc_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.twist_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.exists_twist_iff_positive_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.Reg.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.FullReg.reg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.full_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.full_locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.full_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.full_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Standard.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Standard.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Standard.finite_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Standard.grading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Standard.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Standard.irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Standard.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Standard.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Standard.constant_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Standard.disc_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Standard.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Standard.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Standard.affine_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Standard.no_disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Standard.verdict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Artin.root_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Artin.generate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Artin.simple_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Artin.simple_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Artin.simple_no_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Artin.coherent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Artin.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Artin.artin_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Artin.artin_locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Artin.simple_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Artin.valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Artin.compatibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Artin.locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Artin.line_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Artin.twist_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Standard.actual_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Standard.actual_conclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Standard.actual_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.Admissible.finite_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.Admissible.character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.ActsBy.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.Admissible.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.scalar_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.zeta_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.positive_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.eventually_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.sum_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.shift_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.FullReg.convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.S2.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.spectral_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.spectral_locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.spectral_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.FullReg.matrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.MatrixTests.spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.matrix_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.matrix_locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Line.matrix_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Toric.dual_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Toric.bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Toric.model_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Toric.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Toric.domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Toric.embedding_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Toric.units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Toric.inclusion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Toric.local_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Toric.product_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Toric.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Toric.continuous_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Graded.parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Graded.weight_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Graded.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Graded.locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Graded.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Graded.no_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Graded.single_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Standard.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Five.Local.Standard.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+checked BKN.Five.Local.Standard.negative
+PASS: 1 roots, 59394 declarations including dependencies, axioms [propext, Classical.choice, Quot.sound]
+669daf8b265411b593c77ace27f56aef13c562817513c205906fc435b695d288  Imports.lean
+4d380dc7bd40207c6dc44bd3ccf5400b747a88f1772efd1a13b610a31ead2be1  Haar.lean
+cc144224de33a97f697a628c0df056ebd0061cdb20e07b56e03c4e65053cd463  LocalFrobenius.lean
+59e57ec6d99b49b819bfde4d5e9f3f2099f90ab4fce03662362309d2da253a81  CubicWeil.lean
+ef3587bfa59ed2f29f8c8ccd3836eee8383564f64e9b957a96b416921216dd82  WeilDegree.lean
+12ace9fb53c2c8a0bb68676d3706129777368a2381f8128434f8a90d38ae1ceb  Perfect.lean
+a459ad62ad99832790f8d4d9dc9a62ba7d34584812718a315728e4f49e6ed635  Obstruction.lean
+688e3d0c166902b0d73f537115e0af14acb5db03086084cbafcae6fe600b30d0  Unique.lean
+3f4395c48c4167924bbbaff6ae4d9f4ca42f8d6ab83ab0f6e8b2e5fa64ad1f08  LaurentBound.lean
+961c6459b473510651918648eb02da36fab1c04566bc906ee3e30ce497eb19f7  Expansion.lean
+a1aafc092e7356c0626447494acce67e9e3ec26ff3f52f77bb257a8b08c620e3  FiniteShell.lean
+90dc60d68a42b5cfea1e1b644d2ee071eee03e4651b3f9bf6563aadcd330b022  Laurent.lean
+fe2f7bbe7c33b42ec0db1f8dac002e3a1f0c10c50a2f6b1369926b0f8481dcb8  Torus.lean
+63fc839ba3bf76ab6b705159e9bef4930ff377bba2b25625198cd3d8f55bbd75  Characters.lean
+264fdb3dc7d034a3d74dd214c99dcdc08c92d6fd094e2a36e87d23dd7570b164  Size.lean
+d2b514c20e73fb935fe2c7662fe0fc8f8ec205abb9cab92db9b3bda5b8909a7f  MaxEntry.lean
+310e34750d1d17aa43b5d71edc5ed7fd6b761f85f0a8836861699ce6fd00e542  Box.lean
+4dfe8f0227b136d4b44c4b1644629567c8f5f966646c583277a5f66b2b1e2e1a  Integral.lean
+401132899815619425605d50ce0a5042ea8997d356ac98f670bee071da9fdc3d  Witness.lean
+72d0d8f1ec6d78abfebf50800bd1bf5d093d8d2b4e530ab1f1c3588bc85ec6d0  Generic.lean
+a61d9c286901af2d8fa809ca440b9b91e0659c1908325df35b7c07429a5e8873  Unitary.lean
+7150a75a1075f9ad323dd621501dfabc098c6dc163376f5693856501edf1032f  CircleTest.lean
+c580da8ce8efd2616c7f40205c3cb20f08bbddc4708f22c0900bedf216203401  FiniteModel.lean
+64e5bd205748bebd29922c21fcb36373e5b37349ddef491d977e1500eee7acbd  Invariant.lean
+42dca2929d7c03b23cc954d0a7de091e6f32f5a48894b0e58fe32866d698e8d9  Principal.lean
+0da3acad2ac90a723ceb18678774fa51b32681c076055e48fc783152aaa0da0b  GroupTest.lean
+1bceb5b377e2385ba55caaa49ab5cfc9e49ddf591aa64a894c6509fc660b51c9  Cosets.lean
+bccea820e1ec0b5b6eafb37c6bdb430e1ee75beef79a02a64827127de7f22d17  Rect.lean
+7eb41eceabec9ea591106801ba6e1687de36e3e5c9b325bbd91814766f020d4a  Decomposition.lean
+863d0e4f77c49db065980718c9db99ecf903d8397465b6aa4c7c930d6a3818dc  Iwasawa.lean
+db4986ca86496ec33c4ba1b09577c8ef47d3a53223a17d294c2141c4349f5da3  GroupHaar.lean
+fdf2a001acb8ebd6a7830cbe3e8cb6de493cbd6cf60406dbdd0ee52cf59bb243  Canonical.lean
+a40ea33098b7f5a310eb4f62d4da4d93a693c72663e1751acf1ddf000c800066  ScalarTest.lean
+348cbb2ceab9560f316cb21f281ea4fa690e7a12a00911cb5738227389074ba3  NormalModel.lean
+bac7a87c3b748fdbfa370920fcf6182bf4763b33f4f0d52c7fdcb5cd439270c6  Tate.lean
+9af153c40e04e1fadd713413de713961428e0f256ce8ff53a3ac42201acb6829  Induced.lean
+7cc47a3d1898b3e7cfc5e721a1eae2960fb498a8d8e17f88dd948c3bf890e493  MinimalLevi.lean
+53ea7ba2955bcd781cb47a4aaf687b320aeb71f75f24de45f0ed4adae89b939e  ComplexShell.lean
+41488f3e290843f5420bbffdbd5e813f126756a38f176b89b36a125db60bbae7  SeriesBridge.lean
+b38ce3ef44a2c7a91f081db7c41911878796582a0c73ecaba67dd12c4ded8447  PolyRoots.lean
+ce9f908b5a558a20b2c6744f79bceca3c6dbd4871d3705f0ee38d51707b40b6b  RankOneTest.lean
+a4bf411cec385bc6997b964a523d9be8019c9560e364e66af1d0c9ab6542dab9  UnitQuotient.lean
+2852173134052319f4b0c963cf929d125a7559029fa0ab8f663881c2a791d41a  LaurentModes.lean
+6ef6263da4ab0b21c6d81bf5ac57f43ccc45354efc8eb3c68b091d6129f88757  LineShell.lean
+9f07f5fc229aca20ba2fbfa8c7169b4aa4086887083576942e1fb71ebd91f9e3  Directions.lean
+ca3f666e53d666699008e32ccf2c16fe826d42f823ca98be96970fbbcff93a5f  Chambers.lean
+10afc967fc172592d068438da5190aeae3fb7b299b17c02d850838187ef25728  ProjectedSystem.lean
+5898ab86a2e781e0331637b5107257fa81517611f291008e341d4afb4f27df1a  HeightGamma.lean
+b3ed144b69d5c8f859afda7d983f892b1400ce20ab6047c4108965e22a22ed67  PolynomialForm.lean
+688f52abe57a205889f86b414011a0dfce4389ca8b6a7eb51f0b780765e3f810  ClopenHeight.lean
+f4cd5ea39da386ae99620b949a3926fdb4840480a7bb2b4a2c214d41fa6232c6  LocalSaturation.lean
+0718f46cf28f9fe09e39bb507e56e92de32e1abd400e50abdc6b0551cca79531  EuclideanCriterion.lean
+e203022e3cf761085564305479b3ae82b9cf05c8e4a6a51df18daadba826c4c4  LineRegular.lean
+b113de64e728903ade33d69d85735be4bd24fc247c1fa40cd8169157fa2aced5  LineSpace.lean
+be63c36b88dc04ab0bd513323d90bad21ac9fffd3e09e07dc0b085307764929b  LineGrowth.lean
+e6950209e346e79b427f87f1eb64a5c3003fcbb2f9c15ebbe23456a44639e075  LineDisc.lean
+04722ee652bb4e5c951b6475508e2202482592b770c2c8e003ac5b6ecfb8c17d  LineFamilies.lean
+38456d13fe8adaaf219a4d60b042dacfde92acea59d905a38d8e8fd1c436c584  StandardCubic.lean
+936cb2a3b6252e27ea164a4470aad6f45c7f7cd33fdd12876faa93f31d7dc591  FullCubic.lean
+447f7807dc2eaa1eb92da976b7042543389112e658ce8577ef6b307a95de42fd  LineArtin.lean
+25eed64acbb60716de01344e20deb25449c1c06430d935d1d7a79b10d5c416e3  LineCriterion.lean
+6e2de6ec3b9a4dd8d888451ba03adbbca9752c1ccff437bb3c6f3cb060aa5db4  LineReciprocity.lean
+cd9b29a24b4c5ae63950ff524a2aa5ead0bcda413985fce825163facbc8014d5  LineSchur.lean
+2c237cf5d2019fde8c0639bbae3106a145a3ea19f5d4442e83ac498f2ee1e8d2  LineCone.lean
+5a6974b803adc200d5d03e69253b6201bfdda63b5ac26ec9f95d9197ef152c42  LineSpectral.lean
+d0cd52f9cdd9c81f66d1cb4ed453de58163ea92224c3e8fd9c00dcfebb31d3ee  LineRepresentations.lean
+5a7c747d9974f16ba8e0a9acdc618198e51e1bad1b7e6f4137f360a629c399da  AffineLine.lean
+260b538aad84cdf20890aa0154e70c27d4e6ae5b1ed1599d57624ab0858b9b97  GradedLine.lean
+42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434  lean-toolchain
+38546a264de7ed1c157fd64fb1ecc63c89104f8e8f239b4792ce13875d7d385a  verify-negative.sh
+f84ef9150f3b5ef5796245a710dc1b372a45c24f6f2c957ad4a945b717b0c045  ReplayHaar.lean
+c8dd9ae8312a02d456745499f62587d17256fefd23087f9df0efc8cb147ee3b5  ../lean/Bounds.lean
+1d33d941b5c8a7d5b93eb6e1df7f3d5a0a787b57d0224961afb0b5c3a1938403  ../lean/Euler.lean
+9d7112974bd9f2bd36d0c5fcd2a192f0f86fb487f12e77506686185c9139b3ce  ../lean/Shells.lean
+386d373937545086bd4a8663696570f320e57bb71d2041adc29008f028a155dc  ../lean/Count.lean
+230b21559f5b1be0b76a4c48b1a95d0502967a0c2b137b018ba5ea6649a2ae1e  ../lean/Anchored.lean
+4f743159aa639d25b61cb5e1fc07ccbcfa51e2b9ff8eeca19ca4c79082077249  ../lean/LocalFactors.lean
+7d45e0ac71e4be3bf929c9ec419849b69f144c7452a4131da49f07ef2c1da22c  ../lean/Multiplicities.lean
+55c48aa5f0e2d2cc961b306041a2fc0468676164a101f0c3fbbd4eb510980969  ../lean/StringRatio.lean
+11d67469c1845f82921021ca9286c1679e3ee4fa085b08d6e58cfdda3b6a525d  ../lean/FaceSpan.lean
+d5cdecf38e7022fae027830d7b69722501ffb0d40f6645ee5d4dd87f5e5982ba  ../lean/Separated.lean
+ed108a84b7ecb7c1fa3dbb95f30dedaee166b6fe254301fd432f43a68cc21238  ../lean/LayerTest.lean
+6e4db915b350308364078db0fcd7e8f8605b6578168f9d042e9fe53a821a4a1c  ../lean/ExponentTower.lean
+fa56cee141e9253a3dc7a91c7e278f5099ed58547824711622f0e25c76e8fd4c  ../lean/WeightPass.lean
+73b7b23f5e27f6a19b342816cfce2dde846cc13c089e94e7f39c0b376028ad77  ../lean/FaceCriterion.lean
+b79ef84cf456b0306171a28d12260e390829b862a88420f3ea3df4637551e84e  ../lean/Semisimple.lean
