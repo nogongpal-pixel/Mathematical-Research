@@ -51,22 +51,19 @@ pdfauthor={Jeongmu Ryu},pdftitle={Central twists and locality for Schwartz space
 \keywords{Local zeta integrals, reductive monoids, Satake transform, Jacquet modules}
 \begin{document}
 \begin{abstract}
-We study Hsu and Yao's conjectures on Schwartz spaces for $L$-monoids.
+We disprove Hsu and Yao's general central-twist conjecture.
 For $\Gm\times\SL_2\times\SL_2$ with a reducible dual representation,
-a compact open indicator fails the minimal Levi test after every
-smooth character twist. We give a spherical criterion using vertices
-of the weight polytope. We prove locality for tori and construct
-parabolic asymptotics by a Bernstein center recurrence. We deduce
-a support bound and a criterion on central slices. We reduce
-locality to discrete pairings under explicit hypotheses and treat
-supports without rank-one zeros in all ranks. We prove a
-monodromy placement theorem for simple Jacquet constituents and
-treat extensions via corank two, classical families and a
-projection onto cones of reducibility walls. We analyze the
-first derivative for a single stabilizing reflection.
-We characterize residual locality and give a transfer theorem on
-nilpotent cones. Lean~4 checks the matrix monoid, dual representation,
-Haar integrals, Borel obstruction and selected locality lemmas.
+one compact open indicator violates the proposed inclusion for every
+character. We give a spherical criterion in terms of the weight polytope.
+We prove locality for tori and derive parabolic asymptotics using
+the Bernstein center. Under explicit hypotheses we reduce locality
+to discrete pairings and prove the comparison for supports without
+rank-one zeros. We locate the monodromy for simple Jacquet
+constituents and treat extensions in corank two, in certain classical
+families and for a single stabilizing reflection. We characterize
+residual locality and prove a transfer theorem on nilpotent cones.
+Lean~4 checks the matrix monoid, dual action, Weyl orbits, Haar
+integrals, Borel obstruction and selected locality lemmas.
 \end{abstract}
 \maketitle
 
@@ -114,7 +111,7 @@ the first projection and take
  \quad\text{on }\C^\times\times\PGL_2(\C)^2.
 \end{equation}
 There is one compact open in $X_\rho(F)$ whose indicator violates
-\eqref{eq:inclusion} for every smooth character of $G$.
+\eqref{eq:inclusion} for every group homomorphism $G\to\C^\times$.
 \end{theorem}
 
 The even powers in \eqref{eq:example} descend from the standard
@@ -323,7 +320,10 @@ multiplies under tensor products, so the last block alone imposes
 \begin{equation}\label{eq:box}
  f_0(z,A,B')=\one_{\{2i+j\le2d\}}.
 \end{equation}
-It implies integrality in the other four blocks.
+It implies integrality in the other four blocks. The indicator
+is one on $K$. If $\theta f_0$ is locally constant then $\theta$
+is locally constant at the identity, hence smooth. Thus no
+regularity hypothesis on a possible twisting homomorphism is needed.
 
 \subsection{Cancelling the unit character}
 Every character $\theta$ of this group factors through $z$. Indeed
@@ -1705,7 +1705,7 @@ theorem.
 \end{proof}
 
 \section{Scope of the formal verification}\label{sec:lean}
-The accompanying \href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/33c78548449f59493b909f1040a1cf79a75bef5a/problems/bkn-hsu-yao}{Lean sources and replay logs}
+The accompanying \href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/3ba8cf937ab0795b482cca18ad99f7a558a5b42a/problems/bkn-hsu-yao}{Lean sources and replay logs}
 use Lean 4.24.0. The following describes the interface between the
 mathematics and the checked statements. The main formalized calculation
 is in Section~\ref{sec:explicit}.
@@ -1958,7 +1958,7 @@ for integrability on $G$ in a cone for each datum, uniformly in the
 choice of vectors. The second asks that the integral multiplied by
 the inverse factor agree on an initial cone with the evaluation of
 an element of $\C[\Z^3]$ for each pair. The two cones may differ.
-Only condition (C2) of \cite[Definition~2.6]{HY} is imposed.
+At this step only condition (C2) of \cite[Definition~2.6]{HY} is imposed.
 In \texttt{Cone.lean}, $s=-\log|X|/\log 5$ puts
 $(|X|,1,1)$ in both cones for sufficiently small nonzero $X$.
 Evaluation of the additive monoid algebra of $\Z^3$ then gives a
@@ -2033,17 +2033,134 @@ factor used in the Borel tests. The theorem
 on the actual matrix zero locus, this time with the determinant
 on $U$ in the regularity condition.
 
-The reciprocity description in which units represent inertia and
-$5$ represents geometric Frobenius is an input from local class
-field theory. The identification of the based dual root datum
-and the reading of the tests as consequences of
-\cite[\S\S4.2--4.3]{HY} are written comparisons. We have not
-formalized a general local correspondence or all the remaining
-tests in the definition of the Schwartz space.
+\subsection{Recovering the cone from the based dual datum}
+\label{ss:formalcone}
+One has to keep track of the primitive coordinates of the two
+adjoint tori. Squaring either variable at the wrong stage would
+change the support and the Euler factors simultaneously.
+In \texttt{RootData.lean} the two lattices are copies of
+$\Z^3$, with basis $e_0,e_1,e_2$ and the standard perfect pairing.
+The roots are $\pm2e_i$ and the corresponding coroots are
+$\pm e_i$ for $i=1,2$. The file constructs a reduced
+\texttt{RootDatum} and a base in Mathlib, takes the dual
+by interchanging roots with coroots and proves the dominance
+criterion for this base. For $a,b\in\Z^3$ the equation
+$a(b(t))=t^{\pair{a}{b}}$ is checked over arbitrary commutative
+rings on units. Over $\C$ the resulting characters separate
+lattice elements.
+
+In \texttt{Pinning.lean} the tori on both sides embed in the
+groups of points. In one factor, put $D(x)=\operatorname{diag}(x,x^{-1})$
+and let $D'(x)$ be the class of $\operatorname{diag}(x,1)$.
+On conjugating the upper elementary subgroup, the two parameters
+act by $x^2$ and $x$, respectively. The projection of $D(x)$
+is $D'(x^2)$. These matrix identities realize the simple roots
+and coroots on both sides. The character $\nu$ restricts to $e_0$.
+The corresponding dual cocharacter has central image and acts
+by degree one. The action extends to a direct product with any
+group acting trivially.
+
+In \texttt{WeightCone.lean}, a weight is defined by the existence
+of a nonzero simultaneous eigenvector in the binary forms.
+In coefficient coordinates a nonzero entry of such a vector
+determines the character by cancellation. Conversely a coordinate
+line realizes each displayed character. Thus \texttt{weight\_iff}
+identifies the entire set of weights. Write $C$ for the span of
+their images in $\R^3$ with coefficients in $\R_{\ge0}$. The file
+proves
+\[
+ C=\{(d,i,j):2|i|+|j|\le 2d\},\qquad
+ C^\vee=\{(k,l,m):|l|\le k,\ 2|m|\le k\}.
+\]
+For instance $(d,i,j)$ on the right of the first equality is the
+sum of $(|i|,i,0)$, $(|j|/2,0,j)$ and a nonnegative multiple of
+$(1,0,0)$. Closedness and pointedness are checked as well.
+
+The Weyl group here is the subgroup of automorphisms of the root
+datum generated by its reflections. Its two generating actions
+negate the last two coordinates independently.
+Let $H$ be the five triples of Section~\ref{sec:explicit}.
+The theorem \texttt{data\_701} in \texttt{Weyl.lean} proves
+dominance, realizes the highest weight characters on the five
+matrix blocks over every small field of characteristic zero and
+checks both equalities
+\[
+       \Z_{\ge0}(W H)=C^\vee\cap\Z^3,\qquad
+       \R_{\ge0}(W H)=C^\vee .
+\]
+For the integral statement even a single translate $wH$ suffices
+for the summands of any one point. For the real statement use the
+four corners $(2,\pm2,\pm1)$. With
+$u=(k+l)/4$, $v=(k+2m)/4$ and $a=\min(u,v)$, the coefficients
+in the order $++,+-,-+,--$ are
+$a,u-a,v-a,k/2-u-v+a$. This avoids dividing by $k$ at the origin.
+
+\subsection{Reciprocity and the other spectral tests}
+\label{ss:formalrows}
+In \texttt{Weil.lean} let $\Gamma$ be a group, $I$ a subgroup,
+$\Phi\in\Gamma$ and $c:\Gamma\to F^\times$ a homomorphism with
+\[
+             c(I)=\OO^\times,\qquad c(\Phi)\in 5\OO^\times .
+\]
+These are the two facts about the reciprocity map needed
+after specifying the split torus correspondence. The file also
+constructs the abelian model with $\Gamma=F^\times$ and $c=1_{F^\times}$
+the identity map. For a cocharacter $a$ viewed as a character
+of the dual torus, the image $t(w)$ for the twisted datum satisfies
+\[
+             a(t(w))=\tau(a(c(w)))\,a(\xi)^{v(c(w))}.
+\]
+All these identities together determine $t(w)$ uniquely. The
+checked lift to the split $L$-group takes the pair consisting
+of its image in the dual group and $w$ itself. Its action has
+$I$-fixed subspace exactly $U$ above. On this subspace $\Phi$
+acts as the uniformizer since its extra unit acts trivially.
+The theorem \texttt{BKN.Five.Weil.inverse\_eq} identifies the
+two determinants on their respective subspaces.
+
+Finally \texttt{AllRows.lean} gives a uniform statement for
+additional spectral data. A row consists of a parameter space,
+a real-part map, positive cones, a family of matrix coefficients,
+the inverse factor and the regular functions. For every unitary
+smooth torus datum we insert the explicit Borel row. Its vector
+pairs are the compact-picture vectors above. Its cone condition
+includes both (C1), expressed by translation of an open cone in
+logarithmic coordinates, and (C2). Its regular functions are the
+evaluations of the group algebra. For each row we impose (S1)
+and the agreement of the product of the integral with the inverse
+factor with some regular function on an initial cone. This agreement
+is necessary for (S2) and is all we use about continuation.
+
+Adjoin an arbitrary set of further rows $\mathcal E$. Also impose
+local constancy, $K\times K$-finiteness and the bounds of
+\cite[\S2.6]{HY} on sufficiently large positive shifts, with
+any choice of log-norm $h$. Write $S(\mathcal E,h)$ for the
+result and $E$ for the restrictions of compactly supported locally
+constant functions on the matrix zero locus. For the \emph{same}
+$f_0\in E$ the formal statement is
+\[
+  \forall \mathcal E,h,\theta,\qquad
+     \theta f_0\notin S(\mathcal E,h),\qquad
+     \theta\in\operatorname{Hom}(G,\C^\times).
+\]
+Indeed local constancy would force $\theta$ to be smooth at the
+identity. Restriction to the Borel rows and forgetting (C1) gives
+the preceding determinant obstruction. The theorems
+\texttt{BKN.Five.Spectral.simultaneous} and
+\texttt{BKN.Five.Spectral.no\_inclusion} prove this assertion and
+the failure of $E\subseteq\theta S(\mathcal E,h)$, respectively.
+
+The comparison with the usual statement still uses the
+identification of the split groups as reductive algebraic groups,
+the construction of \cite[(7.0.1)]{HY} and the torus correspondence
+from local class field theory. The other Levi rows can be inserted
+without proving any property of them. A general construction of
+their parameters and a theory of meromorphic continuation are
+outside the formal development.
 
 \subsection{A reflection and the first derivative}
 
-The last five Mathlib modules concern Appendix~\ref{app:jet}.
+Five of the Mathlib modules concern Appendix~\ref{app:jet}.
 In \texttt{BKN.Reflection.signs} the ambient space is the product
 of a real normed space with the reflection line. There is one
 index per projected orbit. An agreeing pair has projected sum
@@ -2162,8 +2279,8 @@ The script \texttt{lean/verify.sh} replays 39 roots and their dependencies,
 927 declarations in all, with no axioms. The Mathlib development
 includes the group theorem and \texttt{BKN.Locality.unitaryTail},
 which checks the Baire uniformity step for functions with Laurent
-coordinate slices. The script \texttt{adic/verify.sh} replays 145 roots,
-43\,353 declarations with dependencies, using exactly
+coordinate slices. The script \texttt{adic/verify.sh} replays 185 roots,
+43\,857 declarations with dependencies, using exactly
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The dependency revision and hashes are in the logs. The counts
 refer to the selected proofs and their transitive dependencies.

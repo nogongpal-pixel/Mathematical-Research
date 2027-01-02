@@ -4,14 +4,14 @@
 
 [Article PDF](central-twists.pdf) · [Single-file LaTeX source](main.tex) · [Proof and kernel review](../Review.md) · [Hsu and Yao v2](https://arxiv.org/abs/2607.28507v2)
 
-This 94-page English research draft uses the AMS article class. The bibliography is embedded in the source. For an arXiv source archive, place only `main.tex` at its root. No external figures, bibliography processor or shell escape are needed.
+This 96-page English research draft uses the AMS article class. The bibliography is embedded in the source. For an arXiv source archive, place only `main.tex` at its root. No external figures, bibliography processor or shell escape are needed.
 
 ```sh
 pdflatex -no-shell-escape -halt-on-error main.tex
 pdflatex -no-shell-escape -halt-on-error main.tex
 ```
 
-The manuscript lists Jeongmu Ryu as author. There has been no arXiv submission or external refereeing. The identifiers of the two Lean replays and their exact mathematical scope are in §8. The article links to the [source revision used for those replays](https://github.com/nogongpal-pixel/Mathematical-Research/tree/33c78548449f59493b909f1040a1cf79a75bef5a/problems/bkn-hsu-yao).
+The manuscript lists Jeongmu Ryu as author. There has been no arXiv submission or external refereeing. The identifiers of the two Lean replays and their exact mathematical scope are in §8. The article links to the [source revision used for those replays](https://github.com/nogongpal-pixel/Mathematical-Research/tree/3ba8cf937ab0795b482cca18ad99f7a558a5b42a/problems/bkn-hsu-yao).
 
 | Where to look | Result |
 | --- | --- |
@@ -20,7 +20,7 @@ The manuscript lists Jeongmu Ryu as author. There has been no arXiv submission o
 | §5 | Conditional descent with one ambient test and denominator, separation by actual supports, reduction to a discrete-series pairing, and the maximal proper support case. |
 | §6 | General linear Jacquet calculation, residual quotient under parameter compatibility, the torus multiplicity test, the fixed Springer fiber argument and a sufficient condition using graph closures of image spaces. |
 | §7 | Direct proof of torus locality, including nonsplit tori with the usual torus correspondence. |
-| §8 | The five highest weight modules, normality and units of the 61-entry matrix monoid, projective action, determinant on the fixed subspace, Borel tests, comparison with the HY definitions and replay counts. |
+| §8 | The five highest weight modules, normality and units of the 61-entry matrix monoid, projective action, integral dual root data, Weyl orbits, transport of the determinant under reciprocity, arbitrary additional spectral rows and replay counts. |
 | Appendix A | Conditional pairing on arbitrary-rank faces in the unramified principal block. §A.6 allows a bounded Weil action. §A.7 applies the fixed-test theorem. |
 | Appendix B | Conditional extension to ramified principal blocks. With §5, this covers the tests in split semisimple rank at most two under the listed hypotheses. |
 | Appendix C | A change of the product parameter assignment preserving the restricted axioms and (LLC7) for the chosen datum. This tests the assumptions only. |
