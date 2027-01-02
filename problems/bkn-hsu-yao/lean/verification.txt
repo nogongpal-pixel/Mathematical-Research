@@ -65,6 +65,14 @@ Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e
 'BKN.LocalFactors.Scale.injectGamma' does not depend on any axioms
 'BKN.Faces.Datum.localOfSame' does not depend on any axioms
 'BKN.Faces.Datum.localOfRatio' does not depend on any axioms
+'BKN.LocalFactors.LinearFactor.extend' does not depend on any axioms
+'BKN.LocalFactors.LinearFactor.onePole' does not depend on any axioms
+'BKN.LocalFactors.LinearFactor.filters' does not depend on any axioms
+'BKN.LocalFactors.SeriesLaw.sharp' does not depend on any axioms
+'BKN.LocalFactors.SeriesLaw.reaches' does not depend on any axioms
+'BKN.LocalFactors.SeriesLaw.forces' does not depend on any axioms
+'BKN.LocalFactors.Coefficients.necessary' does not depend on any axioms
+'BKN.LocalFactors.Coefficients.sufficient' does not depend on any axioms
 checked BKN.RankThree.classify
 checked BKN.RankThree.residual
 checked BKN.Planes.checkE6
@@ -135,7 +143,15 @@ checked BKN.LocalFactors.Scale.recover
 checked BKN.LocalFactors.Scale.injectGamma
 checked BKN.Faces.Datum.localOfSame
 checked BKN.Faces.Datum.localOfRatio
-PASS: 70 roots, 1441 declarations including dependencies, 0 axioms
+checked BKN.LocalFactors.LinearFactor.extend
+checked BKN.LocalFactors.LinearFactor.onePole
+checked BKN.LocalFactors.LinearFactor.filters
+checked BKN.LocalFactors.SeriesLaw.sharp
+checked BKN.LocalFactors.SeriesLaw.reaches
+checked BKN.LocalFactors.SeriesLaw.forces
+checked BKN.LocalFactors.Coefficients.necessary
+checked BKN.LocalFactors.Coefficients.sufficient
+PASS: 78 roots, 1538 declarations including dependencies, 0 axioms
 230b21559f5b1be0b76a4c48b1a95d0502967a0c2b137b018ba5ea6649a2ae1e  Anchored.lean
 c8dd9ae8312a02d456745499f62587d17256fefd23087f9df0efc8cb147ee3b5  Bounds.lean
 386d373937545086bd4a8663696570f320e57bb71d2041adc29008f028a155dc  Count.lean
@@ -151,9 +167,10 @@ ed108a84b7ecb7c1fa3dbb95f30dedaee166b6fe254301fd432f43a68cc21238  LayerTest.lean
 778d87b3a355d1fdbef5d71cd26cb1ad477c36f1c54e9ced059e2777325f4cec  Locality.lean
 7d45e0ac71e4be3bf929c9ec419849b69f144c7452a4131da49f07ef2c1da22c  Multiplicities.lean
 ab229a3cadeeee4fd168a81d1224587c9bc8af24c58acca991a4f2da69fc1eb5  Planes.lean
+24d5108b206f29b49aa604f77603d235b92a780de5ac6d83ab738ceef612aa66  PoleFilters.lean
 baff387412693adaff11fedf84f8e4c8927338473afdc0a26a8cbeb80b86525b  RankThree.lean
 b77b6ce09bb0bfd2943339397231c311d5b6e45faf2aff9a1ab9b48767d20a97  Recurrence.lean
-8b390da4aec8917902a212a2b1f6adce3b260b2c0186104644b8364f92abd1f0  Replay.lean
+e0dbb5bfd14dc386ebdfa3622ea8ee91e2abeb5e4f852b2c9b5159824d420553  Replay.lean
 b79ef84cf456b0306171a28d12260e390829b862a88420f3ea3df4637551e84e  Semisimple.lean
 d5cdecf38e7022fae027830d7b69722501ffb0d40f6645ee5d4dd87f5e5982ba  Separated.lean
 9d7112974bd9f2bd36d0c5fcd2a192f0f86fb487f12e77506686185c9139b3ce  Shells.lean
@@ -163,4 +180,4 @@ cc12eade58411b5672f20bbd04d41775884144bdc44bad2096fcccbd7daa13b6  Strata.lean
 553a6199c0fb99834a69897361f4709bda8afce50c27249a1b2f8e13366b4bf3  Strings.lean
 fa56cee141e9253a3dc7a91c7e278f5099ed58547824711622f0e25c76e8fd4c  WeightPass.lean
 42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434  lean-toolchain
-0d795188e2ee188608905097bb0c8fe2dfd19d3a1315ae59ad513260f89a7686  verify.sh
+7c80ff342fd46163f2a2bb744c493ae6253982fb5d955c079f06b6328c1d6380  verify.sh
