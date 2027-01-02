@@ -25,7 +25,7 @@ export LEAN_PATH="$build"
   done
 )
 export LEAN_PATH="$build:$mlpath"
-for file in Imports Haar Obstruction Expansion FiniteShell Unique LaurentBound Laurent Torus Perfect Characters Size MaxEntry Box Integral Witness Generic Unitary CircleTest FiniteModel Invariant Principal GroupTest Cosets Rect Decomposition GroupHaar Iwasawa Canonical ScalarTest NormalModel Tate Induced MinimalLevi AlgebraPoints Weights CompactPicture Cone Spectral Counterexample DualCone Domain Charts Normalization Symmetric Standard Curves Affine Highest Matrices Closure Projective Artin; do
+for file in Imports Haar Obstruction Expansion FiniteShell Unique LaurentBound Laurent Torus Perfect Characters Size MaxEntry Box Integral Witness Generic Unitary CircleTest FiniteModel Invariant Principal GroupTest Cosets Rect Decomposition GroupHaar Iwasawa Canonical ScalarTest NormalModel Tate Induced MinimalLevi AlgebraPoints Weights CompactPicture Cone Spectral Counterexample DualCone Domain Charts Normalization Symmetric Standard Curves Affine Highest Matrices Closure Projective Artin Reflection Strict TwoFaces FirstOrder JetDet; do
   lean -DwarningAsError=true -o "$build/$file.olean" "$file.lean"
 done
 lean -DwarningAsError=true --run ReplayHaar.lean BKN.Five.integrable BKN.Five.outside BKN.Five.boundaryMass BKN.Five.noFiniteSupport BKN.Five.noLaurent \
@@ -69,5 +69,10 @@ lean -DwarningAsError=true --run ReplayHaar.lean BKN.Five.integrable BKN.Five.ou
   BKN.Five.Binary.matrix_torus BKN.Five.Binary.torus_eq BKN.Five.Artin.det_exchange \
   BKN.Five.Artin.action_unit BKN.Five.Artin.action_uniformizer BKN.Five.Artin.stable \
   BKN.Five.Artin.fixed_iff BKN.Five.Artin.split BKN.Five.Artin.actual_inverse \
-  BKN.Five.Artin.obstruction
+  BKN.Five.Artin.obstruction \
+  BKN.Reflection.same_sign BKN.Reflection.StrictOn.surjective BKN.Reflection.StrictOn.mem_image \
+  BKN.Reflection.omit_wall BKN.Reflection.signs BKN.TwoFaces.cancel \
+  BKN.FirstOrder.clear BKN.FirstOrder.comparison BKN.FirstOrder.product_snd \
+  BKN.FirstOrder.det_by_diagonal BKN.FirstOrder.det_deform BKN.FirstOrder.detJet_eq \
+  BKN.FirstOrder.det_bound
 sha256sum *.lean lean-toolchain verify.sh ../lean/{Bounds,Euler,Shells,Count}.lean

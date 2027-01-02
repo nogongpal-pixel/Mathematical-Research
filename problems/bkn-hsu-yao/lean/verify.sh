@@ -6,10 +6,11 @@ build=$(mktemp -d)
 trap 'rm -f "$build"/*.olean; rmdir "$build"' EXIT
 export LEAN_PATH="$build"
 lean --version
-for file in Bounds Euler Shells Count Locality Slice Jet Strata Anchored Strings Inertia KernelGraph Recurrence Planes; do
+for file in Bounds Euler Shells Count Locality Slice Jet Strata Anchored Strings Inertia KernelGraph Recurrence Planes RankThree; do
   lean -DwarningAsError=true -o "$build/$file.olean" "$file.lean"
 done
 lean -DwarningAsError=true --run Replay.lean \
+  BKN.RankThree.classify BKN.RankThree.residual \
   BKN.Planes.checkE6 BKN.Planes.checkE7 BKN.Planes.checkE8 BKN.Planes.checkF4 BKN.Planes.checkG2 \
   BKN.KernelGraph.Fiber.finite BKN.KernelGraph.liftList BKN.KernelGraph.Tower.transfer \
   BKN.Recurrence.Scheme.existence BKN.Recurrence.Scheme.unique BKN.Recurrence.Scheme.support \
