@@ -12,6 +12,39 @@ mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
 'BKN.Scalars.obstruction' does not depend on any axioms
 'BKN.Scalars.noTwist' does not depend on any axioms
 'BKN.Scalars.twoRays' does not depend on any axioms
+'BKN.Anchored.expose' does not depend on any axioms
+'BKN.Anchored.Ops.descend' does not depend on any axioms
+'BKN.Separated.Filter.injective' does not depend on any axioms
+'BKN.Separated.Test.saturate' does not depend on any axioms
+'BKN.LayerTest.Diagram.faithful' does not depend on any axioms
+'BKN.LayerTest.Diagram.regular' does not depend on any axioms
+'BKN.ExponentTower.Ops.Filtration.remove' does not depend on any axioms
+'BKN.ExponentTower.Ops.Filtration.span' does not depend on any axioms
+'BKN.ExponentTower.Ops.Filtration.transfer' does not depend on any axioms
+'BKN.WeightPass.Ray.sweep' does not depend on any axioms
+'BKN.WeightPass.Family.allRays' does not depend on any axioms
+'BKN.WeightPass.System.allRanks' does not depend on any axioms
+'BKN.LocalFactors.LinearFactor.two' does not depend on any axioms
+'BKN.LocalFactors.LinearFactor.finite_iff' does not depend on any axioms
+'BKN.LocalFactors.LinearFactor.lowerBound' does not depend on any axioms
+'BKN.LocalFactors.Euler.coprime' does not depend on any axioms
+'BKN.LocalFactors.Euler.divides' does not depend on any axioms
+'BKN.LocalFactors.LinearFactor.change' does not depend on any axioms
+'BKN.LocalFactors.LinearFactor.descend' does not depend on any axioms
+'BKN.LocalFactors.spanClear' does not depend on any axioms
+'BKN.LocalFactors.Scale.disjoint' does not depend on any axioms
+'BKN.LocalFactors.Scale.reduce' does not depend on any axioms
+'BKN.LocalFactors.Scale.fullPoles' does not depend on any axioms
+'BKN.Faces.Datum.Detection.necessary' does not depend on any axioms
+'BKN.Faces.Datum.residual' does not depend on any axioms
+'BKN.Faces.Datum.mixed' does not depend on any axioms
+'BKN.Faces.Datum.Rows.Expansion.generic' does not depend on any axioms
+'BKN.Faces.Datum.Rows.Expansion.sufficient' does not depend on any axioms
+'BKN.Faces.Datum.criterion' does not depend on any axioms
+'BKN.LocalFactors.Scale.recover' does not depend on any axioms
+'BKN.LocalFactors.Scale.injectGamma' does not depend on any axioms
+'BKN.Faces.Datum.localOfSame' does not depend on any axioms
+'BKN.Faces.Datum.localOfRatio' does not depend on any axioms
 'BKN.Five.boundaryMass' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BKN.Five.noFiniteSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BKN.Five.Expansion.euler' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -192,6 +225,33 @@ mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
 'BKN.Five.Spectral.no_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BKN.Five.Spectral.no_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BKN.Five.Spectral.abelian_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.gammaForces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.clear_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.gammaLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.det_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.rational_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.regular_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.gammaClears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.heightZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.faceIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Completed.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Completed.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Completed.noTorsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Completed.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.Completed.removeTwist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.properMixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.avoidRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.Cell.lc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.Cell.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.specialize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.Ambient.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BKN.ComplexShell.Ambient.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
 checked BKN.Five.integrable
 checked BKN.Five.outside
 checked BKN.Five.boundaryMass
@@ -377,7 +437,34 @@ checked BKN.Five.Spectral.simultaneous
 checked BKN.Five.Spectral.no_inclusion
 checked BKN.Five.Spectral.no_unique
 checked BKN.Five.Spectral.abelian_case
-PASS: 185 roots, 43857 declarations including dependencies, axioms [propext, Classical.choice, Quot.sound]
+checked BKN.ComplexShell.unitary
+checked BKN.ComplexShell.gammaForces
+checked BKN.ComplexShell.avoid
+checked BKN.ComplexShell.clear_iff
+checked BKN.ComplexShell.gammaLower
+checked BKN.ComplexShell.det_iff
+checked BKN.ComplexShell.rational_iff
+checked BKN.ComplexShell.regular_iff
+checked BKN.ComplexShell.finite
+checked BKN.ComplexShell.gammaClears
+checked BKN.ComplexShell.only
+checked BKN.ComplexShell.heightZero
+checked BKN.ComplexShell.faceIdeal
+checked BKN.Completed.separated
+checked BKN.Completed.pivot
+checked BKN.Completed.noTorsion
+checked BKN.Completed.reflect
+checked BKN.Completed.removeTwist
+checked BKN.ComplexShell.properMixed
+checked BKN.ComplexShell.avoidRows
+checked BKN.ComplexShell.sufficient
+checked BKN.ComplexShell.compatible
+checked BKN.ComplexShell.Cell.lc
+checked BKN.ComplexShell.Cell.integral
+checked BKN.ComplexShell.specialize
+checked BKN.ComplexShell.Ambient.necessary
+checked BKN.ComplexShell.Ambient.criterion
+PASS: 212 roots, 53355 declarations including dependencies, axioms [propext, Classical.choice, Quot.sound]
 d5524a548c3728f31fea06eee01c72f65cfd11b15e2e63e635e6b416ddc0cfb8  Affine.lean
 c0f312081793febf47e4019e5c76e23d8f29d29027f9b80970af65ca95252a14  AlgebraPoints.lean
 d72f8c8c1503a5019ae0889d7c87abf67a58ba433baf944ac3693cecdf8dcd7a  AllRows.lean
@@ -387,8 +474,10 @@ fdf2a001acb8ebd6a7830cbe3e8cb6de493cbd6cf60406dbdd0ee52cf59bb243  Canonical.lean
 63fc839ba3bf76ab6b705159e9bef4930ff377bba2b25625198cd3d8f55bbd75  Characters.lean
 33b7aeb5a7a03d5c1807ff98c0ac3c083c04c9040c8a770b5f634aac9610d6d2  Charts.lean
 7150a75a1075f9ad323dd621501dfabc098c6dc163376f5693856501edf1032f  CircleTest.lean
+688f52abe57a205889f86b414011a0dfce4389ca8b6a7eb51f0b780765e3f810  ClopenHeight.lean
 63041d424c64121943a630ae0a700a8c4263e6abf4692ebcf89633a7cb930f58  Closure.lean
 2c40dbd009bbf71de959c01041e2fb22ea8c3639c2d95398df20ea3911e2eb20  CompactPicture.lean
+53ea7ba2955bcd781cb47a4aaf687b320aeb71f75f24de45f0ed4adae89b939e  ComplexShell.lean
 9a8c383dd6778f8c013f38964c5ac5c366f2881f6720ea11dd22c6728cfc41c2  Cone.lean
 1bceb5b377e2385ba55caaa49ab5cfc9e49ddf591aa64a894c6509fc660b51c9  Cosets.lean
 8a2dae1f6774893ce630a24484ae82d8e447fb27c3ec323fc68baffdc5f865f2  Counterexample.lean
@@ -404,6 +493,7 @@ c6feb3fcf46aff78f277f27ce63b03cff8631161222c0978eaa4bdb77a2fe208  FirstOrder.lea
 db4986ca86496ec33c4ba1b09577c8ef47d3a53223a17d294c2141c4349f5da3  GroupHaar.lean
 0da3acad2ac90a723ceb18678774fa51b32681c076055e48fc783152aaa0da0b  GroupTest.lean
 4d380dc7bd40207c6dc44bd3ccf5400b747a88f1772efd1a13b610a31ead2be1  Haar.lean
+5898ab86a2e781e0331637b5107257fa81517611f291008e341d4afb4f27df1a  HeightGamma.lean
 b329283ccdfe6da325c703069424fefdaf3226b42a191347cb3763139cdbf11f  Highest.lean
 669daf8b265411b593c77ace27f56aef13c562817513c205906fc435b695d288  Imports.lean
 9af153c40e04e1fadd713413de713961428e0f256ce8ff53a3ac42201acb6829  Induced.lean
@@ -413,6 +503,7 @@ b329283ccdfe6da325c703069424fefdaf3226b42a191347cb3763139cdbf11f  Highest.lean
 62a481945be0e27174afe32737f61395d47b43ccb42aabd7e1ac03f2141e9e42  JetDet.lean
 90dc60d68a42b5cfea1e1b644d2ee071eee03e4651b3f9bf6563aadcd330b022  Laurent.lean
 3f4395c48c4167924bbbaff6ae4d9f4ca42f8d6ab83ab0f6e8b2e5fa64ad1f08  LaurentBound.lean
+f4cd5ea39da386ae99620b949a3926fdb4840480a7bb2b4a2c214d41fa6232c6  LocalSaturation.lean
 8e1db90d9f26b724f7e969e1c1f00599a7c190657ca460ae7c8b9f741b3f9244  Matrices.lean
 d2b514c20e73fb935fe2c7662fe0fc8f8ec205abb9cab92db9b3bda5b8909a7f  MaxEntry.lean
 7cc47a3d1898b3e7cfc5e721a1eae2960fb498a8d8e17f88dd948c3bf890e493  MinimalLevi.lean
@@ -421,13 +512,16 @@ a1d61c52e75355ed91b689ed66362c456067c3d42b5d2b838bb6afbe48c5b15c  Normalization.
 a459ad62ad99832790f8d4d9dc9a62ba7d34584812718a315728e4f49e6ed635  Obstruction.lean
 12ace9fb53c2c8a0bb68676d3706129777368a2381f8128434f8a90d38ae1ceb  Perfect.lean
 0225c84a5d73992f46e4054264473f163deaf6bc4457c9b48ce6b76b5615ddc1  Pinning.lean
+b38ce3ef44a2c7a91f081db7c41911878796582a0c73ecaba67dd12c4ded8447  PolyRoots.lean
+b3ed144b69d5c8f859afda7d983f892b1400ce20ab6047c4108965e22a22ed67  PolynomialForm.lean
 42dca2929d7c03b23cc954d0a7de091e6f32f5a48894b0e58fe32866d698e8d9  Principal.lean
 75b1a373282826a76dc7b87f2ee0630f480671acc68c66defce887e5e07d2fc9  Projective.lean
 bccea820e1ec0b5b6eafb37c6bdb430e1ee75beef79a02a64827127de7f22d17  Rect.lean
 91ea72457d8804ca820d4adbb047ca3b63d286d8059fd2b6bf06024696b5cc44  Reflection.lean
-9b404f32eb229f2fe5478393bcd5b7ab9568eb9cc5aa467c68dbb8e5268ff2a4  ReplayHaar.lean
+21d64d86c781a825f2b656210a27835d4956334a528e9e86f08de50d80d4d2bc  ReplayHaar.lean
 5193dcacded01d40f6487dbab3dfac551ac3ab596d479daf460f20f3e4a9b573  RootData.lean
 a40ea33098b7f5a310eb4f62d4da4d93a693c72663e1751acf1ddf000c800066  ScalarTest.lean
+41488f3e290843f5420bbffdbd5e813f126756a38f176b89b36a125db60bbae7  SeriesBridge.lean
 264fdb3dc7d034a3d74dd214c99dcdc08c92d6fd094e2a36e87d23dd7570b164  Size.lean
 b024a087c8c19361aef2ab91e8ac7e7cca1253fbd490652b7c47aa046c19c3b0  Spectral.lean
 32615e4a17784d6f1cc3391b8ab4f15f217195221567a0e0378b5dd4c3d8f9fe  Standard.lean
@@ -444,8 +538,19 @@ d09dc970e80b2f7e4c5999b03f2ae63349761a110ba17ebcca470484798d02ba  Weil.lean
 bf7780eaa10ce4c73b70bb0a61848f13c274ec8464b16dbb6e7e0b1b449867ea  Weyl.lean
 401132899815619425605d50ce0a5042ea8997d356ac98f670bee071da9fdc3d  Witness.lean
 42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434  lean-toolchain
-cb49cdae88c79befe4b9fb057045b141192cdc1f10ab61d78e79c80f0bde9e40  verify.sh
+047449c0948c37c6348fa6bde822f013e69dd1ca2d201dab62ef004d1d26ad2a  verify.sh
 c8dd9ae8312a02d456745499f62587d17256fefd23087f9df0efc8cb147ee3b5  ../lean/Bounds.lean
 1d33d941b5c8a7d5b93eb6e1df7f3d5a0a787b57d0224961afb0b5c3a1938403  ../lean/Euler.lean
 9d7112974bd9f2bd36d0c5fcd2a192f0f86fb487f12e77506686185c9139b3ce  ../lean/Shells.lean
 386d373937545086bd4a8663696570f320e57bb71d2041adc29008f028a155dc  ../lean/Count.lean
+230b21559f5b1be0b76a4c48b1a95d0502967a0c2b137b018ba5ea6649a2ae1e  ../lean/Anchored.lean
+d5cdecf38e7022fae027830d7b69722501ffb0d40f6645ee5d4dd87f5e5982ba  ../lean/Separated.lean
+ed108a84b7ecb7c1fa3dbb95f30dedaee166b6fe254301fd432f43a68cc21238  ../lean/LayerTest.lean
+6e4db915b350308364078db0fcd7e8f8605b6578168f9d042e9fe53a821a4a1c  ../lean/ExponentTower.lean
+fa56cee141e9253a3dc7a91c7e278f5099ed58547824711622f0e25c76e8fd4c  ../lean/WeightPass.lean
+4f743159aa639d25b61cb5e1fc07ccbcfa51e2b9ff8eeca19ca4c79082077249  ../lean/LocalFactors.lean
+7d45e0ac71e4be3bf929c9ec419849b69f144c7452a4131da49f07ef2c1da22c  ../lean/Multiplicities.lean
+11d67469c1845f82921021ca9286c1679e3ee4fa085b08d6e58cfdda3b6a525d  ../lean/FaceSpan.lean
+55c48aa5f0e2d2cc961b306041a2fc0468676164a101f0c3fbbd4eb510980969  ../lean/StringRatio.lean
+73b7b23f5e27f6a19b342816cfce2dde846cc13c089e94e7f39c0b376028ad77  ../lean/FaceCriterion.lean
+b79ef84cf456b0306171a28d12260e390829b862a88420f3ea3df4637551e84e  ../lean/Semisimple.lean
