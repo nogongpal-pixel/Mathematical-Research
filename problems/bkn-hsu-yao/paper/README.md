@@ -4,14 +4,14 @@
 
 [Article PDF](central-twists.pdf) · [Single-file LaTeX source](main.tex) · [Proof and kernel review](../Review.md) · [Hsu and Yao v2](https://arxiv.org/abs/2607.28507v2)
 
-This 86-page English research draft uses the AMS article class. The bibliography is embedded in the source. For an arXiv source archive, place only `main.tex` at its root. No external figures, bibliography processor or shell escape are needed.
+This 94-page English research draft uses the AMS article class. The bibliography is embedded in the source. For an arXiv source archive, place only `main.tex` at its root. No external figures, bibliography processor or shell escape are needed.
 
 ```sh
 pdflatex -no-shell-escape -halt-on-error main.tex
 pdflatex -no-shell-escape -halt-on-error main.tex
 ```
 
-The manuscript lists Jeongmu Ryu as author. There has been no arXiv submission or external refereeing. The identifiers of the two Lean replays and their exact mathematical scope are in §8. The article links to the [source revision used for those replays](https://github.com/nogongpal-pixel/Mathematical-Research/tree/dcad3ea07b4a345d824c8640c1e5859b1dc2d9f1/problems/bkn-hsu-yao).
+The manuscript lists Jeongmu Ryu as author. There has been no arXiv submission or external refereeing. The identifiers of the two Lean replays and their exact mathematical scope are in §8. The article links to the [source revision used for those replays](https://github.com/nogongpal-pixel/Mathematical-Research/tree/33c78548449f59493b909f1040a1cf79a75bef5a/problems/bkn-hsu-yao).
 
 | Where to look | Result |
 | --- | --- |
@@ -26,12 +26,13 @@ The manuscript lists Jeongmu Ryu as author. There has been no arXiv submission o
 | Appendix C | A change of the product parameter assignment preserving the restricted axioms and (LLC7) for the chosen datum. This tests the assumptions only. |
 | Appendix D | A direct transfer of formal operator series on nilpotent cones. Corollary D.4 needs the analytic block comparisons of §D.5. |
 | Appendix E | [Bernstein center recurrence](../Bernstein.md) giving (A) over the ground field in all relative ranks, with the stated standard inputs. |
-| Appendix F | [Corank two](../CorankTwo.md), including a first derivative in the nonsplit length-two case. Corollary F.3 covers split rank at most two without the principal-block hypothesis under infinitesimal parameter compatibility. Rank three uses that hypothesis for toral support of corank three. |
+| Appendix F | [Corank two](../CorankTwo.md), including a first derivative in the nonsplit length-two case. Corollary F.3 covers split rank at most two without the principal-block hypothesis under infinitesimal parameter compatibility. Corollary M.5 removes the geometric block hypothesis in rank three. |
 | Appendix G | [Classical groups](../Classical.md) with a grading torus. Theorem G.1 covers the sign conditions (C) and (C′), including families of unbounded support corank. |
 | Appendix H | Theorem H.1 derives support and stability in arbitrary relative rank. Corollary H.2 gives a criterion in terms of compact degree slices. |
 | Appendix I | Theorem I.1 treats the residual quotient over all nonarchimedean local fields. Under (I) and temperedness it identifies (Q) with equality (E) of inverse factors. |
 | Appendix J | Placement by minimization in arbitrary corank. Theorem J.1 and Corollary J.2 cover simple Jacquet constituents under infinitesimal compatibility. Theorem J.3 covers the actual module for regular support. |
-| Appendix K | Theorem K.4 treats support with no rank-one Plancherel zero. Proposition K.3 has two criteria for a single summand. |
+| Appendix K | Proposition K.3 proves irreducibility when the stabilizer lies in the face Levi. Theorem K.5 treats support without rank-one Plancherel zeros. |
 | Appendix L | Theorem L.1 controls submodules of regular induction by projecting the exponent onto an intersection of half-spaces. The Jacquet module in the face Levi may have extensions. |
+| Appendix M | Theorem M.1 locates nonsplit jets for a single stabilizing reflection. Theorem M.3 treats the actual module under (M.1). Corollary M.5 covers split semisimple rank at most three with the stated parameter, harmonic analysis and residual quotient inputs. |
 
 The general locality conjecture and end-to-end verification of the conjectures remain open in this project.
