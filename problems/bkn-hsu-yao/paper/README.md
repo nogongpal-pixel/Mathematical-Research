@@ -4,14 +4,14 @@
 
 [Article PDF](central-twists.pdf) · [Single-file LaTeX source](main.tex) · [Proof and kernel review](../Review.md) · [Hsu and Yao v2](https://arxiv.org/abs/2607.28507v2)
 
-This 78-page English research draft uses the AMS article class. The bibliography is embedded in the source. For an arXiv source archive, place only `main.tex` at its root. No external figures, bibliography processor or shell escape are needed.
+This 86-page English research draft uses the AMS article class. The bibliography is embedded in the source. For an arXiv source archive, place only `main.tex` at its root. No external figures, bibliography processor or shell escape are needed.
 
 ```sh
 pdflatex -no-shell-escape -halt-on-error main.tex
 pdflatex -no-shell-escape -halt-on-error main.tex
 ```
 
-The manuscript lists Jeongmu Ryu as author. There has been no arXiv submission or external refereeing. The identifiers of the two Lean replays and their exact mathematical scope are in §8. The article links to the [source revision used for those replays](https://github.com/nogongpal-pixel/Mathematical-Research/tree/2e144a21bd1dfa676e17b8a4fcdfc37d65cbed5f/problems/bkn-hsu-yao).
+The manuscript lists Jeongmu Ryu as author. There has been no arXiv submission or external refereeing. The identifiers of the two Lean replays and their exact mathematical scope are in §8. The article links to the [source revision used for those replays](https://github.com/nogongpal-pixel/Mathematical-Research/tree/dcad3ea07b4a345d824c8640c1e5859b1dc2d9f1/problems/bkn-hsu-yao).
 
 | Where to look | Result |
 | --- | --- |
@@ -20,7 +20,7 @@ The manuscript lists Jeongmu Ryu as author. There has been no arXiv submission o
 | §5 | Conditional descent with one ambient test and denominator, separation by actual supports, reduction to a discrete-series pairing, and the maximal proper support case. |
 | §6 | General linear Jacquet calculation, residual quotient under parameter compatibility, the torus multiplicity test, the fixed Springer fiber argument and a sufficient condition using graph closures of image spaces. |
 | §7 | Direct proof of torus locality, including nonsplit tori with the usual torus correspondence. |
-| §8 | The five highest weight modules, normality and units of the 61-entry matrix monoid, Borel tests, comparison with the HY definitions and replay counts. |
+| §8 | The five highest weight modules, normality and units of the 61-entry matrix monoid, projective action, determinant on the fixed subspace, Borel tests, comparison with the HY definitions and replay counts. |
 | Appendix A | Conditional pairing on arbitrary-rank faces in the unramified principal block. §A.6 allows a bounded Weil action. §A.7 applies the fixed-test theorem. |
 | Appendix B | Conditional extension to ramified principal blocks. With §5, this covers the tests in split semisimple rank at most two under the listed hypotheses. |
 | Appendix C | A change of the product parameter assignment preserving the restricted axioms and (LLC7) for the chosen datum. This tests the assumptions only. |
@@ -30,5 +30,8 @@ The manuscript lists Jeongmu Ryu as author. There has been no arXiv submission o
 | Appendix G | [Classical groups](../Classical.md) with a grading torus. Theorem G.1 covers the sign conditions (C) and (C′), including families of unbounded support corank. |
 | Appendix H | Theorem H.1 derives support and stability in arbitrary relative rank. Corollary H.2 gives a criterion in terms of compact degree slices. |
 | Appendix I | Theorem I.1 treats the residual quotient over all nonarchimedean local fields. Under (I) and temperedness it identifies (Q) with equality (E) of inverse factors. |
+| Appendix J | Placement by minimization in arbitrary corank. Theorem J.1 and Corollary J.2 cover simple Jacquet constituents under infinitesimal compatibility. Theorem J.3 covers the actual module for regular support. |
+| Appendix K | Theorem K.4 treats support with no rank-one Plancherel zero. Proposition K.3 has two criteria for a single summand. |
+| Appendix L | Theorem L.1 controls submodules of regular induction by projecting the exponent onto an intersection of half-spaces. The Jacquet module in the face Levi may have extensions. |
 
 The general locality conjecture and end-to-end verification of the conjectures remain open in this project.

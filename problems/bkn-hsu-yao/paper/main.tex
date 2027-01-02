@@ -59,14 +59,13 @@ of the weight polytope. We prove locality for tori and construct
 parabolic asymptotics by a Bernstein center recurrence. We deduce
 a support bound and a criterion on central slices. We reduce
 locality to discrete pairings under explicit hypotheses and treat
-supports of corank at most two and classical families of unbounded
-corank. We characterize residual locality with a hypothesis on
-parameters at supercuspidal support. A transfer theorem on nilpotent
-cones gives a second criterion.
-We cover split semisimple rank at most three under spectral and geometric
-hypotheses. Lean~4 checks the normalization, highest weight modules,
-matrix monoid, Haar integrals, Borel obstruction and selected
-locality lemmas.
+supports without rank-one zeros in all ranks. We prove a
+monodromy placement theorem for simple Jacquet constituents and
+treat extensions via corank two, classical families and a
+projection onto cones of reducibility walls.
+We characterize residual locality and give a transfer theorem on
+nilpotent cones. Lean~4 checks the matrix monoid, dual representation,
+Haar integrals, Borel obstruction and selected locality lemmas.
 \end{abstract}
 \maketitle
 
@@ -146,6 +145,13 @@ Appendix~\ref{app:corank} yields Corollary~\ref{cor:rankthree}
 on split groups of semisimple rank at most three.
 Appendix~\ref{app:classical} treats a family of classical groups
 in all ranks under a condition on component group characters.
+Appendix~\ref{app:minimum} proves the pairing on simple Jacquet
+constituents in arbitrary corank, assuming infinitesimal compatibility,
+and on the entire module for regular supercuspidal support.
+Appendix~\ref{app:mu} extends the latter result to supports with
+no zero of a rank-one Plancherel factor, allowing stabilizers.
+Appendix~\ref{app:interval} also gives a criterion for nonsplit
+extensions in a face Levi with regular support there.
 The general case of Conjecture~1.5 for
 the usual parameters remains open in this work.
 
@@ -1695,7 +1701,7 @@ theorem.
 \end{proof}
 
 \section{Scope of the formal verification}\label{sec:lean}
-The accompanying \href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/2e144a21bd1dfa676e17b8a4fcdfc37d65cbed5f/problems/bkn-hsu-yao}{Lean sources and replay logs}
+The accompanying \href{https://github.com/nogongpal-pixel/Mathematical-Research/tree/dcad3ea07b4a345d824c8640c1e5859b1dc2d9f1/problems/bkn-hsu-yao}{Lean sources and replay logs}
 use Lean 4.24.0. The following describes the interface between the
 mathematics and the checked statements. The main formalized calculation
 is in Section~\ref{sec:explicit}.
@@ -1971,12 +1977,65 @@ The theorem \texttt{borel\_implies\_minimal} now gives the earlier
 \texttt{MinimalLevi} test. The remaining reduction uses
 \texttt{necessary\_scalar} and \texttt{circleFails}.
 
-The use of the split torus correspondence, the identification of
-the dual group and its adjoint torus coordinate, and the reading
-of these two conditions as necessary consequences of
-\cite[\S\S4.2--4.3]{HY} are written comparisons. The general
-local correspondence and the definition of the full space for
-arbitrary groups have not been formalized.
+\subsection{Descent to the projective groups and the invariant space}
+
+In \texttt{Projective.lean} we construct the action on all of
+$\C^\times\times\PGL_2(\C)^2$, taking $\PGL_2$ to be $\GL_2$
+modulo its center. For a homogeneous binary form $p$ of degree $2r$
+the action on one block before descent is
+\[
+    A\cdot p=(\det A)^{-r}
+              p\left(\sum_j A_{j0}X_j,\sum_j A_{j1}X_j\right).
+\]
+Composition is matrix multiplication, homogeneity is preserved
+and a scalar matrix $aI$ contributes $(a^2)^{-r}a^{2r}=1$.
+The proof \texttt{kills\_center} verifies the kernel inclusion
+and the quotient map gives the representation. The two blocks
+$r=1,2$ use the two different projective factors. The common scalar
+acts with degree one. Lean checks that the dimension is eight
+and constructs the coefficient isomorphism. By
+\texttt{matrix\_torus} the action of the torus represented by
+$\operatorname{diag}(Y,1)$ and $\operatorname{diag}(Z,1)$
+is exactly the earlier matrix.
+
+In \texttt{Artin.lean} use the reciprocity description of a
+split torus parameter. For a character $\tau$ of
+$(\Q_5^\times)^3$ let $\tau_i$ be the three restrictions
+and let $\xi\in(\C^\times)^3$ be an unramified twist.
+The checked homomorphism sends $a\in\Q_5^\times$ to the image
+in the dual torus of
+\[
+           (\tau_i(a))_{i=1}^3\,\xi^{v_5(a)} .
+\]
+Take the subspace $U$ of binary-form pairs fixed by every unit.
+The action of $5$ preserves $U$. Write $g$ for its restriction.
+The inverse factor in this file is literally $\det(1-g\mid U)$.
+In particular the definition uses no test for triviality of
+the individual weights.
+
+To compare, let $i$ be inclusion in coefficient coordinates and
+let $p$ be coordinate projection onto the lines fixed by the
+units, followed by the inverse coefficient map into $U$. The proof
+\texttt{fixed\_iff} shows that this works for every $\tau$ and
+$\xi$. We have $pi=1$, $ig=Fi$ and $ip=P$, where $F$ is the
+full Frobenius matrix and $P$ the diagonal selector. The
+determinant identity for rectangular products gives
+\[
+       \det(1-g)=\det(1-pig)=\det(1-igp)=\det(1-FP).
+\]
+The proof \texttt{actual\_inverse} identifies this with the
+factor used in the Borel tests. The theorem
+\texttt{BKN.Five.Artin.obstruction} gives the same compact test
+on the actual matrix zero locus, this time with the determinant
+on $U$ in the regularity condition.
+
+The reciprocity description in which units represent inertia and
+$5$ represents geometric Frobenius is an input from local class
+field theory. The identification of the based dual root datum
+and the reading of the tests as consequences of
+\cite[\S\S4.2--4.3]{HY} are written comparisons. We have not
+formalized a general local correspondence or all the remaining
+tests in the definition of the Schwartz space.
 
 \subsection{The two replays}
 In the core development, \texttt{BKN.Slice.Coeff.preserve} handles
@@ -2066,8 +2125,8 @@ The script \texttt{lean/verify.sh} replays 37 roots and their dependencies,
 868 declarations in all, with no axioms. The Mathlib development
 includes the group theorem and \texttt{BKN.Locality.unitaryTail},
 which checks the Baire uniformity step for functions with Laurent
-coordinate slices. The script \texttt{adic/verify.sh} replays 116 roots,
-40\,841 declarations with dependencies, using exactly
+coordinate slices. The script \texttt{adic/verify.sh} replays 132 roots,
+42\,195 declarations with dependencies, using exactly
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The dependency revision and hashes are in the logs. The counts
 refer to the selected proofs and their transitive dependencies.
@@ -2080,9 +2139,10 @@ of locality in passing to arbitrary compact tests. The reduction of
 general locality is conditional on the inputs in Section~\ref{sec:rows}.
 The principal block transfer requires the further inputs listed in
 Appendix~\ref{app:toral}. The general geometric comparison
-requires (i)--(iii) of Section~\ref{ss:application}. Neither
-the corank-two argument nor the classical sign criterion covers
-all remaining data.
+requires (i)--(iii) of Section~\ref{ss:application}. The simple-constituent comparison of
+Appendix~\ref{app:minimum} leaves the issue of nonsplit extensions
+at singular supercuspidal supports. We treat some cases of this
+issue in Appendices~\ref{app:corank} and~\ref{app:classical}.
 This research draft and its accompanying code were prepared with
 AI assistance and have not undergone external peer review.
 
@@ -5782,6 +5842,735 @@ of the roots, $D_1\mid D_2$. Interchange the tests and use their
 constant terms one to obtain equality. This proves
 Theorem~\ref{thm:residual}.
 
+\section{Position of the monodromy in arbitrary corank}\label{app:minimum}
+
+We prove an arbitrary-corank version of Lemma~\ref{lem:crplace}
+and a consequence for all irreducible Jacquet constituents. Our
+proof uses a minimum over the chambers on which the assertion
+would fail. It does not require a path with prescribed wall
+crossings. The last step from constituents to the actual module
+will be made explicit.
+
+Use the hypotheses of Appendix~\ref{app:corank} on discrete
+parameters and their infinitesimal Weil parameters, now in
+arbitrary rank and for all intermediate Levis. We also use the
+Langlands classification and tempered induction theorem in the
+following form. An irreducible representation of $T$ embeds in
+$i_Q^T\sigma$ for $Q=LU$ with $\sigma$ essentially discrete,
+of real central exponent weakly anti-dominant for $Q$ in $T$.
+Indeed apply Langlands classification to the contragredient, take
+the smooth dual and realize the tempered representation as a
+summand of unitary discrete induction. Induction in stages gives
+the assertion, including the zero pairings on the additional
+simple roots. Compare \cite[\S1 and \S5]{HY}.
+
+Let $\pi$ be unitary discrete on $G$, with supercuspidal support
+$(S,\kappa)$ and $\kappa=\eta|\cdot|^\lambda$ for unitary $\eta$.
+Use $E=X^*(S)_\R\ominus X^*(G)_\R$ and the chambers of
+Section~\ref{sec:cr2}. A chamber $C$ is occupied when $\kappa$
+occurs as a constituent of $r_{Q_C}\pi$. Fix the infinitesimal
+parameter $r$ on $S$ and let $e$ be the nilpotent for $\kappa$.
+Identify all parameters inside the dual groups and use subscripts
+$0,1$ as in Section~\ref{sec:cr3}. In particular,
+$\mathfrak g_1$ consists of the inertia-fixed vectors of adjoint
+Frobenius eigenvalue $q^{-1}$. Write $O_G$ for the open orbit
+in $\mathfrak g_1$ of the connected centralizer of $r$.
+It exists by temperedness of $\pi$. Its definition is independent
+of the representative nilpotent of $\pi$ because two open orbits
+in a vector space must intersect. Similarly define $O_L$ whenever
+an essentially discrete datum on $L$ with this infinitesimal
+parameter is given. Central shifts do not change the adjoint
+parameter on $L$.
+
+\begin{theorem}\label{thm:arbitrary-place}
+For every occupied chamber $C$,
+\[
+                    O_G\cap(e+(\mathfrak u_C)_1)\ne\varnothing .
+\]
+Here $\mathfrak u_C$ is the radical of the dual parabolic positive
+on $C$. There is no regularity condition on $\kappa$.
+\end{theorem}
+
+\begin{proof}
+Induct on $\dim E$. For $S=G$ the claim is immediate.
+Suppose there is a bad occupied chamber, meaning that the
+intersection is empty. Minimize $x\mapsto(\lambda,x)$ on the
+union of the closed bad occupied chambers intersected with the
+unit sphere. The minimum is strictly positive by Casselman's
+criterion \eqref{eq:cr3}. Take a minimizing $x$ in the closure
+of a bad occupied chamber $C$. Let $P=TU_P$ be positive at $x$,
+with $T$ its zero Levi. Thus $S\subseteq T\subsetneq G$ and
+$Q_C\subseteq P$. We can and do take $x$ on an extreme ray:
+a nonnegative sum of unit ray generators with coefficients $a_i$
+has norm at most $\sum_i a_i$, and its pairing with $\lambda$ is
+at least $\sum_i a_i$ times the least value on those rays.
+Thus $X^*(T)_\R\ominus X^*(G)_\R=\R x$.
+
+By exactness and transitivity choose a simple constituent $\tau$
+of $r_P\pi$ whose Jacquet module in $T$ along $Q_C\cap T$ has
+constituent $\kappa$. Embed $\tau$ as above in $i_Q^T\sigma$.
+After conjugation in $T$ we may assume
+\begin{enumerate}
+\item $S\subset L\subset T$, the support of $\sigma$ is
+$(S,\kappa)$, and $\kappa$ occurs in
+$r_{Q_C\cap L}^L\sigma$;
+\item the real central exponent of $\sigma$ is
+$\lambda_x+\delta$, where
+$\lambda_x=(\lambda,x)x$ and
+$\delta\in X^*(L)_\R\ominus X^*(T)_\R$ is weakly anti-dominant
+for $Q$.
+\end{enumerate}
+For the first assertion use the geometric lemma on the indicated
+Jacquet module of the embedding. To contribute the supercuspidal
+$\kappa$, the transported inducing Levi must contain $S$,
+and the contribution comes from its indicated Jacquet module.
+Conjugate the entire inducing pair and parabolic by this
+representative. For the second assertion the real central
+exponent is the orthogonal projection of $\lambda$, since the
+moduli have been normalized. The anti-dominance is preserved
+under simultaneous conjugation. The datum $\sigma$ is also a
+quotient of $r_Q^T\tau$ by first adjointness.
+
+We show that
+\begin{equation}\label{eq:minimum-main}
+                 O_G\cap(O_L+(\mathfrak u_P)_1)\ne\varnothing .
+\end{equation}
+If $\delta=0$, the shift of $\sigma$ is central in $T$.
+The bracket with $n\in O_L$ maps $\mathfrak t_0$ onto
+$\mathfrak t_1$, by the tempered string argument applied after
+including the parameter in $T$. On the radical opposite to
+$\mathfrak u_P$ the shift $\lambda_x$ is nonpositive, so the same
+surjectivity holds there. The differential argument of
+Section~\ref{sec:cr3} gives \eqref{eq:minimum-main}.
+
+Suppose $\delta\ne0$. Choose a chamber inside $L$ with Levi $S$
+in which $\kappa$ occurs for $\sigma$, for instance the one
+indicated above. Let $C'$ correspond to the composite parabolic
+given by $P$, then $Q$ in $T$, then that parabolic in $L$.
+Its Jacquet module contains $\kappa$ as a constituent since
+$\sigma$ is a quotient of $r_Q^T\tau$. Thus $C'$ is occupied.
+For sufficiently small $\epsilon>0$ one has
+$x-\epsilon\delta\in\overline {C'}$: roots outside $T$ keep
+their signs, roots in the radical of $Q$ are nonnegative
+there, and all roots in $L$ vanish there. Moreover
+\[
+ \frac{(\lambda,x-\epsilon\delta)}{\|x-\epsilon\delta\|}
+   =\frac{(\lambda,x)-\epsilon\|\delta\|^2}
+          {\sqrt{1+\epsilon^2\|\delta\|^2}}<(\lambda,x).
+\]
+By minimality $C'$ is good. On $e+(\mathfrak u_{C'})_1$ there
+is therefore a nonempty open set of elements belonging to $O_G$.
+There is also a nonempty open set whose projection to
+$\mathfrak l_1$ belongs to $O_L$, by induction on $L$ after
+removing the central shift of $\sigma$. Indeed the projection
+onto $e+(\mathfrak u_{C'}\cap\mathfrak l)_1$ is surjective.
+The two opens intersect in this affine space.
+
+Take an element in the intersection, written $n+y+z$ with
+$n\in O_L$, $y\in(\mathfrak u_Q)_1$ and
+$z\in(\mathfrak u_P)_1$. Relative to $L$ all shifts on
+$\mathfrak u_Q$ are nonpositive by anti-dominance of $\delta$.
+Filter $\mathfrak u_Q$ by an integral positive central grading
+of $L$ with zero Levi $L$ in $T$. On each graded piece $\mathfrak v$,
+$[n,\mathfrak v_0]=\mathfrak v_1$ by the tempered string argument.
+Conjugating by exponentials of these degree-zero-for-$r$ vectors
+eliminates the components of $y$ successively in increasing
+positive grading. The conjugations centralize $r$, keep $n$ as
+Levi projection and preserve $\mathfrak u_P$. This proves
+\eqref{eq:minimum-main} also in the second case.
+
+Finally use the first assertion about $\sigma$ and apply induction
+on $L$ in the original chamber $C\cap L$, meaning the induced
+parabolic with Levi $S$ inside $L$. Conjugate the $O_L$ component
+in \eqref{eq:minimum-main} by the connected centralizer of $r$
+in $\widehat L$ to place it in
+$e+(\mathfrak u_C\cap\mathfrak l)_1$. This conjugation preserves
+$\mathfrak u_P\subseteq\mathfrak u_C$. We have proved that $C$ is
+good, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:any-simple}
+Let $P=MU$ be any standard parabolic and $\tau$ any simple
+constituent of $r_P\pi$. Suppose $\tau\hookrightarrow i_Q^M\sigma$
+where $\sigma$ is essentially discrete on $L$ with weakly
+anti-dominant real exponent in $M$ for $Q$. The open orbit $O_G$
+meets $O_L+\mathfrak u_1$. For every $b$ as in
+\eqref{eq:fixed} with $M=M_b$ and $R=R_b$ one has
+\[
+         D(\sigma,R|_{\widehat L};t)\mid D(\pi,\rho;t).
+\]
+Hence \eqref{eq:fixed} holds on the semisimplification of
+$r_P\pi$ in arbitrary corank.
+\end{corollary}
+\begin{proof}
+Take any parabolic in $L$ giving a supercuspidal constituent
+$\kappa$ for $\sigma$ on $S$. By adjunction $\sigma$ occurs in
+$r_Q^M\tau$, so the composite parabolic defined by $P$, $Q$ and
+this parabolic is occupied. Apply
+Theorem~\ref{thm:arbitrary-place} both to $\pi$ and, after removing
+its central shift, to $\sigma$. The two-open-set argument in
+the proof and the elimination in $\mathfrak u_Q$ give
+$N=n+z$ with $N\in O_G$, $n\in O_L$, $z\in\mathfrak u_1$.
+The shift on the latter radical need not have a prescribed sign.
+The operator $d\rho(z)$ kills $R$ because every summand has
+strictly negative $b$-degree. Thus the inertia-fixed kernel of
+$dR(n)$ embeds in that of $d\rho(N)$, equivariantly for Frobenius.
+This proves divisibility. Lift a coefficient of $\tau$ to the
+induction and use its shell identity at the given complex shift.
+\end{proof}
+
+This does not replace the extension argument of
+Appendix~\ref{app:corank}. For a module with a Jordan block,
+vanishing of a matrix residue on every composition factor need
+not imply vanishing of that residue on the module.
+
+
+\subsection{The full module for regular supercuspidal support}
+
+Here regular means that $\kappa$ has trivial stabilizer in
+$N_W(S)/W_S$. The real exponent alone need not be regular.
+We use the rank-one independence theorem of Luo
+\cite[Theorem~4.1]{Luo} for regular generalized principal series
+over a field of characteristic zero. It is enough to know the
+following bound. Call a relative wall of $S$ active when induction
+of $\kappa$ to the Levi of that wall is reducible. The number of
+distinct active hyperplanes in $E$ is at most $\dim E$.
+Indeed these are the hyperplanes of the coroots in Luo's set,
+where proportional directions give the same hyperplane.
+One may equivalently use the pole bound of
+\cite[Corollary~8.6]{Hei} and the rank-one $\mu$-function
+properties. The product has no vanishing factors at a regular
+support, since a zero gives a stabilizing reflection. Each active
+direction gives a pole, using the rank-one criterion away from
+the unitary axis. On that axis unitarity up to central twist
+and the geometric lemma give irreducibility for a regular support.
+See also \cite[\S3]{SolA} for the product factors. We give the
+short chamber argument to include Levis not conjugate to $S$.
+
+\begin{theorem}\label{thm:regular-place}
+Under the assumptions of Theorem~\ref{thm:arbitrary-place}, suppose
+the support is regular and the above wall bound holds. Then every
+$r_P\pi$ is semisimple and multiplicity free. In each actual
+$M$-supercuspidal support its length is at most one. In particular
+\eqref{eq:fixed} holds on the actual module in every corank.
+\end{theorem}
+
+\begin{proof}
+Consider adjacent chambers with common wall Levi $T$.
+Here a wall is taken along its relative interior, fixing the
+outer parabolic with Levi $T$. If the wall is inactive,
+occurrence of $\kappa$ for one chamber implies occurrence for the
+other. Indeed by transitivity there is a simple subquotient of
+the outer Jacquet module with the indicated $S$-support.
+It embeds into an induction of $\kappa$ from one of the two
+parabolics in $T$, by the subrepresentation theorem and
+conjugation. Both inductions are irreducible and have the same
+semisimplification. By adjunction the simple has $\kappa$ on both
+sides. This argument works inside any intermediate Levi and for any
+irreducible representation of that Levi. The two inductions have
+the same composition factors by independence of parabolic in the
+Grothendieck group. Alternatively use the open-cell and identity
+terms of the two Jacquet filtrations for a single irreducible
+induction.
+
+Consequently every chamber in the same region of the active
+arrangement as an occupied chamber is occupied. Indeed such a
+region is convex and a perturbed segment crosses the remaining
+walls one at a time. Casselman's inequality \eqref{eq:cr3} holds
+on the entire closure except at zero since it is the union of the
+corresponding closed chambers. Thus the active normals span $E$,
+as otherwise both signs of a nonzero common perpendicular would
+occur. By the wall bound they are a basis. Write
+$\lambda=\sum_i a_i n_i$ in that basis. A sign region with
+$\epsilon_i(n_i,x)>0$ can be occupied only if
+$\epsilon_i a_i>0$ for every $i$, by testing the signed dual
+basis rays. All occupied chambers therefore have the same signs
+on every active wall.
+
+Fix an actual support class on $M$ and represent it by
+$(S,\kappa)$ with $S\subset M$. Every simple constituent in
+this class admits a parabolic in $M$ with Levi $S$ giving
+$\kappa$ in its Jacquet module. Composing with $P$ gives an
+occupied chamber. Any two such chambers inside $M$ have identical
+active signs there. Crossing inactive walls inside $M$ as above
+shows that every one of the constituents is detected in one and
+the same chamber with that $S$-datum. By exactness, its multiplicity
+in the full Jacquet module bounds the length of the class.
+Inequality~\eqref{eq:cr2} bounds this multiplicity by one.
+Projectors for distinct supports split the module, and
+Corollary~\ref{cor:any-simple} proves the last assertion.
+\end{proof}
+
+
+\subsection{Relative roots}
+
+The placement and constituent assertions extend to the relative
+setting of Appendix~\ref{app:asymptotics}. We record the hypotheses
+for this use. Use the rational versions of the representation
+theoretic inputs listed in Appendix~\ref{app:corank}, including the
+embedding form of Langlands classification. Require compatibility
+for the infinitesimal parameters as homomorphisms into the
+$L$-group with its Weil action, up to dual Levi conjugation. Use
+the corresponding relative parabolics and their duals and the
+usual identification of real unramified twists with the real
+cocharacters of the Weil-fixed connected dual center. In
+particular we require compatibility with transport of rational
+Levi data. No quasi-split Borel of the rational group is required.
+
+Here are the details that change. For $S$ use $X_F^*(S)_\R$
+and for the roots use their nonzero restrictions to $A_S$.
+After conjugation one can use a fixed minimal rational Levi
+contained in $S$. Each $x$ in this character space corresponds on
+the dual side to a Weil-fixed real central cocharacter of
+$\widehat S$. Choose the scalar product on the absolute apartment
+invariant under the Weyl and pinned Galois actions. Relative
+restrictions of roots and of the corresponding coroots determine
+the same signs under the metric since the absolute forms differ
+by positive scalars before restriction. Thus the dual radical is
+the sum of precisely the root spaces with positive pairing with
+$x$. Roots vanishing on $A_S$ are already in $S$. The relative
+chambers and their faces therefore give the same vanishing and
+sign conditions used in the proof. On the rational side the
+geometric lemma and the strict criterion use just those chambers.
+
+The degree pieces of a radical cut out by a rational central
+cocharacter are stable under the entire smaller $L$-group. The
+bounded Weil action on each piece commutes with the
+$\SL_2$-action before the shift. Taking inertia invariants and a
+Frobenius eigenspace of this bounded action leaves full
+$\SL_2$-strings. In an adjoint string shifted by $u\le0$ the step
+of degree one for $r$ has internal exponent $1-u\ge1$ and the
+degree-zero predecessor has the same bounded Weil type. This
+proves the required bracket surjectivity on the opposite
+radical and on every piece used in the elimination. The
+infinitesimal centralizer now means the simultaneous centralizer
+in $\widehat G$ of the elements of the $L$-group given by the
+Weil homomorphism. Its Lie algebra is exactly $\mathfrak g_0$.
+In characteristic zero the exponential in the dual unipotent
+group commutes with automorphisms, so the conjugations used there
+still centralize $r$. The face $R$ is Weil-stable because $b$ is
+rational. Thus the last kernel inclusion is equivariant on inertia
+invariants with the actual Frobenius. This proves the two
+assertions. The proof of Theorem~\ref{thm:regular-place} uses only
+the relative arrangement and the stated bound on active walls,
+so it extends with the same bound.
+
+\section{The Jacquet module when no rank-one factor vanishes}\label{app:mu}
+
+A stabilizing reflection can occur without a zero of a rank-one
+Plancherel factor. We extend Theorem~\ref{thm:regular-place} using
+ordinary intertwiners. We first give a criterion that works
+separately at each actual support in the face Levi.
+
+Use the setting of Appendix~\ref{app:minimum}. A \emph{pole wall}
+for $(S,\kappa)$ is an unoriented relative root hyperplane for
+which the rank-one Harish-Chandra $\mu$-function has a pole at
+$\kappa$. Count a proportional direction only once. A \emph{zero
+wall} is defined similarly using a zero. This terminology records
+the rank-one factors separately before restriction to the support
+point. We use the standard rank-one facts and rational continuation
+of the intertwining integral, as in \cite[\S3, (4.3)--(4.7) and
+Proposition~4.2]{SolA}. In particular, off the unitary axis up to
+central twist, rank-one reducibility is equivalent to a pole.
+Across a path of adjacent chambers crossing only walls which are
+neither poles nor zeros the standard intertwiner is regular and
+invertible at the point. Without zero walls it is regular for
+every pair of parabolics with this Levi. We specify separately
+where we use the pole order bound of \cite[Corollary~8.6]{Hei}.
+One can take these results as inputs over the field in question.
+
+Fix an actual support $(S,\kappa)$ modulo $M$ in $r_P\pi$ and
+write $Y$ for this summand. In what follows only parabolics with
+Levi $S$ \emph{inside} $M$ are varied, and each is composed with
+$P$. Write $W_M(\kappa)$ for the stabilizer in
+$N_{W_M}(S)/W_S$. Say that this summand has a common region if
+all the occupied chambers refining $P$ have the same signs on
+the pole walls inside $M$. No restriction is placed on signs at
+a reducibility point on the unitary axis.
+
+\begin{lemma}\label{lem:propagate}
+In a common region every simple constituent of $Y$ is detected by
+one fixed functor
+\[
+             B(V)=(r_Q^M V)_{(S,\kappa)},
+\]
+where $Q$ is any parabolic in the indicated region. Moreover
+$W_M(\kappa)$ preserves the region.
+\end{lemma}
+\begin{proof}
+Every simple is detected by some $Q$ by the subrepresentation
+theorem. Detection propagates across every nonpole wall. For
+irreducible rank-one induction use the argument of
+Theorem~\ref{thm:regular-place}. In the remaining case the rank-one
+induction is unitary up to central twist, hence semisimple. The two
+parabolics give the same constituents by independence of
+semisimplification, so every constituent embeds in both inductions.
+Adjunction gives the assertion on both sides of the wall. Use
+transitivity and exactness as in the chamber argument. A generic
+segment in the region now proves detection for every $Q$ there.
+Conjugation by the stabilizer permutes the occupied chambers and
+the arrangement. This proves the last assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:generic-endo}
+Suppose there are no zero walls in $M$. Set $I=i_Q^M\kappa$.
+Then $B(I)$ is a direct sum of $|W_M(\kappa)|$ copies of $\kappa$.
+If $W_M(\kappa)$ preserves the pole region of $Q$, then
+$\operatorname{End}_M(I)$ is a twisted group algebra of this
+stabilizer.
+\end{lemma}
+
+\begin{proof}
+The geometric lemma gives exactly $|W_M(\kappa)|$ copies in a
+filtration of $B(I)$. Adjunction bounds the endomorphism dimension
+by this number. For each $w$ in the stabilizer use the standard
+operator from $Q$ to $w^{-1}Q$, left translation by a representative
+of $w$, and a fixed isomorphism $\,{}^w\kappa\simeq\kappa$. These
+operators are regular by absence of zero walls.
+
+We recall the independence argument to handle a nonunitary support
+point. Evaluate the output at one. On the flag variety $Q\backslash M$
+the distribution so obtained for $w$ is supported in the closure
+of $Q\backslash Qw^{-1}Q$, and its restriction to that cell, away
+from its boundary, is the nonzero integral there with transport
+of the inducing fiber. Indeed if $U$ is the radical of $Q$, the
+variable $u$ in the integral runs through
+\[
+        (U\cap w^{-1}Uw)\backslash w^{-1}Uw,\qquad
+                         u\longmapsto Q u w^{-1}.
+\]
+It parametrizes the cell since $w$ normalizes $S$. First use the
+convergence region. A section vanishing near the closure gives zero
+identically by rational continuation. On an open neighborhood
+disjoint from the boundary the cell is relatively closed, so a
+section compactly supported in that neighborhood has compact
+intersection with the cell. In a local trivialization such a
+section can be chosen with any given compactly supported locally
+constant restriction to the cell, by extension from a closed set.
+For example take a small compact open of the integration domain
+and prescribe a fixed nonzero value there in the displayed
+coordinates, zero elsewhere on the cell. Extend the section in
+the compact picture as the parameter varies. The integral on
+this compact intersection is regular and has the prescribed
+nonzero value up to volume and transport at the given parameter.
+In any putative linear relation take a maximal cell among the
+nonzero coefficients in the closure order. Work away from its
+boundary and all the other closures. This proves independence
+since distinct normalizer cosets give distinct double cosets.
+
+Thus the dimension bound is attained. Equivalently the maximal
+semisimple quotient of $B(I)$ has its full length. This proves the
+first assertion. Under the additional stabilizer condition no
+intertwiner used above crosses a pole, so they are all invertible.
+Their products are nonzero scalar multiples of the operators
+indexed by the products of the Weyl elements. To see this, vary
+$\kappa$ by an unramified twist $\chi$ and use the transported
+twist $w\chi$ at the output of each operator. Generically the
+space of operators for a given pair of endpoints is one-dimensional
+by adjunction and the geometric lemma, since the twist has trivial
+stabilizer. The scalar is rational and regular at the given point,
+by evaluation at a matrix entry where the operator for the product
+is nonzero. Its value is nonzero by invertibility. Associativity
+gives the cocycle identity. This proves the second assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:two-criteria}
+Suppose $Y$ has a common region. Either of the following suffices
+for $Y$ to be semisimple and hence for \eqref{eq:fixed} on $Y$.
+\begin{enumerate}
+\item There are no zero walls in $M$ and $B(Y)$ is semisimple for
+one $Q$ in the region.
+\item The entire ambient stabilizer $W_G(\kappa)$ is contained
+in $W_M(\kappa)$. Here zero walls are allowed.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+In case (1) put $E=\operatorname{End}_M(I)$. By the two lemmas
+it is semisimple by Maschke's argument for twisted group algebras.
+Indeed average a projection by conjugation with the invertible
+group basis elements, whose scalar factors cancel. For each
+primitive idempotent $a$ in a complete orthogonal decomposition of
+one, $Ea=\operatorname{Hom}_M(aI,I)$ is a simple left $E$-module.
+If $Z\subset aI$ with $B(Z)\ne0$, the restriction map
+\[
+             Ea\longrightarrow\operatorname{Hom}_M(Z,I)
+\]
+is surjective. In fact adjunction identifies it with restriction
+of maps to $\kappa$ along $B(Z)\hookrightarrow B(aI)$, and
+$B(aI)$ is semisimple by Lemma~\ref{lem:generic-endo}.
+The target is nonzero, so the map is an isomorphism. The same
+adjunction now gives $B(aI/Z)=0$, since the functor is exact
+and its nonzero finite-length values admit a quotient $\kappa$.
+It follows that a submodule of $aI$ all of whose composition
+factors are detected by $B$ has length at most one. Indeed take
+a simple submodule for $Z$.
+
+The adjoint of the projection to $B(Y)$ embeds $Y$ into
+$i_Q^M B(Y)$. A simple submodule in its kernel would contradict
+detection and naturality of adjunction. The target is a finite
+sum of copies of $I$. Each projection of $Y$ into a summand
+$aI$ has only detected constituents by Lemma~\ref{lem:propagate}.
+It is therefore zero or simple. This embeds $Y$ in a semisimple
+module.
+
+For case (2) average an interior point of the pole region in $M$
+over $W_M(\kappa)$. Choose a generic point $x$ in the fixed subspace
+within this same region, which is open and convex. We may use the
+whole space $X^*(S)_\R$ for this choice, extending the inequalities
+trivially in the central directions. A relative root in $M$
+vanishing on $x$ vanishes on the fixed subspace, by genericity,
+hence on $\lambda$. Let $T$ be the zero Levi of $x$ in $M$ and $Q_0$ the
+corresponding parabolic. Then $W_G(\kappa)\subset W_T$ modulo
+$W_S$, and $\lambda$ is central in $T$. Choose a refinement
+$Q$ in the region. Every simple constituent of $Y$ is detected by
+\[
+             B_0(V)=(r_{Q_0}^M V)_{(S,\kappa)\bmod T}
+\]
+by transitivity and Lemma~\ref{lem:propagate}.
+
+For any parabolic in $G$ with Levi $S$, the projection of the
+Jacquet module of its induction of $\kappa$ to the indicated
+support in $T$ has just one geometric-lemma layer, using the
+outer parabolic $P$ composed with $Q_0$. Indeed all Weyl elements
+that transport the pair back to this $T$-class lie in
+$W_T N_{W_G}(S,\kappa)=W_T$, where $N_{W_G}(S,\kappa)$ is the
+preimage of the stabilizer. The same reasoning applies in $M$.
+That layer is an induction of $\kappa$ to $T$ and is semisimple
+by unitarity up to central twist. Its length is independent of
+the inducing parabolic. Embed $\pi$ in a supercuspidal induction
+to conclude that $B_0(Y)$ is semisimple. It is a summand of a
+finite sum of copies of $I_T=i_{Q\cap T}^T\kappa$.
+
+For each simple summand $X$ of $I_T$ the counit map
+$B_0(i_{Q_0}^M X)\to X$ is onto, by evaluation at one.
+For $I_T$ itself the two sides have equal length by the
+one-layer assertion inside $M$ and induction in stages.
+Consequently the counit is an isomorphism for each $X$.
+Embed $Y$ as before in $i_{Q_0}^M B_0(Y)$. Its projection to
+each $i_{Q_0}^M X$ has length at most one by detection. This
+proves case (2). In both cases use Corollary~\ref{cor:any-simple}
+to obtain the pairing.
+\end{proof}
+
+\begin{theorem}\label{thm:nozero}
+Suppose that no rank-one $\mu$-factor vanishes at the support of
+$\pi$ in $G$, and that the pole order of the product is at most
+$\dim E$. Then every $r_P\pi$ is semisimple. Under the infinitesimal
+and spectral hypotheses of Appendix~\ref{app:minimum},
+\eqref{eq:fixed} holds on the actual modules for every $b$.
+\end{theorem}
+\begin{proof}
+Every pole wall contributes at least one to the order, without
+cancellation. In the absence of zeros there are at most $\dim E$
+such walls by the bound, which holds for a discrete support in
+the setting of \cite[Corollary~8.6]{Hei}. Propagation across
+nonpole walls and Casselman's strict inequalities, as in the
+basis argument of Theorem~\ref{thm:regular-place}, give a single
+pole region for all occupied chambers in $G$. In particular we
+have a common region inside every $M$ at every occurring support.
+Take any $Q$ as in Lemma~\ref{lem:propagate}. The full Jacquet
+module at this chamber has a quotient $\kappa$, so $\pi$ embeds
+by adjunction in the corresponding induction in $G$. By
+Lemma~\ref{lem:generic-endo} in $G$ the generalized $\kappa$
+summand of that Jacquet module of the induction is semisimple.
+It contains $B(Y)$ by exactness and transitivity. Now apply
+Proposition~\ref{prop:two-criteria}(1) inside $M$.
+\end{proof}
+
+The theorem allows stabilizers. It does not imply
+multiplicity one. It leaves open, in particular, extension
+questions when there are zero walls and the support varies
+across several pole regions.
+
+\section{Nonsimple Jacquet modules over regular Levi support}\label{app:interval}
+
+We now allow several pole regions inside the same support
+summand. The argument can apply to a nonsplit extension.
+Use the inputs of Appendix~\ref{app:mu}, including the standard
+product formula for intertwiners along galleries, and those
+of Appendix~\ref{app:minimum}. Fix a summand $Y$ as in
+Appendix~\ref{app:mu}. Throughout this appendix assume only
+\emph{inside $M$} that $\kappa$ is regular and that the pole
+normals are linearly independent, as in
+\cite[Theorem~4.1]{Luo}. In particular there are no zero walls
+in $M$. We impose no regularity assumption on the support in
+$G$. For a parabolic $Q$ of $M$ with Levi $S$ use the notation
+\[
+         I_Q=i_Q^M\kappa,\qquad B_Q(V)=(r_Q^M V)_{(S,\kappa)} .
+\]
+
+\begin{theorem}\label{thm:interval}
+Suppose $B_Q(Y)$ is semisimple for every such $Q$. Then
+\eqref{eq:fixed} holds on $Y$.
+\end{theorem}
+
+\subsection{The image of an intertwiner}
+
+Work in $E_M=X^*(S)_\R\ominus X^*(M)_\R$ with the relative
+walls inside $M$. A region will mean a chamber of the pole
+arrangement, so it can contain several ordinary chambers. We
+identify parabolics in one region when recording occurrence
+of $\kappa$. This is justified by propagation in
+Lemma~\ref{lem:propagate} applied to the given simple and
+then by exactness. Write $I_C$ for induction from any one
+of the parabolics in region $C$, and $B_C$ for the chosen
+Jacquet projection. Standard intertwiners inside a region
+are isomorphisms. We use opposite choices for $C,-C$ when
+applying second adjunction. For regions $C,D$ let $[C,D]$
+consist of the regions with the prescribed common signs on
+the walls where $C,D$ agree. Thus the remaining signs can be
+chosen independently.
+
+For clarity we record the chamber facts used below. Compare the
+regular structure theorem of \cite[Theorem~3.4]{Luo}.
+The geometric lemma gives $B_D(I_C)\simeq\kappa$ for every $C,D$.
+In fact the identity coset contributes $\kappa$, and no other
+normalizer coset can do so. Every simple constituent is detected
+in some region. It follows that $I_C$ is multiplicity free.
+The simples detected by two regions separated by a pole wall
+are distinct. To see this, induce in stages through the rank-one
+Levi $T$ of this wall. In $T$ the two parabolics both give
+reducible induction, with the same semisimplification. There
+are exactly two simple constituents, one detected on each side,
+by the same geometric-lemma count and detection. Induce the
+simple detected on one side to $M$. Its Jacquet module at
+$\kappa$ is nonzero exactly in that half-space. Indeed in the
+geometric lemma a contributing representative must take the
+$T$-support back to the given pair, so it belongs to $W_T$ by
+regularity. The one relevant term uses the parabolic obtained by
+intersection with $T$. This induced representation is a subquotient
+of some $I_{C'}$, and all $I_{C'}$ have the same semisimplification.
+Thus no simple can be detected on both sides of this wall.
+We have proved that the constituents are indexed by the regions,
+each with its own detecting region.
+
+For a submodule $Z\subset I_C$ such that $B_D(Z)\ne0$, second
+adjunction gives a nonzero map $I_{-D}\to Z$. The space of maps
+$I_{-D}\to I_C$ is one-dimensional by the same adjunction.
+Let $Z_D$ be the image of its nonzero maps, equivalently the
+image of the standard intertwiner, which is regular and nonzero
+by the cell argument in Lemma~\ref{lem:generic-endo}. Thus
+$Z_D\subset Z$. We have
+\begin{equation}\label{eq:interval}
+ B_A(Z_D)\ne0\quad(A\in[C,D]),\qquad
+              Z=\sum_{D:\,B_D(Z)\ne0} Z_D .
+\end{equation}
+For the first assertion compose the standard intertwiners
+\[
+                 I_{-A}\longrightarrow I_{-D}
+                                  \longrightarrow I_C .
+\]
+No pole wall is crossed twice, since if $-D$ and $C$ differ
+then $D$ and $C$ agree and $A$ has their sign. By the product
+formula the composite is a nonzero multiple of the direct
+intertwiner. Indeed at generic twists the only additional factors
+are nonzero constants and reciprocal rank-one $\mu$-functions
+for repeated crossings. The factors are units here, so specialize.
+The formula also follows by subdividing galleries into adjacent
+steps and using the length-additive formula and rank-one inversion
+at each step. Second adjunction gives the claim. For the sum
+in \eqref{eq:interval}, the quotient by the right hand side has
+zero projected Jacquet modules in every region, since the one
+copy of $\kappa$ at $D$ already occurs in $Z_D$. Detection proves
+the equality.
+
+\subsection{An orthogonal projection}
+
+Let $\lambda_M$ here denote the projection of $\lambda$ to $E_M$.
+For a region $A$, let $\tau_A$ be its simple constituent.
+Choose an embedding $\tau_A\hookrightarrow i_Q^M\sigma$ as in
+Corollary~\ref{cor:any-simple}, with $Q$ now of Levi $L$.
+Conjugate to put $(S,\kappa)$ in $L$. In the orthogonal
+decomposition
+\[
+ E_M= E_L\oplus (X^*(L)_\R\ominus X^*(M)_\R),\qquad
+ \lambda_M=v+u ,
+\]
+the real shift of $\sigma$ modulo the $M$-center is $u$.
+We claim that
+\begin{equation}\label{eq:orth}
+      -u=\operatorname{proj}_{\overline A}(-\lambda_M)
+\end{equation}
+and that $v$ has strictly positive coefficients in the basis
+of pole normals in $L$ oriented into $A$.
+
+Indeed $\sigma$ is a quotient of $r_Q\tau_A$. Each refined
+chamber given by a detecting parabolic for $\sigma$ is in $A$.
+Weak anti-dominance puts $-u$ in its closure. The pole
+hyperplanes inside $L$ are precisely those of $M$ whose
+normals belong to $E_L$. The underlying rank-one Levi and its
+induction are the same in either group. By discreteness of
+$\sigma$ up to twist, the basis argument in
+Theorem~\ref{thm:regular-place} inside $L$ proves that these
+normals span $E_L$ and that $v$ has the asserted strictly
+positive coefficients. This includes $L=S$ with the empty
+basis. Thus $(v,y)\ge0$ for every $y\in\overline A$ and
+$(v,-u)=0$. This is exactly the nearest-point inequality
+for \eqref{eq:orth}.
+
+Fix $C,D$ and let $K$ be the closed cone given by their common
+weak inequalities, letting all other coordinates vary freely.
+Put $x=\operatorname{proj}_K(-\lambda_M)$ and take $A\in[C,D]$
+with $x\in\overline A$. Such a region exists by independence,
+and $x$ is also the nearest point in $\overline A$. Thus for
+its inducing Levi and shift we have $x=-u$. Every vector $h$
+perpendicular to the normals with common signs can be added
+to $x$ in either direction while remaining in $K$. Consequently
+$v=\lambda_M+x$ belongs to the span of those common normals.
+Independence in $M$ and strict positivity of the coefficients in
+$L$ show that
+\begin{equation}\label{eq:fixednormals}
+           \text{every pole normal in $L$ has the same sign
+                   in $C,D$ and $A$.}
+\end{equation}
+
+\subsection{Proof of Theorem~\ref{thm:interval}}
+
+By adjunction $Y$ embeds into a finite sum of inductions $I_C$.
+Indeed use the adjoints of the projections to all $B_Q(Y)$ and
+their assumed semisimplicity. A nonzero kernel would contain a
+simple detected by one of the projections. It suffices to treat
+each image $Z\subset I_C$. The identity on coefficients is an
+identity of shell operators, after clearing by the same polynomial.
+It passes to submodules, quotients and finite direct sums. For
+finite sums of submodules use the surjection from their direct
+sum. Equivalently, at a fixed compact level lift vectors and
+extend linear functionals on invariant vectors. It therefore
+suffices by \eqref{eq:interval} to treat $Z_D$.
+
+With $A,L,\sigma$ chosen by the projection, $\tau_A$ is a
+constituent of $Z_D$, hence of $Y$. By
+Corollary~\ref{cor:any-simple} the polynomial for $\sigma$ with
+$R$ restricted to $\widehat L$ divides the ambient polynomial.
+This clears the shell series on any induction of $\sigma$
+to $M$ by the shell test, allowing simultaneous conjugation of
+Levi and parabolic. We construct one such induction containing
+$Z_D$.
+
+The pole normals in $L$ span $E_L$. The remaining normals in
+$M$ are independent modulo $E_L$. Thus one can choose a vector
+perpendicular to $E_L$ having the prescribed signs of $C$ on
+all remaining pole walls. Choose it generic there to have zero
+Levi precisely $L$, since every other relative root restricts
+nontrivially to the center of $L$. Let $Q'$ be the parabolic it
+defines. Refine $Q'$ by a parabolic of $L$ detecting $\sigma$ at
+$\kappa$. By \eqref{eq:fixednormals} this lies in $C$, so
+adjunction and induction in stages give
+\[
+                i_{Q'}^M\sigma\hookrightarrow I_C .
+\]
+Its projection under $B_D$ is nonzero by the same geometric-lemma
+argument as for $T$ above. The parabolic induced in $L$ by $D$
+has the required pole signs, and propagation inside $L$ applies.
+By second adjunction and uniqueness of the image of the nonzero
+maps $I_{-D}\to I_C$, this submodule contains $Z_D$. This
+finishes the proof.\qed
+
+The hypothesis on the $B_Q(Y)$ concerns the preimages of
+individual support points under further Jacquet restriction.
+It imposes no splitting on $Y$. In particular, when the ambient
+support is singular, semisimplicity at the final supercuspidal
+step can still suffice for an entire intermediate face.
 \begin{thebibliography}{BBFK}
 \bibitem[AMS]{AMS}
 A.-M. Aubert, A. Moussaoui and M. Solleveld,
@@ -5852,6 +6641,10 @@ L. Fargues and P. Scholze,
 \emph{Geometrization of the local Langlands correspondence},
 \arx{2102.13459v4}.
 
+\bibitem[Hei]{Hei}
+V. Heiermann, \emph{D\'ecomposition spectrale et repr\'esentations
+sp\'eciales d'un groupe r\'eductif $p$-adique}, \arx{math/0212303v2}.
+
 \bibitem[HKP]{HKP}
 T. J. Haines, R. E. Kottwitz and A. Prasad,
 \emph{Iwahori--Hecke algebras},
@@ -5866,6 +6659,11 @@ C.-H. Hsu and H. Yao,
 D. Kazhdan and G. Lusztig,
 \emph{Proof of the Deligne--Langlands conjecture for Hecke algebras},
 Invent. Math. \textbf{87} (1987), 153--215.
+
+\bibitem[Luo]{Luo}
+C. Luo, \emph{Rodier type theorem for generalized principal series},
+\href{https://doi.org/10.1007/s00209-021-02723-9}{Math. Z. \textbf{299} (2021)},
+897--918. Numbering follows \arx{1903.06887v2}.
 
 \bibitem[Sai]{Sai}
 M. Saito, \emph{Mixed Hodge modules},
